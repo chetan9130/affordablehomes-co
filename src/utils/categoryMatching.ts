@@ -670,6 +670,10 @@ export function matchProductCategory(
   // Kits, shells, barndominium kits, duplex, ADUs, A-Frames, park models and tiny homes
   // are routed to their own collection pages instead.
   if (clean.includes("modular")) {
+    // Shelter products can carry legacy Modular Homes labels or residential names.
+    // Keep them in their dedicated category even when those broader rules match.
+    if (matchProductCategory(model, "bomb-shelters")) return false;
+
     const isExcluded =
       mName.includes("log cabin kit") ||
       mSlug.includes("log-cabin-kit") ||
