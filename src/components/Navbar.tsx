@@ -764,7 +764,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
               aria-label="Main Housing Categories Navigation"
             >
               {/* Horizontally scrollable categories list */}
-              <div className="flex items-center gap-0.5 xl:gap-0.5 2xl:gap-1 flex-nowrap overflow-x-auto no-scrollbar scroll-smooth min-w-0 flex-1 py-0.5 pr-1.5">
+              <div className="flex items-center gap-0.5 xl:gap-0.5 2xl:gap-1 flex-nowrap overflow-x-auto no-scrollbar scroll-smooth min-w-0 flex-1 py-0.5 pr-4 xl:pr-6">
                 {menuItems.map((item) => {
                   const activeRoute = Boolean(
                     currentCategory === item.categoryQuery ||
@@ -818,6 +818,11 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                           <>
                             <span className="hidden xl:inline">Barndominiums</span>
                             <span className="xl:hidden">Barndos</span>
+                          </>
+                        ) : item.label === "Bomb Shelters" ? (
+                          <>
+                            <span className="hidden xl:inline">Bomb Shelters</span>
+                            <span className="xl:hidden">Shelters</span>
                           </>
                         ) : (
                           item.label
