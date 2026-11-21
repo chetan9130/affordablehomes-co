@@ -539,6 +539,9 @@ export function matchProductCategory(
 
   // 6. Tiny Homes
   if (clean.includes("tiny home") || clean.includes("tiny")) {
+    // Small shelters and legacy tiny-home labels belong in Bomb Shelters.
+    if (matchProductCategory(model, "bomb-shelters")) return false;
+
     return (
       (mCat.includes("tiny") ||
         mName.includes("tiny home") ||
@@ -626,6 +629,10 @@ export function matchProductCategory(
 
   // 9. Prefab Homes
   if (clean.includes("prefab")) {
+    // Shelters can carry legacy modular labels or prefab tags/collections.
+    // Keep them in their dedicated category before accepting broader matches.
+    if (matchProductCategory(model, "bomb-shelters")) return false;
+
     // Exclude kits, shells, timber frames, wagons and broker listings from Prefab Homes
     if (isKitOrShell(model)) return false;
 
