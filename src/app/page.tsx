@@ -19,6 +19,7 @@ import HomeTestimonialsSection from "@/components/HomeTestimonialsSection";
 import HomeArticlesSection from "@/components/HomeArticlesSection";
 import CTASection from "@/components/CTASection";
 import { getPublicProducts, getPublicReviews, getPublicSettings, getPublicCollections, getHomeTypeCategories, getPublicBlogs, getCategoryFallbackImage, toCatalogProducts, computeBudgetTiers } from "@/lib/publicData";
+import { matchProductCategory } from "@/utils/categoryMatching";
 import { getPublicPageBySlug } from "@/lib/pageDataServer";
 import { getPublishedVideos, getTotalVideoCount, getHomepageVideos } from "@/lib/videoStore";
 
@@ -60,9 +61,13 @@ export default async function HomePage() {
     getTotalVideoCount(),
   ]);
 
+  // Exclude bomb shelters from residential homepage showcase sections
+  // (Homes Available Right Now, Find a Home in Your Budget, Trending Homes)
+  const homeProducts = (products || []).filter((p) => !matchProductCategory(p, "bomb-shelters"));
+
   // Deduplicate products by root model name so the showcase displays distinct architectural models
   const seenModels = new Set<string>();
-  const distinctProducts = (products || []).filter((p) => {
+  const distinctProducts = homeProducts.filter((p) => {
     const rootName = p.name
       .replace(/\s*-\s*\([A-Z\s]+\s*PRICING\)/i, "")
       .replace(/\s*-\s*[A-Za-z\s]+Pricing.*/i, "")
@@ -136,7 +141,7 @@ export default async function HomePage() {
   const heroDesc = homePage?.content || "Explore precision commercial-grade steel modular residences, downloadable blueprint kits, and turnkey prefab homes designed for superior energy efficiency and fast nationwide delivery.";
   const heroBgImage = homePage?.featuredImage || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=75";
   const featuredHeroModel = availableHomes[0] || null;
-  const budgetTiers = computeBudgetTiers(products);
+  const budgetTiers = computeBudgetTiers(homeProducts);
   const leanDistinctProducts = toCatalogProducts(distinctProducts);
   const featuredBlogs = blogs.slice(0, 4);
 
@@ -219,7 +224,7 @@ export default async function HomePage() {
       <TrustBar />
 
       {/* 3. FIND YOUR PERFECT HOME (Search & Filter Section) */}
-      <HomeSearchBox categories={homeCategories} totalModelsCount={products?.length} />
+      <HomeSearchBox categories={homeCategories} totalModelsCount={homeProducts?.length} />
 
       {/* 4. SHOP BY HOME TYPE (10 Category 5-Column Grid) */}
       <CategoryGrid categories={homeCategories} collections={collections} />

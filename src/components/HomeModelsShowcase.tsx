@@ -123,22 +123,29 @@ export default function HomeModelsShowcase({
     return HOME_CATEGORY_TABS.find((t) => t.id === activeTabId) || HOME_CATEGORY_TABS[0];
   }, [activeTabId]);
 
-  // Filter distinct models for the chosen category tab
+  // Filter distinct models for the chosen category tab (excluding any bomb shelters)
   const categoryProducts = useMemo(() => {
     if (activeTabId === "all") {
-      return allProducts;
+      return allProducts.filter((p) => !matchProductCategory(p, "bomb-shelters"));
     }
-    return allProducts.filter((p) => matchProductCategory(p, activeConfig.categoryQuery));
+    return allProducts.filter((p) => matchProductCategory(p, activeConfig.categoryQuery) && !matchProductCategory(p, "bomb-shelters"));
   }, [allProducts, activeTabId, activeConfig]);
 
   // Convert top 10 products into ProductItem card format
   const displayHomes: ProductItem[] = useMemo(() => {
     if (activeTabId === "all" && initialHomes.length > 0) {
-      return initialHomes;
+      const cleanInitial = initialHomes.filter((h) => {
+        const name = (h.name || "").toLowerCase();
+        const slug = (h.slug || "").toLowerCase();
+        return !name.includes("bunker") && !name.includes("bomb") && !name.includes("shelter") &&
+               !slug.includes("bunker") && !slug.includes("bomb") && !slug.includes("shelter");
+      });
+      if (cleanInitial.length > 0) return cleanInitial;
     }
 
     const seenRoots = new Set<string>();
     const distinctList = categoryProducts.filter((p) => {
+      if (matchProductCategory(p, "bomb-shelters")) return false;
       const root = p.name
         .replace(/\s*-\s*\([A-Z\s]+\s*PRICING\)/i, "")
         .replace(/\s*-\s*[A-Za-z\s]+Pricing.*/i, "")

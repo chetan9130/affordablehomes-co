@@ -2204,16 +2204,18 @@ export interface BudgetTierItem {
 
 /**
  * Computes the 4 budget tiers dynamically from database products
+ * Strictly excludes bomb shelters / bunkers from residential budget calculations and preview images
  */
 export function computeBudgetTiers(products: BuildingModel[] = []): BudgetTierItem[] {
-  const t1 = products.filter((p) => (p.startingPrice || 0) > 0 && (p.startingPrice || 0) < 75000);
-  const t2 = products.filter((p) => (p.startingPrice || 0) >= 75000 && (p.startingPrice || 0) <= 150000);
-  const t3 = products.filter((p) => (p.startingPrice || 0) > 150000 && (p.startingPrice || 0) <= 250000);
-  const t4 = products.filter((p) => (p.startingPrice || 0) > 250000);
+  const residential = (products || []).filter((p) => !matchProductCategory(p, "bomb-shelters"));
+  const t1 = residential.filter((p) => (p.startingPrice || 0) > 0 && (p.startingPrice || 0) < 75000);
+  const t2 = residential.filter((p) => (p.startingPrice || 0) >= 75000 && (p.startingPrice || 0) <= 150000);
+  const t3 = residential.filter((p) => (p.startingPrice || 0) > 150000 && (p.startingPrice || 0) <= 250000);
+  const t4 = residential.filter((p) => (p.startingPrice || 0) > 250000);
 
   const getValidImg = (items: BuildingModel[], fallback: string) => {
     const valid = items.find(
-      (p) => p.primaryImage && !p.primaryImage.includes("logo") && !p.primaryImage.includes("placeholder")
+      (p) => p.primaryImage && !p.primaryImage.includes("logo") && !p.primaryImage.includes("placeholder") && !matchProductCategory(p, "bomb-shelters")
     );
     return valid?.primaryImage || fallback;
   };
