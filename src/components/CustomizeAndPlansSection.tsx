@@ -1,24 +1,19 @@
 import Link from "next/link";
 import Image from "next/image";
+import { INITIAL_FLOOR_PLANS } from "@/data/floorPlans";
 
 export default function CustomizeAndPlansSection() {
-  const plans = [
-    {
-      title: "3 Bed 2 Bath",
-      sqft: "1,586 Sq Ft",
-      href: "/upload-floor-plan",
-    },
-    {
-      title: "4 Bed 2 Bath",
-      sqft: "2,012 Sq Ft",
-      href: "/upload-floor-plan",
-    },
-    {
-      title: "2 Bed 2 Bath",
-      sqft: "1,200 Sq Ft",
-      href: "/upload-floor-plan",
-    },
+  const featuredSlugs = [
+    "horizon-vista-villa-1800",
+    "haven-barndominium-2400",
+    "alpine-sanctuary-900",
   ];
+  const plans = featuredSlugs.flatMap((slug) => {
+    const plan = INITIAL_FLOOR_PLANS.find(
+      (plan) => plan.slug === slug && plan.status === "PUBLISHED",
+    );
+    return plan ? [plan] : [];
+  });
 
   return (
     <section className="py-8 sm:py-14 bg-white">
@@ -84,30 +79,37 @@ export default function CustomizeAndPlansSection() {
             </div>
 
             <div className="grid grid-cols-1 xs:grid-cols-3 sm:grid-cols-3 gap-2.5 sm:gap-3.5 flex-1">
-              {plans.map((p, i) => (
+              {plans.map((p) => (
                 <div
-                  key={i}
+                  key={p.id}
                   className="card p-3 sm:p-4 text-center flex flex-col justify-between bg-white hover:-translate-y-1 transition-all"
                 >
                   <div>
-                    {/* Architectural Blueprint Drawing Grid Placeholder */}
-                    <div className="drawing-bg h-[115px] sm:h-[120px] rounded-[10px] border border-[#dddddd] mb-3 relative overflow-hidden flex items-center justify-center">
-                      <div className="w-[70%] h-[60%] border-2 border-[#b0b5be] border-dashed rounded flex items-center justify-center">
-                        <span className="text-[10px] font-black text-[#6b7280] uppercase tracking-widest opacity-70">
-                          BLUEPRINT
-                        </span>
-                      </div>
-                    </div>
+                    <Link
+                      href={`/floor-plans/${p.slug}`}
+                      aria-label={`View ${p.title}`}
+                      className="block h-[115px] sm:h-[120px] rounded-[10px] border border-[#dddddd] mb-3 relative overflow-hidden"
+                    >
+                      <Image
+                        src={p.previewImage}
+                        alt={p.title}
+                        fill
+                        sizes="(max-width: 480px) 100vw, (max-width: 1024px) 30vw, 15vw"
+                        className="object-cover"
+                      />
+                    </Link>
                     <h3 className="block text-sm sm:text-[15px] font-black text-[#101114] m-0">
                       {p.title}
                     </h3>
                     <p className="text-xs text-[#6b7280] mt-0.5 mb-3 font-medium">
-                      {p.sqft}
+                      {p.bedrooms} Bed &middot; {p.bathrooms} Bath
+                      <br />
+                      {p.squareFeet.toLocaleString("en-US")} Sq Ft
                     </p>
                   </div>
 
                   <Link
-                    href={p.href}
+                    href={`/floor-plans/${p.slug}`}
                     className="btn-outline w-full py-2 px-3 text-xs font-extrabold rounded-[9px] text-center justify-center"
                   >
                     View Plan →
