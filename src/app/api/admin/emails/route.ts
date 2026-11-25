@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminRole } from "@/lib/auth";
 import { getEmailLogs } from "@/lib/emailService";
@@ -28,7 +30,8 @@ export async function GET(request: NextRequest) {
         },
       },
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to fetch email logs." } },
       { status: 500 }

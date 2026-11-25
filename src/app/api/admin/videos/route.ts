@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { 
   getAdminPaginatedVideos, 
@@ -67,7 +69,8 @@ export async function GET(request: NextRequest) {
         },
       }
     );
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     return NextResponse.json(
       { success: false, message: error.message || "Failed to fetch admin videos" },
       { status: 500 }
@@ -188,7 +191,8 @@ export async function POST(request: NextRequest) {
     }
 
     return NextResponse.json({ success: false, message: "Invalid action type" }, { status: 400 });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     return NextResponse.json(
       { success: false, message: error.message || "Admin video operation failed" },
       { status: 500 }

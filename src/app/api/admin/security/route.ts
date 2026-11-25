@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminAuth, verifyPassword, invalidateAllUserSessions } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -162,7 +164,8 @@ export async function POST(request: NextRequest) {
       { success: false, error: { message: "Unknown action specified.", code: "BAD_ACTION" } },
       { status: 400 }
     );
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Admin security API error:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Internal server error.", code: "SERVER_ERROR" } },

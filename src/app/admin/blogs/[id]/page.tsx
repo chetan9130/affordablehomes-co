@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -177,7 +179,8 @@ export default function AdminEditBlogPage() {
       } else {
         setMessage({ type: "error", text: json.error?.message || "Failed to update article." });
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setMessage({ type: "error", text: err.message || "Network error." });
     } finally {
       setIsSaving(false);

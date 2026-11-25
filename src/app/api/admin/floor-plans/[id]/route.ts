@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminAuth } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -44,7 +46,8 @@ export async function GET(
     }
 
     return NextResponse.json({ success: true, data: plan });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching floor plan details:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to fetch floor plan.", code: "DB_ERROR" } },
@@ -167,7 +170,8 @@ export async function PUT(
       data: localSaved,
       message: "Floor plan blueprint updated successfully.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error updating floor plan:", error);
     return NextResponse.json(
       {
@@ -213,7 +217,8 @@ export async function DELETE(
       success: true,
       message: "Floor plan blueprint deleted successfully.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error deleting floor plan:", error);
     return NextResponse.json(
       {

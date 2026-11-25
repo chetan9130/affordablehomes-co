@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminAuth } from "@/lib/auth";
 import { query } from "@/lib/db";
@@ -82,7 +84,8 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
     }
 
     return NextResponse.json({ success: true, data: { id, ...body } });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     return NextResponse.json({ success: false, error: { message: error.message } }, { status: 500 });
   }
 }
@@ -112,7 +115,8 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
     }
 
     return NextResponse.json({ success: true, message: "Rule deleted successfully" });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     return NextResponse.json({ success: false, error: { message: error.message } }, { status: 500 });
   }
 }

@@ -126,6 +126,7 @@ export async function proxy(request: NextRequest) {
     else if (cleanCat.includes("kit") || cleanCat.includes("sip")) targetCat = "house-kits";
     else if (cleanCat.includes("commercial")) targetCat = "commercial-modular-buildings";
     else if (cleanCat.includes("custom")) targetCat = "custom-homes";
+    else if (cleanCat.includes("shelter") || cleanCat.includes("bunker")) targetCat = "bomb-shelters";
 
     destinationPath = `/${targetCat}`;
     preserveSearch = ""; // strip query parameter for clean canonical URL
@@ -171,7 +172,11 @@ export async function proxy(request: NextRequest) {
       .replace(/\/+$/, "");
 
     if (slug && !slug.includes("/")) {
-      destinationPath = resolveSimilarCategoryPath(slug);
+      if (slug.startsWith("bombshelter-")) {
+        destinationPath = `/bomb-shelters/${slug}`;
+      } else {
+        destinationPath = resolveSimilarCategoryPath(slug);
+      }
     }
   }
 

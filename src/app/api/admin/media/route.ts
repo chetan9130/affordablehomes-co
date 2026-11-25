@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminRole } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -62,7 +64,8 @@ export async function GET(request: NextRequest) {
       );
     }
     return NextResponse.json({ success: true, data: filtered });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching media assets:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to fetch media assets.", code: "MEDIA_FETCH_ERROR" } },
@@ -130,7 +133,8 @@ export async function POST(request: NextRequest) {
       data: mockCreated,
       message: "Media asset saved (offline fallback).",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error creating media asset:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to save media asset.", code: "MEDIA_CREATE_ERROR" } },
@@ -173,7 +177,8 @@ export async function DELETE(request: NextRequest) {
       success: true,
       message: "Media asset deleted successfully.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error deleting media asset:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to delete media asset.", code: "DELETE_ERROR" } },

@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import {
   getCustomerByVerificationToken,
@@ -85,7 +87,8 @@ export async function POST(request: NextRequest) {
       },
       message: "Email verified successfully! Welcome to your customer portal.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Email verification error:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to verify email.", code: "SERVER_ERROR" } },

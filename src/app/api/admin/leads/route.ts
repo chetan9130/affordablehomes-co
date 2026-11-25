@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminAuth } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -89,7 +91,8 @@ export async function GET(request: NextRequest) {
       success: true,
       data: filtered,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching leads:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to fetch leads.", code: "DB_ERROR" } },
@@ -159,7 +162,8 @@ export async function POST(request: NextRequest) {
       data: localSaved,
       message: "Lead inquiry registered successfully.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error creating lead:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to record lead inquiry.", code: "CREATE_ERROR" } },

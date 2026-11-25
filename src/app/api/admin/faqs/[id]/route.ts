@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminRole } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -60,7 +62,8 @@ export async function PUT(
       data: { id, ...updates },
       message: "FAQ updated (offline fallback).",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error updating FAQ:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to update FAQ.", code: "UPDATE_ERROR" } },
@@ -97,7 +100,8 @@ export async function DELETE(
       success: true,
       message: "FAQ deleted successfully.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error deleting FAQ:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to delete FAQ.", code: "DELETE_ERROR" } },

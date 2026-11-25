@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
@@ -92,7 +94,8 @@ function LoginForm() {
         router.push(redirectPath);
         router.refresh();
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setError(err.message || "Network error. Please verify your connection.");
       setIsLoading(false);
     }

@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { getPublicFloorPlanBySlug } from "@/lib/publicData";
 
@@ -20,7 +22,8 @@ export async function GET(
       success: true,
       data: plan,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     return NextResponse.json(
       { success: false, error: error.message || "Failed to fetch floor plan" },
       { status: 500 }

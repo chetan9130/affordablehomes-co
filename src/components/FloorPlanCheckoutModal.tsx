@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -82,30 +84,9 @@ export default function FloorPlanCheckoutModal({
         return;
       }
 
-      // 3. Sandbox / local offline fallback simulation
-      setTimeout(async () => {
-        try {
-          const verifyRes = await fetch(
-            `/api/payments/stripe/verify-session?session_id=${encodeURIComponent(order.sessionId)}`
-          );
-          const verifyData = await verifyRes.json();
-
-          if (verifyRes.ok && verifyData.success) {
-            onClose();
-            router.push(
-              `/checkout/success?token=${verifyData.downloadToken}&orderNumber=${order.orderNumber}&title=${encodeURIComponent(
-                plan.title
-              )}`
-            );
-          } else {
-            throw new Error(verifyData.error?.message || "Payment verification failed.");
-          }
-        } catch (vErr: any) {
-          setErrorMsg(vErr.message || "Failed to verify session.");
-          setLoading(false);
-        }
-      }, 1000);
-    } catch (err: any) {
+      throw new Error("Secure checkout is unavailable. Please try again later.");
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       console.error("Stripe checkout error:", err);
       setErrorMsg(err.message || "An unexpected error occurred during checkout.");
       setLoading(false);

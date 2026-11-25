@@ -37,6 +37,7 @@ export interface StoredOrder {
   order_number: string;
   customer_id?: string;
   customer_email: string;
+  payment_id?: string;
   customer_name?: string;
   customer_phone?: string;
   total_amount: number;
@@ -106,12 +107,13 @@ export function saveCustomOrder(orderData: Partial<StoredOrder> & { customer_ema
     order_number: orderNumber,
     customer_id: orderData.customer_id || (existingIdx >= 0 ? orders[existingIdx].customer_id : undefined),
     customer_email: orderData.customer_email.toLowerCase().trim(),
+    payment_id: orderData.payment_id || (existingIdx >= 0 ? orders[existingIdx].payment_id : undefined),
     customer_name: orderData.customer_name || (existingIdx >= 0 ? orders[existingIdx].customer_name : "Customer"),
     customer_phone: orderData.customer_phone || (existingIdx >= 0 ? orders[existingIdx].customer_phone : undefined),
     total_amount: Number(orderData.total_amount || 0),
     currency: orderData.currency || "USD",
-    payment_status: orderData.payment_status || "PAID",
-    order_status: orderData.order_status || "COMPLETED",
+    payment_status: orderData.payment_status || (existingIdx >= 0 ? orders[existingIdx].payment_status : "PENDING"),
+    order_status: orderData.order_status || (existingIdx >= 0 ? orders[existingIdx].order_status : "PROCESSING"),
     order_items: Array.isArray(orderData.order_items) ? orderData.order_items : (existingIdx >= 0 ? orders[existingIdx].order_items : []),
     download_access: Array.isArray(orderData.download_access) ? orderData.download_access : (existingIdx >= 0 ? orders[existingIdx].download_access : []),
     created_at: orderData.created_at || (existingIdx >= 0 ? orders[existingIdx].created_at : now),

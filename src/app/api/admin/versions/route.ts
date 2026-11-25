@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminRole } from "@/lib/auth";
 import { getContentVersions, getContentVersion } from "@/lib/contentVersion";
@@ -26,7 +28,8 @@ export async function GET(request: NextRequest) {
       success: true,
       data: versions,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching content versions:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to fetch versions.", code: "VERSION_ERROR" } },
@@ -82,7 +85,8 @@ export async function POST(request: NextRequest) {
       message: `Successfully rolled back to Revision #${version.version_number}`,
       data: version.data,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error restoring content version:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to restore version.", code: "RESTORE_ERROR" } },

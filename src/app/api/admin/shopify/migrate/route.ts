@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminAuth } from "@/lib/auth";
 import { ShopifyClient } from "@/lib/shopify/client";
@@ -43,7 +45,8 @@ export async function POST(request: NextRequest) {
       data: result,
       message: "Shopify migration run completed.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Shopify migration error:", error);
     return NextResponse.json(
       {

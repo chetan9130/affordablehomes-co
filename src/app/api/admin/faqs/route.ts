@@ -1,10 +1,12 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminRole } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
 import { logAdminActivity } from "@/lib/activityLog";
 import { clearPublicDataCache } from "@/lib/publicData";
 
-let memoryFaqs: any[] = [
+const memoryFaqs: any[] = [
   {
     id: "faq-1",
     question: "How long does it take from order to modular home delivery?",
@@ -62,7 +64,8 @@ export async function GET(request: NextRequest) {
     }
 
     return NextResponse.json({ success: true, data: memoryFaqs });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching FAQs:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to fetch FAQs.", code: "FAQS_FETCH_ERROR" } },
@@ -131,7 +134,8 @@ export async function POST(request: NextRequest) {
       data: mock,
       message: "FAQ created (offline fallback).",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error creating FAQ:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to create FAQ.", code: "CREATE_ERROR" } },

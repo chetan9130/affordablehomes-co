@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminRole } from "@/lib/auth";
 import { getAllCustomers } from "@/lib/customerStore";
@@ -12,7 +14,7 @@ export async function GET(request: NextRequest) {
     const customers = await getAllCustomers();
 
     // Map order counts and LTV
-    let customerStatsMap: Record<string, { orderCount: number; ltv: number }> = {};
+    const customerStatsMap: Record<string, { orderCount: number; ltv: number }> = {};
     if (isSupabaseConfigured()) {
       try {
         const { data: orders } = await supabaseAdmin
@@ -83,7 +85,8 @@ export async function GET(request: NextRequest) {
         "Cache-Control": "no-store",
       },
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to export customer data." } },
       { status: 500 }

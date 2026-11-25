@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -101,7 +103,8 @@ export default function AdminCollectionsPage() {
       } else {
         setCreateError(json.error?.message || "Failed to create collection.");
       }
-    } catch (e: any) {
+    } catch (eCause: unknown) {
+      const e = normalizeError(eCause);
       setCreateError(e.message || "Network error.");
     } finally {
       setIsCreating(false);
@@ -135,7 +138,8 @@ export default function AdminCollectionsPage() {
       if (!dryRunValue) {
         await fetchCollections();
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setImportError(err.message || "Network error during import.");
     } finally {
       setIsImporting(false);

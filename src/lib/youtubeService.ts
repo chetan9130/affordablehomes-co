@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { VideoItem, YouTubeSyncResult, SyncStats } from "@/types/video";
 import { batchUpsertVideos, readVideosFromStore, writeVideosToStore, saveSyncStats, upsertVideo } from "./videoStore";
 import { slugifyVideoTitle } from "./videoSlug";
@@ -182,7 +184,8 @@ export async function fetchYouTubeVideoByUrl(urlOrId: string): Promise<Partial<V
       isShort,
       isPublished: true,
     };
-  } catch (err: any) {
+  } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
     console.error("fetchYouTubeVideoByUrl error:", err);
     throw new Error(err.message || "Failed to fetch YouTube video metadata.");
   }
@@ -251,7 +254,7 @@ export async function syncYouTubeChannel(options?: {
     }
 
     // 2. Fetch playlist items across pages with configurable depth and pagination token
-    let allPlaylistItems: any[] = [];
+    const allPlaylistItems: any[] = [];
     let pageToken = options?.pageToken || "";
     let lastNextPageToken: string | null = null;
 
@@ -299,7 +302,7 @@ export async function syncYouTubeChannel(options?: {
       .filter(Boolean);
 
     // 3. Batch fetch detailed metadata (durations, statistics, maxres thumbnails) in chunks of 50
-    let detailedItems: any[] = [];
+    const detailedItems: any[] = [];
     for (let i = 0; i < videoIds.length; i += 50) {
       const batchIds = videoIds.slice(i, i + 50).join(",");
       const videosUrl = `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics&id=${batchIds}&key=${apiKey}`;
@@ -406,7 +409,8 @@ export async function syncYouTubeChannel(options?: {
       nextPageToken: lastNextPageToken,
       hasMore: Boolean(lastNextPageToken),
     };
-  } catch (err: any) {
+  } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
     console.error("YouTube Channel Sync Failed:", err);
     const stats: SyncStats = {
       lastSyncAt: new Date().toISOString(),

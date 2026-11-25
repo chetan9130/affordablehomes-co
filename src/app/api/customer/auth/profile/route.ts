@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { getCustomerSession } from "@/lib/customerAuth";
 import { getCustomerById, saveCustomer, logCustomerEvent } from "@/lib/customerStore";
@@ -97,7 +99,8 @@ export async function GET() {
         },
       },
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     return NextResponse.json({ success: false, error: { message: error?.message } }, { status: 500 });
   }
 }
@@ -145,7 +148,8 @@ export async function PUT(request: NextRequest) {
       },
       message: "Profile updated successfully.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     return NextResponse.json({ success: false, error: { message: error?.message } }, { status: 500 });
   }
 }

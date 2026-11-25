@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
 import { clearPublicDataCache } from "@/lib/publicData";
@@ -158,7 +160,8 @@ export async function POST(request: NextRequest) {
       timestamp: new Date().toISOString(),
       synchronizedTo: ["ModularHome.com"],
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Central Product Sync API Error:", error);
     return NextResponse.json(
       { success: false, error: error.message || "Failed to process central product sync." },

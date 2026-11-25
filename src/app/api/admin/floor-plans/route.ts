@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminAuth } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -89,7 +91,8 @@ export async function GET(request: NextRequest) {
       success: true,
       data: filtered,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching floor plans:", error);
     return NextResponse.json({
       success: true,
@@ -238,7 +241,8 @@ export async function POST(request: NextRequest) {
       data: localSaved,
       message: "Floor plan blueprint kit created successfully.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error creating floor plan:", error);
     return NextResponse.json(
       {

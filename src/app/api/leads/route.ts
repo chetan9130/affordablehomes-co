@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
 import { saveLead } from "@/lib/leadsStore";
@@ -154,7 +156,8 @@ export async function POST(request: NextRequest) {
           source: leadSource,
           userContext,
         });
-      } catch (emailErr: any) {
+      } catch (emailErrCause: unknown) {
+      const emailErr = normalizeError(emailErrCause);
         console.warn("[Admin Notification]: FAILED for leadId=", savedRecord?.id, emailErr?.message || emailErr);
       }
     }
@@ -164,7 +167,8 @@ export async function POST(request: NextRequest) {
       data: savedRecord,
       message: "Your inquiry has been received. Our team will contact you shortly.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Public lead submission error:", error);
     return NextResponse.json(
       {

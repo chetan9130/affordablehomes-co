@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, Suspense, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -82,7 +84,8 @@ function CustomerLoginForm() {
 
       router.push(redirectPath);
       router.refresh();
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setErrorMessage(err?.message || "Failed to sign in. Please check your credentials.");
       setIsLoading(false);
     }

@@ -167,6 +167,16 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
   const isPinnedMoreRef = useRef(false);
   const isInteractingDropdownRef = useRef(false);
 
+  const megaMenuCloseTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const clearMegaMenuTimer = () => {
+    if (megaMenuCloseTimeoutRef.current) {
+      clearTimeout(megaMenuCloseTimeoutRef.current);
+      megaMenuCloseTimeoutRef.current = null;
+    }
+  };
+
+
   useEffect(() => {
     moreDropdownOpenRef.current = moreDropdownOpen;
   }, [moreDropdownOpen]);
@@ -328,9 +338,6 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
     };
   }, [mobileMenuOpen]);
 
-  if (pathname?.startsWith("/admin")) {
-    return null;
-  }
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -350,15 +357,6 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
     "/contact",
     "/upload-floor-plan",
   ].some((path) => pathname.startsWith(path)) || currentCategory === "Custom Homes" || publishedPages.some((p) => pathname === `/${p.slug}`);
-
-  const megaMenuCloseTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-
-  const clearMegaMenuTimer = () => {
-    if (megaMenuCloseTimeoutRef.current) {
-      clearTimeout(megaMenuCloseTimeoutRef.current);
-      megaMenuCloseTimeoutRef.current = null;
-    }
-  };
 
   const scheduleMegaMenuClose = (delay = 200) => {
     if (isPinnedMoreRef.current || isInteractingDropdownRef.current) {
@@ -1524,6 +1522,10 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
 
 export default function Navbar({ initialSettings, customPages = [], megaMenuCatalog = {} }: NavbarProps) {
   const pathname = usePathname();
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
+
   if (pathname?.startsWith("/admin")) {
     return null;
   }

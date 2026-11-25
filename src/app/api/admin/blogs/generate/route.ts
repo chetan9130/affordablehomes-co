@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminAuth } from "@/lib/auth";
 import { query } from "@/lib/db";
@@ -266,7 +268,8 @@ export async function POST(request: NextRequest) {
       },
       message: `AI SEO blog draft created successfully for video "${videoInput.title}".`,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("AI Blog generation error:", error);
     return NextResponse.json(
       { success: false, error: { message: error.message || "Failed to generate blog.", code: "GENERATE_ERROR" } },

@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -149,7 +151,8 @@ export default function AdminNewBlogPage() {
       } else {
         setError(json.error?.message || "Failed to create blog article.");
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setError(err.message || "Network error.");
     } finally {
       setIsSaving(false);

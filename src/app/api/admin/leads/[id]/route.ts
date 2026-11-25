@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminAuth } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -37,7 +39,8 @@ export async function GET(
       { success: false, error: { message: "Lead not found.", code: "NOT_FOUND" } },
       { status: 404 }
     );
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching lead:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to fetch lead.", code: "DB_ERROR" } },
@@ -103,7 +106,8 @@ export async function PATCH(
       data: localUpdated || { id, ...updatePayload },
       message: "Lead status updated.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error updating lead:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to update lead.", code: "UPDATE_ERROR" } },
@@ -139,7 +143,8 @@ export async function DELETE(
       success: true,
       message: "Lead record deleted.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error deleting lead:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to delete lead.", code: "DELETE_ERROR" } },

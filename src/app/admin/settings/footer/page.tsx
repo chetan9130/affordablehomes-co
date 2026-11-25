@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowLeft, Save, CheckCircle2, AlertCircle, Loader2, Plus, Trash2, ExternalLink } from "lucide-react";
@@ -49,7 +51,8 @@ export default function AdminFooterSettingsPage() {
       } else {
         setMessage({ type: "error", text: json.error?.message || "Failed to save footer settings." });
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setMessage({ type: "error", text: err.message || "Network error." });
     } finally {
       setIsSaving(false);

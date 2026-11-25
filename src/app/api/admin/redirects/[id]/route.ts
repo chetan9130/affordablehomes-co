@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminRole } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -75,7 +77,8 @@ export async function PUT(
       data: { id, ...updates },
       message: "Redirect updated (offline fallback).",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error updating redirect:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to update redirect.", code: "UPDATE_ERROR" } },
@@ -110,7 +113,8 @@ export async function DELETE(
       success: true,
       message: "Redirect deleted successfully.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error deleting redirect:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to delete redirect.", code: "DELETE_ERROR" } },

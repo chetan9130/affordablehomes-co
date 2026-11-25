@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -104,7 +106,8 @@ export default function AdminNewProductPage() {
       } else {
         setError(json.error?.message || "Failed to create product.");
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setError(err.message || "Network error.");
     } finally {
       setIsSaving(false);

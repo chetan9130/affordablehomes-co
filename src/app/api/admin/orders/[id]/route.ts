@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminAuth } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -51,7 +53,8 @@ export async function GET(
     }
 
     return NextResponse.json({ success: true, data: order });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching order detail:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to fetch order.", code: "DB_ERROR" } },
@@ -112,7 +115,8 @@ export async function PATCH(
       data: { id, ...updatePayload },
       message: "Order updated (offline fallback).",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error updating order:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to update order.", code: "UPDATE_ERROR" } },
@@ -178,7 +182,8 @@ export async function POST(
       { success: false, error: { message: "Invalid action.", code: "INVALID_ACTION" } },
       { status: 400 }
     );
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error managing order download token:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Internal error.", code: "ERROR" } },

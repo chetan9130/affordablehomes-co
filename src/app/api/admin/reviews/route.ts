@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminRole } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -5,7 +7,7 @@ import { logAdminActivity } from "@/lib/activityLog";
 import { clearPublicDataCache } from "@/lib/publicData";
 
 // In-memory fallback
-let memoryReviews: any[] = [
+const memoryReviews: any[] = [
   {
     id: "rev-1",
     customer_name: "David & Sarah Jenkins",
@@ -62,7 +64,8 @@ export async function GET(request: NextRequest) {
     }
 
     return NextResponse.json({ success: true, data: memoryReviews });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching reviews:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to fetch reviews.", code: "REVIEWS_FETCH_ERROR" } },
@@ -134,7 +137,8 @@ export async function POST(request: NextRequest) {
       data: mock,
       message: "Testimonial created (offline fallback).",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error creating review:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to create review.", code: "CREATE_ERROR" } },

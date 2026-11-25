@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminRole, hashPassword, invalidateAllUserSessions } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -68,7 +70,8 @@ export async function PUT(
       data: { id, ...updates },
       message: "User updated (offline fallback).",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error updating admin user:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to update user.", code: "UPDATE_ERROR" } },
@@ -113,7 +116,8 @@ export async function DELETE(
       success: true,
       message: "User deleted successfully.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error deleting user:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to delete user.", code: "DELETE_ERROR" } },

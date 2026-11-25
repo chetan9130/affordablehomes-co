@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminAuth } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -15,7 +17,7 @@ export async function GET(request: NextRequest) {
     let collections: any[] = [];
     if (isSupabaseConfigured()) {
       try {
-        let query = supabaseAdmin
+        const query = supabaseAdmin
           .from("collections")
           .select(`
             *,
@@ -141,7 +143,8 @@ export async function GET(request: NextRequest) {
       data: filtered,
       totalCount: filtered.length,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching admin collections:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to fetch collections.", code: "DB_ERROR" } },
@@ -229,7 +232,8 @@ export async function POST(request: NextRequest) {
       data: { id: "mock-id", ...newCollection },
       message: "Collection created successfully (offline fallback).",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error creating collection:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to create collection.", code: "CREATE_ERROR" } },

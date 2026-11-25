@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -188,7 +190,8 @@ export default function AdminVideoManager() {
           text: data.message || "Failed to sync YouTube channel.",
         });
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setSyncMessage({
         type: "error",
         text: err.message || "Network error while syncing.",
@@ -206,6 +209,46 @@ export default function AdminVideoManager() {
       text: "Archive sync paused by user.",
     });
   };
+
+  const handleTriggerAutoSync = async (isBackgroundTrigger = false) => {
+    setIsTriggeringAutoSync(true);
+    if (!isBackgroundTrigger) {
+      setSyncMessage(null);
+    }
+
+    try {
+      const res = await fetch("/api/admin/videos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "triggerAutoSync" }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        if (data.autoSync) {
+          setAutoSyncConfig(data.autoSync);
+        }
+        setSyncMessage({
+          type: "success",
+          text: `Auto-Sync Completed: +${data.syncResult?.newVideosCount || 0} new videos/shorts added, ${data.syncResult?.updatedVideosCount || 0} updated.`,
+        });
+        await fetchAdminVideos(page, limit, selectedCategory, searchQuery, selectedStatus);
+      } else {
+        setSyncMessage({
+          type: "error",
+          text: data.message || "Auto-sync failed to execute.",
+        });
+      }
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
+      setSyncMessage({
+        type: "error",
+        text: err.message || "Network error while triggering auto-sync.",
+      });
+    } finally {
+      setIsTriggeringAutoSync(false);
+    }
+  };
+
 
   // Automated YouTube Sync Countdown & Trigger Engine
   useEffect(() => {
@@ -275,51 +318,14 @@ export default function AdminVideoManager() {
           text: `Automatic Sync is now ${nextState ? "ACTIVE (Running on Schedule)" : "PAUSED (Manual Only)"}.`,
         });
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setSyncMessage({
         type: "error",
         text: err.message || "Failed to toggle automatic sync.",
       });
     } finally {
       setIsUpdatingAutoSync(false);
-    }
-  };
-
-  const handleTriggerAutoSync = async (isBackgroundTrigger = false) => {
-    setIsTriggeringAutoSync(true);
-    if (!isBackgroundTrigger) {
-      setSyncMessage(null);
-    }
-
-    try {
-      const res = await fetch("/api/admin/videos", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "triggerAutoSync" }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        if (data.autoSync) {
-          setAutoSyncConfig(data.autoSync);
-        }
-        setSyncMessage({
-          type: "success",
-          text: `Auto-Sync Completed: +${data.syncResult?.newVideosCount || 0} new videos/shorts added, ${data.syncResult?.updatedVideosCount || 0} updated.`,
-        });
-        await fetchAdminVideos(page, limit, selectedCategory, searchQuery, selectedStatus);
-      } else {
-        setSyncMessage({
-          type: "error",
-          text: data.message || "Auto-sync failed to execute.",
-        });
-      }
-    } catch (err: any) {
-      setSyncMessage({
-        type: "error",
-        text: err.message || "Network error while triggering auto-sync.",
-      });
-    } finally {
-      setIsTriggeringAutoSync(false);
     }
   };
 
@@ -351,7 +357,8 @@ export default function AdminVideoManager() {
           text: data.message || "Failed to update auto-sync settings.",
         });
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setSyncMessage({
         type: "error",
         text: err.message || "Error updating auto-sync settings.",
@@ -441,7 +448,8 @@ export default function AdminVideoManager() {
           text: `Complete 23k+ Channel Sync Finished! Processed ${totalChecked.toLocaleString()} videos. Added ${totalNew.toLocaleString()} new, updated ${totalUpdated.toLocaleString()}.`,
         });
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setSyncMessage({
         type: "error",
         text: err.message || "Error occurred during full channel archive sync.",
@@ -520,7 +528,8 @@ export default function AdminVideoManager() {
       } else {
         setFetchError(data.message || "Failed to fetch YouTube video details.");
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setFetchError(err.message || "Error fetching video URL.");
     } finally {
       setIsFetchingUrl(false);
@@ -628,7 +637,8 @@ export default function AdminVideoManager() {
       } else {
         setSlugError(data.message || "Failed to update slug.");
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setSlugError(err.message || "Failed to update slug.");
     } finally {
       setIsSavingSlug(false);

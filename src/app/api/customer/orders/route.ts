@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextResponse } from "next/server";
 import { getCustomerSession } from "@/lib/customerAuth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -34,7 +36,7 @@ export async function GET() {
             ),
             download_access (
               id,
-              download_token,
+              download_token:token,
               expires_at,
               download_count,
               max_downloads
@@ -55,15 +57,8 @@ export async function GET() {
     const merged: any[] = [];
     const seenOrderKeys = new Set<string>();
 
-    for (const ord of localOrders) {
-      const key = (ord.order_number || ord.id || "").toLowerCase().trim();
-      if (!seenOrderKeys.has(key)) {
-        seenOrderKeys.add(key);
-        merged.push(ord);
-      }
-    }
-
-    for (const ord of dbOrders) {
+    // Database records must win over pending local checkout copies.
+    for (const ord of [...dbOrders, ...localOrders]) {
       const key = (ord.order_number || ord.id || "").toLowerCase().trim();
       if (!seenOrderKeys.has(key)) {
         seenOrderKeys.add(key);
@@ -75,7 +70,8 @@ export async function GET() {
       success: true,
       orders: merged,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to load customer orders." } },
       { status: 500 }

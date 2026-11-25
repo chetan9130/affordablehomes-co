@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { requireAdminAuth } from "@/lib/auth";
@@ -140,7 +142,8 @@ export async function PUT(
       data: finalResult,
       message: "Section updated successfully in database.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error updating section:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to update section.", code: "UPDATE_ERROR" } },
@@ -200,7 +203,8 @@ export async function DELETE(
       success: true,
       message: "Section deleted successfully from database.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error deleting section:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to delete section.", code: "DELETE_ERROR" } },

@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -104,7 +106,8 @@ function SignupFormInner() {
       router.push(
         `/verify-email?email=${encodeURIComponent(email.toLowerCase().trim())}&registered=true`
       );
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setErrorMessage(err?.message || "An unexpected error occurred during signup.");
       setIsLoading(false);
     }

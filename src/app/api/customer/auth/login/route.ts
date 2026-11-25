@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import {
   getCustomerByEmail,
@@ -97,7 +99,8 @@ export async function POST(request: NextRequest) {
       },
       message: "Successfully signed in.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Customer login error:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to sign in.", code: "SERVER_ERROR" } },

@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminAuth } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -69,7 +71,8 @@ export async function GET(request: NextRequest) {
       success: true,
       data: filtered,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching quotations:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to fetch quotations.", code: "DB_ERROR" } },
@@ -162,7 +165,8 @@ export async function POST(request: NextRequest) {
       data: localSaved,
       message: "Quotation recorded successfully.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error creating quotation:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to record quotation.", code: "CREATE_ERROR" } },

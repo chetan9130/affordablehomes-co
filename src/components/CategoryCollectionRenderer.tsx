@@ -14,6 +14,7 @@ import CategoryFilteredCatalog from "@/components/CategoryFilteredCatalog";
 import { BuildingModel } from "@/data/models";
 import { PublicCollection, toCatalogProducts } from "@/lib/publicData";
 import { getCanonicalUrl } from "@/lib/seo";
+import { getProductUrl, isCategorySlug } from "@/utils/productUrls";
 
 interface CategoryCollectionRendererProps {
   title: string;
@@ -63,7 +64,7 @@ export default function CategoryCollectionRenderer({
       itemListElement: products.slice(0, 30).map((p, idx) => ({
         "@type": "ListItem",
         position: idx + 1,
-        url: getCanonicalUrl(`${canonicalPath}/${p.slug}`),
+        url: getCanonicalUrl(getProductUrl(p)),
         name: p.name,
       })),
     },
@@ -154,20 +155,25 @@ export default function CategoryCollectionRenderer({
               {allCollections
                 .filter((c) => c.slug !== categoryKey && c.slug !== canonicalPath.replace(/^\//, ""))
                 .slice(0, 6)
-                .map((col) => (
-                  <Link
-                    key={col.id}
-                    href={`/${col.slug}`}
-                    className="p-4 bg-[#f8f9fa] hover:bg-[#fcb907]/15 border border-[#e7e9ee] rounded-[14px] transition-all group text-center space-y-2"
-                  >
-                    <div className="text-xs font-black text-[#101114] group-hover:text-[#d97706] transition-colors leading-snug">
-                      {col.name}
-                    </div>
-                    <div className="text-[11px] text-[#6b7280]">
-                      {col.productCount || 0} Models
-                    </div>
-                  </Link>
-                ))}
+                .map((col) => {
+                  const colHref = isCategorySlug(col.slug)
+                    ? `/${col.slug}`
+                    : `/collections/${col.slug}`;
+                  return (
+                    <Link
+                      key={col.id}
+                      href={colHref}
+                      className="p-4 bg-[#f8f9fa] hover:bg-[#fcb907]/15 border border-[#e7e9ee] rounded-[14px] transition-all group text-center space-y-2"
+                    >
+                      <div className="text-xs font-black text-[#101114] group-hover:text-[#d97706] transition-colors leading-snug">
+                        {col.name}
+                      </div>
+                      <div className="text-[11px] text-[#6b7280]">
+                        {col.productCount || 0} Models
+                      </div>
+                    </Link>
+                  );
+                })}
             </div>
           </section>
         )}

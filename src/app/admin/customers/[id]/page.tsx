@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -57,7 +59,8 @@ export default function AdminCustomerDetailPage() {
       } else {
         throw new Error(json.error?.message || "Failed to delete customer.");
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setActionMessage({ text: err?.message || "Delete failed.", isError: true });
       setDeleteModalOpen(false);
     } finally {
@@ -104,7 +107,8 @@ export default function AdminCustomerDetailPage() {
       } else {
         throw new Error(json.error?.message || "Failed to execute action.");
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setActionMessage({ text: err?.message || "Action failed.", isError: true });
     } finally {
       setActionLoading(null);
@@ -128,7 +132,8 @@ export default function AdminCustomerDetailPage() {
       } else {
         throw new Error(json.error?.message || "Update failed.");
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setActionMessage({ text: err?.message || "Update failed.", isError: true });
     } finally {
       setActionLoading(null);

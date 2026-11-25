@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import React, { useState, useEffect } from "react";
 import {
   ShoppingBag,
@@ -57,7 +59,8 @@ export default function AdminShopifyMigrationPage() {
       }
 
       setSummary(json.data);
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setErrorMsg(err.message || "Network error during migration.");
     } finally {
       setRunning(false);

@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin, supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { requireAdminAuth } from "@/lib/auth";
@@ -190,7 +192,8 @@ export async function POST(req: NextRequest) {
       size: file.size,
       mimeType: fileType,
     });
-  } catch (err: any) {
+  } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
     console.error("Admin upload API exception:", err);
     return NextResponse.json(
       { success: false, error: { message: err.message || "Internal server error during upload." } },

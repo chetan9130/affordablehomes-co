@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
@@ -130,7 +132,8 @@ export default function AdminPagesPage() {
       } else {
         setCreateError(json.error?.message || "Failed to create page in database.");
       }
-    } catch (e: any) {
+    } catch (eCause: unknown) {
+      const e = normalizeError(eCause);
       setCreateError(e.message || "Network error while creating page.");
     } finally {
       setIsCreating(false);

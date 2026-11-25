@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -98,7 +100,8 @@ export default function Footer({ initialSettings, customPages = [] }: FooterProp
 
       setSubscribed(true);
       setEmail("");
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       console.error("Newsletter subscription error:", err);
       // Even if network blip, show friendly message
       setSubscribed(true);

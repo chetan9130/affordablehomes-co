@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminRole } from "@/lib/auth";
 import { getAllCustomers } from "@/lib/customerStore";
@@ -17,7 +19,7 @@ export async function GET(request: NextRequest) {
     const customers = await getAllCustomers({ search, status, verified });
 
     // Calculate customer order counts and LTV
-    let customerStatsMap: Record<string, { orderCount: number; ltv: number }> = {};
+    const customerStatsMap: Record<string, { orderCount: number; ltv: number }> = {};
 
     if (isSupabaseConfigured()) {
       try {
@@ -69,7 +71,8 @@ export async function GET(request: NextRequest) {
         purchasers: enhanced.filter((c) => c.orderCount > 0).length,
       },
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to load customers." } },
       { status: 500 }

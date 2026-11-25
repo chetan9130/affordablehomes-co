@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { getVideoByIdOrSlug, getPublishedVideos } from "@/lib/videoStore";
 
@@ -27,7 +29,8 @@ export async function GET(
       video,
       related,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     return NextResponse.json(
       { success: false, error: error.message || "Failed to fetch video" },
       { status: 500 }

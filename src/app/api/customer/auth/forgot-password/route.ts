@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { getCustomerByEmail, saveCustomer, logCustomerEvent } from "@/lib/customerStore";
 import { generateSecureToken } from "@/lib/customerAuth";
@@ -53,7 +55,8 @@ export async function POST(request: NextRequest) {
       success: true,
       message: "If an account exists with this email, a password reset link has been dispatched.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Forgot password error:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to process request.", code: "SERVER_ERROR" } },

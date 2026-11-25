@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -305,7 +307,8 @@ function SectionsManager() {
           setMessage({ type: "error", text: json.error?.message || "Failed to create section in database." });
         }
       }
-    } catch (e: any) {
+    } catch (eCause: unknown) {
+      const e = normalizeError(eCause);
       setMessage({ type: "error", text: e.message || "Network error." });
     } finally {
       setIsSaving(false);

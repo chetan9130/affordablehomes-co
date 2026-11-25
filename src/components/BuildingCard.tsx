@@ -88,14 +88,6 @@ export default function BuildingCard({ model, priority = false, categorySlug }: 
           }
         />
 
-        {/* Shelter Hardened Badge - Obsidian & Gold ModularHome Theme */}
-        {isShelter && (
-          <div className="absolute top-2.5 left-2.5 z-10 bg-[#0f1218]/90 backdrop-blur-md text-[#fcb907] border border-[#fcb907]/40 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded shadow-sm flex items-center gap-1.5 font-sans">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#fcb907] animate-pulse" />
-            <span>Subterranean • Bunker</span>
-          </div>
-        )}
-
         {/* Installation Status Badge */}
         {isSteelKit && (
           <div className="absolute top-2.5 left-2.5 z-10 bg-[#0f1218]/90 backdrop-blur-md text-[#fcb907] border border-[#fcb907]/40 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded shadow-sm flex items-center gap-1.5">
@@ -136,6 +128,12 @@ export default function BuildingCard({ model, priority = false, categorySlug }: 
       {/* Content Area */}
       <div className="p-4 flex-1 flex flex-col justify-between space-y-2.5 bg-white font-sans">
         <div>
+          {isShelter && (
+            <div className="mb-1.5 inline-flex items-center gap-1.5 bg-[#0f1218] text-[#fcb907] border border-[#fcb907]/40 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded shadow-2xs font-sans">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#fcb907] animate-pulse" />
+              <span>Subterranean • Bunker</span>
+            </div>
+          )}
           <Link href={modelUrl} className="block group/title">
             <h3 className="font-sans text-base sm:text-lg font-black tracking-tight text-[#101114] group-hover/title:text-[#d97706] transition-colors line-clamp-2 min-h-[2.5rem]">
               {model.name}

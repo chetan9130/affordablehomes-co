@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminAuth } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -110,7 +112,8 @@ export async function POST(request: NextRequest) {
         insertedModels,
       },
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Sync error:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Sync failed", code: "SYNC_ERROR" } },

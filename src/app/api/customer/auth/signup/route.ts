@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import {
@@ -252,7 +254,8 @@ export async function POST(request: NextRequest) {
       message: "Account registered successfully! Please check your email to verify your address before signing in.",
       ...(isDev && { devDirectUrl: `/verify-email?token=${verificationToken}` }),
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Customer signup error:", error);
     return NextResponse.json(
       {

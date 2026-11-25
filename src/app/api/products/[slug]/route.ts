@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { getPublicProductBySlug } from "@/lib/publicData";
 
@@ -20,7 +22,8 @@ export async function GET(
       success: true,
       data: product,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     return NextResponse.json(
       { success: false, error: error.message || "Failed to fetch product" },
       { status: 500 }

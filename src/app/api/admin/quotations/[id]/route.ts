@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminAuth } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -44,7 +46,8 @@ export async function GET(
       { success: false, error: { message: "Quotation not found.", code: "NOT_FOUND" } },
       { status: 404 }
     );
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching quotation:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to fetch quotation.", code: "DB_ERROR" } },
@@ -107,7 +110,8 @@ export async function PATCH(
       data: localUpdated || { id, ...updatePayload },
       message: "Quotation updated.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error updating quotation:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to update quotation.", code: "UPDATE_ERROR" } },
@@ -142,7 +146,8 @@ export async function DELETE(
       success: true,
       message: "Quotation deleted successfully.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error deleting quotation:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to delete quotation.", code: "DELETE_ERROR" } },

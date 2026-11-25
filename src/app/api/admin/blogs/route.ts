@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import crypto from "crypto";
@@ -28,7 +30,7 @@ export async function GET(request: NextRequest) {
           query = query.eq("status", status);
         }
 
-        let { data, error } = await query;
+        const { data, error } = await query;
         if (!error && data) {
           dbBlogs = data;
         }
@@ -134,7 +136,8 @@ export async function GET(request: NextRequest) {
       success: true,
       data: filtered,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching admin blogs:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to fetch blogs.", code: "DB_ERROR" } },
@@ -301,7 +304,8 @@ export async function POST(request: NextRequest) {
       data: savedLocal,
       message: "Blog article created and published successfully.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error creating blog:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to create blog.", code: "CREATE_ERROR" } },

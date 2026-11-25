@@ -1,9 +1,11 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminRole } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
 import { logAdminActivity } from "@/lib/activityLog";
 
-let memoryRedirects: any[] = [
+const memoryRedirects: any[] = [
   {
     id: "red-1",
     source_path: "/collections/all",
@@ -62,7 +64,8 @@ export async function GET(request: NextRequest) {
     }
 
     return NextResponse.json({ success: true, data: memoryRedirects });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching redirects:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to fetch redirects.", code: "REDIRECTS_ERROR" } },
@@ -157,7 +160,8 @@ export async function POST(request: NextRequest) {
       data: mock,
       message: "Redirect created (offline fallback).",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error creating redirect:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to create redirect.", code: "CREATE_ERROR" } },

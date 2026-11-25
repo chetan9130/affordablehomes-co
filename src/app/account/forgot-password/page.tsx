@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -29,7 +31,8 @@ export default function ForgotPasswordPage() {
       }
 
       setIsSuccess(true);
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setErrorMessage(err?.message || "Could not dispatch reset email.");
     } finally {
       setIsLoading(false);

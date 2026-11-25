@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -98,7 +100,8 @@ function VerifyEmailInner() {
       setTimeout(() => {
         router.push("/account?verified=true");
       }, 2000);
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setStatus("ERROR");
       setMessage(err?.message || "Verification failed. Please try again.");
     }
@@ -151,7 +154,8 @@ function VerifyEmailInner() {
         message: data.message || "A fresh verification link has been sent to your email.",
       });
       setCooldownSeconds(60); // 60s cooldown
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setResendStatus({
         type: "error",
         message: err?.message || "Could not send verification email. Please try again later.",

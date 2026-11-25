@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { Resend } from "resend";
 
 // Resend Singleton Client
@@ -126,7 +128,8 @@ export async function sendResendEmail(options: SendEmailOptions): Promise<SendEm
       success: true,
       id: sendResult.data?.id,
     };
-  } catch (err: any) {
+  } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
     console.error("❌ [Resend Exception]:", err?.message || "Unexpected exception during Resend API call.");
     return {
       success: false,

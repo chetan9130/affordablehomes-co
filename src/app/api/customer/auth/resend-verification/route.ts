@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { getCustomerByEmail, saveCustomer, logCustomerEvent } from "@/lib/customerStore";
 import { getCustomerSession, generateSecureToken } from "@/lib/customerAuth";
@@ -96,7 +98,8 @@ export async function POST(request: NextRequest) {
       cooldownSeconds: 60,
       ...(isDev && { devDirectUrl: `/verify-email?token=${verificationToken}` }),
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Resend verification error:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to resend verification.", code: "SERVER_ERROR" } },

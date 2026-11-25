@@ -41,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
     robots,
     alternates: { canonical: CANONICAL },
     openGraph: {
-      title: `${TITLE} | ModularHome.com`,
+      title: TITLE,
       description: DESCRIPTION,
       url: CANONICAL,
       siteName: "ModularHome.com",
@@ -55,7 +55,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${TITLE} | ModularHome.com`,
+      title: TITLE,
       description: DESCRIPTION,
       images: [HERO_IMAGE],
     },
@@ -142,52 +142,8 @@ export default async function BombSheltersPage() {
     (c) => c.id.toLowerCase() === "bomb shelters" || c.title.toLowerCase() === "bomb shelters"
   );
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: TITLE,
-    description: DESCRIPTION,
-    url: CANONICAL,
-    publisher: {
-      "@type": "Organization",
-      name: "ModularHome.com",
-      url: "https://modularhome.com",
-    },
-    mainEntity: {
-      "@type": "ItemList",
-      itemListElement: shelterProducts.slice(0, 30).map((p, idx) => ({
-        "@type": "ListItem",
-        position: idx + 1,
-        url: getCanonicalUrl(`/bomb-shelters/${p.slug}`),
-        name: p.name,
-      })),
-    },
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: SHELTER_FAQS.map((faq) => ({
-      "@type": "Question",
-      name: faq.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.a,
-      },
-    })),
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-
       <CategoryCollectionRenderer
         title="Bomb Shelters"
         tagline={catDef?.tagline || "Certified Subterranean Blast Shelters, Bunkers & Safe Rooms"}

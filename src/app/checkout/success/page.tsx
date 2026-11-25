@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import React, { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -45,7 +47,8 @@ function CheckoutSuccessContent() {
         } else {
           throw new Error(data.error?.message || "Failed to verify Stripe payment session.");
         }
-      } catch (err: any) {
+      } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
         console.error("Session verification error:", err);
         setError(err.message || "Failed to verify payment status.");
       } finally {

@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { getCustomerSession } from "@/lib/customerAuth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -26,7 +28,7 @@ export async function GET(
 
     // 1. Check local order store first
     const localOrder = getOrderByIdOrNumber(orderId);
-    if (localOrder) {
+    if (localOrder && !isSupabaseConfigured()) {
       const isOwner =
         (localOrder.customer_id && localOrder.customer_id.toLowerCase() === session.id.toLowerCase()) ||
         (localOrder.customer_email && localOrder.customer_email.toLowerCase() === session.email.toLowerCase());
@@ -81,7 +83,7 @@ export async function GET(
         ),
         download_access (
           id,
-          download_token,
+          download_token:token,
           expires_at,
           download_count,
           max_downloads
@@ -119,7 +121,8 @@ export async function GET(
       success: true,
       order,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to retrieve order." } },
       { status: 500 }

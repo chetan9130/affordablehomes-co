@@ -157,7 +157,7 @@ export default function AdminLeadsPage() {
     setSavingNote(true);
 
     try {
-      let updatedHistory = Array.isArray(selectedLead.lead_history)
+      const updatedHistory = Array.isArray(selectedLead.lead_history)
         ? [...selectedLead.lead_history]
         : [];
 

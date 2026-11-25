@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminRole } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -65,7 +67,8 @@ export async function POST(
           amount: Math.round(refundAmount * 100),
           reason: "requested_by_customer",
         });
-      } catch (stripeErr: any) {
+      } catch (stripeErrCause: unknown) {
+      const stripeErr = normalizeError(stripeErrCause);
         console.warn("Stripe refund call warning:", stripeErr.message);
       }
     }
@@ -127,7 +130,8 @@ export async function POST(
       success: true,
       message: `Order ${order.order_number} refunded successfully ($${refundAmount.toLocaleString()}).`,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Order refund error:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to process refund." } },

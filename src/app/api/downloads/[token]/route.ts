@@ -1,9 +1,11 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
 import { readOrdersFromStore, saveCustomOrder } from "@/lib/orderStore";
-import { getPublicFloorPlanBySlug, formatFloorPlan } from "@/lib/publicData";
+import { canUseDownloadGrant } from "@/lib/downloadAccess";
 
 export const runtime = "nodejs";
 
@@ -29,69 +31,49 @@ export async function GET(
     let downloadFilename = "modularhome-architectural-blueprint-kit.pdf";
     let isAuthorized = false;
 
-    // 1. Check in local OrderStore for download_access token
-    const localOrders = readOrdersFromStore();
-    for (const order of localOrders) {
-      if (Array.isArray(order.download_access)) {
-        const match = order.download_access.find(
-          (d) => d.download_token === cleanToken || d.id === cleanToken
-        );
-        if (match) {
-          isAuthorized = true;
-          targetFilePath = match.file_path || "";
-          if (match.title) {
-            downloadFilename = `${match.title.toLowerCase().replace(/[^a-z0-9_-]+/g, "-")}-blueprint.pdf`;
-          } else if (order.order_items?.[0]?.title) {
-            downloadFilename = `${order.order_items[0].title.toLowerCase().replace(/[^a-z0-9_-]+/g, "-")}-blueprint.pdf`;
-          }
-          // Increment count
-          match.download_count = (match.download_count || 0) + 1;
-          saveCustomOrder(order);
-          break;
+    // Use the database as the authority when configured; never fall back to
+    // a stale local paid copy after a refund or a database failure.
+    if (isSupabaseConfigured()) {
+      const { data: record, error } = await supabaseAdmin
+        .from("download_access")
+        .select("*, floor_plans(title, slug, file_path), orders(payment_status, order_status)")
+        .eq("token", cleanToken)
+        .maybeSingle();
+      if (error) return new NextResponse("Download verification is unavailable.", { status: 503 });
+      if (record) {
+        if (!canUseDownloadGrant(record, record.orders?.payment_status, record.orders?.order_status)) {
+          return new NextResponse("Download access is expired, exhausted, or unpaid.", { status: 403 });
         }
-      }
-    }
-
-    // 2. Check Supabase download_access table if not found
-    if (!isAuthorized && isSupabaseConfigured()) {
-      try {
-        const { data: record, error } = await supabaseAdmin
+        // Compare-and-swap prevents concurrent requests consuming the same slot.
+        const { data: consumed, error: updateError } = await supabaseAdmin
           .from("download_access")
-          .select("*, floor_plans(title, slug, file_path)")
-          .eq("download_token", cleanToken)
-          .single();
-
-        if (!error && record) {
-          if (record.download_count >= record.max_downloads) {
-            return new NextResponse(
-              "Download limit exceeded. You have reached the maximum allowed downloads (5).",
-              { status: 403 }
-            );
-          }
-
-          await supabaseAdmin
-            .from("download_access")
-            .update({ download_count: (record.download_count || 0) + 1 })
-            .eq("id", record.id);
-
-          isAuthorized = true;
-          targetFilePath = record.file_path || record.floor_plans?.file_path || "";
-          if (record.floor_plans?.slug) {
-            downloadFilename = `${record.floor_plans.slug}-blueprint-kit.pdf`;
-          }
-        }
-      } catch (err: any) {
-        console.warn("Supabase download query note:", err.message);
-      }
-    }
-
-    // 3. Fallback check: Valid floor plan slug catalog demo access
-    if (!isAuthorized) {
-      const plan = await getPublicFloorPlanBySlug(cleanToken);
-      if (plan && plan.filePath) {
+          .update({ download_count: record.download_count + 1 })
+          .eq("id", record.id)
+          .eq("download_count", record.download_count)
+          .gt("expires_at", new Date().toISOString())
+          .select("id")
+          .maybeSingle();
+        if (updateError) return new NextResponse("Download verification is unavailable.", { status: 503 });
+        if (!consumed) return new NextResponse("Download access changed. Please try again.", { status: 409 });
         isAuthorized = true;
-        targetFilePath = plan.filePath;
-        downloadFilename = `${plan.slug}-blueprint.pdf`;
+        targetFilePath = record.floor_plans?.file_path || "";
+        if (record.floor_plans?.slug) downloadFilename = `${record.floor_plans.slug}-blueprint-kit.pdf`;
+      }
+    } else {
+      // Local operations are synchronous, so validation and consumption cannot
+      // interleave in this process. Only full random tokens grant access.
+      for (const order of readOrdersFromStore()) {
+        const grant = order.download_access?.find((d) => d.download_token === cleanToken);
+        if (!grant) continue;
+        if (!canUseDownloadGrant(grant, order.payment_status, order.order_status)) {
+          return new NextResponse("Download access is expired, exhausted, or unpaid.", { status: 403 });
+        }
+        grant.download_count += 1;
+        saveCustomOrder(order);
+        isAuthorized = true;
+        targetFilePath = grant.file_path || "";
+        if (grant.title) downloadFilename = `${grant.title.toLowerCase().replace(/[^a-z0-9_-]+/g, "-")}-blueprint.pdf`;
+        break;
       }
     }
 
@@ -150,7 +132,7 @@ export async function GET(
 
     for (const testPath of possiblePaths) {
       // Strict path traversal defense: verify testPath starts with safeBaseDir
-      if (testPath.startsWith(safeBaseDir) && fs.existsSync(testPath) && fs.statSync(testPath).isFile()) {
+      if (testPath.startsWith(safeBaseDir + path.sep) && fs.existsSync(testPath) && fs.statSync(testPath).isFile()) {
         try {
           const fileBuffer = fs.readFileSync(testPath);
           const ext = path.extname(testPath).toLowerCase();
@@ -178,72 +160,10 @@ export async function GET(
       }
     }
 
-    // 6. Default Verified Architectural PDF Stream Generation (if specific custom asset not found on disk)
-    const sampleBlueprintContent = `%PDF-1.4
-1 0 obj
-<< /Title (ModularHome Architectural Construction Blueprints)
-   /Author (ModularHome Engineering Team)
-   /Creator (ModularHome Precision CAD Exporter)
-   /Producer (ModularHome Cloud Storage Engine) >>
-endobj
-2 0 obj
-<< /Type /Catalog
-   /Pages 3 0 R >>
-endobj
-3 0 obj
-<< /Type /Pages
-   /Kids [4 0 R]
-   /Count 1 >>
-endobj
-4 0 obj
-<< /Type /Page
-   /Parent 3 0 R
-   /MediaBox [0 0 612 792]
-   /Contents 5 0 R
-   /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> >> >> >>
-endobj
-5 0 obj
-<< /Length 320 >>
-stream
-BT
-/F1 24 Tf
-50 720 Td
-(MODULARHOME.COM - OFFICIAL BLUEPRINT PACKAGE) Tj
-/F1 14 Tf
-0 -40 Td
-(Verified Construction Blueprints & Structural Engineering Kit) Tj
-/F1 10 Tf
-0 -30 Td
-(License: Single-Build Verified Purchaser License) Tj
-0 -20 Td
-(Includes: Architectural Elevations, Framing Diagrams, MEP Layouts & Foundations) Tj
-ET
-endstream
-endobj
-xref
-0 6
-0000000000 65535 f 
-0000000009 00000 n 
-0000000180 00000 n 
-0000000227 00000 n 
-0000000284 00000 n 
-0000000438 00000 n 
-trailer
-<< /Size 6
-   /Root 2 0 R
-   /Info 1 0 R >>
-startxref
-810
-%%EOF`;
+    return new NextResponse("The purchased file is currently unavailable. Please contact support.", { status: 404 });
 
-    return new NextResponse(sampleBlueprintContent, {
-      headers: {
-        "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename="${downloadFilename.endsWith(".pdf") ? downloadFilename : `${downloadFilename}.pdf`}"`,
-        "Cache-Control": "no-store, no-cache, must-revalidate",
-      },
-    });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Download delivery error:", error);
     return new NextResponse("Internal server error delivering download.", { status: 500 });
   }

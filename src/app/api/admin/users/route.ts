@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminRole, hashPassword } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -36,7 +38,8 @@ export async function GET() {
         },
       ],
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching admin users:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to fetch users.", code: "DB_ERROR" } },
@@ -109,7 +112,8 @@ export async function POST(request: NextRequest) {
       data: { id: `usr_${Date.now()}`, name, email: normalizedEmail, role: validRole, status: "ACTIVE" },
       message: "Admin user created (offline fallback).",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error creating admin user:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to create user.", code: "CREATE_ERROR" } },

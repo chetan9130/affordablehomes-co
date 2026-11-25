@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminAuth } from "@/lib/auth";
 import { query } from "@/lib/db";
@@ -12,7 +14,8 @@ export async function GET() {
   try {
     const rules = await getActivePricingRules();
     return NextResponse.json({ success: true, data: rules });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     return NextResponse.json({ success: false, error: { message: error.message } }, { status: 500 });
   }
 }
@@ -106,7 +109,8 @@ export async function POST(request: NextRequest) {
       success: true,
       data: { id: ruleId, code: cleanCode, category, label, base_rate, multiplier, is_active: true },
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     return NextResponse.json({ success: false, error: { message: error.message } }, { status: 500 });
   }
 }

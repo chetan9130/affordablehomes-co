@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminAuth } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -254,7 +256,8 @@ export async function GET(request: NextRequest) {
       data: filtered,
       totalCount: filtered.length,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching admin products:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to fetch products.", code: "DB_ERROR" } },
@@ -372,7 +375,8 @@ export async function POST(request: NextRequest) {
       data: savedLocal,
       message: "Home model created successfully and published to live catalog.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error creating product:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to create product model.", code: "CREATE_ERROR" } },

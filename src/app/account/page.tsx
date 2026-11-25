@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -124,7 +126,8 @@ function CustomerDashboardContent() {
       } else {
         throw new Error(data.error?.message || "Failed to update profile.");
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setProfileMessage(err?.message || "Update failed.");
     } finally {
       setIsUpdatingProfile(false);
@@ -158,7 +161,8 @@ function CustomerDashboardContent() {
         message: data.message || "Fresh verification link sent to your email.",
       });
       setCooldownSeconds(60);
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setResendMsg({
         type: "error",
         message: err?.message || "Could not send email. Please try again.",

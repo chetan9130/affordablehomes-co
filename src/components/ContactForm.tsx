@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
@@ -141,7 +143,8 @@ export default function ContactForm() {
           colors: ["#fcb907", "#d97706", "#101114", "#10b981"],
         });
       } catch {}
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       console.error("Contact submit error:", err);
       setSubmitError(err.message || "An unexpected error occurred while transmitting your request.");
     } finally {

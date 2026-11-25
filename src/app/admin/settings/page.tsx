@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import {
@@ -132,7 +134,8 @@ export default function AdminSettingsPage() {
           message: json.error?.message || "Failed to dispatch test email via Resend.",
         });
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setTestEmailResult({
         type: "error",
         message: err.message || "Network error while sending test email.",
@@ -190,7 +193,8 @@ export default function AdminSettingsPage() {
       } else {
         setMessage({ type: "error", text: json.error?.message || "Failed to save settings." });
       }
-    } catch (e: any) {
+    } catch (eCause: unknown) {
+      const e = normalizeError(eCause);
       setMessage({ type: "error", text: e.message || "Network error while saving settings." });
     } finally {
       setIsSaving(false);

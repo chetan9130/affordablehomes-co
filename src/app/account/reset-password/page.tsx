@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -56,7 +58,8 @@ function ResetPasswordContent() {
       setTimeout(() => {
         router.push("/account");
       }, 2000);
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setErrorMessage(err?.message || "Password reset failed.");
     } finally {
       setIsLoading(false);

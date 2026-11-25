@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminRole } from "@/lib/auth";
 import { sendTestEmail } from "@/lib/emailService";
@@ -49,7 +51,8 @@ export async function POST(request: NextRequest) {
       message: `Test email dispatched successfully to ${recipientEmail} from ${getDefaultFromEmail()}.`,
       data: testResult,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Internal server error sending test email." } },
       { status: 500 }

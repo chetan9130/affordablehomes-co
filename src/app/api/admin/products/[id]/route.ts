@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminAuth } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -117,7 +119,8 @@ export async function GET(
     };
 
     return NextResponse.json({ success: true, data: formatted });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching product:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to fetch product.", code: "DB_ERROR" } },
@@ -260,7 +263,8 @@ export async function PUT(
       data: localSaved,
       message: "Home model updated successfully.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error updating product:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to update home model.", code: "UPDATE_ERROR" } },
@@ -299,7 +303,8 @@ export async function DELETE(
       success: true,
       message: "Home model deleted successfully.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error deleting product:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to delete home model.", code: "DELETE_ERROR" } },

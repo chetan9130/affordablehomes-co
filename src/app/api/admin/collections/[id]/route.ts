@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminAuth } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -78,7 +80,8 @@ export async function GET(
     };
 
     return NextResponse.json({ success: true, data: formatted });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching collection:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to fetch collection.", code: "DB_ERROR" } },
@@ -189,7 +192,8 @@ export async function PUT(
       data: { id, ...updates },
       message: "Collection updated successfully (offline fallback).",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error updating collection:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to update collection.", code: "UPDATE_ERROR" } },
@@ -221,7 +225,8 @@ export async function DELETE(
       success: true,
       message: "Collection deleted successfully.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error deleting collection:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to delete collection.", code: "DELETE_ERROR" } },

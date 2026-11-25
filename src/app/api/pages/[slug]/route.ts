@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { getPublicPageBySlug } from "@/lib/publicData";
 
@@ -20,7 +22,8 @@ export async function GET(
       success: true,
       data: page,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error in public page API route:", error);
     return NextResponse.json(
       { success: false, error: error.message || "Server error" },

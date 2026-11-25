@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -93,7 +95,8 @@ export default function AdminEditPage() {
       } else {
         setMessage({ type: "error", text: json.error?.message || "Failed to update page in database." });
       }
-    } catch (e: any) {
+    } catch (eCause: unknown) {
+      const e = normalizeError(eCause);
       setMessage({ type: "error", text: e.message || "Network error while saving." });
     } finally {
       setIsSaving(false);

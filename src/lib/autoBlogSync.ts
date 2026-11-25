@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { generateSeoBlogFromVideo, VideoMetadataInput } from "./seoBlogGenerator";
 import { fetchYouTubeChannelRss } from "./youtubeRss";
 import { saveCustomBlog, readBlogsFromStore } from "./blogStore";
@@ -249,7 +251,8 @@ export async function runAutoBlogSync(options?: { force?: boolean }): Promise<Au
       createdSlugs,
       durationMs: Date.now() - startTime,
     };
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Auto blog sync failure:", error);
     return {
       success: false,

@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import {
   getCustomerByResetToken,
@@ -73,7 +75,8 @@ export async function POST(request: NextRequest) {
       success: true,
       message: "Password reset successful! You are now logged in.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Reset password error:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to reset password.", code: "SERVER_ERROR" } },

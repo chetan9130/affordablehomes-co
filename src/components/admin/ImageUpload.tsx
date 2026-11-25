@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import React, { useState, useRef } from "react";
 import Image from "next/image";
 import {
@@ -106,7 +108,8 @@ export default function ImageUpload({
 
       onChange(data.url);
       setManualUrl(data.url);
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       console.error("Upload error:", err);
       setErrorMessage(err.message || "Failed to upload image.");
     } finally {

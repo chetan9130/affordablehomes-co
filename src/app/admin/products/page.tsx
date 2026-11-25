@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -79,7 +81,8 @@ export default function AdminProductsPage() {
       } else {
         setFetchError(json.error?.message || "Failed to load home models.");
       }
-    } catch (e: any) {
+    } catch (eCause: unknown) {
+      const e = normalizeError(eCause);
       console.error("Error loading products:", e);
       setFetchError(e.message || "Network error loading home models.");
     } finally {
@@ -100,7 +103,8 @@ export default function AdminProductsPage() {
       } else {
         alert(json.error?.message || "Sync failed.");
       }
-    } catch (e: any) {
+    } catch (eCause: unknown) {
+      const e = normalizeError(eCause);
       alert("Failed to sync catalog: " + e.message);
     } finally {
       setIsSyncing(false);

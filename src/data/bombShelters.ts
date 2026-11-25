@@ -11,7 +11,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "5200 SQ FT • 5,200 Sq Ft • 24-40 People • Swiss NBC Hardened",
+    "tagline": "5,200 Sq Ft • 24-40 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 01 (5,200 sq. ft. / 85' x 68' Multi-Module) is an engineered subterranean steel survival shelter rated for 24-40 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $2,850,000 (+10% surcharge $285,000 = $3,135,000 Final Bunker Total + freight & install).</p>",
     "sqft": 5200,
     "bedrooms": 8,
@@ -49,7 +49,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "5,200 Sq Ft • 24-40 People"
+        "value": "24-40 People"
       },
       {
         "label": "Protection",
@@ -116,7 +116,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "2652 SQ FT • 2,652 Sq Ft • 16-45 People • Swiss NBC Hardened",
+    "tagline": "2,652 Sq Ft • 16-45 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 02 (2,652 sq. ft. / 112'-4\" x 56'-6\") is an engineered subterranean steel survival shelter rated for 16-45 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $1,450,000 (+10% surcharge $145,000 = $1,595,000 Final Bunker Total + freight & install).</p>",
     "sqft": 2652,
     "bedrooms": 6,
@@ -154,7 +154,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "2,652 Sq Ft • 16-45 People"
+        "value": "16-45 People"
       },
       {
         "label": "Protection",
@@ -221,7 +221,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "4060 SQ FT • 4,060 Sq Ft • 20-30 People • Swiss NBC Hardened",
+    "tagline": "4,060 Sq Ft • 20-30 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 03 (4,060 sq. ft. / 118' x 52' Executive) is an engineered subterranean steel survival shelter rated for 20-30 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $2,200,000 (+10% surcharge $220,000 = $2,420,000 Final Bunker Total + freight & install).</p>",
     "sqft": 4060,
     "bedrooms": 6,
@@ -259,7 +259,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "4,060 Sq Ft • 20-30 People"
+        "value": "20-30 People"
       },
       {
         "label": "Protection",
@@ -326,7 +326,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "1350 SQ FT • 1,350 Sq Ft • 8-16 People • Swiss NBC Hardened",
+    "tagline": "1,350 Sq Ft • 8-16 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 04 (1,350 sq. ft. / 65'-0\" x 53'-0\") is an engineered subterranean steel survival shelter rated for 8-16 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $750,000 (+10% surcharge $75,000 = $825,000 Final Bunker Total + freight & install).</p>",
     "sqft": 1350,
     "bedrooms": 4,
@@ -362,7 +362,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "1,350 Sq Ft • 8-16 People"
+        "value": "8-16 People"
       },
       {
         "label": "Protection",
@@ -429,7 +429,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "2250 SQ FT • 2,250 Sq Ft • 135 People • Swiss NBC Hardened",
+    "tagline": "2,250 Sq Ft • 135 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 05 (2,250 sq. ft. / 75' x 54' High-Capacity) is an engineered subterranean steel survival shelter rated for 135 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $1,150,000 (+10% surcharge $115,000 = $1,265,000 Final Bunker Total + freight & install).</p>",
     "sqft": 2250,
     "bedrooms": 6,
@@ -466,7 +466,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "2,250 Sq Ft • 135 People"
+        "value": "135 People"
       },
       {
         "label": "Protection",
@@ -533,7 +533,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "950 SQ FT • 950 Sq Ft • 8-12 People • Swiss NBC Hardened",
+    "tagline": "950 Sq Ft • 8-12 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 06 (950 sq. ft. / 50' x 32' Modular) is an engineered subterranean steel survival shelter rated for 8-12 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $450,000 (+10% surcharge $45,000 = $495,000 Final Bunker Total + freight & install).</p>",
     "sqft": 950,
     "bedrooms": 2,
@@ -570,7 +570,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "950 Sq Ft • 8-12 People"
+        "value": "8-12 People"
       },
       {
         "label": "Protection",
@@ -637,7 +637,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "1310 SQ FT • 1,310 Sq Ft • 60 People • Swiss NBC Hardened",
+    "tagline": "1,310 Sq Ft • 60 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 07 (1,310 sq. ft. / 58' x 38' Multi-Pod) is an engineered subterranean steel survival shelter rated for 60 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $750,000 (+10% surcharge $75,000 = $825,000 Final Bunker Total + freight & install).</p>",
     "sqft": 1310,
     "bedrooms": 4,
@@ -674,7 +674,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "1,310 Sq Ft • 60 People"
+        "value": "60 People"
       },
       {
         "label": "Protection",
@@ -741,7 +741,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "435 SQ FT • 435 Sq Ft • 4-8 People • Swiss NBC Hardened",
+    "tagline": "435 Sq Ft • 4-8 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 08 (435 sq. ft. / 12' x 40' + Airlock) is an engineered subterranean steel survival shelter rated for 4-8 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $250,000 (+10% surcharge $25,000 = $275,000 Final Bunker Total + freight & install).</p>",
     "sqft": 435,
     "bedrooms": 1,
@@ -778,7 +778,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "435 Sq Ft • 4-8 People"
+        "value": "4-8 People"
       },
       {
         "label": "Protection",
@@ -845,7 +845,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "1350 SQ FT • 1,350 Sq Ft • 8-20 People • Swiss NBC Hardened",
+    "tagline": "1,350 Sq Ft • 8-20 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 09 (1,350 sq. ft. / 62' x 44' Modular) is an engineered subterranean steel survival shelter rated for 8-20 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $700,000 (+10% surcharge $70,000 = $770,000 Final Bunker Total + freight & install).</p>",
     "sqft": 1350,
     "bedrooms": 3,
@@ -882,7 +882,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "1,350 Sq Ft • 8-20 People"
+        "value": "8-20 People"
       },
       {
         "label": "Protection",
@@ -949,7 +949,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "1350 SQ FT • 1,350 Sq Ft • 8-20 People • Swiss NBC Hardened",
+    "tagline": "1,350 Sq Ft • 8-20 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 10 (1,350 sq. ft. / 64' x 42' Modular) is an engineered subterranean steel survival shelter rated for 8-20 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $700,000 (+10% surcharge $70,000 = $770,000 Final Bunker Total + freight & install).</p>",
     "sqft": 1350,
     "bedrooms": 4,
@@ -986,7 +986,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "1,350 Sq Ft • 8-20 People"
+        "value": "8-20 People"
       },
       {
         "label": "Protection",
@@ -1053,7 +1053,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "3250 SQ FT • 3,250 Sq Ft • 16-24 People • Swiss NBC Hardened",
+    "tagline": "3,250 Sq Ft • 16-24 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 11 (3,250 sq. ft. / 92' x 58' Estate) is an engineered subterranean steel survival shelter rated for 16-24 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $1,650,000 (+10% surcharge $165,000 = $1,815,000 Final Bunker Total + freight & install).</p>",
     "sqft": 3250,
     "bedrooms": 6,
@@ -1090,7 +1090,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "3,250 Sq Ft • 16-24 People"
+        "value": "16-24 People"
       },
       {
         "label": "Protection",
@@ -1157,7 +1157,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "2350 SQ FT • 2,350 Sq Ft • 10-14 People • Swiss NBC Hardened",
+    "tagline": "2,350 Sq Ft • 10-14 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 12 (2,350 sq. ft. / 78' x 48' Estate) is an engineered subterranean steel survival shelter rated for 10-14 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $1,200,000 (+10% surcharge $120,000 = $1,320,000 Final Bunker Total + freight & install).</p>",
     "sqft": 2350,
     "bedrooms": 4,
@@ -1194,7 +1194,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "2,350 Sq Ft • 10-14 People"
+        "value": "10-14 People"
       },
       {
         "label": "Protection",
@@ -1261,7 +1261,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "128 SQ FT • 128 Sq Ft • 1-3 People • Swiss NBC Hardened",
+    "tagline": "128 Sq Ft • 1-3 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 13 (128 sq. ft. / 8' x 16' Compact) is an engineered subterranean steel survival shelter rated for 1-3 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $75,000 (+10% surcharge $7,500 = $82,500 Final Bunker Total + freight & install).</p>",
     "sqft": 128,
     "bedrooms": 1,
@@ -1298,7 +1298,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "128 Sq Ft • 1-3 People"
+        "value": "1-3 People"
       },
       {
         "label": "Protection",
@@ -1365,7 +1365,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "180 SQ FT • 180 Sq Ft • 2 People • Swiss NBC Hardened",
+    "tagline": "180 Sq Ft • 2 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 14 (180 sq. ft. / 10' x 18' Pod) is an engineered subterranean steel survival shelter rated for 2 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $105,000 (+10% surcharge $10,500 = $115,500 Final Bunker Total + freight & install).</p>",
     "sqft": 180,
     "bedrooms": 1,
@@ -1402,7 +1402,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "180 Sq Ft • 2 People"
+        "value": "2 People"
       },
       {
         "label": "Protection",
@@ -1469,7 +1469,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "161 SQ FT • 161 Sq Ft • 2 People • Swiss NBC Hardened",
+    "tagline": "161 Sq Ft • 2 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 15 (161 sq. ft. / 8' x 20' Pod) is an engineered subterranean steel survival shelter rated for 2 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $75,000 (+10% surcharge $7,500 = $82,500 Final Bunker Total + freight & install).</p>",
     "sqft": 161,
     "bedrooms": 1,
@@ -1506,7 +1506,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "161 Sq Ft • 2 People"
+        "value": "2 People"
       },
       {
         "label": "Protection",
@@ -1573,7 +1573,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "193 SQ FT • 193 Sq Ft • 2-5 People • Swiss NBC Hardened",
+    "tagline": "193 Sq Ft • 2-5 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 16 (193 sq. ft. / 10' x 20' Shelter) is an engineered subterranean steel survival shelter rated for 2-5 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $85,000 (+10% surcharge $8,500 = $93,500 Final Bunker Total + freight & install).</p>",
     "sqft": 193,
     "bedrooms": 1,
@@ -1610,7 +1610,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "193 Sq Ft • 2-5 People"
+        "value": "2-5 People"
       },
       {
         "label": "Protection",
@@ -1677,7 +1677,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "192 SQ FT • 192 Sq Ft • 2-6 People • Swiss NBC Hardened",
+    "tagline": "192 Sq Ft • 2-6 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 17 (192 sq. ft. / 10' x 20' Deluxe) is an engineered subterranean steel survival shelter rated for 2-6 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $135,000 (+10% surcharge $13,500 = $148,500 Final Bunker Total + freight & install).</p>",
     "sqft": 192,
     "bedrooms": 1,
@@ -1714,7 +1714,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "192 Sq Ft • 2-6 People"
+        "value": "2-6 People"
       },
       {
         "label": "Protection",
@@ -1781,7 +1781,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "245 SQ FT • 245 Sq Ft • 4 People • Swiss NBC Hardened",
+    "tagline": "245 Sq Ft • 4 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 18 (245 sq. ft. / 10' x 25' Shelter) is an engineered subterranean steel survival shelter rated for 4 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $130,000 (+10% surcharge $13,000 = $143,000 Final Bunker Total + freight & install).</p>",
     "sqft": 245,
     "bedrooms": 1,
@@ -1818,7 +1818,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "245 Sq Ft • 4 People"
+        "value": "4 People"
       },
       {
         "label": "Protection",
@@ -1885,7 +1885,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "295 SQ FT • 295 Sq Ft • 4 People • Swiss NBC Hardened",
+    "tagline": "295 Sq Ft • 4 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 19 (295 sq. ft. / 10' x 30' Shelter) is an engineered subterranean steel survival shelter rated for 4 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $175,000 (+10% surcharge $17,500 = $192,500 Final Bunker Total + freight & install).</p>",
     "sqft": 295,
     "bedrooms": 1,
@@ -1922,7 +1922,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "295 Sq Ft • 4 People"
+        "value": "4 People"
       },
       {
         "label": "Protection",
@@ -1989,7 +1989,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "243 SQ FT • 243 Sq Ft • 4 People • Swiss NBC Hardened",
+    "tagline": "243 Sq Ft • 4 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 20 (243 sq. ft. / 10' x 25' Tactical) is an engineered subterranean steel survival shelter rated for 4 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $150,000 (+10% surcharge $15,000 = $165,000 Final Bunker Total + freight & install).</p>",
     "sqft": 243,
     "bedrooms": 1,
@@ -2026,7 +2026,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "243 Sq Ft • 4 People"
+        "value": "4 People"
       },
       {
         "label": "Protection",
@@ -2093,7 +2093,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "345 SQ FT • 345 Sq Ft • 2-5 People • Swiss NBC Hardened",
+    "tagline": "345 Sq Ft • 2-5 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 21 (345 sq. ft. / 10' x 35' Shelter) is an engineered subterranean steel survival shelter rated for 2-5 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $200,000 (+10% surcharge $20,000 = $220,000 Final Bunker Total + freight & install).</p>",
     "sqft": 345,
     "bedrooms": 1,
@@ -2130,7 +2130,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "345 Sq Ft • 2-5 People"
+        "value": "2-5 People"
       },
       {
         "label": "Protection",
@@ -2197,7 +2197,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "363 SQ FT • 363 Sq Ft • 4-8 People • Swiss NBC Hardened",
+    "tagline": "363 Sq Ft • 4-8 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 22 (363 sq. ft. / 12' x 30' Shelter) is an engineered subterranean steel survival shelter rated for 4-8 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $200,000 (+10% surcharge $20,000 = $220,000 Final Bunker Total + freight & install).</p>",
     "sqft": 363,
     "bedrooms": 2,
@@ -2234,7 +2234,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "363 Sq Ft • 4-8 People"
+        "value": "4-8 People"
       },
       {
         "label": "Protection",
@@ -2301,7 +2301,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "483 SQ FT • 483 Sq Ft • 6-18 People • Swiss NBC Hardened",
+    "tagline": "483 Sq Ft • 6-18 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 23 (483 sq. ft. / 12' x 40' High-Density) is an engineered subterranean steel survival shelter rated for 6-18 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $225,000 (+10% surcharge $22,500 = $247,500 Final Bunker Total + freight & install).</p>",
     "sqft": 483,
     "bedrooms": 2,
@@ -2338,7 +2338,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "483 Sq Ft • 6-18 People"
+        "value": "6-18 People"
       },
       {
         "label": "Protection",
@@ -2405,7 +2405,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "483 SQ FT • 483 Sq Ft • 4-12 People • Swiss NBC Hardened",
+    "tagline": "483 Sq Ft • 4-12 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 24 (483 sq. ft. / 12' x 40' Residential) is an engineered subterranean steel survival shelter rated for 4-12 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $225,000 (+10% surcharge $22,500 = $247,500 Final Bunker Total + freight & install).</p>",
     "sqft": 483,
     "bedrooms": 2,
@@ -2442,7 +2442,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "483 Sq Ft • 4-12 People"
+        "value": "4-12 People"
       },
       {
         "label": "Protection",
@@ -2509,7 +2509,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "595 SQ FT • 595 Sq Ft • 4-8 People • Swiss NBC Hardened",
+    "tagline": "595 Sq Ft • 4-8 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 25 (595 sq. ft. / 12' x 50' Shelter) is an engineered subterranean steel survival shelter rated for 4-8 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $275,000 (+10% surcharge $27,500 = $302,500 Final Bunker Total + freight & install).</p>",
     "sqft": 595,
     "bedrooms": 2,
@@ -2546,7 +2546,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "595 Sq Ft • 4-8 People"
+        "value": "4-8 People"
       },
       {
         "label": "Protection",
@@ -2613,7 +2613,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "515 SQ FT • 515 Sq Ft • 5-11 People • Swiss NBC Hardened",
+    "tagline": "515 Sq Ft • 5-11 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 26 (515 sq. ft. / 12' x 43' Shelter) is an engineered subterranean steel survival shelter rated for 5-11 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $225,000 (+10% surcharge $22,500 = $247,500 Final Bunker Total + freight & install).</p>",
     "sqft": 515,
     "bedrooms": 2,
@@ -2650,7 +2650,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "515 Sq Ft • 5-11 People"
+        "value": "5-11 People"
       },
       {
         "label": "Protection",
@@ -2717,7 +2717,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "615 SQ FT • 615 Sq Ft • 8-19 People • Swiss NBC Hardened",
+    "tagline": "615 Sq Ft • 8-19 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 27 (615 sq. ft. / 14' x 44' Crew Bunker) is an engineered subterranean steel survival shelter rated for 8-19 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $275,000 (+10% surcharge $27,500 = $302,500 Final Bunker Total + freight & install).</p>",
     "sqft": 615,
     "bedrooms": 3,
@@ -2754,7 +2754,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "615 Sq Ft • 8-19 People"
+        "value": "8-19 People"
       },
       {
         "label": "Protection",
@@ -2821,7 +2821,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "615 SQ FT • 615 Sq Ft • 4-8 People • Swiss NBC Hardened",
+    "tagline": "615 Sq Ft • 4-8 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 28 (615 sq. ft. / 14' x 44' Comfort) is an engineered subterranean steel survival shelter rated for 4-8 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $250,000 (+10% surcharge $25,000 = $275,000 Final Bunker Total + freight & install).</p>",
     "sqft": 615,
     "bedrooms": 2,
@@ -2858,7 +2858,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "615 Sq Ft • 4-8 People"
+        "value": "4-8 People"
       },
       {
         "label": "Protection",
@@ -2925,7 +2925,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "853 SQ FT • 853 Sq Ft • 4-8 People • Swiss NBC Hardened",
+    "tagline": "853 Sq Ft • 4-8 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 29 (853 sq. ft. / 14' x 60' + Airlock) is an engineered subterranean steel survival shelter rated for 4-8 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $375,000 (+10% surcharge $37,500 = $412,500 Final Bunker Total + freight & install).</p>",
     "sqft": 853,
     "bedrooms": 2,
@@ -2962,7 +2962,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "853 Sq Ft • 4-8 People"
+        "value": "4-8 People"
       },
       {
         "label": "Protection",
@@ -3029,7 +3029,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "515 SQ FT • 515 Sq Ft • 4-8 People • Swiss NBC Hardened",
+    "tagline": "515 Sq Ft • 4-8 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 30 (515 sq. ft. / 12' x 43' Comfort) is an engineered subterranean steel survival shelter rated for 4-8 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $250,000 (+10% surcharge $25,000 = $275,000 Final Bunker Total + freight & install).</p>",
     "sqft": 515,
     "bedrooms": 2,
@@ -3066,7 +3066,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "515 Sq Ft • 4-8 People"
+        "value": "4-8 People"
       },
       {
         "label": "Protection",
@@ -3133,7 +3133,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "653 SQ FT • 653 Sq Ft • 4-8 People • Swiss NBC Hardened",
+    "tagline": "653 Sq Ft • 4-8 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 31 (653 sq. ft. / 14' x 47' Shelter) is an engineered subterranean steel survival shelter rated for 4-8 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $325,000 (+10% surcharge $32,500 = $357,500 Final Bunker Total + freight & install).</p>",
     "sqft": 653,
     "bedrooms": 2,
@@ -3170,7 +3170,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "653 Sq Ft • 4-8 People"
+        "value": "4-8 People"
       },
       {
         "label": "Protection",
@@ -3237,7 +3237,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "595 SQ FT • 595 Sq Ft • 4-8 People • Swiss NBC Hardened",
+    "tagline": "595 Sq Ft • 4-8 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 32 (595 sq. ft. / 12' x 50' Executive) is an engineered subterranean steel survival shelter rated for 4-8 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $300,000 (+10% surcharge $30,000 = $330,000 Final Bunker Total + freight & install).</p>",
     "sqft": 595,
     "bedrooms": 2,
@@ -3274,7 +3274,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "595 Sq Ft • 4-8 People"
+        "value": "4-8 People"
       },
       {
         "label": "Protection",
@@ -3341,7 +3341,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "753 SQ FT • 753 Sq Ft • 4-8 People • Swiss NBC Hardened",
+    "tagline": "753 Sq Ft • 4-8 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 33 (753 sq. ft. / 14' x 54' Shelter) is an engineered subterranean steel survival shelter rated for 4-8 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $375,000 (+10% surcharge $37,500 = $412,500 Final Bunker Total + freight & install).</p>",
     "sqft": 753,
     "bedrooms": 2,
@@ -3378,7 +3378,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "753 Sq Ft • 4-8 People"
+        "value": "4-8 People"
       },
       {
         "label": "Protection",
@@ -3445,7 +3445,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "640 SQ FT • 640 Sq Ft • 3-10 People • Swiss NBC Hardened",
+    "tagline": "640 Sq Ft • 3-10 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 34 (640 sq. ft. / 14' x 46' Modular) is an engineered subterranean steel survival shelter rated for 3-10 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $375,000 (+10% surcharge $37,500 = $412,500 Final Bunker Total + freight & install).</p>",
     "sqft": 640,
     "bedrooms": 2,
@@ -3482,7 +3482,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "640 Sq Ft • 3-10 People"
+        "value": "3-10 People"
       },
       {
         "label": "Protection",
@@ -3549,7 +3549,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "853 SQ FT • 853 Sq Ft • 4-10 People • Swiss NBC Hardened",
+    "tagline": "853 Sq Ft • 4-10 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 35 (853 sq. ft. / 14' x 60' Deluxe) is an engineered subterranean steel survival shelter rated for 4-10 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $475,000 (+10% surcharge $47,500 = $522,500 Final Bunker Total + freight & install).</p>",
     "sqft": 853,
     "bedrooms": 3,
@@ -3586,7 +3586,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "853 Sq Ft • 4-10 People"
+        "value": "4-10 People"
       },
       {
         "label": "Protection",
@@ -3653,7 +3653,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "633 SQ FT • 633 Sq Ft • 4-8 People • Swiss NBC Hardened",
+    "tagline": "633 Sq Ft • 4-8 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 36 (633 sq. ft. / 14' x 45' Shelter) is an engineered subterranean steel survival shelter rated for 4-8 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $325,000 (+10% surcharge $32,500 = $357,500 Final Bunker Total + freight & install).</p>",
     "sqft": 633,
     "bedrooms": 2,
@@ -3690,7 +3690,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "633 Sq Ft • 4-8 People"
+        "value": "4-8 People"
       },
       {
         "label": "Protection",
@@ -3757,7 +3757,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "633 SQ FT • 633 Sq Ft • 4-8 People • Swiss NBC Hardened",
+    "tagline": "633 Sq Ft • 4-8 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 37 (633 sq. ft. / 14' x 45' Alt Layout) is an engineered subterranean steel survival shelter rated for 4-8 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $325,000 (+10% surcharge $32,500 = $357,500 Final Bunker Total + freight & install).</p>",
     "sqft": 633,
     "bedrooms": 2,
@@ -3794,7 +3794,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "633 Sq Ft • 4-8 People"
+        "value": "4-8 People"
       },
       {
         "label": "Protection",
@@ -3861,7 +3861,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "733 SQ FT • 733 Sq Ft • 4-8 People • Swiss NBC Hardened",
+    "tagline": "733 Sq Ft • 4-8 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 38 (733 sq. ft. / 14' x 52' Shelter) is an engineered subterranean steel survival shelter rated for 4-8 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $400,000 (+10% surcharge $40,000 = $440,000 Final Bunker Total + freight & install).</p>",
     "sqft": 733,
     "bedrooms": 2,
@@ -3898,7 +3898,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "733 Sq Ft • 4-8 People"
+        "value": "4-8 People"
       },
       {
         "label": "Protection",
@@ -3965,7 +3965,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "653 SQ FT • 653 Sq Ft • 4-8 People • Swiss NBC Hardened",
+    "tagline": "653 Sq Ft • 4-8 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 39 (653 sq. ft. / 14' x 47' Deluxe) is an engineered subterranean steel survival shelter rated for 4-8 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $400,000 (+10% surcharge $40,000 = $440,000 Final Bunker Total + freight & install).</p>",
     "sqft": 653,
     "bedrooms": 2,
@@ -4002,7 +4002,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "653 Sq Ft • 4-8 People"
+        "value": "4-8 People"
       },
       {
         "label": "Protection",
@@ -4069,7 +4069,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "1053 SQ FT • 1,053 Sq Ft • 4-8 People • Swiss NBC Hardened",
+    "tagline": "1,053 Sq Ft • 4-8 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 40 (1,053 sq. ft. / 48' x 36' L-Config) is an engineered subterranean steel survival shelter rated for 4-8 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $575,000 (+10% surcharge $57,500 = $632,500 Final Bunker Total + freight & install).</p>",
     "sqft": 1053,
     "bedrooms": 3,
@@ -4106,7 +4106,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "1,053 Sq Ft • 4-8 People"
+        "value": "4-8 People"
       },
       {
         "label": "Protection",
@@ -4173,7 +4173,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "1253 SQ FT • 1,253 Sq Ft • 6-14 People • Swiss NBC Hardened",
+    "tagline": "1,253 Sq Ft • 6-14 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 41 (1,253 sq. ft. / 54' x 38' Compound) is an engineered subterranean steel survival shelter rated for 6-14 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $650,000 (+10% surcharge $65,000 = $715,000 Final Bunker Total + freight & install).</p>",
     "sqft": 1253,
     "bedrooms": 3,
@@ -4210,7 +4210,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "1,253 Sq Ft • 6-14 People"
+        "value": "6-14 People"
       },
       {
         "label": "Protection",
@@ -4277,7 +4277,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "1353 SQ FT • 1,353 Sq Ft • 6-14 People • Swiss NBC Hardened",
+    "tagline": "1,353 Sq Ft • 6-14 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 42 (1,353 sq. ft. / 58' x 40' Compound) is an engineered subterranean steel survival shelter rated for 6-14 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $700,000 (+10% surcharge $70,000 = $770,000 Final Bunker Total + freight & install).</p>",
     "sqft": 1353,
     "bedrooms": 4,
@@ -4314,7 +4314,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "1,353 Sq Ft • 6-14 People"
+        "value": "6-14 People"
       },
       {
         "label": "Protection",
@@ -4381,7 +4381,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "1353 SQ FT • 1,353 Sq Ft • 8-20 People • Swiss NBC Hardened",
+    "tagline": "1,353 Sq Ft • 8-20 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 43 (1,353 sq. ft. / 58' x 40' High-Cap) is an engineered subterranean steel survival shelter rated for 8-20 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $700,000 (+10% surcharge $70,000 = $770,000 Final Bunker Total + freight & install).</p>",
     "sqft": 1353,
     "bedrooms": 4,
@@ -4418,7 +4418,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "1,353 Sq Ft • 8-20 People"
+        "value": "8-20 People"
       },
       {
         "label": "Protection",
@@ -4485,7 +4485,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "753 SQ FT • 753 Sq Ft • 4-8 People • Swiss NBC Hardened",
+    "tagline": "753 Sq Ft • 4-8 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 44 (753 sq. ft. / 14' x 54' Tactical) is an engineered subterranean steel survival shelter rated for 4-8 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $400,000 (+10% surcharge $40,000 = $440,000 Final Bunker Total + freight & install).</p>",
     "sqft": 753,
     "bedrooms": 2,
@@ -4522,7 +4522,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "753 Sq Ft • 4-8 People"
+        "value": "4-8 People"
       },
       {
         "label": "Protection",
@@ -4589,7 +4589,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "975 SQ FT • 975 Sq Ft • 4-10 People • Swiss NBC Hardened",
+    "tagline": "975 Sq Ft • 4-10 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 45 (975 sq. ft. / 62'-11\" x 53'-0\") is an engineered subterranean steel survival shelter rated for 4-10 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $500,000 (+10% surcharge $50,000 = $550,000 Final Bunker Total + freight & install).</p>",
     "sqft": 975,
     "bedrooms": 2,
@@ -4626,7 +4626,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "975 Sq Ft • 4-10 People"
+        "value": "4-10 People"
       },
       {
         "label": "Protection",
@@ -4693,7 +4693,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "2150 SQ FT • 2,150 Sq Ft • 16-45 People • Swiss NBC Hardened",
+    "tagline": "2,150 Sq Ft • 16-45 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 46 (2,150 sq. ft. / 96' x 42' Multi-Pod) is an engineered subterranean steel survival shelter rated for 16-45 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $1,200,000 (+10% surcharge $120,000 = $1,320,000 Final Bunker Total + freight & install).</p>",
     "sqft": 2150,
     "bedrooms": 5,
@@ -4729,7 +4729,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "2,150 Sq Ft • 16-45 People"
+        "value": "16-45 People"
       },
       {
         "label": "Protection",
@@ -4796,7 +4796,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "1245 SQ FT • 1,245 Sq Ft • 8-16 People • Swiss NBC Hardened",
+    "tagline": "1,245 Sq Ft • 8-16 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 47 (1,245 sq. ft. / 88' x 28' Linear Wing) is an engineered subterranean steel survival shelter rated for 8-16 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $660,000 (+10% surcharge $66,000 = $726,000 Final Bunker Total + freight & install).</p>",
     "sqft": 1245,
     "bedrooms": 3,
@@ -4832,7 +4832,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "1,245 Sq Ft • 8-16 People"
+        "value": "8-16 People"
       },
       {
         "label": "Protection",
@@ -4899,7 +4899,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "1680 SQ FT • 1,680 Sq Ft • 20-40 People • Swiss NBC Hardened",
+    "tagline": "1,680 Sq Ft • 20-40 People • Swiss NBC Hardened",
     "description": "<p>Modular Bunker — Plan 48 (1,680 sq. ft. / 110' x 16' Auditorium) is an engineered subterranean steel survival shelter rated for 20-40 People. Features a 30-foot inclined blast entranceway, decontamination mudroom, NBC positive-pressure air filtration room, dedicated generator & battery pod, private sleeping quarters, full galley kitchen, and emergency escape tunnel. Base Bunker Cost: $890,000 (+10% surcharge $89,000 = $979,000 Final Bunker Total + freight & install).</p>",
     "sqft": 1680,
     "bedrooms": 4,
@@ -4936,7 +4936,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "1,680 Sq Ft • 20-40 People"
+        "value": "20-40 People"
       },
       {
         "label": "Protection",
@@ -5003,7 +5003,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "2379 SQ FT • 2,379 Sq Ft • 30-40 People • Swiss NBC Hardened",
+    "tagline": "2,379 Sq Ft • 30-40 People • Swiss NBC Hardened",
     "description": "<p>BombShelter Concrete Bunker 01 — Big Billionaire Series (2,379 sq. ft. / 221 m² Monolithic Concrete) is a monolithic reinforced concrete subterranean citadel engineered for 30-40 People. Includes dedicated technical filtration bays, decontamination airlocks, blast-resistant PT-2 doors, emergency escape tunnel, service quarters, and luxury living zones.</p>",
     "sqft": 2379,
     "bedrooms": 6,
@@ -5040,7 +5040,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "2,379 Sq Ft • 30-40 People"
+        "value": "30-40 People"
       },
       {
         "label": "Protection",
@@ -5107,7 +5107,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "7707 SQ FT • 7,707 Sq Ft • 30-45 People • Swiss NBC Hardened",
+    "tagline": "7,707 Sq Ft • 30-45 People • Swiss NBC Hardened",
     "description": "<p>BombShelter Concrete Bunker 02 — Big Billionaire Series (7,707 sq. ft. / 716 m² Monolithic Concrete) is a monolithic reinforced concrete subterranean citadel engineered for 30-45 People. Includes dedicated technical filtration bays, decontamination airlocks, blast-resistant PT-2 doors, emergency escape tunnel, service quarters, and luxury living zones.</p>",
     "sqft": 7707,
     "bedrooms": 10,
@@ -5145,7 +5145,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "7,707 Sq Ft • 30-45 People"
+        "value": "30-45 People"
       },
       {
         "label": "Protection",
@@ -5212,7 +5212,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "3907 SQ FT • 3,907 Sq Ft • 30-40 People • Swiss NBC Hardened",
+    "tagline": "3,907 Sq Ft • 30-40 People • Swiss NBC Hardened",
     "description": "<p>BombShelter Concrete Bunker 03 — Big Billionaire Series (3,907 sq. ft. / 363 m² Monolithic Concrete) is a monolithic reinforced concrete subterranean citadel engineered for 30-40 People. Includes dedicated technical filtration bays, decontamination airlocks, blast-resistant PT-2 doors, emergency escape tunnel, service quarters, and luxury living zones.</p>",
     "sqft": 3907,
     "bedrooms": 8,
@@ -5249,7 +5249,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "3,907 Sq Ft • 30-40 People"
+        "value": "30-40 People"
       },
       {
         "label": "Protection",
@@ -5316,7 +5316,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "3961 SQ FT • 3,961 Sq Ft • 30-40 People • Swiss NBC Hardened",
+    "tagline": "3,961 Sq Ft • 30-40 People • Swiss NBC Hardened",
     "description": "<p>BombShelter Concrete Bunker 04 — Big Billionaire Series (3,961 sq. ft. / 368 m² Monolithic Concrete) is a monolithic reinforced concrete subterranean citadel engineered for 30-40 People. Includes dedicated technical filtration bays, decontamination airlocks, blast-resistant PT-2 doors, emergency escape tunnel, service quarters, and luxury living zones.</p>",
     "sqft": 3961,
     "bedrooms": 8,
@@ -5354,7 +5354,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "3,961 Sq Ft • 30-40 People"
+        "value": "30-40 People"
       },
       {
         "label": "Protection",
@@ -5421,7 +5421,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "11151 SQ FT • 11,151 Sq Ft • 132 People • Swiss NBC Hardened",
+    "tagline": "11,151 Sq Ft • 132 People • Swiss NBC Hardened",
     "description": "<p>BombShelter Concrete Bunker 05 — Big Billionaire Series (11,151 sq. ft. / 1,036 m² Monolithic Concrete) is a monolithic reinforced concrete subterranean citadel engineered for 132 People. Includes dedicated technical filtration bays, decontamination airlocks, blast-resistant PT-2 doors, emergency escape tunnel, service quarters, and luxury living zones.</p>",
     "sqft": 11151,
     "bedrooms": 16,
@@ -5458,7 +5458,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "11,151 Sq Ft • 132 People"
+        "value": "132 People"
       },
       {
         "label": "Protection",
@@ -5525,7 +5525,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
     "category": "Bomb Shelters",
     "product_type": "Bomb Shelters",
     "architecturalStyle": "Underground Hardened Steel Bunker",
-    "tagline": "3175 SQ FT • 3,175 Sq Ft • 10-15 People • Swiss NBC Hardened",
+    "tagline": "3,175 Sq Ft • 10-15 People • Swiss NBC Hardened",
     "description": "<p>BombShelter Concrete Bunker 06 — Big Billionaire Series (3,175 sq. ft. / 295 m² Monolithic Concrete) is a monolithic reinforced concrete subterranean citadel engineered for 10-15 People. Includes dedicated technical filtration bays, decontamination airlocks, blast-resistant PT-2 doors, emergency escape tunnel, service quarters, and luxury living zones.</p>",
     "sqft": 3175,
     "bedrooms": 5,
@@ -5562,7 +5562,7 @@ export const BOMB_SHELTER_MODELS: BuildingModel[] = [
       },
       {
         "label": "Capacity",
-        "value": "3,175 Sq Ft • 10-15 People"
+        "value": "10-15 People"
       },
       {
         "label": "Protection",

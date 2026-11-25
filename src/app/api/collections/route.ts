@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { getPublicCollections } from "@/lib/publicData";
 
@@ -25,7 +27,8 @@ export async function GET(request: NextRequest) {
       count: collections.length,
       data: collections,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching public collections API:", error);
     return NextResponse.json(
       { success: false, error: error.message || "Failed to fetch collections" },

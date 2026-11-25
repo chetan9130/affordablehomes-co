@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { Pool, QueryResult, QueryResultRow } from "pg";
 
 let pool: Pool | null = null;
@@ -47,7 +49,8 @@ export function getPool(): Pool | null {
           lastDbErrorLoggedAt = time;
         }
       });
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       console.warn("Postgres pool creation failed:", err?.message || err);
       return null;
     }
@@ -69,7 +72,8 @@ export async function query<T extends QueryResultRow = any>(
 
   try {
     return await p.query<T>(text, params);
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     const errorMsg = error?.message || String(error);
     const now = Date.now();
 

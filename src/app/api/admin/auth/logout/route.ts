@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextResponse } from "next/server";
 import { destroyAdminSession } from "@/lib/auth";
 
@@ -10,7 +12,8 @@ export async function POST() {
     });
     response.cookies.delete("admin_session");
     return response;
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Logout error:", error);
     return NextResponse.json(
       {

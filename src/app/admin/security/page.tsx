@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, useEffect } from "react";
 import {
   KeyRound,
@@ -70,7 +72,8 @@ export default function AdminSecurityPage() {
       } else {
         setStatusMessage({ type: "error", text: json.error?.message || "Failed to initialize 2FA setup." });
       }
-    } catch (e: any) {
+    } catch (eCause: unknown) {
+      const e = normalizeError(eCause);
       setStatusMessage({ type: "error", text: e.message || "Network error." });
     } finally {
       setIsProcessing(false);
@@ -104,7 +107,8 @@ export default function AdminSecurityPage() {
       } else {
         setStatusMessage({ type: "error", text: json.error?.message || "Invalid verification code." });
       }
-    } catch (e: any) {
+    } catch (eCause: unknown) {
+      const e = normalizeError(eCause);
       setStatusMessage({ type: "error", text: e.message || "Network error." });
     } finally {
       setIsProcessing(false);
@@ -135,7 +139,8 @@ export default function AdminSecurityPage() {
       } else {
         setStatusMessage({ type: "error", text: json.error?.message || "Failed to disable 2FA. Check password." });
       }
-    } catch (e: any) {
+    } catch (eCause: unknown) {
+      const e = normalizeError(eCause);
       setStatusMessage({ type: "error", text: e.message || "Network error." });
     } finally {
       setIsProcessing(false);

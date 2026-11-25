@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { requireAdminAuth } from "@/lib/auth";
@@ -36,7 +38,7 @@ export async function GET(request: NextRequest) {
     // 2. Fallback / Supabase query
     if (dbPages.length === 0 && isSupabaseConfigured()) {
       try {
-        let q = supabaseAdmin.from("pages").select("*").order("created_at", { ascending: false });
+        const q = supabaseAdmin.from("pages").select("*").order("created_at", { ascending: false });
         const { data, error } = await q;
         if (!error && data) {
           dbPages = data;
@@ -138,7 +140,8 @@ export async function GET(request: NextRequest) {
       success: true,
       data: formattedPages,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching admin pages:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to fetch pages from database.", code: "DB_ERROR" } },
@@ -289,7 +292,8 @@ export async function POST(request: NextRequest) {
       if (res && res.rows && res.rows.length > 0) {
         savedPage = formatCmsPage(res.rows[0]);
       }
-    } catch (pgErr: any) {
+    } catch (pgErrCause: unknown) {
+      const pgErr = normalizeError(pgErrCause);
       console.error("Postgres insert page error:", pgErr);
       return NextResponse.json(
         { success: false, error: { message: `Database error creating page: ${pgErr.message}`, code: "DB_INSERT_ERROR" } },
@@ -309,7 +313,8 @@ export async function POST(request: NextRequest) {
         if (data) {
           savedPage = formatCmsPage(data);
         }
-      } catch (sbErr: any) {
+      } catch (sbErrCause: unknown) {
+      const sbErr = normalizeError(sbErrCause);
         return NextResponse.json(
           { success: false, error: { message: sbErr.message || "Database insert error.", code: "DB_INSERT_ERROR" } },
           { status: 500 }
@@ -365,7 +370,8 @@ export async function POST(request: NextRequest) {
       },
       message: "Page saved successfully to database.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error creating page:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to create page.", code: "CREATE_ERROR" } },

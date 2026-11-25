@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import React, { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -113,7 +115,8 @@ export default function AdminFloorPlanEditPage() {
       if (isNew) {
         router.push("/admin/floor-plans");
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setError(err.message || "An unexpected error occurred.");
     } finally {
       setSaving(false);

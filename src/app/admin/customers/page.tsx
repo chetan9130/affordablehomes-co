@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
@@ -47,7 +49,8 @@ export default function AdminCustomersPage() {
       } else {
         throw new Error(data.error?.message || "Failed to delete customer.");
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setNotification({ text: err.message || "Failed to delete customer.", isError: true });
     } finally {
       setIsDeleting(false);
@@ -99,7 +102,8 @@ export default function AdminCustomersPage() {
       } else {
         throw new Error(data.error?.message || "Failed to verify account.");
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setNotification({ text: err.message || "Failed to verify user.", isError: true });
     } finally {
       setQuickVerifyingId(null);

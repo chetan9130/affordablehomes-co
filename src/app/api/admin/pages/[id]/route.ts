@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { requireAdminAuth } from "@/lib/auth";
@@ -119,7 +121,8 @@ export async function GET(
     };
 
     return NextResponse.json({ success: true, data: result });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching page details:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to fetch page.", code: "DB_ERROR" } },
@@ -254,7 +257,8 @@ export async function PUT(
       if (res && res.rows && res.rows.length > 0) {
         updatedDbPage = formatCmsPage(res.rows[0]);
       }
-    } catch (pgErr: any) {
+    } catch (pgErrCause: unknown) {
+      const pgErr = normalizeError(pgErrCause);
       console.error("Postgres update page error:", pgErr);
       return NextResponse.json(
         { success: false, error: { message: `Database update error: ${pgErr.message}`, code: "DB_UPDATE_ERROR" } },
@@ -380,7 +384,8 @@ export async function PUT(
       },
       message: "Page saved successfully to database.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error updating page:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to update page.", code: "UPDATE_ERROR" } },
@@ -444,7 +449,8 @@ export async function DELETE(
       success: true,
       message: "Page deleted successfully from database.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error deleting page:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to delete page.", code: "DELETE_ERROR" } },

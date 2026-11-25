@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
@@ -88,7 +90,8 @@ export default function AdminNavigationSettingsPage() {
       } else {
         setMessage({ type: "error", text: json.error?.message || "Failed to save navigation." });
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setMessage({ type: "error", text: err.message || "Network error." });
     } finally {
       setIsSaving(false);

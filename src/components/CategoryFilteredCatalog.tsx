@@ -268,7 +268,7 @@ export default function CategoryFilteredCatalog({
       return true;
     });
 
-    let result = [...matched];
+    const result = [...matched];
 
     // Sort results by search relevance (exact SQ FT matches or title matches first)
     if (searchQuery.trim()) {

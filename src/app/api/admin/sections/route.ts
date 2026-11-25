@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { requireAdminAuth } from "@/lib/auth";
@@ -112,7 +114,8 @@ export async function GET(request: NextRequest) {
       success: true,
       data: formatted,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching sections:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to fetch sections.", code: "DB_ERROR" } },
@@ -246,7 +249,8 @@ export async function POST(request: NextRequest) {
       data: finalResult,
       message: "Section created successfully in database.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error creating section:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to create section.", code: "CREATE_ERROR" } },
@@ -372,7 +376,8 @@ export async function PUT(request: NextRequest) {
       { success: false, error: { message: "Invalid action specified.", code: "INVALID_ACTION" } },
       { status: 400 }
     );
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error updating sections:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to process section update.", code: "UPDATE_ERROR" } },

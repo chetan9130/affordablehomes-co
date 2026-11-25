@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -79,14 +81,10 @@ export default function CartDrawer() {
       if (data.order?.checkoutUrl) {
         window.location.href = data.order.checkoutUrl;
       } else {
-        // Test / Dry-run fallback redirect
-        clearCart();
-        setIsCartOpen(false);
-        window.location.href = `/checkout/success?session_id=${data.order?.sessionId}&orderNumber=${data.order?.orderNumber}&title=${encodeURIComponent(
-          items[0]?.title || "Blueprint Package"
-        )}`;
+        throw new Error("Secure checkout is unavailable. Please try again later.");
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       console.error("Checkout submission error:", err);
       setErrorMessage(err?.message || "Checkout could not be started. Please try again.");
       setIsSubmitting(false);

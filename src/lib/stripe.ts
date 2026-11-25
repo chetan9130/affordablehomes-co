@@ -21,7 +21,7 @@ export const stripe = new Stripe(stripeSecretKey, {
  * Checks if live/valid Stripe credentials are configured in environment
  */
 export function isStripeConfigured(): boolean {
-  const key = process.env.STRIPE_SECRET_KEY;
+  const key = process.env.STRIPE_SECRET_KEY || process.env.STRIPE_API_KEY;
   return (
     Boolean(key) &&
     !key?.includes("placeholder") &&
@@ -36,6 +36,9 @@ export function constructStripeWebhookEvent(
   payload: string | Buffer,
   signature: string
 ): Stripe.Event {
-  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || "whsec_placeholder";
+  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+  if (!webhookSecret || webhookSecret.includes("placeholder")) {
+    throw new Error("Stripe webhook signing secret is not configured.");
+  }
   return stripe.webhooks.constructEvent(payload, signature, webhookSecret);
 }

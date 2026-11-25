@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { getPublicBlogs } from "@/lib/publicData";
 
@@ -14,7 +16,8 @@ export async function GET(request: NextRequest) {
       count: data.length,
       data,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     return NextResponse.json(
       { success: false, error: error.message || "Failed to fetch blogs" },
       { status: 500 }

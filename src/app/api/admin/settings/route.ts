@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { requireAdminAuth } from "@/lib/auth";
@@ -65,7 +67,8 @@ export async function GET() {
       success: true,
       data: fullResponse,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching global settings:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to retrieve settings.", code: "DB_ERROR" } },
@@ -275,7 +278,8 @@ export async function PUT(request: NextRequest) {
       },
       message: "Global settings saved successfully to database.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error updating global settings:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to update global settings.", code: "UPDATE_ERROR" } },

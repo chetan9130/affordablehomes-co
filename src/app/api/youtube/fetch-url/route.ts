@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { fetchYouTubeVideoByUrl } from "@/lib/youtubeService";
 
@@ -29,7 +31,8 @@ export async function POST(request: NextRequest) {
         },
       }
     );
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     return NextResponse.json(
       { success: false, message: error.message || "Failed to fetch YouTube video details." },
       { status: 400 }

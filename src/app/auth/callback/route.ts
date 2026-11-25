@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import {
   getCustomerByVerificationToken,
@@ -113,7 +115,7 @@ export async function GET(request: NextRequest) {
           const metadata = user.user_metadata || {};
 
           // Look up existing customer by auth_user_id or email
-          let customer =
+          const customer =
             (await getCustomerByAuthUserId(user.id)) || (await getCustomerByEmail(userEmail));
 
           if (customer) {
@@ -217,7 +219,8 @@ export async function GET(request: NextRequest) {
           }
         }
       }
-    } catch (supabaseErr: any) {
+    } catch (supabaseErrCause: unknown) {
+      const supabaseErr = normalizeError(supabaseErrCause);
       console.error("Supabase PKCE code exchange error in callback:", supabaseErr);
       return NextResponse.redirect(
         new URL(`/login?error=${encodeURIComponent(supabaseErr?.message || "Google authentication failed.")}`, baseUrl)

@@ -134,6 +134,11 @@ export function getProductCategorySlug(product?: ProductUrlInput | null): ValidP
   const tagsStr = Array.isArray(product.tags) ? product.tags.join(" ").toLowerCase() : (product.tags || "").toLowerCase();
   const combined = `${title} ${slug} ${rawCat} ${tagsStr}`;
 
+  // Shelter identity takes precedence over legacy residential category labels.
+  if (/bomb[\s-]*shelter|bunker|shelter/.test(`${title} ${slug} ${rawCat}`)) {
+    return "bomb-shelters";
+  }
+
   // 1a. Steel House Kits & Steel Shell Packages (Amish Built Cabins steel kits - Installation Included)
   if (
     (combined.includes("steel") && (combined.includes("kit") || combined.includes("house") || combined.includes("barndo") || combined.includes("home"))) ||
@@ -396,9 +401,24 @@ export function resolveSimilarCategoryPath(
     !clean.includes("adu") &&
     !clean.includes("a frame") &&
     !clean.includes("aframe") &&
-    !clean.includes("park")
+    !clean.includes("park") &&
+    !clean.includes("bunker") &&
+    !clean.includes("shelter")
   ) {
     return "/floor-plans";
+  }
+
+  // 2.5 Bomb Shelters & Underground Bunkers
+  if (
+    clean.includes("bombshelter") ||
+    clean.includes("bomb shelter") ||
+    clean.includes("bunker") ||
+    clean.includes("shelter") ||
+    clean.includes("fallout") ||
+    clean.includes("safe room") ||
+    clean.includes("blast")
+  ) {
+    return "/bomb-shelters";
   }
 
   // 3. A-Frame Homes

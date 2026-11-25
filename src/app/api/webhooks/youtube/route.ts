@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { runAutoBlogSync } from "@/lib/autoBlogSync";
 import { parseYouTubeAtomFeed } from "@/lib/youtubeRss";
@@ -112,7 +114,8 @@ export async function POST(request: NextRequest) {
       receivedVideos: parsedVideos.length,
       createdBlogs,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Webhook processing error:", error);
     return NextResponse.json(
       { success: false, error: error.message || "Failed to process YouTube webhook" },

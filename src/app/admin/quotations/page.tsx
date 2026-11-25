@@ -158,7 +158,7 @@ export default function AdminQuotationsPage() {
     setIsSaving(true);
 
     try {
-      let updatedHistory = Array.isArray(selectedQuote.quote_history)
+      const updatedHistory = Array.isArray(selectedQuote.quote_history)
         ? [...selectedQuote.quote_history]
         : [];
 

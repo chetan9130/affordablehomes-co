@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { query } from "@/lib/db";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -29,7 +31,7 @@ export async function POST(request: NextRequest) {
     const budgetMatch = conversationHistory.match(/\$?\s*(\d{2,3}(?:,\d{3})+|\d{2,6})\s*(?:k|thousand|budget|dollars)?/i);
 
     let extractedEmail = emailMatch ? emailMatch[1].toLowerCase().trim() : null;
-    let extractedPhone = phoneMatch ? phoneMatch[0].trim() : null;
+    const extractedPhone = phoneMatch ? phoneMatch[0].trim() : null;
 
     // Check customer session context
     let userContext: UserAccountContext = {
@@ -253,7 +255,8 @@ export async function POST(request: NextRequest) {
               submissionDate: new Date().toLocaleString("en-US", { timeZone: "America/New_York" }),
               userContext,
             });
-          } catch (emailErr: any) {
+          } catch (emailErrCause: unknown) {
+      const emailErr = normalizeError(emailErrCause);
             console.warn("[Admin Notification]: FAILED for AI chat leadId=", createdLeadId);
           }
         }
@@ -429,7 +432,8 @@ ${pricingEngineSummary}
       leadId: createdLeadId,
       actionButtons,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Chat API error:", error);
     return NextResponse.json(
       { success: false, error: { message: error.message || "Failed to process chat." } },

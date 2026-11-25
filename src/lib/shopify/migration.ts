@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { ShopifyClient } from "./client";
 import { MigrationSummary, MigrationLogItem } from "./types";
 import { supabaseAdmin, isSupabaseConfigured } from "../supabase";
@@ -104,12 +106,14 @@ export class ShopifyMigrator {
             counts.collectionsImported++;
             this.log("INFO", "COLLECTIONS", `[Dry Run] Processed collection: ${col.title}`);
           }
-        } catch (colErr: any) {
+        } catch (colErrCause: unknown) {
+      const colErr = normalizeError(colErrCause);
           counts.errorsCount++;
           this.log("ERROR", "COLLECTIONS", `Failed collection ${col.title}: ${colErr.message}`);
         }
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       counts.errorsCount++;
       this.log("ERROR", "COLLECTIONS", `Failed fetching collections: ${err.message}`);
     }
@@ -205,12 +209,14 @@ export class ShopifyMigrator {
             counts.productsImported++;
             this.log("INFO", "PRODUCTS", `[Dry Run] Processed product: ${prod.title}`);
           }
-        } catch (prodErr: any) {
+        } catch (prodErrCause: unknown) {
+      const prodErr = normalizeError(prodErrCause);
           counts.errorsCount++;
           this.log("ERROR", "PRODUCTS", `Failed product ${prod.title}: ${prodErr.message}`);
         }
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       counts.errorsCount++;
       this.log("ERROR", "PRODUCTS", `Failed fetching products: ${err.message}`);
     }
@@ -268,12 +274,14 @@ export class ShopifyMigrator {
             counts.pagesImported++;
             this.log("INFO", "PAGES", `[Dry Run] Processed page: ${page.title}`);
           }
-        } catch (pageErr: any) {
+        } catch (pageErrCause: unknown) {
+      const pageErr = normalizeError(pageErrCause);
           counts.errorsCount++;
           this.log("ERROR", "PAGES", `Failed page ${page.title}: ${pageErr.message}`);
         }
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       counts.errorsCount++;
       this.log("ERROR", "PAGES", `Failed fetching pages: ${err.message}`);
     }
@@ -342,12 +350,14 @@ export class ShopifyMigrator {
             counts.blogsImported++;
             this.log("INFO", "BLOGS", `[Dry Run] Processed blog: ${art.title}`);
           }
-        } catch (blogErr: any) {
+        } catch (blogErrCause: unknown) {
+      const blogErr = normalizeError(blogErrCause);
           counts.errorsCount++;
           this.log("ERROR", "BLOGS", `Failed blog article ${art.title}: ${blogErr.message}`);
         }
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       counts.errorsCount++;
       this.log("ERROR", "BLOGS", `Failed fetching blog articles: ${err.message}`);
     }

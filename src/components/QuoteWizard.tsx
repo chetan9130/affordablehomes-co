@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -192,7 +194,7 @@ export default function QuoteWizard() {
         selectedOptions.includes(o.id)
       );
 
-      const generatedRef = `MH-${Math.floor(100000 + Math.random() * 900000)}`;
+      const generatedRef = `MH-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
       setQuoteReferenceId(generatedRef);
 
       const payload = {
@@ -242,7 +244,8 @@ export default function QuoteWizard() {
           colors: ["#fcb907", "#0f1218", "#16a34a", "#dc2626"],
         });
       } catch {}
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       console.error("Quote submit error:", err);
       setSubmitError(err.message || "Failed to submit quote request. Please call our engineering desk directly.");
     } finally {

@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
@@ -114,7 +116,8 @@ export default function AdminPricingPage() {
       } else {
         setMessage({ type: "error", text: json.error?.message || "Failed to update rule." });
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setMessage({ type: "error", text: err.message });
     } finally {
       setIsSaving(false);
@@ -151,7 +154,8 @@ export default function AdminPricingPage() {
       } else {
         setMessage({ type: "error", text: json.error?.message || "Failed to create rule." });
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setMessage({ type: "error", text: err.message });
     }
   };
@@ -174,7 +178,8 @@ export default function AdminPricingPage() {
         setMessage({ type: "success", text: "Rule deleted successfully." });
         fetchRules();
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       setMessage({ type: "error", text: err.message });
     }
   };

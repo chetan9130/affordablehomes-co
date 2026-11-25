@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminRole } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -63,7 +65,8 @@ export async function PUT(
       data: { id, ...updates },
       message: "Review updated (offline fallback).",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error updating review:", error);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to update review.", code: "UPDATE_ERROR" } },
@@ -100,7 +103,8 @@ export async function DELETE(
       success: true,
       message: "Review deleted successfully.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error deleting review:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to delete review.", code: "DELETE_ERROR" } },

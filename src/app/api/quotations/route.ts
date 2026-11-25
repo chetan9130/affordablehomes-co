@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { query } from "@/lib/db";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -165,7 +167,8 @@ export async function POST(request: NextRequest) {
         } else {
           console.log(`[Database Save]: SUCCESS Supabase quotation id=${quoteId}`);
         }
-      } catch (sbErr: any) {
+      } catch (sbErrCause: unknown) {
+      const sbErr = normalizeError(sbErrCause);
         console.error("[Database Save]: Supabase quotation insert exception:", sbErr?.message || sbErr);
       }
     }
@@ -263,7 +266,8 @@ export async function POST(request: NextRequest) {
           userContext,
         });
       }
-    } catch (emailErr: any) {
+    } catch (emailErrCause: unknown) {
+      const emailErr = normalizeError(emailErrCause);
       console.warn("[Admin Notification]: FAILED for quoteId=", quoteId, emailErr?.message || emailErr);
     }
 
@@ -273,7 +277,8 @@ export async function POST(request: NextRequest) {
       calculation: quoteCalc,
       message: "Your quote request has been calculated and submitted successfully! An architectural specialist will follow up.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Public quote submission error:", error);
     return NextResponse.json(
       {

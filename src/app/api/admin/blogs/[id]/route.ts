@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { requireAdminAuth } from "@/lib/auth";
@@ -114,7 +116,8 @@ export async function GET(
       { success: false, error: { message: "Blog article not found.", code: "NOT_FOUND" } },
       { status: 404 }
     );
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error fetching blog details:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to fetch blog.", code: "DB_ERROR" } },
@@ -252,7 +255,8 @@ export async function PUT(
       data: savedLocal,
       message: "Blog article updated successfully.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error updating blog:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to update blog.", code: "UPDATE_ERROR" } },
@@ -302,7 +306,8 @@ export async function DELETE(
       success: true,
       message: "Blog article deleted successfully.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     console.error("Error deleting blog:", error);
     return NextResponse.json(
       { success: false, error: { message: "Failed to delete blog.", code: "DELETE_ERROR" } },

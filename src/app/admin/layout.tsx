@@ -115,7 +115,7 @@ export default function AdminLayout({
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [user, setUser] = useState<AdminUser | null>(null);
-  const [lastActivity, setLastActivity] = useState<number>(Date.now());
+  const [lastActivity, setLastActivity] = useState<number>(() => Date.now());
   const [secondsRemaining, setSecondsRemaining] = useState<number>(3600);
   const [isLoggingOut, setIsLoggingOut] = useState<boolean>(false);
 

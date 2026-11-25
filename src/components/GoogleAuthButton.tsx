@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeError } from "@/lib/errors";
+
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { getSupabaseBrowserClient, isSupabaseConfigured } from "@/lib/supabase";
@@ -69,7 +71,8 @@ export default function GoogleAuthButton({
       if (error) {
         throw error;
       }
-    } catch (err: any) {
+    } catch (errCause: unknown) {
+      const err = normalizeError(errCause);
       console.error("Google Auth error:", err);
       setIsLoading(false);
       let msg = err?.message || err?.msg || "Failed to authenticate with Google.";

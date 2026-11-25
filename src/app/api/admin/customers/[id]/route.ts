@@ -1,3 +1,5 @@
+
+import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminRole } from "@/lib/auth";
 import {
@@ -29,8 +31,8 @@ export async function GET(
 
     // Retrieve customer orders, downloads, events
     let orders: any[] = [];
-    let downloads: any[] = [];
-    let events = await getCustomerEvents(customer.id);
+    const downloads: any[] = [];
+    const events = await getCustomerEvents(customer.id);
 
     if (isSupabaseConfigured()) {
       try {
@@ -84,7 +86,8 @@ export async function GET(
       downloads,
       events,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to retrieve customer." } },
       { status: 500 }
@@ -146,7 +149,8 @@ export async function PUT(
       },
       message: "Customer profile updated successfully.",
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to update customer." } },
       { status: 500 }
@@ -189,7 +193,8 @@ export async function DELETE(
       success: true,
       message: `Customer ${customer.name} (${customer.email}) has been permanently deleted.`,
     });
-  } catch (error: any) {
+  } catch (errorCause: unknown) {
+      const error = normalizeError(errorCause);
     return NextResponse.json(
       { success: false, error: { message: error?.message || "Failed to delete customer." } },
       { status: 500 }

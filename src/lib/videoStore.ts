@@ -913,7 +913,7 @@ export async function updateVideoSlug(
   newSlug: string
 ): Promise<{ success: boolean; message: string; video?: VideoItem }> {
   const videos = readVideosFromStore();
-  let idx = videos.findIndex((v) => v.id === id || v.youtubeVideoId === id || v.slug === id);
+  const idx = videos.findIndex((v) => v.id === id || v.youtubeVideoId === id || v.slug === id);
   let targetVideo = idx >= 0 ? videos[idx] : null;
 
   // If not found in memory, check Supabase
