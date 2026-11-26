@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, Suspense } from "react";
+import { useState, useEffect, useRef, useCallback, Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useSearchParams, useRouter } from "next/navigation";
@@ -157,6 +157,22 @@ export interface NavbarProps {
   megaMenuCatalog?: MegaMenuCatalog;
 }
 
+function NavbarSearchParamsSync({
+  onChange,
+}: {
+  onChange: (category: string | null, searchKey: string) => void;
+}) {
+  const searchParams = useSearchParams();
+  const category = searchParams ? searchParams.get("category") : null;
+  const searchKey = searchParams ? searchParams.toString() : "";
+
+  useEffect(() => {
+    onChange(category, searchKey);
+  }, [category, searchKey, onChange]);
+
+  return null;
+}
+
 function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {} }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openMegaCategory, setOpenMegaCategory] = useState<string | null>(null);
@@ -194,12 +210,17 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
   const megaMenuPanelRef = useRef<HTMLDivElement>(null);
   
   const pathname = usePathname();
-  const searchParams = useSearchParams();
   const router = useRouter();
   const { itemCount, setIsCartOpen } = useCart();
   const { customer, isAuthenticated, logout } = useCustomerAuth();
 
-  const currentCategory = searchParams ? searchParams.get("category") : null;
+  const [currentCategory, setCurrentCategory] = useState<string | null>(null);
+  const [searchKey, setSearchKey] = useState<string>("");
+
+  const handleSearchParamsChange = useCallback((category: string | null, nextSearchKey: string) => {
+    setCurrentCategory(category);
+    setSearchKey(nextSearchKey);
+  }, []);
 
   // Set of all core/featured slugs so they are never duplicated under "Special Guides & Pages"
   const KNOWN_NAV_SLUGS = new Set([
@@ -244,7 +265,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
     setMoreDropdownOpen(false);
     setIsPinnedMore(false);
     setUserMenuOpen(false);
-  }, [pathname, searchParams]);
+  }, [pathname, searchKey]);
 
   // Handle outside clicks, scrollbar interactions, and Escape key
   useEffect(() => {
@@ -393,6 +414,9 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
 
   return (
     <>
+      <Suspense fallback={null}>
+        <NavbarSearchParamsSync onChange={handleSearchParamsChange} />
+      </Suspense>
       {/* ========================================================================= */}
       {/* 1. TOP ANNOUNCEMENT & UTILITY BAR (DARK SLEEK RIBBON) */}
       {/* ========================================================================= */}
@@ -1526,15 +1550,7 @@ export default function Navbar({ initialSettings, customPages = [], megaMenuCata
     return null;
   }
 
-  if (pathname?.startsWith("/admin")) {
-    return null;
-  }
-
   return (
-    <Suspense fallback={
-      <header className="sticky top-0 z-50 bg-white/98 backdrop-blur-md border-b border-[#e7e9ee] h-[110px]" />
-    }>
-      <NavbarContent initialSettings={initialSettings} customPages={customPages} megaMenuCatalog={megaMenuCatalog} />
-    </Suspense>
+    <NavbarContent initialSettings={initialSettings} customPages={customPages} megaMenuCatalog={megaMenuCatalog} />
   );
 }
