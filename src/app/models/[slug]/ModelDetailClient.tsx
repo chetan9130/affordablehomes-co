@@ -507,16 +507,16 @@ export default function ModelDetailClient({
                 {/* Secondary Actions */}
                 <div className="grid grid-cols-2 gap-2.5 pt-1">
                   <a
-                    href={`tel:${phone.replace(/[^0-9+]/g, "")}`}
-                    className="btn-outline py-2.5 text-xs font-bold rounded-[9px] flex items-center justify-center gap-1.5"
+                    href="tel:8125954033"
+                    className="btn-outline py-2.5 px-2 text-[11px] sm:text-xs font-bold rounded-[9px] flex items-center justify-center gap-1.5 whitespace-nowrap"
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#d97706]" />
-                    <span>Call Us</span>
+                    <Phone className="w-3.5 h-3.5 text-[#d97706] shrink-0" />
+                    <span>Call 812-595-4033</span>
                   </a>
 
                   <Link
                     href={`/upload-floor-plan?model=${encodeURIComponent(model.slug)}`}
-                    className="btn-outline py-2.5 text-xs font-bold rounded-[9px] flex items-center justify-center gap-1.5"
+                    className="btn-outline py-2.5 px-2 text-[11px] sm:text-xs font-bold rounded-[9px] flex items-center justify-center gap-1.5 whitespace-nowrap"
                   >
                     <span>Upload Plan</span>
                   </Link>
@@ -875,11 +875,11 @@ export default function ModelDetailClient({
                   </button>
 
                   <a
-                    href={`tel:${phone.replace(/[^0-9+]/g, "")}`}
+                    href="tel:8125954033"
                     className="btn-outline w-full py-2.5 text-xs font-bold rounded-[11px] flex items-center justify-center gap-2"
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#d97706]" />
-                    <span>Call {phone}</span>
+                    <Phone className="w-3.5 h-3.5 text-[#d97706] shrink-0" />
+                    <span>Call 812-595-4033</span>
                   </a>
 
                   <ShareButton

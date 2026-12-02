@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { Phone } from "lucide-react";
 import ShareButton from "@/components/ShareButton";
 import { getProductUrl } from "@/utils/productUrls";
 
@@ -100,20 +101,28 @@ export default function HomeProductCard({ product }: HomeProductCardProps) {
           </div>
         </div>
 
-        {/* Action Buttons: View Model & Get Quote in ModularHome Theme */}
+        {/* Action Buttons: View Model, Get Quote & Call Icon in ModularHome Theme */}
         <div className="pt-2 flex items-center gap-2 font-sans">
           <Link
             href={href}
-            className="flex-1 py-2.5 px-3 text-xs font-black rounded-[9px] text-center justify-center bg-[#0f1218] hover:bg-[#1a202c] text-white transition-all duration-200 shadow-xs flex items-center gap-1 font-sans"
+            className="flex-1 py-2.5 px-3 text-xs font-black rounded-[9px] text-center justify-center bg-[#0f1218] hover:bg-[#1a202c] text-white transition-all duration-200 shadow-xs flex items-center gap-1 whitespace-nowrap font-sans"
           >
             <span>View Details →</span>
           </Link>
           <Link
             href={`/quote?model=${encodeURIComponent(product.slug || product.id)}`}
-            className="py-2.5 px-3.5 text-xs font-black rounded-[9px] text-center justify-center bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] transition-all duration-200 shadow-xs flex items-center gap-1 font-sans"
+            className="py-2.5 px-3 text-xs font-black rounded-[9px] text-center justify-center bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] transition-all duration-200 shadow-xs flex items-center gap-1 whitespace-nowrap font-sans"
           >
             <span>Get Quote</span>
           </Link>
+          <a
+            href="tel:8125954033"
+            title="Call 812-595-4033"
+            aria-label="Call 812-595-4033"
+            className="w-9 h-9 shrink-0 rounded-[9px] bg-[#0f1218] hover:bg-[#1a202c] text-[#fcb907] transition-all duration-200 shadow-xs flex items-center justify-center"
+          >
+            <Phone className="w-4 h-4" />
+          </a>
         </div>
       </div>
     </div>
