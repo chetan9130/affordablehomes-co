@@ -2,9 +2,26 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
+  experimental: {
+    optimizePackageImports: ["lucide-react"],
+  },
+  outputFileTracingExcludes: {
+    "*": [
+      "./migration/**",
+      "./.agent/**",
+      "./.agents/**",
+      "./scripts/**",
+      "./tests/**",
+      "./public/images/**",
+      "./*.docx",
+    ],
+  },
   images: {
     // When hosted on Node.js / shared hosting / VPS / custom server, unoptimized avoids internal proxy failures and serves direct fast CDN URLs.
+    // On Vercel, set NEXT_IMAGE_OPTIMIZATION=true to enable automatic AVIF/WebP compression & edge caching.
     unoptimized: process.env.NEXT_IMAGE_OPTIMIZATION === "true" ? false : true,
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2592000,
     remotePatterns: [
       // Supabase Storage & CDNs
       {
@@ -159,11 +176,11 @@ const nextConfig: NextConfig = {
 
       // ── Public images / fonts ─────────────────────────────────────────────
       {
-        source: "/(.*\\.(?:png|jpg|jpeg|gif|webp|svg|ico|woff2?|ttf|otf)$)",
+        source: "/(.*\\.(?:png|jpg|jpeg|gif|webp|avif|svg|ico|woff2?|ttf|otf)$)",
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=86400, stale-while-revalidate=604800",
+            value: "public, max-age=604800, stale-while-revalidate=2592000",
           },
         ],
       },

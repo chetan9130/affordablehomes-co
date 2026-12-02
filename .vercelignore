@@ -1,0 +1,37 @@
+# Vercel Deployment Exclusions — Keep production uploads lean
+# Excludes offline migration exports, CLI scripts, tests, editor/agent tooling, and docs.
+
+# Local & environment files
+.env
+.env.local
+.env.*.local
+.vscode/
+.git/
+.github/
+.next/
+node_modules/
+*.tsbuildinfo
+*.log
+.DS_Store
+~$*
+
+# Offline Shopify/Matrixify migration exports & ETL scripts (~48.6 MB)
+migration/
+
+# CLI-only maintenance scripts & test suites
+scripts/
+tests/
+
+# AI agent skills & workspace metadata (~1.1 MB)
+.agent/
+.agents/
+skills-lock.json
+AGENTS.md
+
+# Non-Vercel hosting server & documentation/audit artifacts
+server.js
+README.md
+ACTION-PLAN.md
+FULL-AUDIT-REPORT.md
+prompt.md
+*.docx

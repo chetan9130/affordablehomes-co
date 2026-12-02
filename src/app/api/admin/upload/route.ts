@@ -122,6 +122,7 @@ export async function POST(req: NextRequest) {
           .from("media")
           .upload(uniqueStoragePath, buffer, {
             contentType: fileType,
+            cacheControl: "31536000",
             upsert: true,
           });
 
@@ -133,6 +134,7 @@ export async function POST(req: NextRequest) {
               .from("media")
               .upload(uniqueStoragePath, buffer, {
                 contentType: fileType,
+                cacheControl: "31536000",
                 upsert: true,
               });
           } catch {}

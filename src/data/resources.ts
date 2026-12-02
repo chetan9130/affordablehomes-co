@@ -1,4 +1,4 @@
-import MIGRATED_ARTICLES from "./migrated_articles.json";
+import MIGRATED_ARTICLES from "./custom_blogs.json";
 
 export interface ResourceArticle {
   id: string;
