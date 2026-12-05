@@ -48,6 +48,7 @@ const PRIMARY_MENU_OPTIONS: CategoryNavOption[] = [
   { label: "Modular Homes", href: "/modular-homes", categoryQuery: "Modular Homes" },
   { label: "Prefab Homes", href: "/prefab-homes", categoryQuery: "Prefab Homes" },
   { label: "Modular Cabins", href: "/modular-cabins", categoryQuery: "Modular Cabins" },
+  { label: "Wood Cabins", href: "/wood-cabins", categoryQuery: "Wood Cabins" },
   { label: "Barndominiums", href: "/barndominiums", categoryQuery: "Barndominiums" },
   { label: "Budget House Kits", href: "/budget-house-kits", categoryQuery: "Budget House Kits" },
   { label: "SIP Homes", href: "/sip-homes", categoryQuery: "SIP Homes", badge: "High-R" },
@@ -250,6 +251,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
 
   // Display strictly the building product categories that are available with active models
   const menuItems: CategoryNavOption[] = PRIMARY_MENU_OPTIONS.filter((item) => {
+    if (item.href === "/wood-cabins") return true;
     if (item.href === "/collections" || item.label.toLowerCase().includes("collection")) return true;
     if (megaMenuCatalog && Object.keys(megaMenuCatalog).length > 0) {
       const catData = megaMenuCatalog[item.label];
