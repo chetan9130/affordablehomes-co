@@ -2166,7 +2166,7 @@ export async function getHomeTypeCategories(): Promise<HomeTypeCategoryItem[]> {
       "Commercial": "https://cdn.shopify.com/s/files/1/0897/2959/7756/files/442435176_1117036319546606_7478160302982824370_n_2a3e20a5-fc3f-46af-9aa2-8da3022fbe87.jpg?v=1736129729",
     };
 
-    const result = MEGA_MENU_CATEGORIES_CONFIG.map((conf, index) => {
+    const result: HomeTypeCategoryItem[] = MEGA_MENU_CATEGORIES_CONFIG.map((conf, index) => {
       const matched = (allProducts || []).filter(
         (p) => matchProductCategory(p, conf.categoryQuery) || matchProductCategory(p, conf.label)
       );
@@ -2183,6 +2183,20 @@ export async function getHomeTypeCategories(): Promise<HomeTypeCategoryItem[]> {
         tagline: conf.tagline,
       };
     }).filter((cat) => cat.productCount > 0);
+
+    // Wood Cabins (Rustic Series) is a static page, not backed by DB products, so add it explicitly after Modular Cabins/Cabins.
+    const woodCabins: HomeTypeCategoryItem = {
+      id: "cat-wood-cabins",
+      name: "Wood Cabins",
+      slug: "wood-cabins",
+      image: "https://cdn.shopify.com/s/files/1/0897/2959/7756/files/20240606_175901_af5056b0-848a-4561-97dc-5bc4d3bd10df.jpg?v=1738036897",
+      href: "/wood-cabins",
+      productCount: 5,
+      tagline: "Rustic Amish-built timber cabins",
+    };
+    const cabinsIdx = result.findIndex((c) => c.name === "Cabins");
+    if (cabinsIdx >= 0) result.splice(cabinsIdx + 1, 0, woodCabins);
+    else result.push(woodCabins);
 
     setCached(cacheKey, result, 60000);
     return result;
