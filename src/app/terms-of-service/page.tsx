@@ -158,7 +158,7 @@ export default async function TermsOfServicePage() {
             </h2>
             <div className="p-4 bg-[#f8f9fa] rounded-[12px] border border-[#e7e9ee] space-y-1 text-xs">
               <div className="font-bold text-[#101114]">ModularHome.com Legal Department</div>
-              <div>Email: <a href="mailto:support@modularhome.com" className="text-[#d97706]">support@modularhome.com</a></div>
+              <div>Email: <a href="mailto:amishbuiltbuildings@gmail.com" className="text-[#d97706]">amishbuiltbuildings@gmail.com</a></div>
               <div>Headquarters Phone: +1 (812) 595-4033</div>
             </div>
           </div>

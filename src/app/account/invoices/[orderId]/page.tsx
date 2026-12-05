@@ -94,7 +94,7 @@ export default function InvoicePage() {
               <div>100 Industrial Parkway</div>
               <div>Austin, TX 78701</div>
               <div>Phone: +1 (812) 595-4033</div>
-              <div>Email: support@modularhome.com</div>
+              <div>Email: amishbuiltbuildings@gmail.com</div>
             </div>
           </div>
 
@@ -184,7 +184,7 @@ export default function InvoicePage() {
         <div className="pt-8 border-t border-gray-200 text-center space-y-1 text-xs text-gray-400">
           <p className="font-bold text-gray-600">Thank you for choosing ModularHome Precision Engineering.</p>
           <p>This invoice serves as proof of purchase and grants licensing for single-structure construction.</p>
-          <p>ModularHome.com • support@modularhome.com • +1 (812) 595-4033</p>
+          <p>ModularHome.com • amishbuiltbuildings@gmail.com • +1 (812) 595-4033</p>
         </div>
       </div>
     </div>

@@ -60,11 +60,11 @@ export function cleanHtmlContent(
       findings.push({
         type: "EMAIL",
         original: m,
-        replacedWith: "support@modularhome.com",
+        replacedWith: "amishbuiltbuildings@gmail.com",
         contextSnippet: entityContext,
       });
     }
-    cleaned = cleaned.replace(emailRegex, "support@modularhome.com");
+    cleaned = cleaned.replace(emailRegex, "amishbuiltbuildings@gmail.com");
   }
 
   // 4. Update internal Shopify paths if present in hrefs

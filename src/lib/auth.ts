@@ -97,7 +97,7 @@ export async function createAdminSession(
 
   const user: AdminSessionUser = userFallback || {
     id: userId,
-    email: process.env.ADMIN_DEFAULT_EMAIL || "modularhome.admin@gmail.com",
+    email: process.env.ADMIN_DEFAULT_EMAIL || "amishbuiltbuildings@gmail.com",
     name: "Admin User",
     role: "SUPER_ADMIN",
   };

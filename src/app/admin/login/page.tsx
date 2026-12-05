@@ -183,7 +183,7 @@ function LoginForm() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="admin@modularhome.com"
+                    placeholder="amishbuiltbuildings@gmail.com"
                     className="block w-full pl-10 pr-4 py-2.5 bg-[#f8f9fa] hover:bg-[#f1f3f6] focus:bg-white border border-gray-200 rounded-xl text-[#101114] text-xs sm:text-sm placeholder-gray-400 focus:outline-none focus:border-[#fcb907] focus:ring-2 focus:ring-[#fcb907]/20 transition-all font-medium"
                   />
                 </div>

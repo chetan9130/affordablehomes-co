@@ -198,7 +198,7 @@ export async function PUT(request: NextRequest) {
         updatePayload.logo_alt || "ModularHome.com Logo",
         updatePayload.favicon_url || "/favicon.ico",
         updatePayload.phone || "+1 (812) 595-4033",
-        updatePayload.email || "support@modularhome.com",
+        updatePayload.email || "amishbuiltbuildings@gmail.com",
         updatePayload.address || "Factory Headquarters, IN & Nationwide Delivery",
         JSON.stringify(updatePayload.social_links || {}),
         updatePayload.announcement_enabled !== false,

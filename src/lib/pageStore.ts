@@ -158,7 +158,7 @@ const SEED_PAGES: CmsPage[] = [
 <p>We implement 256-bit SSL encryption and strict access controls to safeguard your data. We never sell or rent your personal information to third-party marketing companies.</p>
 
 <h3>Contact Our Privacy Officer</h3>
-<p>If you have any questions regarding your data or wish to request data deletion, please contact us at <strong>privacy@modularhome.com</strong> or call <strong>+1 (812) 595-4033</strong>.</p>`,
+<p>If you have any questions regarding your data or wish to request data deletion, please contact us at <strong>amishbuiltbuildings@gmail.com</strong> or call <strong>+1 (812) 595-4033</strong>.</p>`,
     status: "PUBLISHED",
     seoTitle: "Privacy Policy | ModularHome.com",
     metaDescription: "Read the ModularHome.com privacy policy to understand how we safeguard your personal and project information.",
@@ -207,7 +207,7 @@ const SEED_PAGES: CmsPage[] = [
 </ul>
 
 <h3>How to Request a Cancellation</h3>
-<p>Please submit written cancellation requests to <strong>support@modularhome.com</strong> with your order reference number and project address.</p>`,
+<p>Please submit written cancellation requests to <strong>amishbuiltbuildings@gmail.com</strong> with your order reference number and project address.</p>`,
     status: "PUBLISHED",
     seoTitle: "Refund & Cancellation Policy | ModularHome.com",
     metaDescription: "Understand the ModularHome.com refund and cancellation terms for floor plans, design retainers, and factory build orders.",
@@ -256,7 +256,7 @@ const SEED_PAGES: CmsPage[] = [
 </ul>
 
 <h3>Feedback & Assistance</h3>
-<p>We welcome your feedback on the accessibility of ModularHome.com. If you encounter accessibility barriers, please contact our support team at <strong>accessibility@modularhome.com</strong> or call <strong>+1 (812) 595-4033</strong>. We will work with you to provide the information or service you require through an accessible communication method.</p>`,
+<p>We welcome your feedback on the accessibility of ModularHome.com. If you encounter accessibility barriers, please contact our support team at <strong>amishbuiltbuildings@gmail.com</strong> or call <strong>+1 (812) 595-4033</strong>. We will work with you to provide the information or service you require through an accessible communication method.</p>`,
     status: "PUBLISHED",
     seoTitle: "Accessibility Statement | ModularHome.com",
     metaDescription: "ModularHome.com is committed to WCAG 2.1 Level AA accessibility. Learn about our accessibility standards and support.",

@@ -195,7 +195,7 @@ function CheckoutSuccessContent() {
           <div className="pt-4 border-t border-stone-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
             <div className="flex items-center gap-2 text-stone-500">
               <HelpCircle className="w-4 h-4 text-stone-400" />
-              <span>Questions regarding your order? Email support@modularhome.com</span>
+              <span>Questions regarding your order? Email amishbuiltbuildings@gmail.com</span>
             </div>
             <Link
               href="/floor-plans"

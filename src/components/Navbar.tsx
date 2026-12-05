@@ -239,7 +239,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
   });
 
   const phone = initialSettings?.phone || "+1 (812) 595-4033";
-  const email = initialSettings?.email || "support@modularhome.com";
+  const email = initialSettings?.email || "amishbuiltbuildings@gmail.com";
   const logoUrl = initialSettings?.logoUrl || "/newmodularlogo.png";
   const announcementText = initialSettings?.announcementText || "Direct Factory Modular & Prefab Home Builder • 2026 Models Released";
   const announcementLink = initialSettings?.announcementLink || "/buildings";

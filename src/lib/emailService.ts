@@ -84,11 +84,11 @@ function getContactPhone(): string {
 }
 
 function getContactEmail(): string {
-  return process.env.NEXT_PUBLIC_CONTACT_EMAIL || "support@modularhome.com";
+  return process.env.NEXT_PUBLIC_CONTACT_EMAIL || "amishbuiltbuildings@gmail.com";
 }
 
 function getAdminNotificationEmail(): string {
-  return process.env.ADMIN_EMAIL || process.env.ADMIN_NOTIFICATION_EMAIL || "support@modularhome.com";
+  return process.env.ADMIN_EMAIL || process.env.ADMIN_NOTIFICATION_EMAIL || "amishbuiltbuildings@gmail.com";
 }
 
 function wrapEmailTemplate(title: string, bodyContent: string): string {

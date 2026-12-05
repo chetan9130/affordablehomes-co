@@ -248,7 +248,7 @@ export default function AdminHeaderSettingsPage() {
                 type="email"
                 value={settings?.email || ""}
                 onChange={(e) => setSettings({ ...settings, email: e.target.value })}
-                placeholder="support@modularhome.com"
+                placeholder="amishbuiltbuildings@gmail.com"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#101114] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907]"
               />
             </div>

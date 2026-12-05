@@ -210,7 +210,7 @@ export default function CustomerOrderDetailPage() {
           <div>
             <h4 className="text-sm font-bold text-[#101114]">Questions Regarding Order {order.order_number}?</h4>
             <p className="text-xs text-gray-500">
-              Our engineering support team is available at support@modularhome.com or +1 (812) 595-4033.
+              Our engineering support team is available at amishbuiltbuildings@gmail.com or +1 (812) 595-4033.
             </p>
           </div>
         </div>
