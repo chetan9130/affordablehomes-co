@@ -241,7 +241,8 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
 
   const phone = initialSettings?.phone || "+1 (812) 595-4033";
   const email = initialSettings?.email || "amishbuiltbuildings@gmail.com";
-  const logoUrl = initialSettings?.logoUrl || "/newmodularlogo.png";
+  const rawLogoUrl = initialSettings?.logoUrl || "/newmodularlogo.png";
+  const logoUrl = rawLogoUrl === "/newmodularlogo.png" ? "/newmodularlogo.png?v=2" : rawLogoUrl;
   const announcementText = initialSettings?.announcementText || "Direct Factory Modular & Prefab Home Builder • 2026 Models Released";
   const announcementLink = initialSettings?.announcementLink || "/buildings";
   const announcementEnabled = initialSettings?.announcementEnabled !== false;
