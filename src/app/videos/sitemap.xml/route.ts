@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { PRODUCTION_CANONICAL_HOST } from "@/lib/seo";
-import { generateSitemaps } from "@/app/videos/sitemap";
+import { getVideoSitemapChunks } from "@/lib/videoSitemap";
 
 export const revalidate = 3600;
 
 export async function GET() {
   const baseUrl = PRODUCTION_CANONICAL_HOST || "https://modularhome.com";
-  const chunks = await generateSitemaps();
+  const chunks = await getVideoSitemapChunks();
   const lastMod = new Date().toISOString();
 
   const entries = chunks

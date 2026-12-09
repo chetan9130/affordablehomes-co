@@ -88,7 +88,7 @@ export default function HomeProductCard({ product }: HomeProductCardProps) {
       </Link>
 
       {/* Card Body */}
-      <div className="p-4 flex-1 flex flex-col justify-between font-sans">
+      <div className="p-3.5 flex-1 flex flex-col justify-between font-sans">
         <div>
           <h3 className="font-sans text-base sm:text-[17px] font-black text-[#101114] mb-1 group-hover:text-[#d97706] transition-colors line-clamp-2 min-h-[44px] sm:min-h-[50px] leading-snug">
             {product.name}
@@ -102,16 +102,16 @@ export default function HomeProductCard({ product }: HomeProductCardProps) {
         </div>
 
         {/* Action Buttons: View Model, Get Quote & Call Icon in ModularHome Theme */}
-        <div className="pt-2 flex items-center gap-2 font-sans">
+        <div className="pt-2 flex items-center gap-1.5 min-w-0 font-sans">
           <Link
             href={href}
-            className="flex-1 py-2.5 px-3 text-xs font-black rounded-[9px] text-center justify-center bg-[#0f1218] hover:bg-[#1a202c] text-white transition-all duration-200 shadow-xs flex items-center gap-1 whitespace-nowrap font-sans"
+            className="flex-1 min-w-0 h-8.5 px-2 text-[11px] font-black rounded-[8px] text-center justify-center bg-[#0f1218] hover:bg-[#1a202c] text-white transition-all duration-200 shadow-xs flex items-center whitespace-nowrap font-sans"
           >
-            <span>View Details →</span>
+            <span>View Details</span>
           </Link>
           <Link
             href={`/quote?model=${encodeURIComponent(product.slug || product.id)}`}
-            className="py-2.5 px-3 text-xs font-black rounded-[9px] text-center justify-center bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] transition-all duration-200 shadow-xs flex items-center gap-1 whitespace-nowrap font-sans"
+            className="shrink-0 h-8.5 px-2.5 text-[11px] font-black rounded-[8px] text-center justify-center bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] transition-all duration-200 shadow-xs flex items-center whitespace-nowrap font-sans"
           >
             <span>Get Quote</span>
           </Link>
@@ -119,9 +119,9 @@ export default function HomeProductCard({ product }: HomeProductCardProps) {
             href="tel:8125954033"
             title="Call 812-595-4033"
             aria-label="Call 812-595-4033"
-            className="w-9 h-9 shrink-0 rounded-[9px] bg-[#0f1218] hover:bg-[#1a202c] text-[#fcb907] transition-all duration-200 shadow-xs flex items-center justify-center"
+            className="w-8.5 h-8.5 shrink-0 rounded-[8px] bg-[#0f1218] hover:bg-[#1a202c] text-[#fcb907] transition-all duration-200 shadow-xs flex items-center justify-center"
           >
-            <Phone className="w-4 h-4" />
+            <Phone className="w-3.5 h-3.5" />
           </a>
         </div>
       </div>

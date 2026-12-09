@@ -149,16 +149,16 @@ export default function BuildingCard({ model, priority = false, categorySlug }: 
         </div>
 
         {/* Action Buttons: View Model, Get Quote & Call Icon in ModularHome Theme */}
-        <div className="pt-2 flex items-center gap-2 font-sans">
+        <div className="pt-2 flex items-center gap-1.5 min-w-0 font-sans">
           <Link
             href={modelUrl}
-            className="flex-1 py-2.5 px-3 text-xs font-black rounded-[9px] text-center justify-center bg-[#0f1218] hover:bg-[#1a202c] text-white transition-all duration-200 shadow-xs flex items-center gap-1 whitespace-nowrap"
+            className="flex-1 min-w-0 h-8.5 px-2 text-[11px] font-black rounded-[8px] text-center justify-center bg-[#0f1218] hover:bg-[#1a202c] text-white transition-all duration-200 shadow-xs flex items-center whitespace-nowrap"
           >
-            <span>View Details →</span>
+            <span>View Details</span>
           </Link>
           <Link
             href={`/quote?model=${encodeURIComponent(model.slug || model.id)}`}
-            className="py-2.5 px-3 text-xs font-black rounded-[9px] text-center justify-center bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] transition-all duration-200 shadow-xs flex items-center gap-1 whitespace-nowrap"
+            className="shrink-0 h-8.5 px-2.5 text-[11px] font-black rounded-[8px] text-center justify-center bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] transition-all duration-200 shadow-xs flex items-center whitespace-nowrap"
           >
             <span>Get Quote</span>
           </Link>
@@ -166,9 +166,9 @@ export default function BuildingCard({ model, priority = false, categorySlug }: 
             href="tel:8125954033"
             title="Call 812-595-4033"
             aria-label="Call 812-595-4033"
-            className="w-9 h-9 shrink-0 rounded-[9px] bg-[#0f1218] hover:bg-[#1a202c] text-[#fcb907] transition-all duration-200 shadow-xs flex items-center justify-center"
+            className="w-8.5 h-8.5 shrink-0 rounded-[8px] bg-[#0f1218] hover:bg-[#1a202c] text-[#fcb907] transition-all duration-200 shadow-xs flex items-center justify-center"
           >
-            <Phone className="w-4 h-4" />
+            <Phone className="w-3.5 h-3.5" />
           </a>
         </div>
       </div>
