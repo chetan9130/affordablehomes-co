@@ -139,9 +139,11 @@ export default async function HomePage() {
   const heroHeading = homePage?.title || settings?.defaultSeoTitle || "Precision-Engineered Modular Homes";
   const heroTagline = homePage?.subtitle || "DIRECT FACTORY BUILDER • 2026 ARCHITECTURAL MODELS";
   const heroDesc = homePage?.content || "Explore precision commercial-grade steel modular residences, downloadable blueprint kits, and turnkey prefab homes designed for superior energy efficiency and fast nationwide delivery.";
-  const REAL_CATALOG_HERO_IMAGE = "https://cdn.shopify.com/s/files/1/0897/2959/7756/files/the_white_oak_steel_barndo_house_kit.png?v=1750298672";
+  const REAL_CATALOG_HERO_IMAGE = "/images/hero-modular-farmhouse.jpg";
   const heroBgImage =
-    homePage?.featuredImage && !homePage.featuredImage.includes("photo-1600585154340")
+    homePage?.featuredImage &&
+    !homePage.featuredImage.includes("photo-1600585154340") &&
+    !homePage.featuredImage.includes("the_white_oak_steel_barndo_house_kit")
       ? homePage.featuredImage
       : REAL_CATALOG_HERO_IMAGE;
   const featuredHeroModel = availableHomes[0] || null;
