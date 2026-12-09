@@ -139,13 +139,7 @@ export default async function HomePage() {
   const heroHeading = homePage?.title || settings?.defaultSeoTitle || "Precision-Engineered Modular Homes";
   const heroTagline = homePage?.subtitle || "DIRECT FACTORY BUILDER • 2026 ARCHITECTURAL MODELS";
   const heroDesc = homePage?.content || "Explore precision commercial-grade steel modular residences, downloadable blueprint kits, and turnkey prefab homes designed for superior energy efficiency and fast nationwide delivery.";
-  const REAL_CATALOG_HERO_IMAGE = "/images/hero-modular-farmhouse.jpg";
-  const heroBgImage =
-    homePage?.featuredImage &&
-    !homePage.featuredImage.includes("photo-1600585154340") &&
-    !homePage.featuredImage.includes("the_white_oak_steel_barndo_house_kit")
-      ? homePage.featuredImage
-      : REAL_CATALOG_HERO_IMAGE;
+  const heroBgImage = homePage?.featuredImage || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=75";
   const featuredHeroModel = availableHomes[0] || null;
   const budgetTiers = computeBudgetTiers(homeProducts);
   const leanDistinctProducts = toCatalogProducts(distinctProducts);
@@ -153,28 +147,32 @@ export default async function HomePage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
-      {/* 1. CLEAR ARCHITECTURAL HERO SECTION (Real ModularHome.com Model) */}
+      {/* 1. PROFESSIONAL ARCHITECTURAL HERO SECTION */}
       <section 
-        className="min-h-[560px] sm:min-h-[620px] lg:min-h-[660px] text-white flex items-center relative overflow-hidden bg-[#1a202c] bg-cover bg-center pb-8 sm:pb-12"
+        className="min-h-[580px] sm:min-h-[640px] lg:min-h-[690px] text-white flex items-center relative overflow-hidden bg-[#0b0f17] bg-cover bg-center pb-8 sm:pb-12"
         style={{
-          backgroundImage: `linear-gradient(95deg, rgba(11,15,23,0.58) 0%, rgba(11,15,23,0.32) 44%, rgba(11,15,23,0.06) 72%, rgba(11,15,23,0) 100%), url('${heroBgImage}')`
+          backgroundImage: `linear-gradient(105deg, rgba(11,15,23,0.93) 0%, rgba(11,15,23,0.80) 46%, rgba(11,15,23,0.38) 100%), url('${heroBgImage}')`
         }}
       >
+        {/* Subtle Ambient Radial Lighting */}
+        <div className="absolute -top-24 left-10 w-96 h-96 bg-[#fcb907]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 right-10 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+
         <div className="wrap w-full py-12 sm:py-16 md:py-20 relative z-10">
-          <div className="max-w-2xl text-left">
-            {/* Brand Gold Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101114]/75 backdrop-blur-md border border-[#fcb907]/50 text-[#fcb907] text-[11px] sm:text-xs font-black uppercase tracking-widest mb-4 shadow-sm">
+          <div className="max-w-3xl text-left">
+            {/* Luxury Eyebrow Badge */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101114]/80 backdrop-blur-md border border-[#fcb907]/40 text-[#fcb907] text-[11px] sm:text-xs font-black uppercase tracking-widest mb-4 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-[#fcb907] animate-pulse" />
               <span>{heroTagline}</span>
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-3xl xs:text-4xl sm:text-5xl lg:text-[54px] xl:text-[60px] font-black tracking-[-1.5px] sm:tracking-[-2.2px] text-white leading-[1.08] sm:leading-[1.02] mb-4 sm:mb-5 drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
+            <h1 className="text-3xl xs:text-4xl sm:text-5xl lg:text-[56px] xl:text-[62px] font-black tracking-[-1.5px] sm:tracking-[-2.2px] text-white leading-[1.08] sm:leading-[1.02] mb-4 sm:mb-5 drop-shadow-sm">
               {heroHeading}
             </h1>
 
             {/* Subheading */}
-            <p className="text-sm sm:text-base md:text-[17px] text-white/95 leading-relaxed max-w-xl mb-6 sm:mb-8 font-medium drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]">
+            <p className="text-sm sm:text-base md:text-[17px] text-gray-200 leading-relaxed max-w-2xl mb-6 sm:mb-8 font-normal drop-shadow-xs">
               {heroDesc}
             </p>
 
@@ -190,7 +188,7 @@ export default async function HomePage() {
 
               <Link
                 href="/buildings"
-                className="inline-flex items-center justify-center gap-2 bg-white/95 hover:bg-white text-[#101114] py-3.5 px-6 text-sm sm:text-base font-bold rounded-xl shadow-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-[#101114] backdrop-blur-md border border-white/30 hover:border-white py-3.5 px-6 text-sm sm:text-base font-bold rounded-xl transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
               >
                 <span>Browse 50+ Models</span>
                 <Layers className="w-4 h-4" />
@@ -198,9 +196,9 @@ export default async function HomePage() {
 
               <Link
                 href="/videos"
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white hover:text-[#fcb907] transition-colors py-2 px-1 group drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-gray-300 hover:text-[#fcb907] transition-colors py-2 px-1 group"
               >
-                <span className="w-8 h-8 rounded-full bg-[#101114]/70 backdrop-blur-xs border border-[#fcb907]/40 text-[#fcb907] flex items-center justify-center group-hover:bg-[#fcb907] group-hover:text-[#101114] transition-colors shadow-xs">
+                <span className="w-8 h-8 rounded-full bg-white/15 backdrop-blur-xs flex items-center justify-center group-hover:bg-[#fcb907] group-hover:text-[#101114] transition-colors shadow-xs">
                   <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
                 </span>
                 <span>Watch Video Tours</span>
@@ -208,13 +206,13 @@ export default async function HomePage() {
             </div>
 
             {/* Trust Proof Micro-Ribbon */}
-            <div className="pt-4 border-t border-white/25 flex items-center gap-3.5 text-xs sm:text-sm text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]">
+            <div className="pt-4 border-t border-white/15 flex items-center gap-3.5 text-xs sm:text-sm text-gray-300">
               <div className="flex items-center text-[#fcb907] gap-0.5">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 fill-current text-[#fcb907]" />
                 ))}
               </div>
-              <div className="font-semibold text-white/95">
+              <div className="font-semibold text-gray-200">
                 <span className="font-black text-white">4.9/5 Rating</span> • 1,200+ Delivered Residences Nationwide
               </div>
             </div>

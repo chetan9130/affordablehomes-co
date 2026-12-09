@@ -30,6 +30,7 @@ export default function AdminSettingsPage() {
   const [settings, setSettings] = useState<any>({
     companyName: "",
     logoUrl: "",
+    logoSize: 56,
     faviconUrl: "",
     phone: "",
     email: "",
@@ -316,6 +317,89 @@ export default function AdminSettingsPage() {
               accept=".ico,.png,.svg,image/x-icon,image/png,image/svg+xml"
               helperText="32x32 or 64x64 icon for browser tabs & bookmarks."
             />
+          </div>
+
+          {/* Company Logo Size Adjuster */}
+          <div className="pt-4 border-t border-[#e7e9ee] space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <label htmlFor="logo-size-range" className="text-xs font-bold text-[#101114]">
+                Company Logo Size (Height)
+              </label>
+              <div className="flex items-center gap-2">
+                <input
+                  id="logo-size-number"
+                  type="number"
+                  min={28}
+                  max={96}
+                  step={2}
+                  value={Number(settings.logoSize) || 56}
+                  onChange={(e) => {
+                    const v = Math.min(96, Math.max(28, Number(e.target.value) || 56));
+                    setSettings({ ...settings, logoSize: v });
+                  }}
+                  className="w-16 px-2 py-1 text-right rounded-lg border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-bold text-[#101114] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907]"
+                />
+                <span className="text-xs font-semibold text-[#6b7280]">px</span>
+                <button
+                  type="button"
+                  onClick={() => setSettings({ ...settings, logoSize: 56 })}
+                  className="text-[11px] font-bold text-[#d97706] hover:underline cursor-pointer"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <input
+              id="logo-size-range"
+              type="range"
+              min={28}
+              max={96}
+              step={2}
+              value={Number(settings.logoSize) || 56}
+              onChange={(e) => setSettings({ ...settings, logoSize: Number(e.target.value) })}
+              className="w-full accent-[#fcb907] cursor-pointer"
+            />
+
+            <div className="flex flex-wrap items-center gap-2">
+              {[
+                { label: "Compact (40px)", size: 40 },
+                { label: "Standard (56px)", size: 56 },
+                { label: "Large (72px)", size: 72 },
+                { label: "XL (88px)", size: 88 },
+              ].map((preset) => {
+                const active = (Number(settings.logoSize) || 56) === preset.size;
+                return (
+                  <button
+                    key={preset.size}
+                    type="button"
+                    onClick={() => setSettings({ ...settings, logoSize: preset.size })}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
+                      active
+                        ? "bg-[#101114] text-[#fcb907] border-[#101114]"
+                        : "bg-[#f8f9fa] text-[#4b5563] border-[#e7e9ee] hover:border-[#fcb907]"
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Live Navbar Logo Preview */}
+            <div className="p-4 rounded-xl bg-[#f8f9fa] border border-[#e7e9ee] flex flex-col gap-2">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">
+                Live Navbar Size Preview ({Number(settings.logoSize) || 56}px)
+              </span>
+              <div className="bg-white rounded-lg border border-[#e7e9ee] px-4 py-3 flex items-center min-h-[76px] overflow-x-auto">
+                <img
+                  src={settings.logoUrl || "/newmodularlogo.png"}
+                  alt={settings.companyName || "Company Logo Preview"}
+                  style={{ height: `${Number(settings.logoSize) || 56}px`, width: "auto" }}
+                  className="object-contain transition-all duration-150"
+                />
+              </div>
+            </div>
           </div>
         </div>
 

@@ -241,8 +241,8 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
 
   const phone = initialSettings?.phone || "+1 (812) 595-4033";
   const email = initialSettings?.email || "amishbuiltbuildings@gmail.com";
-  const rawLogoUrl = initialSettings?.logoUrl || "/newmodularlogo.png";
-  const logoUrl = rawLogoUrl.startsWith("/newmodularlogo.png") ? "/newmodularlogo.png?v=4" : rawLogoUrl;
+  const logoUrl = initialSettings?.logoUrl || "/newmodularlogo.png";
+  const logoSize = Math.min(96, Math.max(28, Number(initialSettings?.logoSize) || 56));
   const announcementText = initialSettings?.announcementText || "Direct Factory Modular & Prefab Home Builder • 2026 Models Released";
   const announcementLink = initialSettings?.announcementLink || "/buildings";
   const announcementEnabled = initialSettings?.announcementEnabled !== false;
@@ -614,7 +614,8 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                   width={400}
                   height={85}
                   priority
-                  className="h-8.5 xs:h-9.5 sm:h-12 md:h-14 lg:h-[58px] xl:h-[64px] w-auto max-w-[185px] xs:max-w-[235px] sm:max-w-[310px] md:max-w-[360px] lg:max-w-[420px] xl:max-w-none object-contain hover:opacity-90 transition-opacity"
+                  style={{ height: `${logoSize}px`, width: "auto" }}
+                  className="max-h-[44px] sm:max-h-none w-auto max-w-[185px] xs:max-w-[235px] sm:max-w-[310px] md:max-w-[360px] lg:max-w-[440px] xl:max-w-none object-contain hover:opacity-90 transition-opacity"
                 />
               </Link>
             </div>

@@ -3,6 +3,7 @@ import { supabaseAdmin, isSupabaseConfigured } from "./supabase";
 export interface PublicGlobalSettings {
   companyName: string;
   logoUrl: string;
+  logoSize?: number;
   faviconUrl: string;
   phone: string;
   email: string;
@@ -24,6 +25,7 @@ export interface PublicGlobalSettings {
 export const DEFAULT_SETTINGS: PublicGlobalSettings = {
   companyName: "ModularHome.com",
   logoUrl: "/newmodularlogo.png",
+  logoSize: 56,
   faviconUrl: "/favicon.ico",
   phone: "+1 (812) 595-4033",
   email: "amishbuiltbuildings@gmail.com",
@@ -161,9 +163,23 @@ export async function getPublicGlobalSettings(): Promise<PublicGlobalSettings> {
       }
     } catch {}
 
+    let parsedHeaderVisibility: Record<string, any> = {};
+    try {
+      const rawHv = raw.header_visibility || raw.headerVisibility;
+      if (rawHv) {
+        parsedHeaderVisibility = typeof rawHv === "string" ? JSON.parse(rawHv) : rawHv;
+      }
+    } catch {}
+
+    const rawLogoSize = Number(
+      raw.logo_size ?? raw.logoSize ?? parsedHeaderVisibility?.logoSize ?? localSettings.logoSize ?? 56
+    );
+    const logoSize = Number.isFinite(rawLogoSize) && rawLogoSize >= 28 && rawLogoSize <= 96 ? rawLogoSize : 56;
+
     const merged: PublicGlobalSettings = {
       companyName: raw.company_name || raw.companyName || localSettings.companyName,
       logoUrl: raw.logo_url || raw.logoUrl || localSettings.logoUrl,
+      logoSize,
       faviconUrl: raw.favicon_url || raw.faviconUrl || localSettings.faviconUrl,
       phone: raw.phone || localSettings.phone,
       email: raw.email || localSettings.email || "amishbuiltbuildings@gmail.com",

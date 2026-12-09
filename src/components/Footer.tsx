@@ -57,8 +57,8 @@ export default function Footer({ initialSettings, customPages = [] }: FooterProp
   }
 
   const companyName = initialSettings?.companyName || "ModularHome.com";
-  const rawLogoUrl = initialSettings?.logoUrl || "/newmodularlogo.png";
-  const logoUrl = rawLogoUrl.startsWith("/newmodularlogo.png") ? "/newmodularlogo.png?v=4" : rawLogoUrl;
+  const logoUrl = initialSettings?.logoUrl || "/newmodularlogo.png";
+  const footerLogoHeight = Math.min(64, Math.max(28, Math.round((Number(initialSettings?.logoSize) || 56) * 0.65)));
   const phone = initialSettings?.phone || "+1 (812) 595-4033";
   const emailAddress = initialSettings?.email || "amishbuiltbuildings@gmail.com";
   const address = initialSettings?.address || "Factory Headquarters, IN & Nationwide Delivery";
@@ -310,7 +310,8 @@ export default function Footer({ initialSettings, customPages = [] }: FooterProp
                     alt={companyName}
                     width={220}
                     height={46}
-                    className="h-8 sm:h-9 w-auto object-contain"
+                    style={{ height: `${footerLogoHeight}px`, width: "auto" }}
+                    className="w-auto object-contain"
                   />
                 </Link>
                 <p className="text-xs text-[#6b7280] leading-relaxed">

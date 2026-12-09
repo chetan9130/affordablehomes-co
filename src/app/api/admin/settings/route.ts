@@ -120,6 +120,13 @@ export async function PUT(request: NextRequest) {
     if (hasKey(["logoUrl", "logo_url"])) {
       updatePayload.logo_url = pickVal(["logoUrl", "logo_url"]);
     }
+    let requestedLogoSize: number | undefined;
+    if (hasKey(["logoSize", "logo_size"])) {
+      const parsedSize = Number(pickVal(["logoSize", "logo_size"]));
+      if (Number.isFinite(parsedSize)) {
+        requestedLogoSize = Math.min(96, Math.max(28, Math.round(parsedSize)));
+      }
+    }
     if (hasKey(["logoAlt", "logo_alt"])) {
       updatePayload.logo_alt = pickVal(["logoAlt", "logo_alt"]);
     }
@@ -177,9 +184,22 @@ export async function PUT(request: NextRequest) {
         .eq("id", "primary")
         .maybeSingle();
 
+      const existingHv =
+        currentRow?.header_visibility && typeof currentRow.header_visibility === "object"
+          ? currentRow.header_visibility
+          : {};
+      const nextHv = {
+        ...existingHv,
+        ...(updatePayload.header_visibility && typeof updatePayload.header_visibility === "object"
+          ? updatePayload.header_visibility
+          : {}),
+        ...(requestedLogoSize !== undefined ? { logoSize: requestedLogoSize } : {}),
+      };
+
       const mergedRecord = {
         ...(currentRow || {}),
         ...updatePayload,
+        ...(Object.keys(nextHv).length > 0 ? { header_visibility: nextHv } : {}),
         id: "primary",
       };
 
@@ -203,6 +223,7 @@ export async function PUT(request: NextRequest) {
         ...existing,
         ...(hasKey(["companyName", "company_name"]) ? { companyName: updatePayload.company_name } : {}),
         ...(hasKey(["logoUrl", "logo_url"]) ? { logoUrl: updatePayload.logo_url } : {}),
+        ...(requestedLogoSize !== undefined ? { logoSize: requestedLogoSize } : {}),
         ...(hasKey(["faviconUrl", "favicon_url"]) ? { faviconUrl: updatePayload.favicon_url } : {}),
         ...(hasKey(["phone"]) ? { phone: updatePayload.phone } : {}),
         ...(hasKey(["email"]) ? { email: updatePayload.email } : {}),
