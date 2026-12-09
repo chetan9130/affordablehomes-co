@@ -44,6 +44,14 @@ next-env.d.ts
 # scratch & local cache
 /scratch/
 src/data/custom_admin_sessions.json
+src/data/custom_customer_sessions.json
+src/data/custom_customers.json
+src/data/custom_customer_events.json
+src/data/custom_terms_consents.json
+src/data/custom_emails.json
+src/data/custom_leads.json
+src/data/custom_orders.json
+src/data/custom_quotations.json
 data/custom_*.json
 .vscode/
 

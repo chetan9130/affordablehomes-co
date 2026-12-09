@@ -1,5 +1,6 @@
 import { sendResendEmail, getDefaultFromEmail, SendEmailResult } from "./resend";
 import { logEmail } from "./emailService";
+import { escapeHtml } from "@/utils/text";
 
 // ---------------------------------------------------------------------------
 // Configuration & Environment Helpers
@@ -50,13 +51,19 @@ export function wrapNotificationHtml(options: {
   const actionUrl = options.actionUrl || `${baseUrl}/admin`;
   const actionText = options.actionText || "Open Admin Portal →";
 
+  const safeTitle = escapeHtml(options.title);
+  const safeSubtitle = options.subtitle ? escapeHtml(options.subtitle) : "";
+  const safeBadge = escapeHtml(options.badge);
+  const safeActionText = escapeHtml(actionText);
+  const safeActionUrl = /^https?:\/\//i.test(actionUrl) ? escapeHtml(actionUrl) : `${baseUrl}/admin`;
+
   return `
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${options.title}</title>
+  <title>${safeTitle}</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #f3f4f6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1f2937;">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #f3f4f6; padding: 32px 12px;">
@@ -79,7 +86,7 @@ export function wrapNotificationHtml(options: {
                   </td>
                   <td align="right">
                     <span style="display: inline-block; background-color: ${badgeColor}; color: ${badgeTextColor}; font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px;">
-                      ${options.badge}
+                      ${safeBadge}
                     </span>
                   </td>
                 </tr>
@@ -91,11 +98,11 @@ export function wrapNotificationHtml(options: {
           <tr>
             <td style="padding: 32px 28px;">
               <h2 style="color: #101114; margin-top: 0; margin-bottom: 6px; font-size: 20px; font-weight: 800; letter-spacing: -0.3px;">
-                ${options.title}
+                ${safeTitle}
               </h2>
               ${
-                options.subtitle
-                  ? `<p style="color: #6b7280; margin: 0 0 24px 0; font-size: 14px; line-height: 1.5;">${options.subtitle}</p>`
+                safeSubtitle
+                  ? `<p style="color: #6b7280; margin: 0 0 24px 0; font-size: 14px; line-height: 1.5;">${safeSubtitle}</p>`
                   : `<div style="height: 16px;"></div>`
               }
 
@@ -103,8 +110,8 @@ export function wrapNotificationHtml(options: {
 
               <!-- Action Button -->
               <div style="text-align: center; margin: 32px 0 16px 0;">
-                <a href="${actionUrl}" style="background-color: #101114; color: #ffffff; font-size: 13px; font-weight: 800; padding: 14px 28px; text-decoration: none; border-radius: 10px; display: inline-block; box-shadow: 0 4px 12px rgba(16,17,20,0.15);">
-                  ${actionText}
+                <a href="${safeActionUrl}" style="background-color: #101114; color: #ffffff; font-size: 13px; font-weight: 800; padding: 14px 28px; text-decoration: none; border-radius: 10px; display: inline-block; box-shadow: 0 4px 12px rgba(16,17,20,0.15);">
+                  ${safeActionText}
                 </a>
               </div>
 

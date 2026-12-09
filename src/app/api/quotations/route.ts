@@ -17,7 +17,76 @@ import {
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    const contentType = request.headers.get("content-type") || "";
+    let body: Record<string, any> = {};
+    let uploadedFile: File | null = null;
+
+    if (contentType.includes("multipart/form-data")) {
+      const formData = await request.formData();
+      for (const [key, value] of formData.entries()) {
+        if (key === "file" && value instanceof File && value.size > 0) {
+          uploadedFile = value;
+        } else if (typeof value === "string") {
+          body[key] = value;
+        }
+      }
+    } else {
+      body = await request.json();
+    }
+
+    // Honeypot spam protection
+    if (body.website || body.company_url) {
+      return NextResponse.json({ success: true, message: "Received." });
+    }
+
+    // Handle optional real floor plan file upload to Supabase Storage
+    let uploadedFileUrl: string | null = null;
+    if (uploadedFile) {
+      const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
+      if (uploadedFile.size > MAX_UPLOAD_BYTES) {
+        return NextResponse.json(
+          { success: false, error: { message: "Uploaded file exceeds 25MB limit.", code: "FILE_TOO_LARGE" } },
+          { status: 400 }
+        );
+      }
+      const ext = uploadedFile.name.split(".").pop()?.toLowerCase() || "";
+      if (!["pdf", "png", "jpg", "jpeg", "dwg", "dxf"].includes(ext) || uploadedFile.type === "image/svg+xml") {
+        return NextResponse.json(
+          { success: false, error: { message: "Unsupported file type. Upload PDF, PNG, JPG, DWG, or DXF.", code: "INVALID_FILE_TYPE" } },
+          { status: 400 }
+        );
+      }
+      const buffer = Buffer.from(await uploadedFile.arrayBuffer());
+      // Validate magic bytes for PDF/PNG/JPEG
+      const isPdf = buffer.slice(0, 4).toString("ascii") === "%PDF";
+      const isPng = buffer.length >= 8 && buffer[0] === 0x89 && buffer[1] === 0x50 && buffer[2] === 0x4e && buffer[3] === 0x47;
+      const isJpg = buffer.length >= 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
+      if ((ext === "pdf" && !isPdf) || (ext === "png" && !isPng) || ((ext === "jpg" || ext === "jpeg") && !isJpg)) {
+        return NextResponse.json(
+          { success: false, error: { message: "File content does not match its declared file extension.", code: "INVALID_FILE_CONTENT" } },
+          { status: 400 }
+        );
+      }
+
+      if (isSupabaseConfigured()) {
+        const safeName = uploadedFile.name.replace(/[^a-zA-Z0-9._-]/g, "-").slice(0, 80);
+        const objectPath = `floor-plan-uploads/${Date.now()}-${safeName}`;
+        const { data: upData, error: upErr } = await supabaseAdmin.storage
+          .from("media")
+          .upload(objectPath, buffer, {
+            contentType: uploadedFile.type || "application/octet-stream",
+            upsert: false,
+          });
+        if (upErr || !upData) {
+          return NextResponse.json(
+            { success: false, error: { message: "Failed to store uploaded floor plan file. Please try again.", code: "UPLOAD_FAILED" } },
+            { status: 500 }
+          );
+        }
+        uploadedFileUrl = upData.path;
+      }
+    }
+
     const {
       customerName,
       customerEmail,
@@ -119,58 +188,56 @@ export async function POST(request: NextRequest) {
       disclaimer: quoteCalc.disclaimer,
       pricing_rule_version: quoteCalc.pricingRuleVersion,
       timeline: timeline || body.timeline || null,
-      requirements: requirements || body.notes || body.description || body.enquiry_details || null,
+      requirements: [
+        requirements || body.notes || body.description || body.enquiry_details || "",
+        uploadedFileUrl ? `Uploaded Blueprint Storage Path: ${uploadedFileUrl}` : "",
+      ].filter(Boolean).join(" | ") || null,
       source: submissionSource,
       status: "PENDING" as const,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
     };
 
-    // 2. PRIMARY OPERATION: Save to Database & Local Stores
-
-    // A. Local Quotations Store (Guaranteed persistence)
-    try {
-      saveQuotationToStore(quoteData);
-    } catch (storeErr) {
-      console.warn("Quotation local store notice:", storeErr);
-    }
-
-    // B. Supabase Quotations Table
+    // 2. PRIMARY OPERATION: Save to Supabase (fail visibly when DB write fails)
     if (isSupabaseConfigured()) {
-      try {
-        const { error: spError } = await supabaseAdmin.from("quotations").insert({
-          id: quoteId,
-          customer_id: validCustomerId,
-          customer_name: quoteData.customer_name,
-          customer_email: quoteData.customer_email,
-          customer_phone: quoteData.customer_phone,
-          customer_zip: quoteData.customer_zip,
-          model_slug: quoteData.model_slug,
-          model_name: quoteData.model_name,
-          sqft: quoteData.sqft,
-          dimensions: quoteData.dimensions,
-          options: quoteData.options,
-          pricing_inputs: quoteData.pricing_inputs,
-          estimated_amount: quoteData.estimated_amount,
-          line_items: quoteData.line_items,
-          exclusions: quoteData.exclusions,
-          pricing_rule_version: quoteData.pricing_rule_version,
-          timeline: quoteData.timeline,
-          requirements: quoteData.requirements,
-          source: quoteData.source,
-          status: "PENDING",
-        });
+      const { error: spError } = await supabaseAdmin.from("quotations").insert({
+        id: quoteId,
+        customer_id: validCustomerId,
+        customer_name: quoteData.customer_name,
+        customer_email: quoteData.customer_email,
+        customer_phone: quoteData.customer_phone,
+        customer_zip: quoteData.customer_zip,
+        model_slug: quoteData.model_slug,
+        model_name: quoteData.model_name,
+        sqft: quoteData.sqft,
+        dimensions: quoteData.dimensions,
+        options: quoteData.options,
+        pricing_inputs: quoteData.pricing_inputs,
+        estimated_amount: quoteData.estimated_amount,
+        line_items: quoteData.line_items,
+        exclusions: quoteData.exclusions,
+        pricing_rule_version: quoteData.pricing_rule_version,
+        timeline: quoteData.timeline,
+        requirements: quoteData.requirements,
+        source: quoteData.source,
+        status: "PENDING",
+      });
 
-        if (spError) {
-          console.error("[Database Save]: Supabase quotation insert error:", spError);
-          throw new Error(spError.message || "Failed to persist quotation into Supabase.");
-        } else {
-          console.log(`[Database Save]: SUCCESS Supabase quotation id=${quoteId}`);
-        }
-      } catch (sbErrCause: unknown) {
-      const sbErr = normalizeError(sbErrCause);
-        console.error("[Database Save]: Supabase quotation insert exception:", sbErr?.message || sbErr);
+      if (spError) {
+        console.error("[Database Save]: Supabase quotation insert error:", spError);
+        return NextResponse.json(
+          {
+            success: false,
+            error: {
+              message: "We could not save your quote request right now. Please try again.",
+              code: "DATABASE_ERROR",
+            },
+          },
+          { status: 500 }
+        );
       }
+    } else {
+      saveQuotationToStore(quoteData);
     }
 
     // C. Mirror quotation into CRM leads store and Supabase leads table

@@ -1,6 +1,20 @@
 /**
  * Text and HTML processing utilities for ModularHome.com
  */
+import sanitizeHtml from "sanitize-html";
+
+/**
+ * Escapes untrusted plain text for safe interpolation into HTML contexts.
+ */
+export function escapeHtml(input?: string | null): string {
+  if (!input) return "";
+  return String(input)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 /**
  * Strips all HTML tags and decodes common entities to produce clean plain text.
@@ -188,13 +202,31 @@ export function cleanBlogHtml(html?: string | null, stripFirstIframe: boolean = 
     cleaned = cleaned.replace(/<iframe[\s\S]*?<\/iframe>/i, "");
   }
 
-  // 4. Wrap any remaining iframe in a responsive 16:9 theater container
+  // 4. Wrap any remaining iframe in a responsive 16:9 theater container (YouTube domains only)
   cleaned = cleaned.replace(
     /<iframe([^>]*)src=["']([^"']+)["']([^>]*)><\/iframe>/gi,
-    `<div class="my-6 relative aspect-video w-full rounded-[18px] overflow-hidden bg-black shadow-lg border border-[#e7e9ee]"><iframe$1src="$2"$3 class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
+    (_m, pre, src, post) => {
+      try {
+        const parsed = new URL(src);
+        const host = parsed.hostname.toLowerCase();
+        const allowedHosts = new Set([
+          "www.youtube.com",
+          "youtube.com",
+          "www.youtube-nocookie.com",
+          "youtube-nocookie.com",
+          "player.vimeo.com",
+        ]);
+        if (parsed.protocol !== "https:" || !allowedHosts.has(host)) {
+          return "";
+        }
+        return `<div class="my-6 relative aspect-video w-full rounded-[18px] overflow-hidden bg-black shadow-lg border border-[#e7e9ee]"><iframe${pre}src="${escapeHtml(src)}"${post} class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+      } catch {
+        return "";
+      }
+    }
   );
 
-  return cleaned.trim();
+  return sanitizeHtmlContent(cleaned.trim());
 }
 
 export interface ExtractedHeading {
@@ -258,39 +290,73 @@ export function extractHeadingsWithIds(html?: string | null): {
 }
 
 /**
- * Sanitizes and normalizes HTML content from CMS blogs, descriptions, and custom pages:
- * 1. Strips stray <meta> tags migrated from Shopify to keep HTML document parsing valid.
+ * Sanitizes and normalizes HTML content from CMS blogs, descriptions, and custom pages
+ * using the maintained `sanitize-html` allow-list sanitizer:
+ * 1. Strips all scripts, event handlers, javascript:/data: URLs, <meta>, and unsafe tags.
  * 2. Demotes nested <h1> tags to <h2> to maintain strict single-H1 SEO hierarchy.
- * 3. Enforces width, height, and loading="lazy" decoding="async" attributes on <img> tags
- *    to prevent layout shifts (CLS) and pass Screaming Frog / Lighthouse size audits.
+ * 3. Allows only safe YouTube/Vimeo HTTPS iframes.
+ * 4. Enforces width, height, and loading="lazy" decoding="async" attributes on <img> tags.
  */
 export function sanitizeHtmlContent(html?: string | null): string {
   if (!html || !html.trim()) return "";
 
-  // 1. Strip stray <meta> tags and normalize h1 -> h2
-  let sanitized = html
-    .replace(/<meta\b[^>]*>/gi, "")
-    .replace(/<h1(\s|>)/gi, "<h2$1")
-    .replace(/<\/h1>/gi, "</h2>");
-
-  // 2. Add dimensions and lazy loading to any <img> lacking them
-  sanitized = sanitized.replace(/<img\b([^>]*)>/gi, (match, attrs) => {
-    let updated = attrs;
-    if (!/\bwidth\s*=/i.test(attrs)) {
-      updated += ' width="1200"';
-    }
-    if (!/\bheight\s*=/i.test(attrs)) {
-      updated += ' height="800"';
-    }
-    if (!/\bloading\s*=/i.test(attrs)) {
-      updated += ' loading="lazy"';
-    }
-    if (!/\bdecoding\s*=/i.test(attrs)) {
-      updated += ' decoding="async"';
-    }
-    return `<img${updated}>`;
+  return sanitizeHtml(html, {
+    allowedTags: [
+      "h2", "h3", "h4", "h5", "h6",
+      "p", "br", "hr", "div", "span", "blockquote", "pre", "code",
+      "strong", "b", "em", "i", "u", "s", "small", "sub", "sup", "mark",
+      "ul", "ol", "li", "dl", "dt", "dd",
+      "a", "img", "figure", "figcaption",
+      "table", "thead", "tbody", "tfoot", "tr", "th", "td", "caption",
+      "iframe",
+    ],
+    allowedAttributes: {
+      a: ["href", "name", "target", "rel", "class", "title"],
+      img: ["src", "alt", "title", "width", "height", "loading", "decoding", "class"],
+      iframe: ["src", "title", "width", "height", "allow", "allowfullscreen", "frameborder", "class", "loading"],
+      h2: ["id", "class"],
+      h3: ["id", "class"],
+      h4: ["id", "class"],
+      div: ["id", "class"],
+      p: ["class"],
+      span: ["class"],
+      ul: ["class"],
+      ol: ["class"],
+      li: ["class"],
+      blockquote: ["class"],
+      table: ["class"],
+      th: ["colspan", "rowspan", "scope", "class"],
+      td: ["colspan", "rowspan", "class"],
+    },
+    allowedSchemes: ["http", "https", "mailto", "tel"],
+    allowedSchemesAppliedToAttributes: ["href", "src"],
+    allowProtocolRelative: false,
+    allowedIframeHostnames: [
+      "www.youtube.com",
+      "youtube.com",
+      "www.youtube-nocookie.com",
+      "youtube-nocookie.com",
+      "player.vimeo.com",
+    ],
+    enforceHtmlBoundary: true,
+    transformTags: {
+      h1: "h2",
+      a: (tagName, attribs) => {
+        const next: Record<string, string> = { ...attribs };
+        if (next.target === "_blank") {
+          next.rel = "noopener noreferrer";
+        }
+        return { tagName, attribs: next };
+      },
+      img: (tagName, attribs) => {
+        const next: Record<string, string> = { ...attribs };
+        if (!next.width) next.width = "1200";
+        if (!next.height) next.height = "800";
+        if (!next.loading) next.loading = "lazy";
+        if (!next.decoding) next.decoding = "async";
+        return { tagName, attribs: next };
+      },
+    },
   });
-
-  return sanitized;
 }
 

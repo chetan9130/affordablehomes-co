@@ -1,4 +1,4 @@
-import * as XLSX from "xlsx";
+import ExcelJS from "exceljs";
 import { cleanHtmlContent, cleanSeoTitle, cleanSeoDescription, BrandingAuditFinding } from "../../../migration/mappers/branding_cleaner";
 import { ValidationError, ValidationResult, RejectedRecord } from "../../../migration/validators/types";
 
@@ -439,23 +439,105 @@ export function processMatrixifyCollectionRows(rows: Record<string, any>[]): Par
   };
 }
 
+function parseCsvTextToRows(csvContent: string): Record<string, any>[] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < csvContent.length; i++) {
+    const ch = csvContent[i];
+    const next = csvContent[i + 1];
+    if (inQuotes) {
+      if (ch === '"' && next === '"') {
+        field += '"';
+        i++;
+      } else if (ch === '"') {
+        inQuotes = false;
+      } else {
+        field += ch;
+      }
+    } else {
+      if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === ",") {
+        row.push(field);
+        field = "";
+      } else if (ch === "\r" && next === "\n") {
+        row.push(field);
+        rows.push(row);
+        row = [];
+        field = "";
+        i++;
+      } else if (ch === "\n" || ch === "\r") {
+        row.push(field);
+        rows.push(row);
+        row = [];
+        field = "";
+      } else {
+        field += ch;
+      }
+    }
+  }
+  if (field.length > 0 || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+  if (rows.length < 2) return [];
+  const headers = rows[0].map((h) => h.replace(/^\uFEFF/, "").trim());
+  const objects: Record<string, any>[] = [];
+  for (let r = 1; r < rows.length; r++) {
+    if (rows[r].every((c) => !c.trim())) continue;
+    const obj: Record<string, any> = {};
+    for (let c = 0; c < headers.length; c++) {
+      if (headers[c]) obj[headers[c]] = rows[r][c] ?? "";
+    }
+    objects.push(obj);
+  }
+  return objects;
+}
+
 /**
- * Parse Matrixify collection file from a Buffer (handles both CSV and XLSX)
+ * Parse Matrixify collection file from a Buffer (handles both CSV and XLSX via ExcelJS)
  */
-export function parseMatrixifyCollectionsBuffer(
+export async function parseMatrixifyCollectionsBuffer(
   buffer: Buffer,
   filename: string = "Collections.xlsx"
-): ParseCollectionsResult {
+): Promise<ParseCollectionsResult> {
   const isCsv = filename.toLowerCase().endsWith(".csv");
-  const wb = XLSX.read(buffer, {
-    type: "buffer",
-    raw: true,
-    cellDates: true,
-  });
+  if (isCsv) {
+    return parseMatrixifyCollectionsString(buffer.toString("utf8"));
+  }
 
-  const sheetName = wb.Sheets["Collections"] ? "Collections" : wb.SheetNames[0];
-  const sheet = wb.Sheets[sheetName];
-  const rows: Record<string, any>[] = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+  const workbook = new ExcelJS.Workbook();
+  await workbook.xlsx.load(buffer as unknown as ArrayBuffer);
+  const sheet = workbook.getWorksheet("Collections") || workbook.worksheets[0];
+  if (!sheet) {
+    return processMatrixifyCollectionRows([]);
+  }
+
+  const headers: string[] = [];
+  const rows: Record<string, any>[] = [];
+  sheet.eachRow((row, rowNumber) => {
+    const values = row.values as any[];
+    if (rowNumber === 1) {
+      for (let i = 1; i < values.length; i++) {
+        headers[i] = String(values[i] ?? "").trim();
+      }
+      return;
+    }
+    const obj: Record<string, any> = {};
+    for (let i = 1; i < headers.length; i++) {
+      const key = headers[i];
+      if (!key) continue;
+      const cellVal = values[i];
+      obj[key] =
+        cellVal && typeof cellVal === "object" && "text" in cellVal
+          ? String(cellVal.text)
+          : cellVal ?? "";
+    }
+    rows.push(obj);
+  });
 
   return processMatrixifyCollectionRows(rows);
 }
@@ -464,9 +546,7 @@ export function parseMatrixifyCollectionsBuffer(
  * Parse Matrixify collection file from raw string (CSV)
  */
 export function parseMatrixifyCollectionsString(csvContent: string): ParseCollectionsResult {
-  const wb = XLSX.read(csvContent, { type: "string", raw: true });
-  const sheet = wb.Sheets[wb.SheetNames[0]];
-  const rows: Record<string, any>[] = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+  const rows = parseCsvTextToRows(csvContent);
   return processMatrixifyCollectionRows(rows);
 }
 

@@ -12,14 +12,11 @@ export const SESSION_EXPIRY_HOURS = 1; // Admin session strictly expires after 1
 export const SESSION_EXPIRY_MS = SESSION_EXPIRY_HOURS * 60 * 60 * 1000;
 
 export function getAdminJwtSecret(): Uint8Array {
-  const secret = process.env.ADMIN_SESSION_SECRET || process.env.SUPABASE_JWT_SECRET;
+  const secret = process.env.ADMIN_SESSION_SECRET?.trim();
   if (!secret) {
-    if (process.env.NODE_ENV === "production") {
-      throw new Error(
-        "CRITICAL SECURITY: ADMIN_SESSION_SECRET environment variable must be set in production."
-      );
-    }
-    return new TextEncoder().encode("dev_isolated_session_secret_modularhome");
+    throw new Error(
+      "CRITICAL SECURITY: ADMIN_SESSION_SECRET environment variable must be configured."
+    );
   }
   return new TextEncoder().encode(secret);
 }
@@ -179,7 +176,7 @@ export async function getAdminSession(): Promise<AdminSessionUser | null> {
 
     if (!token) return null;
 
-    // 1. Check JWT verification (Stateless, works on all serverless environments & lambdas)
+    // 1. Verify cryptographic JWT signature & check revocation against active session store
     try {
       const { payload } = await jwtVerify(token, getAdminJwtSecret());
       if (payload && payload.email && payload.role) {
@@ -189,11 +186,53 @@ export async function getAdminSession(): Promise<AdminSessionUser | null> {
           name: (payload.name as string) || "Admin User",
           role: (payload.role as string) || "SUPER_ADMIN",
         };
+
+        // Enforce server-side session revocation when Supabase is configured
+        if (isSupabaseConfigured()) {
+          const { data: sessionRow, error: sessErr } = await supabaseAdmin
+            .from("sessions")
+            .select("session_token, expires_at, user_id")
+            .eq("session_token", token)
+            .maybeSingle();
+
+          if (sessErr || !sessionRow) {
+            memorySessions.delete(token);
+            return null;
+          }
+
+          if (Number(sessionRow.expires_at) < Date.now()) {
+            await supabaseAdmin.from("sessions").delete().eq("session_token", token);
+            memorySessions.delete(token);
+            return null;
+          }
+
+          if (sessionRow.user_id) {
+            const { data: dbUser } = await supabaseAdmin
+              .from("admin_users")
+              .select("id, email, name, role, status")
+              .eq("id", sessionRow.user_id)
+              .maybeSingle();
+
+            if (!dbUser || dbUser.status !== "ACTIVE") {
+              memorySessions.delete(token);
+              return null;
+            }
+            const freshUser: AdminSessionUser = {
+              id: dbUser.id,
+              email: dbUser.email,
+              name: dbUser.name,
+              role: dbUser.role || "VIEWER",
+            };
+            memorySessions.set(token, { user: freshUser, expiresAt: Number(sessionRow.expires_at) });
+            return freshUser;
+          }
+        }
+
         memorySessions.set(token, { user: verifiedUser, expiresAt: Date.now() + SESSION_EXPIRY_MS });
         return verifiedUser;
       }
-    } catch (jwtErr) {
-      // Fall through to legacy checks if token is not a JWT
+    } catch {
+      return null;
     }
 
     // 2. Check in-memory store

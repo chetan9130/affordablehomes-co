@@ -50,6 +50,7 @@ export async function GET(
           .update({ download_count: record.download_count + 1 })
           .eq("id", record.id)
           .eq("download_count", record.download_count)
+          .lt("download_count", record.max_downloads)
           .gt("expires_at", new Date().toISOString())
           .select("id")
           .maybeSingle();
@@ -86,6 +87,31 @@ export async function GET(
       const extMatch = targetFilePath.match(/\.(pdf|zip|dwg|png|jpg|jpeg)$/i);
       if (extMatch && !downloadFilename.toLowerCase().endsWith(extMatch[0].toLowerCase())) {
         downloadFilename = downloadFilename.replace(/\.[^/.]+$/, "") + extMatch[0].toLowerCase();
+      }
+    }
+
+    // 3.5 Resolve and deliver from private Supabase Storage bucket via short-lived signed URL (60s)
+    if (isSupabaseConfigured() && targetFilePath && !targetFilePath.startsWith("http://") && !targetFilePath.startsWith("https://")) {
+      const privateBucket = process.env.PRIVATE_PLANS_BUCKET || "private-floor-plans";
+      const storageObjectPath = targetFilePath
+        .replace(/^storage:\/\/[^/]+\//i, "")
+        .replace(/^private-floor-plans\//i, "")
+        .replace(/^\/+/, "");
+      try {
+        const { data: signed, error: signErr } = await supabaseAdmin.storage
+          .from(privateBucket)
+          .createSignedUrl(storageObjectPath, 60, { download: downloadFilename });
+
+        if (!signErr && signed?.signedUrl) {
+          return NextResponse.redirect(signed.signedUrl, {
+            status: 302,
+            headers: {
+              "Cache-Control": "no-store, no-cache, must-revalidate",
+            },
+          });
+        }
+      } catch (storageErr) {
+        console.warn("Private storage signed URL note:", storageErr);
       }
     }
 

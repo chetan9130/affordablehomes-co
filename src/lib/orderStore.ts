@@ -42,7 +42,7 @@ export interface StoredOrder {
   customer_phone?: string;
   total_amount: number;
   currency: string;
-  payment_status: "PAID" | "PENDING" | "REFUNDED" | "FAILED";
+  payment_status: "PAID" | "PENDING" | "REFUNDED" | "PARTIALLY_REFUNDED" | "FAILED";
   order_status: "COMPLETED" | "PROCESSING" | "CANCELLED";
   order_items: StoredOrderItem[];
   download_access: StoredDownloadAccess[];

@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   skipTrailingSlashRedirect: true,
   experimental: {
     optimizePackageImports: ["lucide-react"],
@@ -165,7 +166,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: "Content-Security-Policy",
-            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://code.tidio.co https://*.tidio.co https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; frame-src 'self' https://code.tidio.co https://*.tidio.co https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https: wss:; media-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self' https:;",
+            value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://js.stripe.com https://code.tidio.co https://*.tidio.co https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://code.tidio.co https://*.tidio.co https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://*.supabase.co https://api.stripe.com https://www.google-analytics.com https://*.tidio.co wss://*.tidio.co wss://*.supabase.co; media-src 'self' https:; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://checkout.stripe.com;",
           },
           {
             key: "Permissions-Policy",

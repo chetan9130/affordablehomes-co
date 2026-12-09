@@ -1,8 +1,8 @@
 
 import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
-import { supabaseAdmin, supabase, isSupabaseConfigured } from "@/lib/supabase";
-import { requireAdminAuth } from "@/lib/auth";
+import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
+import { requireAdminRole } from "@/lib/auth";
 import { logActivity } from "@/lib/activityLogger";
 import fs from "fs";
 import path from "path";
@@ -16,13 +16,37 @@ const ALLOWED_MIME_TYPES = new Set([
   "image/webp",
   "image/avif",
   "image/gif",
-  "image/svg+xml",
   "image/x-icon",
   "image/vnd.microsoft.icon",
   "application/pdf",
   "application/zip",
   "application/x-zip-compressed",
 ]);
+
+function validateFileMagicBytes(buffer: Buffer, ext: string): boolean {
+  if (buffer.length < 4) return false;
+  switch (ext) {
+    case "jpg":
+    case "jpeg":
+      return buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
+    case "png":
+      return buffer.length >= 8 && buffer[0] === 0x89 && buffer[1] === 0x50 && buffer[2] === 0x4e && buffer[3] === 0x47;
+    case "gif":
+      return buffer.slice(0, 4).toString("ascii") === "GIF8";
+    case "webp":
+      return buffer.length >= 12 && buffer.slice(0, 4).toString("ascii") === "RIFF" && buffer.slice(8, 12).toString("ascii") === "WEBP";
+    case "pdf":
+      return buffer.slice(0, 4).toString("ascii") === "%PDF";
+    case "zip":
+      return buffer[0] === 0x50 && buffer[1] === 0x4b && (buffer[2] === 0x03 || buffer[2] === 0x05 || buffer[2] === 0x07);
+    case "ico":
+      return buffer[0] === 0x00 && buffer[1] === 0x00 && buffer[2] === 0x01 && buffer[3] === 0x00;
+    case "avif":
+      return buffer.length >= 12 && buffer.slice(4, 8).toString("ascii") === "ftyp";
+    default:
+      return false;
+  }
+}
 
 let mediaBucketCreated = false;
 
@@ -52,7 +76,7 @@ async function ensureMediaBucketExists(client: any): Promise<boolean> {
 
 export async function POST(req: NextRequest) {
   try {
-    const authResult = await requireAdminAuth();
+    const authResult = await requireAdminRole(["SUPER_ADMIN", "CONTENT_ADMIN"]);
     if (authResult instanceof NextResponse) {
       return authResult;
     }
@@ -72,15 +96,18 @@ export async function POST(req: NextRequest) {
     const fileType = file.type || "application/octet-stream";
     const extension = file.name.split(".").pop()?.toLowerCase() || "bin";
 
+    // Block SVG uploads (XSS vector) and enforce allow-listed extensions + MIME types
     if (
-      !ALLOWED_MIME_TYPES.has(fileType) &&
-      !["jpg", "jpeg", "png", "webp", "avif", "svg", "pdf", "zip", "ico"].includes(extension)
+      extension === "svg" ||
+      fileType.toLowerCase().includes("svg") ||
+      !ALLOWED_MIME_TYPES.has(fileType) ||
+      !["jpg", "jpeg", "png", "webp", "avif", "gif", "pdf", "zip", "ico"].includes(extension)
     ) {
       return NextResponse.json(
         {
           success: false,
           error: {
-            message: `File type '${fileType}' is not supported. Please upload an image, PDF, or ZIP package.`,
+            message: `File type '${fileType}' (.${extension}) is not allowed. SVG uploads are blocked for security.`,
           },
         },
         { status: 400 }
@@ -109,11 +136,23 @@ export async function POST(req: NextRequest) {
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
 
+    if (!validateFileMagicBytes(buffer, extension)) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: {
+            message: `Uploaded file content does not match the declared .${extension} format.`,
+          },
+        },
+        { status: 400 }
+      );
+    }
+
     let finalPublicUrl = "";
     let uploadStorageType: "SUPABASE_CDN" | "LOCAL_STORAGE" = "LOCAL_STORAGE";
 
     // 1. Attempt upload to Supabase Storage 'media' bucket
-    const client = supabaseAdmin || supabase;
+    const client = supabaseAdmin;
     if (isSupabaseConfigured() && client?.storage) {
       try {
         await ensureMediaBucketExists(client);

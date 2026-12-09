@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { headers } from "next/headers";
 import { 
   Clock, 
@@ -34,9 +34,8 @@ import { resolveVideoEmbedUrl } from "@/lib/videoUtils";
 import RichHtmlContent from "@/components/RichHtmlContent";
 import BlogTableOfContents from "@/components/BlogTableOfContents";
 import ArticleReadingBar from "@/components/ArticleReadingBar";
-import { getCanonicalUrl, getRobotsMetadata } from "@/lib/seo";
+import { getCanonicalUrl, getRobotsMetadata, safeJsonLd } from "@/lib/seo";
 import { formatEditorialTitle, extractArticleSpecs, cleanBlogHtml, extractHeadingsWithIds } from "@/utils/text";
-import { resolveSimilarCategoryPath } from "@/utils/productUrls";
 
 export const dynamic = "force-dynamic";
 
@@ -54,10 +53,9 @@ export async function generateMetadata({
 
   const article = await getPublicBlogBySlug(articleSlug);
   if (!article) {
-    const targetCategory = resolveSimilarCategoryPath(`${blog} ${articleSlug}`);
     return {
-      title: "Articles & Models | ModularHome.com",
-      alternates: { canonical: getCanonicalUrl(targetCategory) },
+      title: "Article Not Found | ModularHome.com",
+      robots: { index: false, follow: false },
     };
   }
 
@@ -124,7 +122,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
   const article = await getPublicBlogBySlug(articleSlug);
 
   if (!article) {
-    permanentRedirect(resolveSimilarCategoryPath(`${blog} ${articleSlug}`));
+    notFound();
   }
 
   const allArticles = await getPublicBlogs();
@@ -211,8 +209,36 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
       })
     : [];
 
+  const blogJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: displayTitle,
+    description: article.metaDescription || article.excerpt || displayTitle,
+    image: heroImage,
+    url: canonical,
+    datePublished: article.published_at || article.date,
+    dateModified: article.published_at || article.date,
+    author: {
+      "@type": "Organization",
+      name: article.author || "ModularHome.com",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "ModularHome.com",
+      url: "https://modularhome.com",
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": canonical,
+    },
+  };
+
   return (
     <div className="min-h-screen bg-[#fafbfc] text-[#101114]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(blogJsonLd) }}
+      />
       {/* Scroll Reading Progress Bar */}
       <ArticleReadingBar />
 

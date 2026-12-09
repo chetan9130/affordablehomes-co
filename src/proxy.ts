@@ -47,14 +47,10 @@ const LEGACY_REDIRECTS: Record<string, string> = {
 // Imported Matrixify Shopify & Product category redirects (2,748 mapped paths)
 const SHOPIFY_REDIRECTS: Record<string, string> = SHOPIFY_REDIRECTS_DATA as Record<string, string>;
 
-function getAdminJwtSecret(): Uint8Array {
-  const secret = process.env.ADMIN_SESSION_SECRET || process.env.SUPABASE_JWT_SECRET;
+function getAdminJwtSecret(): Uint8Array | null {
+  const secret = process.env.ADMIN_SESSION_SECRET?.trim();
   if (!secret) {
-    if (process.env.NODE_ENV === "production") {
-      // In production, reject authentication if secret is unconfigured
-      return new TextEncoder().encode("");
-    }
-    return new TextEncoder().encode("dev_isolated_session_secret_modularhome");
+    return null;
   }
   return new TextEncoder().encode(secret);
 }
@@ -289,9 +285,10 @@ export async function proxy(request: NextRequest) {
     }
 
     const sessionCookie = request.cookies.get("admin_session");
-    if (sessionCookie && sessionCookie.value) {
+    const jwtSecret = getAdminJwtSecret();
+    if (sessionCookie && sessionCookie.value && jwtSecret) {
       try {
-        const { payload } = await jwtVerify(sessionCookie.value, getAdminJwtSecret());
+        const { payload } = await jwtVerify(sessionCookie.value, jwtSecret);
         if (payload && payload.email) {
           return NextResponse.redirect(new URL("/admin", request.url));
         }
@@ -322,7 +319,9 @@ export async function proxy(request: NextRequest) {
     }
 
     try {
-      const { payload } = await jwtVerify(sessionCookie.value, getAdminJwtSecret());
+      const jwtSecret = getAdminJwtSecret();
+      if (!jwtSecret) throw new Error("ADMIN_SESSION_SECRET not configured");
+      const { payload } = await jwtVerify(sessionCookie.value, jwtSecret);
       if (!payload || !payload.email) {
         throw new Error("Invalid session payload");
       }
@@ -356,7 +355,9 @@ export async function proxy(request: NextRequest) {
     }
 
     try {
-      const { payload } = await jwtVerify(sessionCookie.value, getAdminJwtSecret());
+      const jwtSecret = getAdminJwtSecret();
+      if (!jwtSecret) throw new Error("ADMIN_SESSION_SECRET not configured");
+      const { payload } = await jwtVerify(sessionCookie.value, jwtSecret);
       if (!payload || !payload.email) {
         throw new Error("Invalid session payload");
       }

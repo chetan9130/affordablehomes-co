@@ -9,7 +9,9 @@ export async function GET(request: NextRequest) {
     const category = searchParams.get("category") || undefined;
     const search = searchParams.get("search") || undefined;
 
-    const data = await getPublicFloorPlans({ category, search });
+    const rawData = await getPublicFloorPlans({ category, search });
+    // Strip internal storage/file paths from public API responses; paid downloads use signed URLs via /api/downloads/[token]
+    const data = rawData.map(({ filePath: _fp, ...pub }) => pub);
 
     return NextResponse.json({
       success: true,

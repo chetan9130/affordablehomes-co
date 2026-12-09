@@ -154,12 +154,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
     {
-      url: `${baseUrl}/reports/website-implementation-qa-2026`,
-      lastModified: STABLE_SITE_DATE,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
       url: `${baseUrl}/privacy-policy`,
       lastModified: STABLE_SITE_DATE,
       changeFrequency: "monthly",

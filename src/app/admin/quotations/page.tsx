@@ -23,7 +23,6 @@ import {
   Send,
   UserCheck
 } from "lucide-react";
-import * as XLSX from "xlsx";
 import { useConfirm } from "@/context/ConfirmDialogContext";
 
 export default function AdminQuotationsPage() {
@@ -87,29 +86,25 @@ export default function AdminQuotationsPage() {
         "Follow-up Date": quote.follow_up_date || quote.followUpDate || "",
         "Internal Notes": quote.internal_notes || quote.internalNotes || "",
       }));
-      const worksheet = XLSX.utils.json_to_sheet(rows);
-      worksheet["!cols"] = [
-        { wch: 28 },
-        { wch: 24 },
-        { wch: 32 },
-        { wch: 18 },
-        { wch: 12 },
-        { wch: 32 },
-        { wch: 16 },
-        { wch: 60 },
-        { wch: 18 },
-        { wch: 18 },
-        { wch: 24 },
-        { wch: 24 },
-        { wch: 24 },
-        { wch: 24 },
-        { wch: 20 },
-        { wch: 40 },
-      ];
-
-      const workbook = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(workbook, worksheet, "Quote Submissions");
-      XLSX.writeFile(workbook, `Quote_Submissions_${new Date().toISOString().slice(0, 10)}.xlsx`);
+      const headers = Object.keys(rows[0] || {});
+      const escapeCsv = (val: unknown) => {
+        let s = String(val ?? "");
+        if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+        return `"${s.replace(/"/g, '""')}"`;
+      };
+      const csv = [
+        headers.map(escapeCsv).join(","),
+        ...rows.map((r: Record<string, unknown>) => headers.map((h) => escapeCsv(r[h])).join(",")),
+      ].join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Quote_Submissions_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
     } catch (error) {
       console.error("Failed to export quote submissions:", error);
       alert("Failed to export quote submissions.");

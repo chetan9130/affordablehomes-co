@@ -14,9 +14,15 @@ import { supabaseAdmin, isSupabaseConfigured } from "./supabase";
 const COOKIE_NAME = "customer_session";
 const SESSION_EXPIRY_DAYS = 30; // Customer session lasts 30 days
 
-const JWT_CUSTOMER_SECRET = new TextEncoder().encode(
-  process.env.ADMIN_SESSION_SECRET || "modularhome_customer_jwt_session_secret_key_2026"
-);
+function getCustomerJwtSecret(): Uint8Array {
+  const secret = process.env.CUSTOMER_SESSION_SECRET?.trim();
+  if (!secret) {
+    throw new Error(
+      "CRITICAL SECURITY: CUSTOMER_SESSION_SECRET environment variable must be configured."
+    );
+  }
+  return new TextEncoder().encode(secret);
+}
 
 export async function hashCustomerPassword(plainText: string): Promise<string> {
   return bcrypt.hash(plainText, 10);
@@ -61,7 +67,7 @@ export async function createCustomerSession(customer: Customer): Promise<string>
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime(`${SESSION_EXPIRY_DAYS}d`)
-    .sign(JWT_CUSTOMER_SECRET);
+    .sign(getCustomerJwtSecret());
 
   await saveCustomerSession({
     id: `csess-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
@@ -102,10 +108,21 @@ export async function getCustomerSession(): Promise<CustomerSessionUser | null> 
     }
     if (!token) return null;
 
-    // 1. Fast stateless JWT verification
+    // 1. Verify cryptographic JWT signature & check revocation against active session store
     try {
-      const { payload } = await jwtVerify(token, JWT_CUSTOMER_SECRET);
+      const { payload } = await jwtVerify(token, getCustomerJwtSecret());
       if (payload && payload.id && payload.email && payload.email_verified) {
+        if (isSupabaseConfigured()) {
+          const { data: sessRow, error: sessErr } = await supabaseAdmin
+            .from("customer_sessions")
+            .select("session_token, expires_at")
+            .eq("session_token", token)
+            .maybeSingle();
+
+          if (sessErr || !sessRow || Number(sessRow.expires_at) < Date.now()) {
+            return null;
+          }
+        }
         return {
           id: payload.id as string,
           email: payload.email as string,
@@ -115,8 +132,8 @@ export async function getCustomerSession(): Promise<CustomerSessionUser | null> 
           status: (payload.status as string) || "ACTIVE",
         };
       }
-    } catch (jwtErr) {
-      // Fall through to legacy checks if token is not a JWT
+    } catch {
+      return null;
     }
 
     if (isSupabaseConfigured()) {

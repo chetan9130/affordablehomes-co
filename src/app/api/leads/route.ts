@@ -90,37 +90,36 @@ export async function POST(request: NextRequest) {
       updated_at: new Date().toISOString(),
     };
 
-    // 2. PRIMARY OPERATION: Save to database first
+    // 2. PRIMARY OPERATION: Save to database (fail visibly if Supabase write fails)
     let savedRecord: any = null;
     let databaseSuccess = false;
 
-    // Immediately save to persistent store (guarantees persistence)
-    try {
+    if (isSupabaseConfigured()) {
+      const { data, error } = await supabaseAdmin
+        .from("leads")
+        .insert(leadData)
+        .select()
+        .single();
+
+      if (error || !data) {
+        console.error("[Database Save]: FAILED Supabase lead insert:", error);
+        return NextResponse.json(
+          {
+            success: false,
+            error: {
+              message: "Failed to record inquiry into database. Please try again.",
+              code: "DATABASE_ERROR",
+            },
+          },
+          { status: 500 }
+        );
+      }
+      savedRecord = data;
+      databaseSuccess = true;
+    } else {
       savedRecord = saveLead(leadData);
       if (savedRecord && savedRecord.id) {
         databaseSuccess = true;
-        console.log(`[Database Save]: SUCCESS leadId=${savedRecord.id}`);
-      }
-    } catch (saveErr) {
-      console.error("[Database Save]: FAILED in local store:", saveErr);
-    }
-
-    // Also persist to Supabase if configured
-    if (isSupabaseConfigured()) {
-      try {
-        const { data, error } = await supabaseAdmin
-          .from("leads")
-          .insert(leadData)
-          .select()
-          .single();
-
-        if (!error && data) {
-          savedRecord = data;
-          databaseSuccess = true;
-          console.log(`[Database Save]: SUCCESS Supabase leadId=${data.id}`);
-        }
-      } catch (sbErr) {
-        console.warn("Supabase lead insert warning, captured locally:", sbErr);
       }
     }
 

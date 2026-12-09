@@ -1,7 +1,7 @@
 
 import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
-import { requireAdminAuth } from "@/lib/auth";
+import { requireAdminRole } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
 import {
   parseMatrixifyCollectionsBuffer,
@@ -13,7 +13,7 @@ import {
 } from "@/lib/shopify/collectionParser";
 
 export async function POST(request: NextRequest) {
-  const authResult = await requireAdminAuth();
+  const authResult = await requireAdminRole(["SUPER_ADMIN", "CONTENT_ADMIN"]);
   if (authResult instanceof NextResponse) return authResult;
 
   const t0 = Date.now();
@@ -69,7 +69,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Parse & Normalize Matrixify Collections
-    const parseResult = parseMatrixifyCollectionsBuffer(fileBuffer, fileName);
+    const parseResult = await parseMatrixifyCollectionsBuffer(fileBuffer, fileName);
 
     let createdCount = 0;
     let updatedCount = 0;

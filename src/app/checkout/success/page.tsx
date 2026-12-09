@@ -27,6 +27,7 @@ function CheckoutSuccessContent() {
   const [token, setToken] = useState(initialToken);
   const [orderNumber, setOrderNumber] = useState(initialOrderNumber);
   const [title, setTitle] = useState(initialTitle);
+  const [grants, setGrants] = useState<Array<{ planTitle: string; downloadUrl: string; downloadToken: string }>>([]);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -44,6 +45,9 @@ function CheckoutSuccessContent() {
           setToken(data.downloadToken);
           if (data.orderNumber) setOrderNumber(data.orderNumber);
           if (data.planTitle) setTitle(data.planTitle);
+          if (Array.isArray(data.grants) && data.grants.length > 0) {
+            setGrants(data.grants);
+          }
         } else {
           throw new Error(data.error?.message || "Failed to verify Stripe payment session.");
         }
@@ -136,16 +140,30 @@ function CheckoutSuccessContent() {
             </div>
           </div>
 
-          {/* Direct Download Button */}
-          <div className="pt-2">
-            <a
-              href={downloadUrl}
-              download
-              className="inline-flex items-center gap-2.5 px-8 py-4 bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-base rounded-2xl shadow-xl shadow-orange-600/25 transition-all hover:-translate-y-0.5"
-            >
-              <Download className="w-5 h-5" />
-              Download Blueprint Package (.PDF)
-            </a>
+          {/* Direct Download Button(s) */}
+          <div className="pt-2 flex flex-col items-center gap-3">
+            {grants.length > 1 ? (
+              grants.map((g) => (
+                <a
+                  key={g.downloadToken}
+                  href={g.downloadUrl}
+                  download
+                  className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-sm sm:text-base rounded-2xl shadow-xl shadow-orange-600/25 transition-all hover:-translate-y-0.5"
+                >
+                  <Download className="w-5 h-5" />
+                  <span>Download {g.planTitle} (.PDF)</span>
+                </a>
+              ))
+            ) : (
+              <a
+                href={downloadUrl}
+                download
+                className="inline-flex items-center gap-2.5 px-8 py-4 bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-base rounded-2xl shadow-xl shadow-orange-600/25 transition-all hover:-translate-y-0.5"
+              >
+                <Download className="w-5 h-5" />
+                Download Blueprint Package (.PDF)
+              </a>
+            )}
           </div>
 
           <p className="text-xs text-stone-400">

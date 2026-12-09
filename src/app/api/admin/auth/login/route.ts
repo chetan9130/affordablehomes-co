@@ -1,7 +1,7 @@
 
 import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
-import { hashPassword, verifyPassword, createAdminSession } from "@/lib/auth";
+import { verifyPassword, createAdminSession } from "@/lib/auth";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
 import { checkLoginRateLimit, recordFailedLogin, clearLoginAttempts } from "@/lib/rateLimit";
 import { verifyTotpCode } from "@/lib/totp";
@@ -59,68 +59,27 @@ export async function POST(request: NextRequest) {
 
     let user: any = null;
 
-    if (isSupabaseConfigured()) {
-      const { data, error } = await supabaseAdmin
-        .from("admin_users")
-        .select("*")
-        .eq("email", normalizedEmail)
-        .maybeSingle();
-
-      if (!error && data) {
-        user = data;
-      }
+    if (!isSupabaseConfigured()) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: { message: "Authentication database is not configured.", code: "SERVICE_UNAVAILABLE" },
+        },
+        { status: 503 }
+      );
     }
 
-    // Master admin fallback if database is not seeded yet (only enabled in development or when explicitly configured in environment)
-    const isProd = process.env.NODE_ENV === "production";
-    const validDefaultPassword = process.env.ADMIN_DEFAULT_PASSWORD || (isProd ? "" : "modularhome123");
-    const defaultEmail = (process.env.ADMIN_DEFAULT_EMAIL || "modularhome.admin@gmail.com").toLowerCase().trim();
-    const isDefaultAdmin = Boolean(validDefaultPassword) && normalizedEmail === defaultEmail && password === validDefaultPassword;
+    const { data, error } = await supabaseAdmin
+      .from("admin_users")
+      .select("*")
+      .eq("email", normalizedEmail)
+      .maybeSingle();
 
-    if (!user && isDefaultAdmin) {
-      if (isSupabaseConfigured()) {
-        try {
-          const hashedPassword = await hashPassword(validDefaultPassword);
-          const { data: inserted } = await supabaseAdmin
-            .from("admin_users")
-            .insert({
-              email: defaultEmail,
-              password_hash: hashedPassword,
-              name: "Admin Superuser",
-              role: "SUPER_ADMIN",
-              status: "ACTIVE",
-            })
-            .select()
-            .single();
-
-          user = inserted || {
-            id: "admin-root",
-            email: defaultEmail,
-            name: "Admin Superuser",
-            role: "SUPER_ADMIN",
-            status: "ACTIVE",
-          };
-        } catch {
-          user = {
-            id: "admin-root",
-            email: defaultEmail,
-            name: "Admin Superuser",
-            role: "SUPER_ADMIN",
-            status: "ACTIVE",
-          };
-        }
-      } else {
-        user = {
-          id: "admin-root",
-          email: defaultEmail,
-          name: "Admin Superuser",
-          role: "SUPER_ADMIN",
-          status: "ACTIVE",
-        };
-      }
+    if (!error && data) {
+      user = data;
     }
 
-    if (!user || user.status !== "ACTIVE") {
+    if (!user || user.status !== "ACTIVE" || !user.password_hash) {
       const failResult = await recordFailedLogin(normalizedEmail, ip);
       await logAdminActivity(
         null,
@@ -147,35 +106,33 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Verify Password
-    if (!isDefaultAdmin && user.password_hash) {
-      const isValid = await verifyPassword(password, user.password_hash);
-      if (!isValid) {
-        const failResult = await recordFailedLogin(normalizedEmail, ip);
-        await logAdminActivity(
-          null,
-          "LOGIN_FAILED",
-          "admin_users",
-          user.id,
-          `Invalid password for admin user: ${user.email}`,
-          { attemptsLeft: failResult.remainingAttempts },
-          ip,
-          userAgent
-        );
+    // Verify Password (always required against stored bcrypt hash)
+    const isValid = await verifyPassword(password, user.password_hash);
+    if (!isValid) {
+      const failResult = await recordFailedLogin(normalizedEmail, ip);
+      await logAdminActivity(
+        null,
+        "LOGIN_FAILED",
+        "admin_users",
+        user.id,
+        `Invalid password for admin user: ${user.email}`,
+        { attemptsLeft: failResult.remainingAttempts },
+        ip,
+        userAgent
+      );
 
-        return NextResponse.json(
-          {
-            success: false,
-            error: {
-              message: failResult.isNowLocked
-                ? "Too many failed attempts. Account has been locked for 15 minutes."
-                : `Invalid email or password. (${failResult.remainingAttempts} attempts remaining before lockout)`,
-              code: "INVALID_CREDENTIALS",
-            },
+      return NextResponse.json(
+        {
+          success: false,
+          error: {
+            message: failResult.isNowLocked
+              ? "Too many failed attempts. Account has been locked for 15 minutes."
+              : `Invalid email or password. (${failResult.remainingAttempts} attempts remaining before lockout)`,
+            code: "INVALID_CREDENTIALS",
           },
-          { status: 401 }
-        );
-      }
+        },
+        { status: 401 }
+      );
     }
 
     // 2. Check Two-Factor Authentication (2FA)
@@ -211,13 +168,14 @@ export async function POST(request: NextRequest) {
       }
 
       if (!isTotpValid && !isRecoveryCodeValid) {
+        const failResult = await recordFailedLogin(normalizedEmail, ip);
         await logAdminActivity(
           { id: user.id, email: user.email, name: user.name, role: user.role },
           "LOGIN_2FA_FAILED",
           "admin_users",
           user.id,
           `Invalid 2FA code entered for ${user.email}`,
-          {},
+          { attemptsLeft: failResult.remainingAttempts },
           ip,
           userAgent
         );
@@ -225,9 +183,14 @@ export async function POST(request: NextRequest) {
         return NextResponse.json(
           {
             success: false,
-            error: { message: "Invalid two-factor authentication code or backup recovery code.", code: "INVALID_2FA" },
+            error: {
+              message: failResult.isNowLocked
+                ? "Too many failed attempts. Account has been locked for 15 minutes."
+                : "Invalid two-factor authentication code or backup recovery code.",
+              code: failResult.isNowLocked ? "ACCOUNT_LOCKED" : "INVALID_2FA",
+            },
           },
-          { status: 401 }
+          { status: failResult.isNowLocked ? 429 : 401 }
         );
       }
     }

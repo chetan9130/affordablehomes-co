@@ -188,6 +188,7 @@ export async function POST(request: NextRequest) {
             customerZip: customerZip || "",
             itemCount: String(validatedLineItems.length),
             primaryPlanSlug: validatedLineItems[0].floorPlan.slug,
+            planSlugs: validatedLineItems.map((v) => v.floorPlan.slug).join(",").slice(0, 490),
           },
           success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}&orderNumber=${orderNumber}&title=${encodeURIComponent(
             validatedLineItems[0].floorPlan.title

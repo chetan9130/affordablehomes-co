@@ -3,6 +3,19 @@ import { Metadata } from "next";
 export const PRODUCTION_CANONICAL_HOST = "https://modularhome.com";
 
 /**
+ * Safely serializes a JSON-LD object for embedding inside a <script type="application/ld+json">
+ * tag by escaping `<`, `>`, `&`, U+2028, and U+2029 so untrusted text cannot break out of the script tag.
+ */
+export function safeJsonLd(data: unknown): string {
+  return JSON.stringify(data)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}
+
+/**
  * Normalizes any relative or absolute path into a production canonical URL.
  * Guarantees https://modularhome.com origin without duplicate slashes.
  */

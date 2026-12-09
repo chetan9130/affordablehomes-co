@@ -19,6 +19,7 @@ export default function FloorPlanUploader() {
   const [file, setFile] = useState<File | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const [form, setForm] = useState({
@@ -70,33 +71,47 @@ export default function FloorPlanUploader() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmitError(null);
 
     try {
       const parsedSqft = form.approximateSqFt
-        ? parseInt(form.approximateSqFt.replace(/\D/g, ""), 10) || null
-        : null;
+        ? parseInt(form.approximateSqFt.replace(/\D/g, ""), 10) || ""
+        : "";
 
-      await fetch("/api/quotations", {
+      const formData = new FormData();
+      formData.append("customerName", form.name);
+      formData.append("customerEmail", form.email);
+      formData.append("customerPhone", form.phone);
+      formData.append("customerZip", form.zip);
+      formData.append("modelName", "Custom Floor Plan Blueprint");
+      if (parsedSqft) formData.append("sqft", String(parsedSqft));
+      formData.append(
+        "requirements",
+        `Target Size: ${form.approximateSqFt || "Not specified"}${
+          file ? ` | Blueprint Document: ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)` : ""
+        }${form.description ? ` | Notes: ${form.description}` : ""}`
+      );
+      formData.append("source", "FLOOR_PLAN_UPLOAD");
+      if (file) {
+        formData.append("file", file);
+      }
+
+      const res = await fetch("/api/quotations", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          customerName: form.name,
-          customerEmail: form.email,
-          customerPhone: form.phone,
-          customerZip: form.zip,
-          modelName: "Custom Floor Plan Blueprint",
-          sqft: parsedSqft,
-          requirements: `Target Size: ${form.approximateSqFt || "Not specified"}${
-            file ? ` | Blueprint Document: ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)` : ""
-          }${form.description ? ` | Notes: ${form.description}` : ""}`,
-          source: "FLOOR_PLAN_UPLOAD",
-        }),
+        body: formData,
       });
-    } catch (err) {
-      console.error("Floor plan submission error:", err);
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok || !data.success) {
+        throw new Error(data?.error?.message || "Failed to upload floor plan. Please try again.");
+      }
+
+      setIsSubmitted(true);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Failed to submit floor plan. Please try again.";
+      setSubmitError(msg);
     } finally {
       setIsSubmitting(false);
-      setIsSubmitted(true);
     }
   };
 
@@ -104,6 +119,11 @@ export default function FloorPlanUploader() {
     <div className="card p-6 sm:p-8 text-[#101114] bg-white">
       {!isSubmitted ? (
         <form onSubmit={handleSubmit} className="space-y-6">
+          {submitError && (
+            <div role="alert" className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
+              {submitError}
+            </div>
+          )}
           {/* Drag and Drop Zone */}
           <div>
             <label className="block text-xs font-bold uppercase tracking-[0.2em] text-[#d97706] mb-2.5">

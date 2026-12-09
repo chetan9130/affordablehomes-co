@@ -2,11 +2,15 @@
 import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { fetchYouTubeVideoByUrl } from "@/lib/youtubeService";
+import { requireAdminRole } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export async function POST(request: NextRequest) {
+  const authResult = await requireAdminRole(["SUPER_ADMIN", "CONTENT_ADMIN"]);
+  if (authResult instanceof NextResponse) return authResult;
+
   try {
     const body = await request.json();
     const { url } = body;

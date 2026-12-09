@@ -1,4 +1,4 @@
-import * as XLSX from "xlsx";
+import ExcelJS from "exceljs";
 import * as path from "path";
 import * as fs from "fs";
 
@@ -35,20 +35,27 @@ async function runSourceInventory() {
     const t0 = Date.now();
     console.log(`\nReading ${file} (Size: ${(fs.statSync(filePath).size / (1024 * 1024)).toFixed(2)} MB)...`);
     
-    // Read with fast options
-    const workbook = XLSX.readFile(filePath, {
-      raw: true,
-      cellFormula: false,
-      cellHTML: false,
-      cellStyles: false,
-      bookVBA: false,
-    });
-    
-    console.log(`Parsed in ${(Date.now() - t0) / 1000}s. Sheets in ${file}:`, workbook.SheetNames);
+    const workbook = new ExcelJS.Workbook();
+    await workbook.xlsx.readFile(filePath);
+    const sheetNames = workbook.worksheets.map((ws) => ws.name);
+    console.log(`Parsed in ${(Date.now() - t0) / 1000}s. Sheets in ${file}:`, sheetNames);
 
-    for (const sheetName of workbook.SheetNames) {
-      const sheet = workbook.Sheets[sheetName];
-      const rows: any[] = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+    for (const sheet of workbook.worksheets) {
+      const sheetName = sheet.name;
+      const headers: string[] = [];
+      const rows: Record<string, any>[] = [];
+      sheet.eachRow((row, rowNumber) => {
+        const vals = row.values as any[];
+        if (rowNumber === 1) {
+          for (let i = 1; i < vals.length; i++) headers[i] = String(vals[i] ?? "").trim();
+          return;
+        }
+        const obj: Record<string, any> = {};
+        for (let i = 1; i < headers.length; i++) {
+          if (headers[i]) obj[headers[i]] = vals[i] ?? "";
+        }
+        rows.push(obj);
+      });
       const rowCount = rows.length;
 
       const columns = rows.length > 0 ? Object.keys(rows[0]) : [];

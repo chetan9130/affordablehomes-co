@@ -2,11 +2,15 @@
 import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { syncYouTubeChannel } from "@/lib/youtubeService";
+import { requireAdminRole } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export async function POST(request: NextRequest) {
+  const authResult = await requireAdminRole(["SUPER_ADMIN", "CONTENT_ADMIN"]);
+  if (authResult instanceof NextResponse) return authResult;
+
   try {
     let pageToken: string | undefined;
     let maxPages: number | undefined;
@@ -72,6 +76,6 @@ export async function POST(request: NextRequest) {
   }
 }
 
-export async function GET() {
-  return POST({} as NextRequest);
+export async function GET(request: NextRequest) {
+  return POST(request);
 }

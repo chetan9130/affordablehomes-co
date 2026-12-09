@@ -14,6 +14,25 @@ import { supabase, supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
 
+function getSafeSameOriginRedirect(rawTarget: string | null, baseUrl: string, fallback = "/account"): string {
+  if (!rawTarget) return fallback;
+  const trimmed = rawTarget.trim();
+  // Reject protocol-relative (//evil.com), backslashes (/\evil.com), or non-root paths
+  if (!trimmed.startsWith("/") || trimmed.startsWith("//") || trimmed.includes("\\")) {
+    return fallback;
+  }
+  try {
+    const base = new URL(baseUrl);
+    const resolved = new URL(trimmed, base);
+    if (resolved.origin !== base.origin) {
+      return fallback;
+    }
+    return `${resolved.pathname}${resolved.search}${resolved.hash}`;
+  } catch {
+    return fallback;
+  }
+}
+
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
   const token = searchParams.get("token");
@@ -138,7 +157,7 @@ export async function GET(request: NextRequest) {
             });
 
             await createCustomerSession(updated);
-            const destination = redirectTarget.startsWith("/") ? redirectTarget : "/account";
+            const destination = getSafeSameOriginRedirect(redirectTarget, baseUrl, "/account");
             return NextResponse.redirect(new URL(destination, baseUrl));
           } else {
             // New Customer auto-created via Google OAuth
@@ -214,8 +233,10 @@ export async function GET(request: NextRequest) {
             });
 
             await createCustomerSession(newCustomer);
-            const destination = redirectTarget.startsWith("/") ? redirectTarget : "/account";
-            return NextResponse.redirect(new URL(`${destination}?welcome=google`, baseUrl));
+            const destination = getSafeSameOriginRedirect(redirectTarget, baseUrl, "/account");
+            const nextUrl = new URL(destination, baseUrl);
+            nextUrl.searchParams.set("welcome", "google");
+            return NextResponse.redirect(nextUrl);
           }
         }
       }

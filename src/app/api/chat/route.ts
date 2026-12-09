@@ -10,14 +10,55 @@ import { sendAIChatLeadNotification, UserAccountContext } from "@/lib/email";
 import { getPublicProducts, getPublicFloorPlans } from "@/lib/publicData";
 import { calculateQuotation } from "@/lib/pricingEngine";
 
+const chatRateBuckets = new Map<string, { count: number; resetAt: number }>();
+
+function checkChatRateLimit(ip: string): boolean {
+  const now = Date.now();
+  const bucket = chatRateBuckets.get(ip);
+  if (!bucket || now > bucket.resetAt) {
+    chatRateBuckets.set(ip, { count: 1, resetAt: now + 60_000 });
+    return true;
+  }
+  if (bucket.count >= 25) return false;
+  bucket.count += 1;
+  return true;
+}
+
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-    const { messages, userContext: clientUserContext } = body;
+    const ip =
+      request.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
+      request.headers.get("x-real-ip") ||
+      "127.0.0.1";
+    if (!checkChatRateLimit(ip)) {
+      return NextResponse.json(
+        { success: false, error: { message: "Too many chat requests. Please wait a moment." } },
+        { status: 429 }
+      );
+    }
 
-    if (!messages || !Array.isArray(messages) || messages.length === 0) {
+    const body = await request.json();
+    const { messages: rawMessages, userContext: clientUserContext } = body;
+
+    if (!rawMessages || !Array.isArray(rawMessages) || rawMessages.length === 0) {
       return NextResponse.json(
         { success: false, error: { message: "Messages array is required." } },
+        { status: 400 }
+      );
+    }
+
+    // Keep AI system messages strictly server-controlled: only allow 'user' and 'assistant' roles from clients
+    const messages = rawMessages
+      .filter((m: any) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
+      .slice(-20)
+      .map((m: any) => ({
+        role: m.role as "user" | "assistant",
+        content: m.content.slice(0, 2000),
+      }));
+
+    if (messages.length === 0) {
+      return NextResponse.json(
+        { success: false, error: { message: "At least one valid user message is required." } },
         { status: 400 }
       );
     }

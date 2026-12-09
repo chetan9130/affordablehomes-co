@@ -33,10 +33,21 @@ export async function POST(request: NextRequest) {
         const grant = await result.json();
         const email = session.customer_details?.email || session.customer_email;
         if (email) {
+          const emailItems =
+            Array.isArray(grant.grants) && grant.grants.length > 0
+              ? grant.grants.map((g: { planTitle: string; price?: number }) => ({
+                  title: g.planTitle,
+                  price: g.price ?? session.amount_total! / 100 / grant.grants.length,
+                  quantity: 1,
+                }))
+              : [{ title: grant.planTitle, price: session.amount_total! / 100, quantity: 1 }];
+
           await sendOrderConfirmationEmail({
-            email, name: session.customer_details?.name || session.metadata?.customerName || "Customer",
-            orderNumber: grant.orderNumber, amount: session.amount_total! / 100,
-            items: [{ title: grant.planTitle, price: session.amount_total! / 100, quantity: 1 }],
+            email,
+            name: session.customer_details?.name || session.metadata?.customerName || "Customer",
+            orderNumber: grant.orderNumber,
+            amount: session.amount_total! / 100,
+            items: emailItems,
             downloadToken: grant.downloadToken,
           });
         }
@@ -44,28 +55,74 @@ export async function POST(request: NextRequest) {
       }
       case "charge.refunded": {
         const charge = event.data.object;
-        // Partial refunds do not revoke the remaining purchased access.
-        if (!charge.refunded) break;
         const intent = typeof charge.payment_intent === "string" ? charge.payment_intent : charge.payment_intent?.id;
         if (!intent) throw new Error("Refund has no payment intent.");
+        const isFullRefund = Boolean(charge.refunded);
+        const latestRefundId = charge.refunds?.data?.[0]?.id || null;
+        const refundedAmount = charge.amount_refunded / 100;
         const sessions = await stripe.checkout.sessions.list({ payment_intent: intent, limit: 100 });
         for (const session of sessions.data) {
           if (isSupabaseConfigured()) {
-            const { error } = await supabaseAdmin.from("orders")
-              .update({ payment_status: "REFUNDED", updated_at: new Date().toISOString() })
-              .eq("payment_id", session.id);
+            const { data: updatedOrders, error } = await supabaseAdmin
+              .from("orders")
+              .update({
+                payment_status: isFullRefund ? "REFUNDED" : "PARTIALLY_REFUNDED",
+                ...(isFullRefund ? { order_status: "CANCELLED" } : {}),
+                refunded_amount: refundedAmount,
+                stripe_payment_intent_id: intent,
+                ...(latestRefundId ? { stripe_refund_id: latestRefundId } : {}),
+                refund_status: "SUCCEEDED",
+                updated_at: new Date().toISOString(),
+              })
+              .eq("payment_id", session.id)
+              .select("id");
             if (error) throw error;
+
+            // Only revoke grants on confirmed FULL refund
+            if (isFullRefund && updatedOrders?.length) {
+              for (const ord of updatedOrders) {
+                await supabaseAdmin
+                  .from("download_access")
+                  .update({ expires_at: new Date().toISOString() })
+                  .eq("order_id", ord.id);
+              }
+            }
           }
           const number = session.metadata?.orderNumber || session.client_reference_id;
           const localOrder = number ? getOrderByIdOrNumber(number) : null;
-          if (localOrder?.payment_id === session.id) saveCustomOrder({ ...localOrder, payment_status: "REFUNDED" });
-          const email = session.customer_details?.email || session.customer_email;
-          if (email) {
-            await sendRefundConfirmationEmail({
-              email, name: session.customer_details?.name || "Customer",
-              orderNumber: number || session.id, refundAmount: charge.amount_refunded / 100,
+          if (localOrder?.payment_id === session.id) {
+            saveCustomOrder({
+              ...localOrder,
+              payment_status: isFullRefund ? "REFUNDED" : "PARTIALLY_REFUNDED",
+              ...(isFullRefund ? { order_status: "CANCELLED" } : {}),
             });
           }
+          const email = session.customer_details?.email || session.customer_email;
+          if (email && isFullRefund) {
+            await sendRefundConfirmationEmail({
+              email,
+              name: session.customer_details?.name || "Customer",
+              orderNumber: number || session.id,
+              refundAmount: refundedAmount,
+            });
+          }
+        }
+        break;
+      }
+      case "refund.updated":
+      case "refund.failed": {
+        const refund = event.data.object as Stripe.Refund;
+        const intent = typeof refund.payment_intent === "string" ? refund.payment_intent : refund.payment_intent?.id;
+        if (isSupabaseConfigured() && intent) {
+          const status = (refund.status || "failed").toUpperCase();
+          await supabaseAdmin
+            .from("orders")
+            .update({
+              stripe_refund_id: refund.id,
+              refund_status: status,
+              updated_at: new Date().toISOString(),
+            })
+            .eq("stripe_payment_intent_id", intent);
         }
         break;
       }

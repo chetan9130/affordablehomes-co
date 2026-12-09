@@ -1,35 +1,35 @@
+import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { syncYouTubeChannel } from "@/lib/youtubeService";
 import { readAutoSyncConfig, saveAutoSyncConfig } from "@/lib/videoStore";
 
 export const dynamic = "force-dynamic";
 
-function isAuthorized(request: NextRequest): boolean {
-  const cronSecret = process.env.CRON_SECRET;
+function verifyCronAuthorization(request: NextRequest): { ok: true } | { ok: false; status: number; error: string } {
+  const cronSecret = process.env.CRON_SECRET?.trim();
   if (!cronSecret) {
-    // If CRON_SECRET is not configured in the environment, allow execution (e.g. local dev)
-    return true;
+    return { ok: false, status: 503, error: "CRON_SECRET is not configured." };
   }
 
   const authHeader = request.headers.get("authorization") || "";
-  if (authHeader === `Bearer ${cronSecret}`) {
-    return true;
+  if (!authHeader.startsWith("Bearer ")) {
+    return { ok: false, status: 401, error: "Unauthorized: Missing Bearer token." };
   }
 
-  const { searchParams } = new URL(request.url);
-  if (searchParams.get("secret") === cronSecret || searchParams.get("key") === cronSecret) {
-    return true;
+  const token = authHeader.slice(7).trim();
+  const a = Buffer.from(token, "utf8");
+  const b = Buffer.from(cronSecret, "utf8");
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    return { ok: false, status: 401, error: "Unauthorized: Invalid CRON_SECRET." };
   }
 
-  return false;
+  return { ok: true };
 }
 
 export async function GET(request: NextRequest) {
-  if (!isAuthorized(request)) {
-    return NextResponse.json(
-      { error: "Unauthorized: Invalid or missing CRON_SECRET" },
-      { status: 401 }
-    );
+  const auth = verifyCronAuthorization(request);
+  if (!auth.ok) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
   }
 
   try {

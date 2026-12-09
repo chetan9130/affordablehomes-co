@@ -1,4 +1,5 @@
 
+import crypto from "crypto";
 import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
@@ -14,16 +15,27 @@ export const dynamic = "force-dynamic";
  */
 export async function POST(request: NextRequest) {
   try {
-    // 1. Authenticate Central Sync Token
+    // 1. Authenticate Central Sync Token (dedicated CENTRAL_SYNC_SECRET required; fail closed)
+    const expectedSecret = process.env.CENTRAL_SYNC_SECRET?.trim();
+    if (!expectedSecret) {
+      return NextResponse.json(
+        { success: false, error: "CENTRAL_SYNC_SECRET is not configured." },
+        { status: 503 }
+      );
+    }
+
     const authHeader = request.headers.get("authorization") || "";
-    const token = authHeader.replace(/^Bearer\s+/i, "").trim();
+    if (!authHeader.startsWith("Bearer ")) {
+      return NextResponse.json(
+        { success: false, error: "Unauthorized central sync request." },
+        { status: 401 }
+      );
+    }
 
-    const expectedSecret =
-      process.env.CENTRAL_SYNC_SECRET ||
-      process.env.SUPABASE_SERVICE_ROLE_KEY ||
-      "modularhome_central_sync_secret_2026";
-
-    if (!token || token !== expectedSecret) {
+    const token = authHeader.slice(7).trim();
+    const tokenBuf = Buffer.from(token, "utf8");
+    const secretBuf = Buffer.from(expectedSecret, "utf8");
+    if (tokenBuf.length !== secretBuf.length || !crypto.timingSafeEqual(tokenBuf, secretBuf)) {
       return NextResponse.json(
         { success: false, error: "Unauthorized central sync request." },
         { status: 401 }

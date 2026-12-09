@@ -120,10 +120,10 @@ export async function fetchYouTubeVideoByUrl(urlOrId: string): Promise<Partial<V
     throw new Error("Demo placeholder videos cannot be imported.");
   }
 
-  const apiKey = process.env.YOUTUBE_API_KEY || "AIzaSyDtb7876TeTWSXHH14xqH0QVir-rEYm6R0";
+  const apiKey = process.env.YOUTUBE_API_KEY?.trim();
 
   if (!apiKey) {
-    throw new Error("YOUTUBE_API_KEY is not configured in environment.");
+    throw new Error("YOUTUBE_API_KEY is not configured in server environment.");
   }
 
   try {
@@ -227,8 +227,8 @@ export async function syncYouTubeChannel(options?: {
   includeAllHistorical?: boolean;
   skipFileWrite?: boolean;
 }): Promise<YouTubeSyncResult> {
-  const apiKey = process.env.YOUTUBE_API_KEY || "AIzaSyDtb7876TeTWSXHH14xqH0QVir-rEYm6R0";
-  const channelId = options?.customChannelId || process.env.YOUTUBE_CHANNEL_ID || "UCe8Cs76lnVixGuymeoyExKg";
+  const apiKey = process.env.YOUTUBE_API_KEY?.trim();
+  const channelId = (options?.customChannelId || process.env.YOUTUBE_CHANNEL_ID || "").trim();
   const maxPagesToFetch = options?.maxPages && options.maxPages > 0 ? options.maxPages : 10;
   const includeAllHistorical = options?.includeAllHistorical ?? true;
 

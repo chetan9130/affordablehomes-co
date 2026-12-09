@@ -1,4 +1,5 @@
 import { StoredBlog } from "./blogStore";
+import { stripHtml } from "@/utils/text";
 
 export interface VideoMetadataInput {
   youtubeVideoId: string;
@@ -120,11 +121,12 @@ export function calculateReadTime(text: string): string {
  * Generates an SEO-rich, multi-section article from YouTube video metadata
  */
 export function generateSeoBlogFromVideo(video: VideoMetadataInput): StoredBlog {
-  const cleanTitle = video.title.replace(/[|•\-_].*$/, "").trim() || video.title;
-  const slug = generateSeoSlug(video.title);
-  const category = video.category || categorizeVideoContent(video.title, video.description);
-  const metaDesc = generateMetaDescription(video.title, video.description);
-  const takeaways = generateKeyTakeaways(video.title, video.description);
+  const safeRawTitle = stripHtml(video.title || "").trim() || "Modular Home Tour";
+  const cleanTitle = safeRawTitle.replace(/[|•\-_].*$/, "").trim() || safeRawTitle;
+  const slug = generateSeoSlug(safeRawTitle);
+  const category = video.category || categorizeVideoContent(safeRawTitle, video.description);
+  const metaDesc = generateMetaDescription(safeRawTitle, video.description);
+  const takeaways = generateKeyTakeaways(safeRawTitle, video.description);
   
   const videoId = video.youtubeVideoId;
   const videoEmbedUrl = `https://www.youtube-nocookie.com/embed/${videoId}`;

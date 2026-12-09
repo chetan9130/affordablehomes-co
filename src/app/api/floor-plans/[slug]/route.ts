@@ -18,9 +18,11 @@ export async function GET(
       );
     }
 
+    const { filePath: _fp, ...publicPlan } = plan;
+
     return NextResponse.json({
       success: true,
-      data: plan,
+      data: publicPlan,
     });
   } catch (errorCause: unknown) {
       const error = normalizeError(errorCause);

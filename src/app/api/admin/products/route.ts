@@ -1,7 +1,11 @@
 
 import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
-import { requireAdminAuth } from "@/lib/auth";
+import { requireAdminAuth, requireAdminRole } from "@/lib/auth";
+
+function sanitizeFilterValue(val: string): string {
+  return val.replace(/[,()\\"'%_*]/g, "").trim().slice(0, 120);
+}
 import { supabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
 import { clearPublicDataCache, getLocalProducts } from "@/lib/publicData";
 import { readProductsFromStore, saveCustomProduct, StoredProduct } from "@/lib/productStore";
@@ -50,8 +54,9 @@ export async function GET(request: NextRequest) {
           .order("created_at", { ascending: false });
 
         if (category && category !== "ALL") {
-          const stem = category.toLowerCase().replace(/s$/, "").trim();
-          query = query.or(`product_type.ilike.%${stem}%,product_type.ilike.%${category}%`);
+          const safeCat = sanitizeFilterValue(category);
+          const stem = safeCat.toLowerCase().replace(/s$/, "").trim();
+          if (safeCat) query = query.or(`product_type.ilike.%${stem}%,product_type.ilike.%${safeCat}%`);
         }
 
         if (isPublishedParam !== null && isPublishedParam !== undefined && isPublishedParam !== "") {
@@ -63,8 +68,8 @@ export async function GET(request: NextRequest) {
         }
 
         if (search && search.trim()) {
-          const s = search.trim();
-          query = query.or(`title.ilike.%${s}%,handle.ilike.%${s}%,product_type.ilike.%${s}%`);
+          const s = sanitizeFilterValue(search);
+          if (s) query = query.or(`title.ilike.%${s}%,handle.ilike.%${s}%,product_type.ilike.%${s}%`);
         }
 
         const { data, error } = await query;
@@ -251,10 +256,19 @@ export async function GET(request: NextRequest) {
       );
     }
 
+    const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10) || 1);
+    const rawLimit = searchParams.get("limit");
+    const limit = rawLimit ? Math.min(200, Math.max(1, parseInt(rawLimit, 10) || 50)) : 50;
+    const totalCount = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(totalCount / limit));
+    const start = (page - 1) * limit;
+    const paginated = filtered.slice(start, start + limit);
+
     return NextResponse.json({
       success: true,
-      data: filtered,
-      totalCount: filtered.length,
+      data: paginated,
+      totalCount,
+      pagination: { page, limit, total: totalCount, totalPages },
     });
   } catch (errorCause: unknown) {
       const error = normalizeError(errorCause);
@@ -267,7 +281,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  const authResult = await requireAdminAuth();
+  const authResult = await requireAdminRole(["SUPER_ADMIN", "CONTENT_ADMIN"]);
   if (authResult instanceof NextResponse) return authResult;
 
   try {

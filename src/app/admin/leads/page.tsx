@@ -24,7 +24,6 @@ import {
   Send,
   Plus
 } from "lucide-react";
-import * as XLSX from "xlsx";
 import { useConfirm } from "@/context/ConfirmDialogContext";
 
 export default function AdminLeadsPage() {
@@ -96,26 +95,25 @@ export default function AdminLeadsPage() {
         "Assigned To": lead.assigned_to || lead.assignedTo || "",
         "Follow-up Date": lead.follow_up_date || lead.followUpDate || "",
       }));
-      const worksheet = XLSX.utils.json_to_sheet(rows);
-      worksheet["!cols"] = [
-        { wch: 28 },
-        { wch: 24 },
-        { wch: 32 },
-        { wch: 18 },
-        { wch: 28 },
-        { wch: 12 },
-        { wch: 60 },
-        { wch: 28 },
-        { wch: 18 },
-        { wch: 24 },
-        { wch: 40 },
-        { wch: 24 },
-        { wch: 20 },
-      ];
-
-      const workbook = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(workbook, worksheet, "Lead Inquiries");
-      XLSX.writeFile(workbook, `Lead_Inquiries_${new Date().toISOString().slice(0, 10)}.xlsx`);
+      const headers = Object.keys(rows[0] || {});
+      const escapeCsv = (val: unknown) => {
+        let s = String(val ?? "");
+        if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+        return `"${s.replace(/"/g, '""')}"`;
+      };
+      const csv = [
+        headers.map(escapeCsv).join(","),
+        ...rows.map((r: Record<string, unknown>) => headers.map((h) => escapeCsv(r[h])).join(",")),
+      ].join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Lead_Inquiries_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
     } catch (error) {
       console.error("Failed to export lead inquiries:", error);
       alert("Failed to export lead inquiries.");

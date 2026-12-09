@@ -18,9 +18,11 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",
+    "@types/sanitize-html": "^2.16.2",
     "bcryptjs": "^3.0.3",
     "canvas-confetti": "^1.9.4",
     "dotenv": "^18.0.4",
+    "exceljs": "^4.4.0",
     "jose": "^6.2.12",
     "locomotive-scroll": "^5.0.1",
     "lucide-react": "^1.45.0",
@@ -28,9 +30,9 @@
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "resend": "^6.30.0",
+    "sanitize-html": "^2.18.2",
     "sharp": "^0.35.5",
-    "stripe": "^22.6.2",
-    "xlsx": "^0.18.5"
+    "stripe": "^22.6.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -42,7 +44,6 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.3.5",
-    "exceljs": "^4.4.0",
     "pg": "^8.23.0",
     "tailwindcss": "^4",
     "tsx": "^4.23.13",
