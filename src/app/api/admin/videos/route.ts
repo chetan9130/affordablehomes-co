@@ -9,7 +9,7 @@ import {
   upsertVideo, 
   updateVideoSlug,
   readSyncStats,
-  readAutoSyncConfig,
+  readAutoSyncConfigFromDb,
   saveAutoSyncConfig
 } from "@/lib/videoStore";
 import { syncYouTubeChannel } from "@/lib/youtubeService";
@@ -32,7 +32,7 @@ export async function GET(request: NextRequest) {
 
     const paginated = await getAdminPaginatedVideos({ page, limit, category, search, status });
     let stats = readSyncStats();
-    let autoSync = readAutoSyncConfig();
+    let autoSync = await readAutoSyncConfigFromDb();
 
     if (isSupabaseConfigured()) {
       try {
@@ -122,7 +122,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (action === "updateAutoSync") {
-      const current = readAutoSyncConfig();
+      const current = await readAutoSyncConfigFromDb();
       const updatedConfig = {
         ...current,
         enabled: body.enabled !== undefined ? Boolean(body.enabled) : current.enabled,
@@ -136,7 +136,7 @@ export async function POST(request: NextRequest) {
         now.getTime() + (updatedConfig.intervalMinutes || 60) * 60 * 1000
       ).toISOString();
 
-      saveAutoSyncConfig(updatedConfig);
+      await saveAutoSyncConfig(updatedConfig);
       return NextResponse.json({
         success: true,
         message: `Auto-sync configuration saved (${updatedConfig.enabled ? "Active" : "Paused"}).`,
@@ -145,7 +145,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (action === "triggerAutoSync") {
-      const current = readAutoSyncConfig();
+      const current = await readAutoSyncConfigFromDb();
       const result = await syncYouTubeChannel({
         maxPages: current.syncScope === "full" ? 5 : 2,
         includeAllHistorical: true,
@@ -172,7 +172,7 @@ export async function POST(request: NextRequest) {
           ...(current.history || []).slice(0, 9),
         ],
       };
-      saveAutoSyncConfig(updatedConfig);
+      await saveAutoSyncConfig(updatedConfig);
 
       return NextResponse.json({
         success: result.success,

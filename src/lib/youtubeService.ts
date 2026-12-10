@@ -1,7 +1,7 @@
 
 import { normalizeError } from "@/lib/errors";
 import { VideoItem, YouTubeSyncResult, SyncStats } from "@/types/video";
-import { batchUpsertVideos, readVideosFromStore, writeVideosToStore, saveSyncStats, upsertVideo } from "./videoStore";
+import { batchUpsertVideos, readVideosFromStore, writeVideosToStore, saveSyncStats, getTotalVideoCount } from "./videoStore";
 import { slugifyVideoTitle } from "./videoSlug";
 
 // Helper to convert ISO 8601 duration (e.g. PT5M12S) to seconds
@@ -276,15 +276,15 @@ export async function syncYouTubeChannel(options?: {
     }
 
     if (allPlaylistItems.length === 0) {
-      const currentVideos = readVideosFromStore();
+      const totalInDb = await getTotalVideoCount();
       const stats: SyncStats = {
         lastSyncAt: new Date().toISOString(),
-        totalFound: currentVideos.length,
+        totalFound: totalInDb,
         newVideosAdded: 0,
         updatedVideos: 0,
         status: "success",
       };
-      saveSyncStats(stats);
+      await saveSyncStats(stats);
       return {
         success: true,
         message: "No videos found in channel uploads playlist.",
@@ -388,16 +388,16 @@ export async function syncYouTubeChannel(options?: {
 
     // 6. Upsert the genuine videos
     const { newCount, updatedCount } = await batchUpsertVideos(mainVideos, { skipFileWrite: options?.skipFileWrite });
-    const finalStored = readVideosFromStore();
+    const totalInDb = await getTotalVideoCount();
 
     const stats: SyncStats = {
       lastSyncAt: new Date().toISOString(),
-      totalFound: finalStored.length,
+      totalFound: totalInDb,
       newVideosAdded: newCount,
       updatedVideos: updatedCount,
       status: "success",
     };
-    saveSyncStats(stats);
+    await saveSyncStats(stats);
 
     return {
       success: true,
@@ -414,13 +414,13 @@ export async function syncYouTubeChannel(options?: {
     console.error("YouTube Channel Sync Failed:", err);
     const stats: SyncStats = {
       lastSyncAt: new Date().toISOString(),
-      totalFound: readVideosFromStore().length,
+      totalFound: await getTotalVideoCount(),
       newVideosAdded: 0,
       updatedVideos: 0,
       status: "error",
       errorMessage: err.message || "Network error while connecting to YouTube API",
     };
-    saveSyncStats(stats);
+    await saveSyncStats(stats);
 
     return {
       success: false,

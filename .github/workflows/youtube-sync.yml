@@ -1,0 +1,22 @@
+name: Hourly YouTube Video Sync
+
+on:
+  schedule:
+    # Runs every hour at minute 15
+    - cron: "15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  sync-videos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger YouTube Video Sync Cron
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://modularhome.com' }}
+        run: |
+          if [ -n "$CRON_SECRET" ]; then
+            curl --fail --silent --show-error -H "Authorization: Bearer $CRON_SECRET" "$SITE_URL/api/youtube/cron"
+          else
+            curl --fail --silent --show-error "$SITE_URL/api/youtube/cron"
+          fi

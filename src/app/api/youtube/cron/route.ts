@@ -1,7 +1,7 @@
 import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { syncYouTubeChannel } from "@/lib/youtubeService";
-import { readAutoSyncConfig, saveAutoSyncConfig } from "@/lib/videoStore";
+import { readAutoSyncConfigFromDb, saveAutoSyncConfig } from "@/lib/videoStore";
 
 export const dynamic = "force-dynamic";
 
@@ -33,7 +33,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const config = readAutoSyncConfig();
+    const config = await readAutoSyncConfigFromDb();
     if (!config.enabled) {
       return NextResponse.json({
         message: "Auto-sync is disabled in admin settings.",
@@ -66,7 +66,7 @@ export async function GET(request: NextRequest) {
         ...(config.history || []).slice(0, 9),
       ],
     };
-    saveAutoSyncConfig(updatedConfig);
+    await saveAutoSyncConfig(updatedConfig);
 
     return NextResponse.json({
       cronExecutedAt: now.toISOString(),

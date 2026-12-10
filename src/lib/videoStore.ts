@@ -156,7 +156,7 @@ export function readSyncStats(): SyncStats {
   return defaultStats;
 }
 
-export function saveSyncStats(stats: SyncStats): void {
+export async function saveSyncStats(stats: SyncStats): Promise<void> {
   memoryStatsCache = stats;
   try {
     ensureDataDirectory();
@@ -164,28 +164,26 @@ export function saveSyncStats(stats: SyncStats): void {
   } catch (error) {}
 
   if (isSupabaseConfigured()) {
-    (async () => {
-      try {
-        const { data: curr } = await supabaseAdmin
-          .from("global_settings")
-          .select("custom_scripts")
-          .eq("id", "primary")
-          .maybeSingle();
+    try {
+      const { data: curr } = await supabaseAdmin
+        .from("global_settings")
+        .select("custom_scripts")
+        .eq("id", "primary")
+        .maybeSingle();
 
-        const existingScripts = curr?.custom_scripts || {};
-        await supabaseAdmin
-          .from("global_settings")
-          .update({
-            custom_scripts: {
-              ...existingScripts,
-              video_sync_stats: stats,
-            },
-          })
-          .eq("id", "primary");
-      } catch (e) {
-        console.error("Failed to persist sync stats to global_settings:", e);
-      }
-    })();
+      const existingScripts = curr?.custom_scripts || {};
+      await supabaseAdmin
+        .from("global_settings")
+        .update({
+          custom_scripts: {
+            ...existingScripts,
+            video_sync_stats: stats,
+          },
+        })
+        .eq("id", "primary");
+    } catch (e) {
+      console.error("Failed to persist sync stats to global_settings:", e);
+    }
   }
 }
 
@@ -222,7 +220,29 @@ export function readAutoSyncConfig(): AutoSyncConfig {
   return defaultConfig;
 }
 
-export function saveAutoSyncConfig(config: AutoSyncConfig): void {
+export async function readAutoSyncConfigFromDb(): Promise<AutoSyncConfig> {
+  const localConfig = readAutoSyncConfig();
+  if (!isSupabaseConfigured()) return localConfig;
+
+  try {
+    const { data: gs } = await supabaseAdmin
+      .from("global_settings")
+      .select("custom_scripts")
+      .eq("id", "primary")
+      .maybeSingle();
+
+    if (gs?.custom_scripts?.youtube_auto_sync_config) {
+      const merged = { ...localConfig, ...gs.custom_scripts.youtube_auto_sync_config };
+      memoryAutoSyncCache = merged;
+      return merged;
+    }
+  } catch (e) {
+    console.error("Failed to read auto sync config from global_settings:", e);
+  }
+  return localConfig;
+}
+
+export async function saveAutoSyncConfig(config: AutoSyncConfig): Promise<void> {
   memoryAutoSyncCache = config;
   try {
     ensureDataDirectory();
@@ -232,28 +252,26 @@ export function saveAutoSyncConfig(config: AutoSyncConfig): void {
   } catch (error) {}
 
   if (isSupabaseConfigured()) {
-    (async () => {
-      try {
-        const { data: curr } = await supabaseAdmin
-          .from("global_settings")
-          .select("custom_scripts")
-          .eq("id", "primary")
-          .maybeSingle();
+    try {
+      const { data: curr } = await supabaseAdmin
+        .from("global_settings")
+        .select("custom_scripts")
+        .eq("id", "primary")
+        .maybeSingle();
 
-        const existingScripts = curr?.custom_scripts || {};
-        await supabaseAdmin
-          .from("global_settings")
-          .update({
-            custom_scripts: {
-              ...existingScripts,
-              youtube_auto_sync_config: config,
-            },
-          })
-          .eq("id", "primary");
-      } catch (e) {
-        console.error("Failed to persist auto sync config to global_settings:", e);
-      }
-    })();
+      const existingScripts = curr?.custom_scripts || {};
+      await supabaseAdmin
+        .from("global_settings")
+        .update({
+          custom_scripts: {
+            ...existingScripts,
+            youtube_auto_sync_config: config,
+          },
+        })
+        .eq("id", "primary");
+    } catch (e) {
+      console.error("Failed to persist auto sync config to global_settings:", e);
+    }
   }
 }
 
@@ -1103,25 +1121,57 @@ export async function batchUpsertVideos(
     videos.map((v) => v.slug).filter((s): s is string => typeof s === "string" && s.length > 0)
   );
 
+  // Check Supabase for existing video IDs & slugs so counts and slugs stay accurate on serverless
+  const dbExistingByYtId = new Map<string, string>();
+  if (isSupabaseConfigured()) {
+    try {
+      const incomingIds = videosData.map((v) => v.youtubeVideoId).filter((id): id is string => Boolean(id));
+      for (let i = 0; i < incomingIds.length; i += 100) {
+        const chunk = incomingIds.slice(i, i + 100);
+        const { data: existingRows } = await supabaseAdmin
+          .from("videos")
+          .select("youtube_video_id, slug")
+          .in("youtube_video_id", chunk);
+        if (existingRows) {
+          for (const r of existingRows) {
+            if (r.youtube_video_id) {
+              dbExistingByYtId.set(r.youtube_video_id, r.slug || "");
+              if (r.slug) existingSlugs.add(r.slug);
+            }
+          }
+        }
+      }
+    } catch (e) {
+      console.warn("batchUpsertVideos DB precheck warning:", e);
+    }
+  }
+
   for (const item of videosData) {
     if (!item.youtubeVideoId) continue;
     const existingIdx = videos.findIndex((v) => v.youtubeVideoId === item.youtubeVideoId);
+    const dbSlug = dbExistingByYtId.get(item.youtubeVideoId);
+    const existsInDb = dbExistingByYtId.has(item.youtubeVideoId);
     let finalVideo: VideoItem;
 
-    if (existingIdx >= 0) {
-      const existing = videos[existingIdx];
+    if (existingIdx >= 0 || existsInDb) {
+      const existing = existingIdx >= 0 ? videos[existingIdx] : undefined;
       const slug =
         item.slug ||
-        existing.slug ||
-        slugifyVideoTitle(item.title || existing.title, item.youtubeVideoId);
+        dbSlug ||
+        existing?.slug ||
+        slugifyVideoTitle(item.title || existing?.title || "Untitled Cabin Video", item.youtubeVideoId);
 
       finalVideo = normalizeVideo({
-        ...existing,
+        ...(existing || {}),
         ...item,
         slug,
         updatedAt: now,
       });
-      videos[existingIdx] = finalVideo;
+      if (existingIdx >= 0) {
+        videos[existingIdx] = finalVideo;
+      } else {
+        videos.unshift(finalVideo);
+      }
       updatedCount++;
     } else {
       const slug =
