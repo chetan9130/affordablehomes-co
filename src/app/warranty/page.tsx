@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("warranty");
-  const title = page?.seoTitle || "10-Year Structural Warranty & Homeowner Guarantee | ModularHome.com";
+  const title = page?.seoTitle || "10-Year Structural Warranty & Homeowner Guarantee | TinyHomes.co";
   const description = page?.metaDescription || "Learn about our comprehensive 10-year major structural warranty, 2-year mechanical protection, and 1-year fit-and-finish homeowner guarantee.";
   const canonical = getCanonicalUrl("/warranty");
 
@@ -31,15 +31,15 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "ModularHome.com",
-      images: [{ url: "/newmodularlogo.png", alt: "Modular Home Warranty Coverage" }],
+      siteName: "TinyHomes.co",
+      images: [{ url: "/tinyhomes-logo.png", alt: "Modular Home Warranty Coverage" }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/newmodularlogo.png"],
+      images: ["/tinyhomes-logo.png"],
     },
   };
 }
@@ -114,42 +114,42 @@ export default async function WarrantyPage() {
     "@type": "WebPage",
     name: "Modular Home Warranty Coverage",
     description: "10-year structural warranty and homeowner protection policies for modular residences.",
-    url: "https://modularhome.com/warranty",
+    url: "https://tinyhomes.co/warranty",
     publisher: {
       "@type": "Organization",
-      name: "ModularHome.com",
-      logo: "https://modularhome.com/newmodularlogo.png",
+      name: "TinyHomes.co",
+      logo: "https://tinyhomes.co/tinyhomes-logo.png",
     },
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#101114]">
+    <div className="min-h-screen bg-white text-[#242520]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       {/* Breadcrumb */}
-      <div className="border-b border-[#e7e9ee] bg-[#fbfbfc]">
-        <div className="wrap py-3 text-xs text-[#6b7280] flex items-center gap-2">
-          <Link href="/" className="hover:text-[#101114] transition-colors">Home</Link>
+      <div className="border-b border-[#e3dfd5] bg-[#fbfbfc]">
+        <div className="wrap py-3 text-xs text-[#676860] flex items-center gap-2">
+          <Link href="/" className="hover:text-[#242520] transition-colors">Home</Link>
           <span>/</span>
-          <span className="text-[#d97706] font-bold">Warranty Information</span>
+          <span className="text-[#ba470c] font-bold">Warranty Information</span>
         </div>
       </div>
 
       {/* Hero */}
-      <section className="py-12 sm:py-16 bg-gradient-to-b from-[#f8f9fa] to-white border-b border-[#e7e9ee]">
+      <section className="py-12 sm:py-16 bg-gradient-to-b from-[#f8f9fa] to-white border-b border-[#e3dfd5]">
         <div className="wrap max-w-4xl text-center mx-auto">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#d97706] mb-3 bg-[#fef3c7] px-3 py-1 rounded-full">
-            <Award className="w-3.5 h-3.5 text-[#d97706]" />
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c] mb-3 bg-[#fef3c7] px-3 py-1 rounded-full">
+            <Award className="w-3.5 h-3.5 text-[#ba470c]" />
             <span>Built to Last for Generations</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#101114] leading-[1.05]">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#242520] leading-[1.05]">
             10-Year Structural Warranty & Guarantee
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-[#6b7280] max-w-2xl mx-auto leading-relaxed">
-            Every home manufactured through ModularHome.com is backed by our multi-tiered warranty coverage, protecting your investment with absolute peace of mind.
+          <p className="mt-4 text-base sm:text-lg text-[#676860] max-w-2xl mx-auto leading-relaxed">
+            Every home manufactured through TinyHomes.co is backed by our multi-tiered warranty coverage, protecting your investment with absolute peace of mind.
           </p>
         </div>
       </section>
@@ -161,17 +161,17 @@ export default async function WarrantyPage() {
             {WARRANTY_TIERS.map((tier, idx) => (
               <div
                 key={idx}
-                className="bg-[#f8f9fa] border border-[#e7e9ee] p-6 sm:p-8 rounded-[20px] flex flex-col justify-between hover:shadow-md transition-shadow"
+                className="bg-[#f8f9fa] border border-[#e3dfd5] p-6 sm:p-8 rounded-[20px] flex flex-col justify-between hover:shadow-md transition-shadow"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-3xl font-black text-[#101114]">{tier.period}</span>
-                    <span className="text-[10px] font-bold uppercase tracking-wider bg-[#fef3c7] text-[#d97706] px-2.5 py-1 rounded-md">
+                    <span className="text-3xl font-black text-[#242520]">{tier.period}</span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider bg-[#fef3c7] text-[#ba470c] px-2.5 py-1 rounded-md">
                       {tier.badge}
                     </span>
                   </div>
-                  <h2 className="text-lg font-black text-[#101114] mb-2">{tier.title}</h2>
-                  <p className="text-xs text-[#6b7280] leading-relaxed mb-6">{tier.description}</p>
+                  <h2 className="text-lg font-black text-[#242520] mb-2">{tier.title}</h2>
+                  <p className="text-xs text-[#676860] leading-relaxed mb-6">{tier.description}</p>
                   <div className="space-y-2.5">
                     {tier.includes.map((inc, iIdx) => (
                       <div key={iIdx} className="flex items-start gap-2 text-xs text-[#374151]">
@@ -188,33 +188,33 @@ export default async function WarrantyPage() {
       </section>
 
       {/* Pass-Through Manufacturer Warranties */}
-      <section className="py-14 bg-[#f8f9fa] border-y border-[#e7e9ee]">
+      <section className="py-14 bg-[#f8f9fa] border-y border-[#e3dfd5]">
         <div className="wrap max-w-4xl">
           <div className="text-center max-w-2xl mx-auto mb-8">
-            <h2 className="text-2xl sm:text-3xl font-black text-[#101114] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#242520] tracking-tight">
               Direct Manufacturer Pass-Through Warranties
             </h2>
-            <p className="text-xs sm:text-sm text-[#6b7280] mt-2">
+            <p className="text-xs sm:text-sm text-[#676860] mt-2">
               In addition to our structural warranty, your home includes industry-leading warranties from our premium brand partners.
             </p>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-            <div className="p-4 bg-white rounded-[14px] border border-[#e7e9ee]">
-              <div className="text-xl font-black text-[#101114]">30–50 Yrs</div>
-              <div className="text-xs text-[#6b7280] mt-1">Roofing Shingles & Metal</div>
+            <div className="p-4 bg-white rounded-[14px] border border-[#e3dfd5]">
+              <div className="text-xl font-black text-[#242520]">30–50 Yrs</div>
+              <div className="text-xs text-[#676860] mt-1">Roofing Shingles & Metal</div>
             </div>
-            <div className="p-4 bg-white rounded-[14px] border border-[#e7e9ee]">
-              <div className="text-xl font-black text-[#101114]">20 Yrs</div>
-              <div className="text-xs text-[#6b7280] mt-1">Low-E Window Glass Seals</div>
+            <div className="p-4 bg-white rounded-[14px] border border-[#e3dfd5]">
+              <div className="text-xl font-black text-[#242520]">20 Yrs</div>
+              <div className="text-xs text-[#676860] mt-1">Low-E Window Glass Seals</div>
             </div>
-            <div className="p-4 bg-white rounded-[14px] border border-[#e7e9ee]">
-              <div className="text-xl font-black text-[#101114]">10 Yrs</div>
-              <div className="text-xs text-[#6b7280] mt-1">HVAC Compressor & Heat Pump</div>
+            <div className="p-4 bg-white rounded-[14px] border border-[#e3dfd5]">
+              <div className="text-xl font-black text-[#242520]">10 Yrs</div>
+              <div className="text-xs text-[#676860] mt-1">HVAC Compressor & Heat Pump</div>
             </div>
-            <div className="p-4 bg-white rounded-[14px] border border-[#e7e9ee]">
-              <div className="text-xl font-black text-[#101114]">25 Yrs</div>
-              <div className="text-xs text-[#6b7280] mt-1">Engineered Siding & Trim</div>
+            <div className="p-4 bg-white rounded-[14px] border border-[#e3dfd5]">
+              <div className="text-xl font-black text-[#242520]">25 Yrs</div>
+              <div className="text-xs text-[#676860] mt-1">Engineered Siding & Trim</div>
             </div>
           </div>
         </div>
@@ -224,22 +224,22 @@ export default async function WarrantyPage() {
       <section className="py-14 bg-white">
         <div className="wrap max-w-4xl">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <h2 className="text-2xl sm:text-3xl font-black text-[#101114] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#242520] tracking-tight">
               How to Submit a Warranty Claim
             </h2>
-            <p className="text-xs sm:text-sm text-[#6b7280] mt-2">
+            <p className="text-xs sm:text-sm text-[#676860] mt-2">
               Our dedicated customer support team is always standing by to resolve any issue promptly.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {CLAIM_STEPS.map((step) => (
-              <div key={step.num} className="bg-[#f8f9fa] p-6 rounded-[16px] border border-[#e7e9ee]">
-                <div className="w-8 h-8 rounded-full bg-[#fcb907] text-[#101114] flex items-center justify-center font-black text-sm mb-3">
+              <div key={step.num} className="bg-[#f8f9fa] p-6 rounded-[16px] border border-[#e3dfd5]">
+                <div className="w-8 h-8 rounded-full bg-[#ffab46] text-[#242520] flex items-center justify-center font-black text-sm mb-3">
                   {step.num}
                 </div>
-                <h3 className="font-bold text-sm text-[#101114] mb-1.5">{step.title}</h3>
-                <p className="text-xs text-[#6b7280] leading-relaxed">{step.desc}</p>
+                <h3 className="font-bold text-sm text-[#242520] mb-1.5">{step.title}</h3>
+                <p className="text-xs text-[#676860] leading-relaxed">{step.desc}</p>
               </div>
             ))}
           </div>
@@ -247,7 +247,7 @@ export default async function WarrantyPage() {
       </section>
 
       {/* CTA Box */}
-      <section className="py-12 bg-[#101114] text-white">
+      <section className="py-12 bg-[#242520] text-white">
         <div className="wrap max-w-4xl text-center space-y-4">
           <h2 className="text-2xl sm:text-4xl font-black tracking-tight">
             Have Questions About Your Warranty Coverage?
@@ -258,7 +258,7 @@ export default async function WarrantyPage() {
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <a
               href="mailto:amishbuiltbuildings@gmail.com"
-              className="bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-[10px] transition-all flex items-center gap-2"
+              className="bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-[10px] transition-all flex items-center gap-2"
             >
               <Mail className="w-4 h-4" />
               <span>Email Warranty Department</span>

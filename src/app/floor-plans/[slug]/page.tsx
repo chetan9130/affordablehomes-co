@@ -28,7 +28,7 @@ async function getFloorPlan(slug: string): Promise<FloorPlan | null> {
       price: Number(foundCustom.price) || 495,
       salePrice: foundCustom.salePrice || foundCustom.sale_price,
       currency: foundCustom.currency || "USD",
-      previewImage: foundCustom.previewImage || foundCustom.preview_image || "/newmodularlogo.png",
+      previewImage: foundCustom.previewImage || foundCustom.preview_image || "/tinyhomes-logo.png",
       gallery: foundCustom.gallery || [],
       filePath: foundCustom.filePath || foundCustom.file_path,
       fileFormat: foundCustom.fileFormat || foundCustom.file_format || "PDF + CAD (DWG)",
@@ -70,12 +70,12 @@ export async function generateMetadata({
 
   if (!plan) {
     return {
-      title: "Floor Plan Not Found | ModularHome.com",
+      title: "Floor Plan Not Found | TinyHomes.co",
       robots: { index: false, follow: false },
     };
   }
 
-  const title = `${plan.title} - Architectural Floor Plan & Blueprints | ModularHome.com`;
+  const title = `${plan.title} - Architectural Floor Plan & Blueprints | TinyHomes.co`;
   const description =
     plan.tagline ||
     plan.description ||
@@ -91,10 +91,10 @@ export async function generateMetadata({
       title,
       description,
       url: canonical,
-      siteName: "ModularHome.com",
+      siteName: "TinyHomes.co",
       images: [
         {
-          url: plan.previewImage || "/newmodularlogo.png",
+          url: plan.previewImage || "/tinyhomes-logo.png",
           alt: plan.title,
         },
       ],
@@ -104,7 +104,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [plan.previewImage || "/newmodularlogo.png"],
+      images: [plan.previewImage || "/tinyhomes-logo.png"],
     },
   };
 }

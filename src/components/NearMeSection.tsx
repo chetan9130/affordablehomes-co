@@ -23,10 +23,10 @@ export default function NearMeSection() {
     <section className="py-8 sm:py-14 bg-white">
       <div className="wrap">
         <div className="mb-5 sm:mb-8">
-          <h2 className="text-xl xs:text-2xl sm:text-4xl font-black tracking-[-1px] sm:tracking-[-1.3px] text-[#101114] m-0">
+          <h2 className="text-xl xs:text-2xl sm:text-4xl font-black tracking-[-1px] sm:tracking-[-1.3px] text-[#242520] m-0">
             Find Homes Near You
           </h2>
-          <p className="text-xs sm:text-base text-[#6b7280] mt-1 sm:mt-1.5 mb-0">
+          <p className="text-xs sm:text-base text-[#676860] mt-1 sm:mt-1.5 mb-0">
             We deliver modular homes nationwide.
           </p>
         </div>
@@ -36,22 +36,22 @@ export default function NearMeSection() {
           {/* Card 1: Search by ZIP Code */}
           <div className="card p-4 sm:p-7 flex flex-col justify-between">
             <div>
-              <h3 className="text-xl font-black text-[#101114] mb-3">
+              <h3 className="text-xl font-black text-[#242520] mb-3">
                 Search by ZIP Code
               </h3>
               <form onSubmit={handleZipSearch} className="space-y-3">
-                <div className="border border-[#dfe2e7] rounded-[11px] p-3 bg-white focus-within:border-[#fcb907] focus-within:ring-1 focus-within:ring-[#fcb907] transition-all">
+                <div className="border border-[#dfe2e7] rounded-[11px] p-3 bg-white focus-within:border-[#ffab46] focus-within:ring-1 focus-within:ring-[#ffab46] transition-all">
                   <input
                     type="text"
                     placeholder="Enter your ZIP code"
                     value={zipCode}
                     onChange={(e) => setZipCode(e.target.value)}
-                    className="w-full bg-transparent font-bold text-sm text-[#101114] focus:outline-none placeholder:text-[#9ca3af] placeholder:font-normal"
+                    className="w-full bg-transparent font-bold text-sm text-[#242520] focus:outline-none placeholder:text-[#9ca3af] placeholder:font-normal"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] w-full py-3 text-sm font-black rounded-[11px] shadow-sm transition-all cursor-pointer"
+                  className="bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] w-full py-3 text-sm font-black rounded-[11px] shadow-sm transition-all cursor-pointer"
                 >
                   Search →
                 </button>
@@ -64,15 +64,15 @@ export default function NearMeSection() {
               )}
             </div>
 
-            <div className="mt-5 pt-4 border-t border-[#e7e9ee]">
-              <p className="text-xs text-[#6b7280] leading-relaxed m-0">
-                <span className="font-bold text-[#101114]">Popular: </span>
+            <div className="mt-5 pt-4 border-t border-[#e3dfd5]">
+              <p className="text-xs text-[#676860] leading-relaxed m-0">
+                <span className="font-bold text-[#242520]">Popular: </span>
                 {["Texas", "Florida", "California", "North Carolina", "Tennessee", "Georgia", "Ohio", "Michigan"].map((st, i, arr) => (
                   <span key={st}>
                     <button
                       type="button"
                       onClick={() => handleStateClick(st)}
-                      className="hover:text-[#d97706] hover:underline cursor-pointer font-medium"
+                      className="hover:text-[#ba470c] hover:underline cursor-pointer font-medium"
                     >
                       {st}
                     </button>
@@ -84,26 +84,26 @@ export default function NearMeSection() {
           </div>
 
           {/* Card 2: Interactive Styled USA Map Graphic */}
-          <div className="card overflow-hidden relative flex flex-col items-center justify-center min-h-[260px] bg-gradient-to-br from-[#f8f9fa] to-[#eceef2] border border-[#e7e9ee] p-6 text-center">
+          <div className="card overflow-hidden relative flex flex-col items-center justify-center min-h-[260px] bg-gradient-to-br from-[#f8f9fa] to-[#eceef2] border border-[#e3dfd5] p-6 text-center">
             {/* SVG Visual Styling */}
             <div className="w-full max-w-sm h-full flex flex-col items-center justify-center relative">
               <svg viewBox="0 0 600 350" className="w-full h-auto text-[#cbd5e1] drop-shadow-sm fill-current opacity-80 hover:opacity-100 transition-opacity">
                 {/* Simplified stylized US nationwide contour */}
                 <path d="M 50,70 Q 120,40 220,50 Q 300,30 420,40 Q 520,30 560,90 Q 580,140 550,200 Q 520,280 440,290 Q 380,310 320,300 Q 240,320 180,290 Q 100,280 60,220 Q 30,160 50,70 Z" fill="#e2e8f0" stroke="#cbd5e1" strokeWidth="3" />
                 {/* Regional hub delivery pin markers */}
-                <circle cx="160" cy="180" r="8" fill="#fcb907" className="animate-pulse" />
-                <circle cx="280" cy="190" r="8" fill="#fcb907" className="animate-pulse" />
-                <circle cx="390" cy="150" r="8" fill="#fcb907" className="animate-pulse" />
-                <circle cx="470" cy="210" r="8" fill="#fcb907" className="animate-pulse" />
-                <circle cx="480" cy="110" r="8" fill="#fcb907" className="animate-pulse" />
-                <circle cx="110" cy="120" r="8" fill="#fcb907" className="animate-pulse" />
+                <circle cx="160" cy="180" r="8" fill="#ffab46" className="animate-pulse" />
+                <circle cx="280" cy="190" r="8" fill="#ffab46" className="animate-pulse" />
+                <circle cx="390" cy="150" r="8" fill="#ffab46" className="animate-pulse" />
+                <circle cx="470" cy="210" r="8" fill="#ffab46" className="animate-pulse" />
+                <circle cx="480" cy="110" r="8" fill="#ffab46" className="animate-pulse" />
+                <circle cx="110" cy="120" r="8" fill="#ffab46" className="animate-pulse" />
               </svg>
 
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <div className="text-3xl sm:text-4xl font-black text-[#101114] tracking-wider opacity-90">
+                <div className="text-3xl sm:text-4xl font-black text-[#242520] tracking-wider opacity-90">
                   NATIONWIDE
                 </div>
-                <div className="text-xs font-bold text-[#d97706] mt-1 bg-white/95 px-3 py-1 rounded-full shadow-xs backdrop-blur-xs">
+                <div className="text-xs font-bold text-[#ba470c] mt-1 bg-white/95 px-3 py-1 rounded-full shadow-xs backdrop-blur-xs">
                   Direct Factory Delivery Across All 50 States
                 </div>
               </div>
@@ -113,7 +113,7 @@ export default function NearMeSection() {
           {/* Card 3: Nationwide Delivery & Setup */}
           <div className="card p-6 sm:p-7 flex flex-col justify-between">
             <div>
-              <h3 className="text-xl font-black text-[#101114] mb-3">
+              <h3 className="text-xl font-black text-[#242520] mb-3">
                 Nationwide Delivery & Setup
               </h3>
               <div className="space-y-2.5 text-sm text-[#3f4650] font-semibold">
@@ -135,7 +135,7 @@ export default function NearMeSection() {
             <div className="mt-6">
               <Link
                 href="/about"
-                className="btn-outline w-full py-3 text-sm font-extrabold rounded-[11px] text-center justify-center hover:border-[#fcb907]"
+                className="btn-outline w-full py-3 text-sm font-extrabold rounded-[11px] text-center justify-center hover:border-[#ffab46]"
               >
                 Learn More →
               </Link>

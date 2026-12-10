@@ -4,7 +4,7 @@ import Image from "next/image";
 import { ArrowRight, Building2, Home } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "404 - Page Not Found | ModularHome.com",
+  title: "404 - Page Not Found | TinyHomes.co",
   robots: {
     index: false,
     follow: false,
@@ -17,21 +17,21 @@ export default function NotFound() {
       <div className="max-w-lg mx-auto space-y-6 flex flex-col items-center">
         <Link href="/" className="inline-block transition-transform hover:scale-105 mb-2">
           <Image
-            src="/newmodularlogo.png"
-            alt="ModularHome.com"
+            src="/tinyhomes-logo.png"
+            alt="TinyHomes.co"
             width={200}
             height={46}
             className="h-8 sm:h-9 w-auto object-contain mx-auto"
           />
         </Link>
 
-        <div className="w-20 h-20 rounded-full bg-amber-50 border border-amber-200 text-[#d97706] shadow-sm flex items-center justify-center mx-auto">
+        <div className="w-20 h-20 rounded-full bg-amber-50 border border-amber-200 text-[#ba470c] shadow-sm flex items-center justify-center mx-auto">
           <Building2 className="w-10 h-10" />
         </div>
 
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-[#d97706] text-xs font-bold uppercase tracking-wider mb-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#fcb907] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-[#ba470c] text-xs font-bold uppercase tracking-wider mb-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#ffab46] animate-pulse" />
             404 Error • Structure Not Found
           </div>
           <h1 className="text-4xl sm:text-5xl font-black uppercase tracking-tight text-[var(--ink)] mt-2 font-display">
@@ -45,7 +45,7 @@ export default function NotFound() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4 w-full">
           <Link
             href="/"
-            className="w-full sm:w-auto px-6 py-3.5 bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] text-xs font-black uppercase tracking-wider rounded-[14px] transition-all flex items-center justify-center gap-2 shadow-sm"
+            className="w-full sm:w-auto px-6 py-3.5 bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider rounded-[14px] transition-all flex items-center justify-center gap-2 shadow-sm"
           >
             <Home className="w-4 h-4" />
             <span>Return Home</span>
@@ -81,7 +81,7 @@ export default function NotFound() {
               <Link
                 key={cat.href}
                 href={cat.href}
-                className="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-[#fcb907] hover:text-black font-semibold text-gray-700 transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-[#ffab46] hover:text-black font-semibold text-gray-700 transition-colors"
               >
                 {cat.label}
               </Link>

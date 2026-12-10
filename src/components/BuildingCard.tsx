@@ -53,7 +53,7 @@ export default function BuildingCard({ model, priority = false, categorySlug }: 
 
   const fallbackImg = getCategoryFallbackImage(model.category || model.series, model.name, model.slug);
   const rawImage = model.primaryImage || model.image;
-  const imageSrc = (!rawImage || rawImage.includes("newmodularlogo") || rawImage.includes("finallogo"))
+  const imageSrc = (!rawImage || /tinyhomes-logo|newmodularlogo/.test(rawImage) || rawImage.includes("finallogo"))
     ? fallbackImg
     : rawImage;
 
@@ -91,7 +91,7 @@ export default function BuildingCard({ model, priority = false, categorySlug }: 
 
         {/* Installation Status Badge */}
         {isSteelKit && (
-          <div className="absolute top-2.5 left-2.5 z-10 bg-[#0f1218]/90 backdrop-blur-md text-[#fcb907] border border-[#fcb907]/40 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded shadow-sm flex items-center gap-1.5">
+          <div className="absolute top-2.5 left-2.5 z-10 bg-[#0f1218]/90 backdrop-blur-md text-[#ffab46] border border-[#ffab46]/40 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded shadow-sm flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             <span>Installed Shell</span>
           </div>
@@ -103,7 +103,7 @@ export default function BuildingCard({ model, priority = false, categorySlug }: 
           </div>
         )}
         {isBudgetKit && (
-          <div className="absolute top-2.5 left-2.5 z-10 bg-[#101114]/90 backdrop-blur-md text-amber-200 border border-white/20 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow-sm flex items-center gap-1.5">
+          <div className="absolute top-2.5 left-2.5 z-10 bg-[#242520]/90 backdrop-blur-md text-amber-200 border border-white/20 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow-sm flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
             <span>DIY • Install Excluded</span>
           </div>
@@ -130,25 +130,25 @@ export default function BuildingCard({ model, priority = false, categorySlug }: 
       <div className="p-4 flex-1 flex flex-col justify-between space-y-2.5 bg-white font-sans">
         <div>
           {isShelter && (
-            <div className="mb-1.5 inline-flex items-center gap-1.5 bg-[#0f1218] text-[#fcb907] border border-[#fcb907]/40 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded shadow-2xs font-sans">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#fcb907] animate-pulse" />
+            <div className="mb-1.5 inline-flex items-center gap-1.5 bg-[#0f1218] text-[#ffab46] border border-[#ffab46]/40 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded shadow-2xs font-sans">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#ffab46] animate-pulse" />
               <span>Subterranean • Bunker</span>
             </div>
           )}
           <Link href={modelUrl} className="block group/title">
-            <h3 className="font-sans text-base sm:text-lg font-black tracking-tight text-[#101114] group-hover/title:text-[#d97706] transition-colors line-clamp-2 min-h-[2.5rem]">
+            <h3 className="font-sans text-base sm:text-lg font-black tracking-tight text-[#242520] group-hover/title:text-[#ba470c] transition-colors line-clamp-2 min-h-[2.5rem]">
               {model.name}
             </h3>
           </Link>
-          <p className="text-xs text-[#6b7280] font-medium mt-1 font-sans">
+          <p className="text-xs text-[#676860] font-medium mt-1 font-sans">
             {specsText}
           </p>
-          <div className="text-lg sm:text-[21px] font-black text-[#d97706] mt-2 font-sans">
+          <div className="text-lg sm:text-[21px] font-black text-[#ba470c] mt-2 font-sans">
             {formattedPrice}
           </div>
         </div>
 
-        {/* Action Buttons: View Model, Get Quote & Call Icon in ModularHome Theme */}
+        {/* Action Buttons: View Model, Get Quote & Call Icon in TinyHomes.co Theme */}
         <div className="pt-2 flex items-center gap-1.5 min-w-0 font-sans">
           <Link
             href={modelUrl}
@@ -158,7 +158,7 @@ export default function BuildingCard({ model, priority = false, categorySlug }: 
           </Link>
           <Link
             href={`/quote?model=${encodeURIComponent(model.slug || model.id)}`}
-            className="shrink-0 h-8.5 px-2.5 text-[11px] font-black rounded-[8px] text-center justify-center bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] transition-all duration-200 shadow-xs flex items-center whitespace-nowrap"
+            className="shrink-0 h-8.5 px-2.5 text-[11px] font-black rounded-[8px] text-center justify-center bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] transition-all duration-200 shadow-xs flex items-center whitespace-nowrap"
           >
             <span>Get Quote</span>
           </Link>
@@ -166,7 +166,7 @@ export default function BuildingCard({ model, priority = false, categorySlug }: 
             href="tel:8125954033"
             title="Call 812-595-4033"
             aria-label="Call 812-595-4033"
-            className="w-8.5 h-8.5 shrink-0 rounded-[8px] bg-[#0f1218] hover:bg-[#1a202c] text-[#fcb907] transition-all duration-200 shadow-xs flex items-center justify-center"
+            className="w-8.5 h-8.5 shrink-0 rounded-[8px] bg-[#0f1218] hover:bg-[#1a202c] text-[#ffab46] transition-all duration-200 shadow-xs flex items-center justify-center"
           >
             <Phone className="w-3.5 h-3.5" />
           </a>

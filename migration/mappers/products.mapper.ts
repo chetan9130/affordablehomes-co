@@ -19,7 +19,7 @@ export function mapProductRow(row: Record<string, any>): MappedProduct {
   const handle = String(row["Handle"] || "").trim().toLowerCase();
   const rawTitle = String(row["Title"] || "").trim();
   const rawBody = String(row["Body HTML"] || "");
-  const vendor = String(row["Vendor"] || "ModularHome").trim();
+  const vendor = String(row["Vendor"] || "TinyHomes.co").trim();
   const productType = String(row["Type"] || row["Product Type"] || "Modular Home").trim();
   
   let status = String(row["Status"] || "active").toLowerCase().trim();

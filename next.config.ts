@@ -125,11 +125,11 @@ const nextConfig: NextConfig = {
       // Local / Custom domains
       {
         protocol: "https",
-        hostname: "*.modularhome.com",
+        hostname: "*.tinyhomes.co",
       },
       {
         protocol: "https",
-        hostname: "modularhome.com",
+        hostname: "tinyhomes.co",
       },
       {
         protocol: "http",
@@ -139,6 +139,7 @@ const nextConfig: NextConfig = {
   },
 
   async headers() {
+    const devEval = process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
     return [
       // ── Security headers on all routes ───────────────────────────────────
       {
@@ -166,7 +167,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: "Content-Security-Policy",
-            value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://js.stripe.com https://code.tidio.co https://*.tidio.co https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://code.tidio.co https://*.tidio.co https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://*.supabase.co https://api.stripe.com https://www.google-analytics.com https://*.tidio.co wss://*.tidio.co wss://*.supabase.co; media-src 'self' https:; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://checkout.stripe.com;",
+            value: `default-src 'self'; script-src 'self' 'unsafe-inline'${devEval} https://js.stripe.com https://code.tidio.co https://*.tidio.co https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://code.tidio.co https://*.tidio.co https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://*.supabase.co https://api.stripe.com https://www.google-analytics.com https://*.tidio.co wss://*.tidio.co wss://*.supabase.co; media-src 'self' https:; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://checkout.stripe.com;`,
           },
           {
             key: "Permissions-Policy",

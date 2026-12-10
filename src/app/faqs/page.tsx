@@ -23,7 +23,7 @@ const ACCURATE_FAQS_HERO_IMAGE = "https://cdn.shopify.com/s/files/1/0897/2959/77
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("faqs");
-  const title = page?.seoTitle || "Frequently Asked Questions (FAQs) | ModularHome.com";
+  const title = page?.seoTitle || "Frequently Asked Questions (FAQs) | TinyHomes.co";
   const description = page?.metaDescription || "Find clear answers to common questions regarding modular homes, factory construction, building permits, financing, delivery logistics, and warranties.";
   const canonical = getCanonicalUrl("/faqs");
   const metaImage = page?.featuredImage || ACCURATE_FAQS_HERO_IMAGE;
@@ -36,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "ModularHome.com",
+      siteName: "TinyHomes.co",
       images: [{ url: metaImage, alt: "Modular Home FAQs" }],
       type: "website",
     },
@@ -97,7 +97,7 @@ const MODULAR_FAQS: FaqItem[] = [
   },
   {
     category: "Financing & Mortgages",
-    question: "Does ModularHome work with approved construction lenders?",
+    question: "Does TinyHomes.co work with approved construction lenders?",
     answer: "Yes. We partner with national and regional mortgage lenders who specialize in factory modular single-close financing. We provide all required factory draw schedules, builder risk insurance, and architectural specifications directly to your loan officer.",
   },
 
@@ -180,33 +180,33 @@ export default async function FaqsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#101114]">
+    <div className="min-h-screen bg-white text-[#242520]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       {/* Breadcrumb */}
-      <div className="border-b border-[#e7e9ee] bg-[#fbfbfc]">
-        <div className="wrap py-3 text-xs text-[#6b7280] flex items-center gap-2">
-          <Link href="/" className="hover:text-[#101114] transition-colors">Home</Link>
+      <div className="border-b border-[#e3dfd5] bg-[#fbfbfc]">
+        <div className="wrap py-3 text-xs text-[#676860] flex items-center gap-2">
+          <Link href="/" className="hover:text-[#242520] transition-colors">Home</Link>
           <span>/</span>
-          <span className="text-[#d97706] font-bold">Frequently Asked Questions</span>
+          <span className="text-[#ba470c] font-bold">Frequently Asked Questions</span>
         </div>
       </div>
 
       {/* Hero Section with Authentic Modular Home Photo */}
-      <section className="py-12 sm:py-16 bg-gradient-to-b from-[#f8f9fa] via-white to-white border-b border-[#e7e9ee]">
+      <section className="py-12 sm:py-16 bg-gradient-to-b from-[#f8f9fa] via-white to-white border-b border-[#e3dfd5]">
         <div className="wrap">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
             {/* Left Column: Messaging */}
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#d97706] bg-[#fef3c7] px-3.5 py-1.5 rounded-full">
-                <HelpCircle className="w-3.5 h-3.5 text-[#d97706]" />
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c] bg-[#fef3c7] px-3.5 py-1.5 rounded-full">
+                <HelpCircle className="w-3.5 h-3.5 text-[#ba470c]" />
                 <span>Knowledge Base & Buyer Guide</span>
               </div>
-              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-[-1.5px] text-[#101114] leading-[1.05]">
+              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-[-1.5px] text-[#242520] leading-[1.05]">
                 Modular Home Questions, Answered Transparently
               </h1>
               <p className="text-base sm:text-lg text-[#4b5563] leading-relaxed">
@@ -215,21 +215,21 @@ export default async function FaqsPage() {
 
               {/* Core Trust Badges */}
               <div className="grid grid-cols-2 sm:grid-cols-2 gap-3 pt-2">
-                <div className="flex items-center gap-2.5 bg-[#f8f9fa] p-3 rounded-xl border border-[#e7e9ee]">
+                <div className="flex items-center gap-2.5 bg-[#f8f9fa] p-3 rounded-xl border border-[#e3dfd5]">
                   <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
-                  <span className="text-xs font-bold text-[#101114]">100% IRC / IBC Code Compliant</span>
+                  <span className="text-xs font-bold text-[#242520]">100% IRC / IBC Code Compliant</span>
                 </div>
-                <div className="flex items-center gap-2.5 bg-[#f8f9fa] p-3 rounded-xl border border-[#e7e9ee]">
+                <div className="flex items-center gap-2.5 bg-[#f8f9fa] p-3 rounded-xl border border-[#e3dfd5]">
                   <DollarSign className="w-5 h-5 text-emerald-600 shrink-0" />
-                  <span className="text-xs font-bold text-[#101114]">FHA, VA & Conventional Loans</span>
+                  <span className="text-xs font-bold text-[#242520]">FHA, VA & Conventional Loans</span>
                 </div>
-                <div className="flex items-center gap-2.5 bg-[#f8f9fa] p-3 rounded-xl border border-[#e7e9ee]">
-                  <Clock className="w-5 h-5 text-[#d97706] shrink-0" />
-                  <span className="text-xs font-bold text-[#101114]">50% Faster Build Timelines</span>
+                <div className="flex items-center gap-2.5 bg-[#f8f9fa] p-3 rounded-xl border border-[#e3dfd5]">
+                  <Clock className="w-5 h-5 text-[#ba470c] shrink-0" />
+                  <span className="text-xs font-bold text-[#242520]">50% Faster Build Timelines</span>
                 </div>
-                <div className="flex items-center gap-2.5 bg-[#f8f9fa] p-3 rounded-xl border border-[#e7e9ee]">
+                <div className="flex items-center gap-2.5 bg-[#f8f9fa] p-3 rounded-xl border border-[#e3dfd5]">
                   <CheckCircle2 className="w-5 h-5 text-blue-600 shrink-0" />
-                  <span className="text-xs font-bold text-[#101114]">10-Year Structural Warranty</span>
+                  <span className="text-xs font-bold text-[#242520]">10-Year Structural Warranty</span>
                 </div>
               </div>
             </div>
@@ -250,19 +250,19 @@ export default async function FaqsPage() {
                 </div>
                 
                 {/* Floating Badge */}
-                <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full shadow-lg border border-white/50 text-[11px] font-black text-[#101114] flex items-center gap-1.5">
+                <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full shadow-lg border border-white/50 text-[11px] font-black text-[#242520] flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   <span>Real Factory Modular Construction</span>
                 </div>
 
                 {/* Bottom Caption Card */}
                 <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-3.5 rounded-xl shadow-lg border border-white/60">
-                  <div className="text-xs font-black text-[#101114]">
+                  <div className="text-xs font-black text-[#242520]">
                     The Modern Craftsman Modular Residence
                   </div>
                   <div className="text-[11px] text-gray-600 mt-0.5 flex items-center justify-between">
                     <span>Precision Factory Framing • Permanent Foundation</span>
-                    <span className="font-bold text-[#d97706]">IRC Certified</span>
+                    <span className="font-bold text-[#ba470c]">IRC Certified</span>
                   </div>
                 </div>
               </div>
@@ -276,10 +276,10 @@ export default async function FaqsPage() {
       <section className="py-16 bg-white">
         <div className="wrap max-w-5xl">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <h2 className="text-2xl sm:text-3xl font-black text-[#101114] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#242520] tracking-tight">
               Explore Questions by Category
             </h2>
-            <p className="text-xs sm:text-sm text-[#6b7280] mt-2">
+            <p className="text-xs sm:text-sm text-[#676860] mt-2">
               Filter by topic or type a specific keyword into the search bar below.
             </p>
           </div>
@@ -289,9 +289,9 @@ export default async function FaqsPage() {
       </section>
 
       {/* Still Have Questions CTA */}
-      <section className="py-14 bg-[#101114] text-white">
+      <section className="py-14 bg-[#242520] text-white">
         <div className="wrap max-w-4xl text-center space-y-5">
-          <div className="w-12 h-12 rounded-full bg-[#fcb907] text-[#101114] flex items-center justify-center mx-auto font-black shadow-md">
+          <div className="w-12 h-12 rounded-full bg-[#ffab46] text-[#242520] flex items-center justify-center mx-auto font-black shadow-md">
             <MessageSquare className="w-5 h-5" />
           </div>
           <h2 className="text-2xl sm:text-4xl font-black tracking-tight">
@@ -303,7 +303,7 @@ export default async function FaqsPage() {
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link
               href="/contact"
-              className="bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-xl transition-all shadow-md flex items-center gap-2"
+              className="bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-xl transition-all shadow-md flex items-center gap-2"
             >
               <span>Speak with a Modular Specialist</span>
               <ArrowRight className="w-4 h-4" />

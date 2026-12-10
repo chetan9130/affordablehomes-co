@@ -146,20 +146,20 @@ export default function AdminUsersPage() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300 pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e7e9ee] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e3dfd5] pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#101114] font-serif flex items-center gap-2.5">
-            <Shield className="w-7 h-7 text-[#fcb907]" />
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#242520] font-serif flex items-center gap-2.5">
+            <Shield className="w-7 h-7 text-[#ffab46]" />
             <span>Admin Users & Role Permissions</span>
           </h1>
-          <p className="text-xs sm:text-sm text-[#6b7280] mt-1 font-medium">
+          <p className="text-xs sm:text-sm text-[#676860] mt-1 font-medium">
             Manage administrative team members, assign access tiers (Super Admin, Content Admin, Sales), and enforce 2FA compliance.
           </p>
         </div>
 
         <button
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>New User</span>
@@ -168,45 +168,45 @@ export default function AdminUsersPage() {
 
       {/* Role Definitions Guide */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-4 rounded-xl bg-white border border-[#e7e9ee] space-y-1">
+        <div className="p-4 rounded-xl bg-white border border-[#e3dfd5] space-y-1">
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-amber-900">
             SUPER_ADMIN
           </span>
-          <p className="text-xs font-bold text-[#101114] pt-1">Full System Control</p>
-          <p className="text-[11px] text-[#6b7280]">All CMS, Orders, Financials, User Roles, Security 2FA, and Activity Logs.</p>
+          <p className="text-xs font-bold text-[#242520] pt-1">Full System Control</p>
+          <p className="text-[11px] text-[#676860]">All CMS, Orders, Financials, User Roles, Security 2FA, and Activity Logs.</p>
         </div>
-        <div className="p-4 rounded-xl bg-white border border-[#e7e9ee] space-y-1">
+        <div className="p-4 rounded-xl bg-white border border-[#e3dfd5] space-y-1">
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-100 text-blue-900">
             CONTENT_ADMIN
           </span>
-          <p className="text-xs font-bold text-[#101114] pt-1">Content & Catalog Editor</p>
-          <p className="text-[11px] text-[#6b7280]">Models, Collections, Blogs, Media, Reviews, FAQs, SEO, and Page Sections.</p>
+          <p className="text-xs font-bold text-[#242520] pt-1">Content & Catalog Editor</p>
+          <p className="text-[11px] text-[#676860]">Models, Collections, Blogs, Media, Reviews, FAQs, SEO, and Page Sections.</p>
         </div>
-        <div className="p-4 rounded-xl bg-white border border-[#e7e9ee] space-y-1">
+        <div className="p-4 rounded-xl bg-white border border-[#e3dfd5] space-y-1">
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">
             SALES
           </span>
-          <p className="text-xs font-bold text-[#101114] pt-1">Inbound CRM Pipeline</p>
-          <p className="text-[11px] text-[#6b7280]">Customer Leads, Quote Configurator Submissions, Follow-ups, and Notes.</p>
+          <p className="text-xs font-bold text-[#242520] pt-1">Inbound CRM Pipeline</p>
+          <p className="text-[11px] text-[#676860]">Customer Leads, Quote Configurator Submissions, Follow-ups, and Notes.</p>
         </div>
       </div>
 
       {/* Users Table */}
       {isLoading ? (
-        <div className="py-24 text-center text-[#6b7280] text-xs flex flex-col items-center gap-2 font-medium">
-          <Loader2 className="w-8 h-8 animate-spin text-[#fcb907]" />
+        <div className="py-24 text-center text-[#676860] text-xs flex flex-col items-center gap-2 font-medium">
+          <Loader2 className="w-8 h-8 animate-spin text-[#ffab46]" />
           <span>Loading admin users...</span>
         </div>
       ) : users.length === 0 ? (
-        <div className="bg-white rounded-[20px] p-16 text-center text-[#6b7280] text-xs border border-[#e7e9ee] font-medium shadow-xs">
+        <div className="bg-white rounded-[20px] p-16 text-center text-[#676860] text-xs border border-[#e3dfd5] font-medium shadow-xs">
           No admin users found.
         </div>
       ) : (
-        <div className="bg-white rounded-[20px] border border-[#e7e9ee] shadow-xs overflow-hidden">
+        <div className="bg-white rounded-[20px] border border-[#e3dfd5] shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#f8f9fa] border-b border-[#e7e9ee] text-[#6b7280] font-mono uppercase text-[10px] tracking-wider">
+                <tr className="bg-[#f8f9fa] border-b border-[#e3dfd5] text-[#676860] font-mono uppercase text-[10px] tracking-wider">
                   <th className="py-3.5 px-5">Name & Email</th>
                   <th className="py-3.5 px-4">Role Tier</th>
                   <th className="py-3.5 px-4">Status</th>
@@ -214,15 +214,15 @@ export default function AdminUsersPage() {
                   <th className="py-3.5 px-5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e9ee]">
+              <tbody className="divide-y divide-[#e3dfd5]">
                 {users.map((u) => (
                   <tr key={u.id} className="hover:bg-[#fcfcfd] transition-colors">
                     <td className="py-4 px-5">
-                      <div className="font-bold text-[#101114]">{u.name}</div>
-                      <div className="text-[11px] font-mono text-[#6b7280]">{u.email}</div>
+                      <div className="font-bold text-[#242520]">{u.name}</div>
+                      <div className="text-[11px] font-mono text-[#676860]">{u.email}</div>
                     </td>
                     <td className="py-4 px-4 font-mono font-bold">
-                      <span className="px-2.5 py-1 rounded-lg bg-gray-100 text-[#101114] text-[11px]">
+                      <span className="px-2.5 py-1 rounded-lg bg-gray-100 text-[#242520] text-[11px]">
                         {u.role || "SUPER_ADMIN"}
                       </span>
                     </td>
@@ -245,7 +245,7 @@ export default function AdminUsersPage() {
                             <span>Active</span>
                           </span>
                         ) : (
-                          <span className="text-[#6b7280]">Disabled</span>
+                          <span className="text-[#676860]">Disabled</span>
                         )}
                       </span>
                     </td>
@@ -253,14 +253,14 @@ export default function AdminUsersPage() {
                       <div className="inline-flex items-center gap-1.5">
                         <button
                           onClick={() => openEditModal(u)}
-                          className="p-1.5 rounded-lg text-[#6b7280] hover:text-[#b45309] hover:bg-amber-50 transition-colors"
+                          className="p-1.5 rounded-lg text-[#676860] hover:text-[#953606] hover:bg-amber-50 transition-colors"
                           title="Edit User"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => handleDelete(u.id, u.name)}
-                          className="p-1.5 rounded-lg text-[#6b7280] hover:text-[#d97706] hover:bg-red-50 transition-colors"
+                          className="p-1.5 rounded-lg text-[#676860] hover:text-[#ba470c] hover:bg-red-50 transition-colors"
                           title="Delete User"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -278,14 +278,14 @@ export default function AdminUsersPage() {
       {/* Create / Edit Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-[22px] max-w-lg w-full p-6 space-y-5 border border-[#e7e9ee] shadow-2xl animate-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between border-b border-[#e7e9ee] pb-4">
-              <h3 className="text-lg font-bold text-[#101114] font-serif">
+          <div className="bg-white rounded-[22px] max-w-lg w-full p-6 space-y-5 border border-[#e3dfd5] shadow-2xl animate-in zoom-in-95 duration-200">
+            <div className="flex items-center justify-between border-b border-[#e3dfd5] pb-4">
+              <h3 className="text-lg font-bold text-[#242520] font-serif">
                 {editingUser ? "Edit User & Role" : "Create New Admin User"}
               </h3>
               <button
                 onClick={() => setModalOpen(false)}
-                className="p-1.5 rounded-lg text-[#6b7280] hover:bg-gray-100"
+                className="p-1.5 rounded-lg text-[#676860] hover:bg-gray-100"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -293,7 +293,7 @@ export default function AdminUsersPage() {
 
             <form onSubmit={handleSave} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#101114] mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#242520] mb-1">
                   Full Name *
                 </label>
                 <input
@@ -302,27 +302,27 @@ export default function AdminUsersPage() {
                   placeholder="e.g. Elena Rostova"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e7e9ee] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#fcb907] font-medium"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e3dfd5] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ffab46] font-medium"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#101114] mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#242520] mb-1">
                   Email Address *
                 </label>
                 <input
                   type="email"
                   required
                   disabled={!!editingUser}
-                  placeholder="name@modularhome.com"
+                  placeholder="name@tinyhomes.co"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e7e9ee] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#fcb907] font-mono disabled:opacity-60"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e3dfd5] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ffab46] font-mono disabled:opacity-60"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#101114] mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#242520] mb-1">
                   {editingUser ? "Reset Password (leave empty to keep current)" : "Password *"}
                 </label>
                 <input
@@ -331,19 +331,19 @@ export default function AdminUsersPage() {
                   placeholder={editingUser ? "••••••••" : "Strong password"}
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e7e9ee] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#fcb907] font-medium"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e3dfd5] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ffab46] font-medium"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#101114] mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#242520] mb-1">
                     Role Tier
                   </label>
                   <select
                     value={form.role}
                     onChange={(e) => setForm({ ...form, role: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e7e9ee] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#fcb907] font-bold"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e3dfd5] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ffab46] font-bold"
                   >
                     <option value="SUPER_ADMIN">SUPER_ADMIN (Full Access)</option>
                     <option value="CONTENT_ADMIN">CONTENT_ADMIN (CMS & Catalog)</option>
@@ -351,13 +351,13 @@ export default function AdminUsersPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#101114] mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#242520] mb-1">
                     Status
                   </label>
                   <select
                     value={form.status}
                     onChange={(e) => setForm({ ...form, status: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e7e9ee] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#fcb907] font-bold"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e3dfd5] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ffab46] font-bold"
                   >
                     <option value="ACTIVE">Active</option>
                     <option value="INACTIVE">Inactive</option>
@@ -372,25 +372,25 @@ export default function AdminUsersPage() {
                       type="checkbox"
                       checked={form.disable2FA}
                       onChange={(e) => setForm({ ...form, disable2FA: e.target.checked })}
-                      className="rounded border-amber-300 text-[#d97706] focus:ring-[#fcb907]"
+                      className="rounded border-amber-300 text-[#ba470c] focus:ring-[#ffab46]"
                     />
                     <span>Reset/Disable 2FA for this user</span>
                   </label>
                 </div>
               )}
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#e7e9ee]">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#e3dfd5]">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2.5 rounded-xl border border-[#e7e9ee] text-xs font-bold text-[#6b7280] hover:bg-gray-100"
+                  className="px-4 py-2.5 rounded-xl border border-[#e3dfd5] text-xs font-bold text-[#676860] hover:bg-gray-100"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-5 py-2.5 rounded-xl bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center gap-2"
                 >
                   {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Save User</span>

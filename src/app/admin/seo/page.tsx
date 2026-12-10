@@ -76,8 +76,8 @@ export default function AdminSeoPage() {
   if (isLoading && !data) {
     return (
       <div className="py-24 flex flex-col items-center justify-center text-gray-500 space-y-3">
-        <Loader2 className="w-8 h-8 animate-spin text-[#fcb907]" />
-        <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#101114]">
+        <Loader2 className="w-8 h-8 animate-spin text-[#ffab46]" />
+        <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#242520]">
           Loading Search Console &amp; SEO Intelligence...
         </span>
       </div>
@@ -114,11 +114,11 @@ export default function AdminSeoPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#d97706]">
-            <Globe className="w-4 h-4 text-[#fcb907]" />
+          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ba470c]">
+            <Globe className="w-4 h-4 text-[#ffab46]" />
             <span>Search Engine Optimization &amp; Google Console Intelligence</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-[#101114] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-black text-[#242520] tracking-tight">
             SEO &amp; Organic Performance
           </h1>
           <p className="text-xs text-gray-500 mt-1">
@@ -134,7 +134,7 @@ export default function AdminSeoPage() {
           </div>
 
           {/* Date Range Selector */}
-          <div className="flex items-center rounded-lg border border-[#e7e9ee] bg-white p-1 shadow-sm text-xs">
+          <div className="flex items-center rounded-lg border border-[#e3dfd5] bg-white p-1 shadow-sm text-xs">
             {(["today", "7d", "30d", "90d"] as const).map((r) => (
               <button
                 key={r}
@@ -142,8 +142,8 @@ export default function AdminSeoPage() {
                 onClick={() => setRange(r)}
                 className={`px-3 py-1 rounded-md font-bold transition-all cursor-pointer ${
                   range === r
-                    ? "bg-[#101114] text-white shadow"
-                    : "text-gray-600 hover:text-[#101114]"
+                    ? "bg-[#242520] text-white shadow"
+                    : "text-gray-600 hover:text-[#242520]"
                 }`}
               >
                 {r === "today" ? "Today" : r.toUpperCase()}
@@ -155,7 +155,7 @@ export default function AdminSeoPage() {
             type="button"
             onClick={fetchSeoData}
             disabled={isLoading}
-            className="p-2 border border-[#e7e9ee] rounded-lg bg-white hover:bg-gray-50 text-gray-600 transition-colors cursor-pointer"
+            className="p-2 border border-[#e3dfd5] rounded-lg bg-white hover:bg-gray-50 text-gray-600 transition-colors cursor-pointer"
             title="Refresh Data"
           >
             <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
@@ -164,15 +164,15 @@ export default function AdminSeoPage() {
       </div>
 
       {/* API Integration Health Status Bar */}
-      <div className="bg-white border border-[#e7e9ee] rounded-xl p-4 shadow-sm">
+      <div className="bg-white border border-[#e3dfd5] rounded-xl p-4 shadow-sm">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="flex items-center justify-between p-3 rounded-lg bg-[#f8f9fa] border border-[#e7e9ee]">
+          <div className="flex items-center justify-between p-3 rounded-lg bg-[#f8f9fa] border border-[#e3dfd5]">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xs">
                 GSC
               </div>
               <div>
-                <div className="text-xs font-bold text-[#101114]">Google Search Console</div>
+                <div className="text-xs font-bold text-[#242520]">Google Search Console</div>
                 <div className="text-[10px] text-gray-500">Impressions &amp; Keyword SERP API</div>
               </div>
             </div>
@@ -181,13 +181,13 @@ export default function AdminSeoPage() {
             </span>
           </div>
 
-          <div className="flex items-center justify-between p-3 rounded-lg bg-[#f8f9fa] border border-[#e7e9ee]">
+          <div className="flex items-center justify-between p-3 rounded-lg bg-[#f8f9fa] border border-[#e3dfd5]">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-xs">
                 GA4
               </div>
               <div>
-                <div className="text-xs font-bold text-[#101114]">Google Analytics 4</div>
+                <div className="text-xs font-bold text-[#242520]">Google Analytics 4</div>
                 <div className="text-[10px] text-gray-500">Organic Sessions &amp; Conversions</div>
               </div>
             </div>
@@ -196,13 +196,13 @@ export default function AdminSeoPage() {
             </span>
           </div>
 
-          <div className="flex items-center justify-between p-3 rounded-lg bg-[#f8f9fa] border border-[#e7e9ee]">
+          <div className="flex items-center justify-between p-3 rounded-lg bg-[#f8f9fa] border border-[#e3dfd5]">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xs">
                 DB
               </div>
               <div>
-                <div className="text-xs font-bold text-[#101114]">Supabase Postgres</div>
+                <div className="text-xs font-bold text-[#242520]">Supabase Postgres</div>
                 <div className="text-[10px] text-gray-500">Quotes &amp; Lead Conversion Sync</div>
               </div>
             </div>
@@ -216,12 +216,12 @@ export default function AdminSeoPage() {
       {/* KPI Highlight Metrics Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {/* Metric 1 */}
-        <div className="bg-white border border-[#e7e9ee] rounded-xl p-5 shadow-sm space-y-2">
+        <div className="bg-white border border-[#e3dfd5] rounded-xl p-5 shadow-sm space-y-2">
           <div className="flex items-center justify-between text-gray-500">
             <span className="text-xs font-bold uppercase tracking-wider">Organic Sessions</span>
-            <Users className="w-4 h-4 text-[#fcb907]" />
+            <Users className="w-4 h-4 text-[#ffab46]" />
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-[#101114] font-display">
+          <div className="text-2xl sm:text-3xl font-black text-[#242520] font-display">
             {summary.organicSessions.toLocaleString()}
           </div>
           <div className="text-[11px] text-emerald-600 font-bold flex items-center gap-1">
@@ -231,12 +231,12 @@ export default function AdminSeoPage() {
         </div>
 
         {/* Metric 2 */}
-        <div className="bg-white border border-[#e7e9ee] rounded-xl p-5 shadow-sm space-y-2">
+        <div className="bg-white border border-[#e3dfd5] rounded-xl p-5 shadow-sm space-y-2">
           <div className="flex items-center justify-between text-gray-500">
             <span className="text-xs font-bold uppercase tracking-wider">Search Impressions</span>
             <Eye className="w-4 h-4 text-blue-500" />
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-[#101114] font-display">
+          <div className="text-2xl sm:text-3xl font-black text-[#242520] font-display">
             {summary.searchImpressions.toLocaleString()}
           </div>
           <div className="text-[11px] text-gray-500 font-medium">
@@ -245,12 +245,12 @@ export default function AdminSeoPage() {
         </div>
 
         {/* Metric 3 */}
-        <div className="bg-white border border-[#e7e9ee] rounded-xl p-5 shadow-sm space-y-2">
+        <div className="bg-white border border-[#e3dfd5] rounded-xl p-5 shadow-sm space-y-2">
           <div className="flex items-center justify-between text-gray-500">
             <span className="text-xs font-bold uppercase tracking-wider">Avg SERP Position</span>
             <Compass className="w-4 h-4 text-indigo-500" />
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-[#101114] font-display">
+          <div className="text-2xl sm:text-3xl font-black text-[#242520] font-display">
             #{summary.averagePosition}
           </div>
           <div className="text-[11px] text-emerald-600 font-bold">
@@ -259,12 +259,12 @@ export default function AdminSeoPage() {
         </div>
 
         {/* Metric 4 */}
-        <div className="bg-white border border-[#e7e9ee] rounded-xl p-5 shadow-sm space-y-2">
+        <div className="bg-white border border-[#e3dfd5] rounded-xl p-5 shadow-sm space-y-2">
           <div className="flex items-center justify-between text-gray-500">
             <span className="text-xs font-bold uppercase tracking-wider">Organic Inbound Leads</span>
-            <Sparkles className="w-4 h-4 text-[#d97706]" />
+            <Sparkles className="w-4 h-4 text-[#ba470c]" />
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-[#d97706] font-display">
+          <div className="text-2xl sm:text-3xl font-black text-[#ba470c] font-display">
             {summary.organicLeads.toLocaleString()}
           </div>
           <div className="text-[11px] text-emerald-600 font-bold">
@@ -276,10 +276,10 @@ export default function AdminSeoPage() {
       {/* Main Analysis: Top Queries & Top Landing Pages */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Top Search Queries Table */}
-        <div className="bg-white border border-[#e7e9ee] rounded-xl p-6 shadow-sm space-y-4">
+        <div className="bg-white border border-[#e3dfd5] rounded-xl p-6 shadow-sm space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-black text-[#101114]">Top Search Queries (GSC)</h2>
+              <h2 className="text-base font-black text-[#242520]">Top Search Queries (GSC)</h2>
               <p className="text-xs text-gray-500">Keywords driving qualified search impressions</p>
             </div>
             <div className="relative">
@@ -289,14 +289,14 @@ export default function AdminSeoPage() {
                 placeholder="Filter keyword..."
                 value={querySearch}
                 onChange={(e) => setQuerySearch(e.target.value)}
-                className="pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[#e7e9ee] focus:outline-none focus:border-[#fcb907]"
+                className="pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[#e3dfd5] focus:outline-none focus:border-[#ffab46]"
               />
             </div>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#f8f9fa] text-gray-500 font-bold uppercase tracking-wider border-b border-[#e7e9ee]">
+              <thead className="bg-[#f8f9fa] text-gray-500 font-bold uppercase tracking-wider border-b border-[#e3dfd5]">
                 <tr>
                   <th className="py-2.5 px-3">Keyword Query</th>
                   <th className="py-2.5 px-2 text-right">Clicks</th>
@@ -308,8 +308,8 @@ export default function AdminSeoPage() {
               <tbody className="divide-y divide-[#f0f2f5]">
                 {filteredQueries.map((q, idx) => (
                   <tr key={idx} className="hover:bg-amber-50/30 transition-colors">
-                    <td className="py-2.5 px-3 font-bold text-[#101114]">{q.query}</td>
-                    <td className="py-2.5 px-2 text-right font-extrabold text-[#d97706]">{q.clicks}</td>
+                    <td className="py-2.5 px-3 font-bold text-[#242520]">{q.query}</td>
+                    <td className="py-2.5 px-2 text-right font-extrabold text-[#ba470c]">{q.clicks}</td>
                     <td className="py-2.5 px-2 text-right text-gray-500">{q.impressions.toLocaleString()}</td>
                     <td className="py-2.5 px-2 text-right text-gray-700 font-medium">{q.ctr}%</td>
                     <td className="py-2.5 px-3 text-right font-mono font-bold text-emerald-600">
@@ -323,10 +323,10 @@ export default function AdminSeoPage() {
         </div>
 
         {/* Top Landing Pages Table */}
-        <div className="bg-white border border-[#e7e9ee] rounded-xl p-6 shadow-sm space-y-4">
+        <div className="bg-white border border-[#e3dfd5] rounded-xl p-6 shadow-sm space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-black text-[#101114]">Top Landing Pages (GA4)</h2>
+              <h2 className="text-base font-black text-[#242520]">Top Landing Pages (GA4)</h2>
               <p className="text-xs text-gray-500">Pages capturing initial organic search traffic</p>
             </div>
             <div className="relative">
@@ -336,14 +336,14 @@ export default function AdminSeoPage() {
                 placeholder="Filter URL path..."
                 value={pageSearch}
                 onChange={(e) => setPageSearch(e.target.value)}
-                className="pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[#e7e9ee] focus:outline-none focus:border-[#fcb907]"
+                className="pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[#e3dfd5] focus:outline-none focus:border-[#ffab46]"
               />
             </div>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#f8f9fa] text-gray-500 font-bold uppercase tracking-wider border-b border-[#e7e9ee]">
+              <thead className="bg-[#f8f9fa] text-gray-500 font-bold uppercase tracking-wider border-b border-[#e3dfd5]">
                 <tr>
                   <th className="py-2.5 px-3">Landing Page</th>
                   <th className="py-2.5 px-2 text-right">Sessions</th>
@@ -358,7 +358,7 @@ export default function AdminSeoPage() {
                       <Link
                         href={p.path}
                         target="_blank"
-                        className="font-bold text-[#101114] hover:text-[#d97706] inline-flex items-center gap-1"
+                        className="font-bold text-[#242520] hover:text-[#ba470c] inline-flex items-center gap-1"
                       >
                         <span>{p.path}</span>
                         <ExternalLink className="w-3 h-3 text-gray-400" />
@@ -366,7 +366,7 @@ export default function AdminSeoPage() {
                       <div className="text-[10px] text-gray-400 truncate max-w-xs">{p.title}</div>
                     </td>
                     <td className="py-2.5 px-2 text-right font-bold text-gray-700">{p.sessions}</td>
-                    <td className="py-2.5 px-2 text-right font-extrabold text-[#d97706]">{p.leads}</td>
+                    <td className="py-2.5 px-2 text-right font-extrabold text-[#ba470c]">{p.leads}</td>
                     <td className="py-2.5 px-3 text-right font-mono font-bold text-emerald-600">
                       {p.conversionRate}%
                     </td>
@@ -381,14 +381,14 @@ export default function AdminSeoPage() {
       {/* Device & Country Demographics */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Device Breakdown */}
-        <div className="bg-white border border-[#e7e9ee] rounded-xl p-6 shadow-sm space-y-4">
-          <h2 className="text-base font-black text-[#101114]">Traffic by Device Category</h2>
+        <div className="bg-white border border-[#e3dfd5] rounded-xl p-6 shadow-sm space-y-4">
+          <h2 className="text-base font-black text-[#242520]">Traffic by Device Category</h2>
           <div className="space-y-3 pt-2">
             {(data?.deviceBreakdown || []).map((dev, idx) => (
               <div key={idx} className="space-y-1">
-                <div className="flex items-center justify-between text-xs font-bold text-[#101114]">
+                <div className="flex items-center justify-between text-xs font-bold text-[#242520]">
                   <div className="flex items-center gap-2">
-                    {dev.device === "Mobile" && <Smartphone className="w-4 h-4 text-[#d97706]" />}
+                    {dev.device === "Mobile" && <Smartphone className="w-4 h-4 text-[#ba470c]" />}
                     {dev.device === "Desktop" && <Monitor className="w-4 h-4 text-blue-500" />}
                     {dev.device === "Tablet" && <Tablet className="w-4 h-4 text-indigo-500" />}
                     <span>{dev.device}</span>
@@ -399,7 +399,7 @@ export default function AdminSeoPage() {
                 </div>
                 <div className="w-full bg-[#f0f2f5] rounded-full h-2 overflow-hidden">
                   <div
-                    className="h-2 rounded-full bg-[#fcb907]"
+                    className="h-2 rounded-full bg-[#ffab46]"
                     style={{ width: `${dev.percentage}%` }}
                   ></div>
                 </div>
@@ -409,12 +409,12 @@ export default function AdminSeoPage() {
         </div>
 
         {/* Country Breakdown */}
-        <div className="bg-white border border-[#e7e9ee] rounded-xl p-6 shadow-sm space-y-4">
-          <h2 className="text-base font-black text-[#101114]">Geographic Traffic Distribution</h2>
+        <div className="bg-white border border-[#e3dfd5] rounded-xl p-6 shadow-sm space-y-4">
+          <h2 className="text-base font-black text-[#242520]">Geographic Traffic Distribution</h2>
           <div className="space-y-3 pt-2">
             {(data?.countryBreakdown || []).map((c, idx) => (
               <div key={idx} className="space-y-1">
-                <div className="flex items-center justify-between text-xs font-bold text-[#101114]">
+                <div className="flex items-center justify-between text-xs font-bold text-[#242520]">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-[10px] bg-gray-100 px-1.5 py-0.5 rounded text-gray-700">
                       {c.countryCode}
@@ -438,10 +438,10 @@ export default function AdminSeoPage() {
       </div>
 
       {/* GA4 Core Events Reference Card */}
-      <div className="bg-[#101114] text-white rounded-2xl p-6 sm:p-8 space-y-4">
+      <div className="bg-[#242520] text-white rounded-2xl p-6 sm:p-8 space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-xs uppercase font-mono font-bold tracking-widest text-[#fcb907]">
+            <div className="text-xs uppercase font-mono font-bold tracking-widest text-[#ffab46]">
               Conversion Instrumentation
             </div>
             <h3 className="text-lg font-black text-white mt-1">
@@ -467,7 +467,7 @@ export default function AdminSeoPage() {
             { ev: "request_quote", desc: "Model quote request" },
           ].map((item, idx) => (
             <div key={idx} className="bg-white/5 border border-white/10 rounded-xl p-3">
-              <div className="font-mono text-xs font-bold text-[#fcb907]">{item.ev}</div>
+              <div className="font-mono text-xs font-bold text-[#ffab46]">{item.ev}</div>
               <div className="text-[10px] text-gray-400 mt-0.5">{item.desc}</div>
             </div>
           ))}

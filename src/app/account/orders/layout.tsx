@@ -2,7 +2,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "My Orders & Receipts | Customer Portal",
-  description: "View your order history, invoices, and blueprints purchases on ModularHome.com.",
+  description: "View your order history, invoices, and blueprints purchases on TinyHomes.co.",
   robots: {
     index: false,
     follow: false,

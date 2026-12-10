@@ -1,3 +1,4 @@
+import { brandCopy } from "./brand";
 import { supabaseAdmin, isSupabaseConfigured } from "./supabase";
 
 export interface PublicGlobalSettings {
@@ -23,10 +24,10 @@ export interface PublicGlobalSettings {
 }
 
 export const DEFAULT_SETTINGS: PublicGlobalSettings = {
-  companyName: "ModularHome.com",
-  logoUrl: "/newmodularlogo.png",
+  companyName: "TinyHomes.co",
+  logoUrl: "/tinyhomes-logo.png",
   logoSize: 56,
-  faviconUrl: "/favicon.ico",
+  faviconUrl: "/favicon.png?v=5",
   phone: "+1 (812) 595-4033",
   email: "amishbuiltbuildings@gmail.com",
   address: "Factory Headquarters, IN & Nationwide Delivery",
@@ -54,7 +55,7 @@ export const DEFAULT_SETTINGS: PublicGlobalSettings = {
     { label: "A-Frames", href: "/a-frame-homes" },
     { label: "Commercial", href: "/commercial-modular-buildings" },
   ],
-  footerText: "ModularHome.com leads the American prefabricated housing movement with precision-engineered modular residences, luxury barndominiums, and rapid-deployment cabin kits.",
+  footerText: "TinyHomes.co leads the American prefabricated housing movement with precision-engineered modular residences, luxury barndominiums, and rapid-deployment cabin kits.",
   footerLinks: [
     { label: "Modular Homes", href: "/modular-homes" },
     { label: "Cabins", href: "/cabins" },
@@ -64,8 +65,8 @@ export const DEFAULT_SETTINGS: PublicGlobalSettings = {
     { label: "Video Gallery", href: "/videos" },
     { label: "Quote Wizard", href: "/quote" },
   ],
-  defaultSeoTitle: "ModularHome.com | Modern Homes. A Smarter Way to Build.",
-  defaultMetaDescription: "Explore modular homes, prefab homes, cabins, ADUs, barndominiums, floor plans and custom home options.",
+  defaultSeoTitle: "TinyHomes.co | Modern Tiny Homes, Park Models, ADUs & Cabin Kits",
+  defaultMetaDescription: "Browse affordable tiny homes, park models, ADUs, compact cabins, and DIY house kits delivered nationwide from TinyHomes.co.",
   ctaLabel: "Get Your Free Quote",
   ctaLink: "/quote",
 };
@@ -198,7 +199,20 @@ export async function getPublicGlobalSettings(): Promise<PublicGlobalSettings> {
       ctaLink: raw.cta_link || raw.ctaLink || localSettings.ctaLink,
     };
 
-    return merged;
+    const companyName = brandCopy(merged.companyName);
+    const legacyIdentity = companyName !== merged.companyName;
+    return {
+      ...merged,
+      companyName,
+      logoUrl: legacyIdentity ? "/tinyhomes-logo.png" : merged.logoUrl,
+      faviconUrl: legacyIdentity ? "/favicon.png?v=5" : merged.faviconUrl,
+      announcementText: brandCopy(merged.announcementText),
+      defaultSeoTitle: legacyIdentity ? DEFAULT_SETTINGS.defaultSeoTitle : brandCopy(merged.defaultSeoTitle),
+      defaultMetaDescription: legacyIdentity ? DEFAULT_SETTINGS.defaultMetaDescription : brandCopy(merged.defaultMetaDescription),
+      footerText: brandCopy(merged.footerText),
+      navLinks: merged.navLinks.map(link => ({ ...link, label: brandCopy(link.label || "") })),
+      footerLinks: merged.footerLinks.map(link => ({ ...link, label: brandCopy(link.label || "") })),
+    };
   } catch (error) {
     console.warn("Could not fetch global settings from Supabase, using local settings:", error);
     return localSettings;

@@ -77,7 +77,7 @@ export async function runReconciliation(): Promise<void> {
       status: (dbCounts["redirects"] || 0) >= data.redirects.length ? "MATCHED_OR_EXPANDED" : "INVESTIGATE",
     },
     {
-      entity: "ModularHome URL Migrations",
+      entity: "TinyHomes.co URL Migrations",
       targetTable: "url_migrations",
       sourceUniqueRows: data.products.length + data.collections.length + data.pages.length + data.blogs.length,
       dbRowCount: dbCounts["url_migrations"] || 0,

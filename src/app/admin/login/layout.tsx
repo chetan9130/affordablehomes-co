@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Admin Login | ModularHome.com",
+  title: "Admin Login | TinyHomes.co",
   description: "Secure administrator sign-in portal.",
   robots: {
     index: false,

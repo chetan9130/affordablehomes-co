@@ -1,4 +1,4 @@
-Implement the fixes in ModularHome-Final-Technical-Review.pdf in the ModularHome.com repository. The stack is Next.js App Router, TypeScript, Supabase, Stripe, and Vercel.
+Implement the fixes in TinyHomes.co-Final-Technical-Review.pdf in the TinyHomes.co repository. The stack is Next.js App Router, TypeScript, Supabase, Stripe, and Vercel.
 
 Read the review and repository instructions first. Inspect the current code, migrations, environment variable names, and test setup. Treat the review as a starting point and verify each finding against the current branch. Implement and test the fixes. Preserve existing data, public URLs, redirects, and supported checkout and admin workflows.
 

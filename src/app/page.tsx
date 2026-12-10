@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Metadata } from "next";
-import { ArrowRight, Layers, Play, Star, ShieldCheck } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import TrustBar from "@/components/TrustBar";
 import HomeSearchBox from "@/components/HomeSearchBox";
 import CategoryGrid from "@/components/CategoryGrid";
@@ -18,45 +18,65 @@ import HomeVideosSection from "@/components/HomeVideosSection";
 import HomeTestimonialsSection from "@/components/HomeTestimonialsSection";
 import HomeArticlesSection from "@/components/HomeArticlesSection";
 import CTASection from "@/components/CTASection";
-import { getPublicProducts, getPublicReviews, getPublicSettings, getPublicCollections, getHomeTypeCategories, getPublicBlogs, getCategoryFallbackImage, toCatalogProducts, computeBudgetTiers } from "@/lib/publicData";
+import { getPublicProducts, getPublicReviews, getPublicCollections, getHomeTypeCategories, getPublicBlogs, getCategoryFallbackImage, toCatalogProducts, computeBudgetTiers } from "@/lib/publicData";
 import { matchProductCategory } from "@/utils/categoryMatching";
 import { getPublicPageBySlug } from "@/lib/pageDataServer";
 import { getPublishedVideos, getTotalVideoCount, getHomepageVideos } from "@/lib/videoStore";
 
 export const revalidate = 300;
 
+const DEFAULT_HOME_TITLE = "TinyHomes.co | Modern Tiny Homes, Park Models, ADUs & Cabin Kits";
+const DEFAULT_HOME_DESCRIPTION =
+  "Browse affordable tiny homes, park models, ADUs, compact cabins, and DIY house kits delivered nationwide. Factory-direct pricing and instant quotes at TinyHomes.co.";
+
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("home");
-  if (page) {
-    const title = page.seoTitle || "Modern Modular Homes & Turnkey Prefab Housing | ModularHome.com";
-    const description = page.metaDescription || page.subtitle || "ModularHome.com offers precision engineered steel modular homes, customizable floor plans, and instant turnkey quotes nationwide.";
-    return {
-      title,
-      description,
-      openGraph: {
-        title: page.ogTitle || title,
-        description: page.ogDescription || description,
-        images: page.ogImage ? [{ url: page.ogImage }] : (page.featuredImage ? [{ url: page.featuredImage }] : [{ url: "/newmodularlogo.png" }]),
-      },
-      alternates: page.canonicalUrl ? { canonical: page.canonicalUrl } : undefined,
-    };
-  }
+  const isLegacyHomeMeta =
+    !!page &&
+    /modularhome|affordablehomes|modern modular homes & turnkey prefab/i.test(
+      `${page.seoTitle || ""} ${page.metaDescription || ""}`
+    );
+
+  const title = !isLegacyHomeMeta && page?.seoTitle ? page.seoTitle : DEFAULT_HOME_TITLE;
+  const description =
+    !isLegacyHomeMeta && (page?.metaDescription || page?.subtitle)
+      ? page.metaDescription || page.subtitle || DEFAULT_HOME_DESCRIPTION
+      : DEFAULT_HOME_DESCRIPTION;
+  const ogTitle = !isLegacyHomeMeta && page?.ogTitle ? page.ogTitle : title;
+  const ogDescription = !isLegacyHomeMeta && page?.ogDescription ? page.ogDescription : description;
+  const ogImages = page?.ogImage
+    ? [{ url: page.ogImage }]
+    : page?.featuredImage
+    ? [{ url: page.featuredImage }]
+    : [{ url: "/tinyhomes-logo.png" }];
 
   return {
-    title: "Modern Modular Homes & Turnkey Prefab Housing | ModularHome.com",
-    description: "ModularHome.com offers precision engineered steel modular homes, customizable floor plans, and instant turnkey quotes nationwide.",
+    title,
+    description,
+    openGraph: {
+      title: ogTitle,
+      description: ogDescription,
+      siteName: "TinyHomes.co",
+      type: "website",
+      images: ogImages,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: ogTitle,
+      description: ogDescription,
+      images: ogImages.map((img) => img.url),
+    },
+    alternates: page?.canonicalUrl ? { canonical: page.canonicalUrl } : undefined,
   };
 }
 
 export default async function HomePage() {
-  const [products, reviews, settings, collections, homeCategories, blogs, homePage, videos, totalVideosCount] = await Promise.all([
+  const [products, reviews, collections, homeCategories, blogs, videos, totalVideosCount] = await Promise.all([
     getPublicProducts(),
     getPublicReviews(),
-    getPublicSettings(),
     getPublicCollections(),
     getHomeTypeCategories(),
     getPublicBlogs(),
-    getPublicPageBySlug("home"),
     getHomepageVideos(5),
     getTotalVideoCount(),
   ]);
@@ -104,7 +124,7 @@ export default async function HomePage() {
           : idx === 9
           ? "Customer Favorite"
           : undefined,
-      image: ((!p.primaryImage && !p.image) || (p.primaryImage || p.image || "").includes("newmodularlogo")
+      image: ((!p.primaryImage && !p.image) || /tinyhomes-logo|newmodularlogo/.test((p.primaryImage || p.image || ""))
         ? getCategoryFallbackImage(p.category || p.series, p.name, p.slug)
         : (p.primaryImage || p.image)) || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
       bedrooms: p.bedrooms || 3,
@@ -126,7 +146,7 @@ export default async function HomePage() {
       slug: p.slug,
       name: cleanName,
       badge: idx === 0 ? "Trending" : idx === 3 ? "Staff Pick" : undefined,
-      image: ((!p.primaryImage && !p.image) || (p.primaryImage || p.image || "").includes("newmodularlogo")
+      image: ((!p.primaryImage && !p.image) || /tinyhomes-logo|newmodularlogo/.test((p.primaryImage || p.image || ""))
         ? getCategoryFallbackImage(p.category || p.series, p.name, p.slug)
         : (p.primaryImage || p.image)) || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
       bedrooms: p.bedrooms || 3,
@@ -136,92 +156,24 @@ export default async function HomePage() {
     };
   });
 
-  const heroHeading = homePage?.title || settings?.defaultSeoTitle || "Precision-Engineered Modular Homes";
-  const heroTagline = homePage?.subtitle || "DIRECT FACTORY BUILDER • 2026 ARCHITECTURAL MODELS";
-  const heroDesc = homePage?.content || "Explore precision commercial-grade steel modular residences, downloadable blueprint kits, and turnkey prefab homes designed for superior energy efficiency and fast nationwide delivery.";
-  const heroBgImage = homePage?.featuredImage || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=75";
-  const featuredHeroModel = availableHomes[0] || null;
   const budgetTiers = computeBudgetTiers(homeProducts);
   const leanDistinctProducts = toCatalogProducts(distinctProducts);
   const featuredBlogs = blogs.slice(0, 4);
 
   return (
-    <div className="flex flex-col min-h-screen bg-white">
-      {/* 1. PROFESSIONAL ARCHITECTURAL HERO SECTION */}
-      <section 
-        className="min-h-[580px] sm:min-h-[640px] lg:min-h-[690px] text-white flex items-center relative overflow-hidden bg-[#0b0f17] bg-cover bg-center pb-8 sm:pb-12"
-        style={{
-          backgroundImage: `linear-gradient(105deg, rgba(11,15,23,0.93) 0%, rgba(11,15,23,0.80) 46%, rgba(11,15,23,0.38) 100%), url('${heroBgImage}')`
-        }}
-      >
-        {/* Subtle Ambient Radial Lighting */}
-        <div className="absolute -top-24 left-10 w-96 h-96 bg-[#fcb907]/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 right-10 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="wrap w-full py-12 sm:py-16 md:py-20 relative z-10">
-          <div className="max-w-3xl text-left">
-            {/* Luxury Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101114]/80 backdrop-blur-md border border-[#fcb907]/40 text-[#fcb907] text-[11px] sm:text-xs font-black uppercase tracking-widest mb-4 shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#fcb907] animate-pulse" />
-              <span>{heroTagline}</span>
-            </div>
-
-            {/* Main Headline */}
-            <h1 className="text-3xl xs:text-4xl sm:text-5xl lg:text-[56px] xl:text-[62px] font-black tracking-[-1.5px] sm:tracking-[-2.2px] text-white leading-[1.08] sm:leading-[1.02] mb-4 sm:mb-5 drop-shadow-sm">
-              {heroHeading}
-            </h1>
-
-            {/* Subheading */}
-            <p className="text-sm sm:text-base md:text-[17px] text-gray-200 leading-relaxed max-w-2xl mb-6 sm:mb-8 font-normal drop-shadow-xs">
-              {heroDesc}
-            </p>
-
-            {/* Side-by-Side Interactive CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
-              <Link
-                href="/quote"
-                className="inline-flex items-center justify-center gap-2 bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] py-3.5 px-6 sm:px-7 text-sm sm:text-base font-black rounded-xl shadow-lg hover:shadow-[0_10px_30px_rgba(252,185,7,0.35)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 group"
-              >
-                <span>Get Instant Quote</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform stroke-[2.5]" />
-              </Link>
-
-              <Link
-                href="/buildings"
-                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-[#101114] backdrop-blur-md border border-white/30 hover:border-white py-3.5 px-6 text-sm sm:text-base font-bold rounded-xl transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
-              >
-                <span>Browse 50+ Models</span>
-                <Layers className="w-4 h-4" />
-              </Link>
-
-              <Link
-                href="/videos"
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-gray-300 hover:text-[#fcb907] transition-colors py-2 px-1 group"
-              >
-                <span className="w-8 h-8 rounded-full bg-white/15 backdrop-blur-xs flex items-center justify-center group-hover:bg-[#fcb907] group-hover:text-[#101114] transition-colors shadow-xs">
-                  <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
-                </span>
-                <span>Watch Video Tours</span>
-              </Link>
-            </div>
-
-            {/* Trust Proof Micro-Ribbon */}
-            <div className="pt-4 border-t border-white/15 flex items-center gap-3.5 text-xs sm:text-sm text-gray-300">
-              <div className="flex items-center text-[#fcb907] gap-0.5">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-current text-[#fcb907]" />
-                ))}
-              </div>
-              <div className="font-semibold text-gray-200">
-                <span className="font-black text-white">4.9/5 Rating</span> • 1,200+ Delivered Residences Nationwide
-              </div>
-            </div>
+    <div className="storefront flex flex-col min-h-screen bg-white">
+      <section className="store-hero" aria-labelledby="store-hero-title">
+        <div className="store-hero-inner">
+          <p className="store-kicker">Modern. Affordable. Built Small.</p>
+          <h1 id="store-hero-title">Find Your Perfect <span>Tiny Home</span></h1>
+          <p className="store-intro">Browse affordable tiny homes, park models, ADUs, compact cabins, and DIY house kits delivered nationwide.</p>
+          <div className="store-actions">
+            <Link className="store-button" href="/tiny-homes">Browse Tiny Homes <ArrowRight size={18} /></Link>
+            <Link className="store-tour" href="/videos"><Play size={16} fill="currentColor" /> Watch Video Tours</Link>
           </div>
+          <TrustBar />
         </div>
       </section>
-
-      {/* 2. TRUST / BENEFITS (Floating Overlap Bar) */}
-      <TrustBar />
 
       {/* 3. FIND YOUR PERFECT HOME (Search & Filter Section) */}
       <HomeSearchBox categories={homeCategories} totalModelsCount={homeProducts?.length} />
@@ -248,20 +200,20 @@ export default async function HomePage() {
       <NearMeSection />
 
       {/* 8. TRENDING HOMES (5-Column Product Grid) */}
-      <section className="py-12 sm:py-16 bg-[#f6f7f9]">
+      <section className="py-12 sm:py-16 bg-[#f7f5ef]">
         <div className="wrap">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
             <div>
-              <h2 className="text-2xl sm:text-4xl font-black tracking-[-1.3px] text-[#101114] m-0">
+              <h2 className="text-2xl sm:text-4xl font-black tracking-[-1.3px] text-[#242520] m-0">
                 Trending Homes
               </h2>
-              <p className="text-sm sm:text-base text-[#6b7280] mt-1.5 mb-0">
+              <p className="text-sm sm:text-base text-[#676860] mt-1.5 mb-0">
                 Popular modular homes customers are exploring now.
               </p>
             </div>
             <Link
               href="/buildings"
-              className="text-[#d97706] hover:text-[#b45309] font-extrabold text-sm sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto"
+              className="text-[#ba470c] hover:text-[#953606] font-extrabold text-sm sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto"
             >
               View Trending Homes →
             </Link>
@@ -275,8 +227,8 @@ export default async function HomePage() {
               ))}
             </div>
           ) : (
-            <div className="text-center py-10 px-4 bg-white rounded-[14px] border border-[#e7e9ee] text-[#6b7280]">
-              <p className="text-sm font-semibold text-[#101114]">No trending models available at this moment.</p>
+            <div className="text-center py-10 px-4 bg-white rounded-[14px] border border-[#e3dfd5] text-[#676860]">
+              <p className="text-sm font-semibold text-[#242520]">No trending models available at this moment.</p>
               <p className="text-xs mt-1">Explore our custom blueprint and modular options.</p>
             </div>
           )}

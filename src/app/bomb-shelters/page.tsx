@@ -24,7 +24,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const TITLE = "Bomb Shelters, Underground Bunkers & Safe Rooms | ModularHome.com";
+const TITLE = "Bomb Shelters, Underground Bunkers & Safe Rooms | TinyHomes.co";
 const DESCRIPTION =
   "Explore certified subterranean steel bomb shelters, disaster bunkers, and ballistic safe rooms. Engineered with Swiss NBC air filtration, blast-door airlocks, and off-grid life-support systems with nationwide delivery.";
 const CANONICAL = getCanonicalUrl("/bomb-shelters");
@@ -44,7 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: TITLE,
       description: DESCRIPTION,
       url: CANONICAL,
-      siteName: "ModularHome.com",
+      siteName: "TinyHomes.co",
       images: [
         {
           url: HERO_IMAGE,
@@ -159,29 +159,29 @@ export default async function BombSheltersPage() {
         categoryKey="Bomb Shelters"
       >
         {/* COMPREHENSIVE BOMB SHELTER SPECIFICATION & BUYER GUIDE */}
-        <section className="mt-16 pt-12 border-t border-[#e7e9ee] space-y-16">
+        <section className="mt-16 pt-12 border-t border-[#e3dfd5] space-y-16">
           {/* Key Metric Highlights Bar */}
-          <div className="bg-[#f8f9fa] border border-[#e7e9ee] rounded-2xl p-6 sm:p-8">
+          <div className="bg-[#f8f9fa] border border-[#e3dfd5] rounded-2xl p-6 sm:p-8">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
               <div className="space-y-1">
-                <div className="text-xs uppercase tracking-wider text-[#6b7280] font-bold">Blast Protection</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#101114] font-display">3+ BAR</div>
-                <div className="text-[11px] text-[#d97706] font-medium">45+ PSI Overpressure</div>
+                <div className="text-xs uppercase tracking-wider text-[#676860] font-bold">Blast Protection</div>
+                <div className="text-2xl sm:text-3xl font-black text-[#242520] font-display">3+ BAR</div>
+                <div className="text-[11px] text-[#ba470c] font-medium">45+ PSI Overpressure</div>
               </div>
               <div className="space-y-1">
-                <div className="text-xs uppercase tracking-wider text-[#6b7280] font-bold">Life Support</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#101114] font-display">Swiss NBC</div>
+                <div className="text-xs uppercase tracking-wider text-[#676860] font-bold">Life Support</div>
+                <div className="text-2xl sm:text-3xl font-black text-[#242520] font-display">Swiss NBC</div>
                 <div className="text-[11px] text-[#059669]">Positive Pressure Filtration</div>
               </div>
               <div className="space-y-1">
-                <div className="text-xs uppercase tracking-wider text-[#6b7280] font-bold">Steel Hull</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#101114] font-display">ASTM A36</div>
+                <div className="text-xs uppercase tracking-wider text-[#676860] font-bold">Steel Hull</div>
+                <div className="text-2xl sm:text-3xl font-black text-[#242520] font-display">ASTM A36</div>
                 <div className="text-[11px] text-[#2563eb]">Heavy Corrugated Plate</div>
               </div>
               <div className="space-y-1">
-                <div className="text-xs uppercase tracking-wider text-[#6b7280] font-bold">Warranty</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#101114] font-display">50-Year</div>
-                <div className="text-[11px] text-[#101114] font-medium">Structural Hull Guarantee</div>
+                <div className="text-xs uppercase tracking-wider text-[#676860] font-bold">Warranty</div>
+                <div className="text-2xl sm:text-3xl font-black text-[#242520] font-display">50-Year</div>
+                <div className="text-[11px] text-[#242520] font-medium">Structural Hull Guarantee</div>
               </div>
             </div>
           </div>
@@ -189,8 +189,8 @@ export default async function BombSheltersPage() {
           {/* Tier Overview Cards */}
           <div className="space-y-6">
             <div className="max-w-2xl">
-              <span className="text-xs font-bold text-[#d97706] uppercase tracking-wider">Turnkey Defense Tiers</span>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#101114] tracking-tight mt-1">
+              <span className="text-xs font-bold text-[#ba470c] uppercase tracking-wider">Turnkey Defense Tiers</span>
+              <h2 className="text-2xl sm:text-3xl font-black text-[#242520] tracking-tight mt-1">
                 Subterranean Shelter Capacities &amp; Investment Levels
               </h2>
               <p className="text-sm text-[#4b5563] mt-2 leading-relaxed">
@@ -202,26 +202,26 @@ export default async function BombSheltersPage() {
               {SHELTER_TIERS.map((tier, idx) => (
                 <div
                   key={idx}
-                  className="bg-white border border-[#e7e9ee] hover:border-[#101114] rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:shadow-md transition-all group"
+                  className="bg-white border border-[#e3dfd5] hover:border-[#242520] rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:shadow-md transition-all group"
                 >
                   <div className="space-y-4">
-                    <div className="inline-block px-3 py-1 rounded-full bg-amber-50 text-[#b45309] border border-amber-200/60 text-[11px] font-bold uppercase tracking-wide">
+                    <div className="inline-block px-3 py-1 rounded-full bg-amber-50 text-[#953606] border border-amber-200/60 text-[11px] font-bold uppercase tracking-wide">
                       {tier.sqft}
                     </div>
                     <div>
-                      <h3 className="text-lg font-black text-[#101114] group-hover:text-[#d97706] transition-colors">
+                      <h3 className="text-lg font-black text-[#242520] group-hover:text-[#ba470c] transition-colors">
                         {tier.tier}
                       </h3>
-                      <div className="text-xl sm:text-2xl font-black text-[#101114] mt-1 font-display">
+                      <div className="text-xl sm:text-2xl font-black text-[#242520] mt-1 font-display">
                         {tier.range}
                       </div>
-                      <p className="text-xs text-[#6b7280] mt-1.5 leading-relaxed">
+                      <p className="text-xs text-[#676860] mt-1.5 leading-relaxed">
                         {tier.bestFor}
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-[#e7e9ee] space-y-2">
-                      <div className="text-[11px] uppercase font-bold tracking-wider text-[#6b7280]">Key Inclusions:</div>
+                    <div className="pt-3 border-t border-[#e3dfd5] space-y-2">
+                      <div className="text-[11px] uppercase font-bold tracking-wider text-[#676860]">Key Inclusions:</div>
                       <ul className="space-y-1.5 text-xs text-[#374151]">
                         {tier.highlights.map((h, i) => (
                           <li key={i} className="flex items-start gap-2">
@@ -236,10 +236,10 @@ export default async function BombSheltersPage() {
                   <div className="pt-6">
                     <Link
                       href="/quote?category=bomb-shelters"
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] text-xs font-black transition-all shadow-xs"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black transition-all shadow-xs"
                     >
                       <span>Request Turnkey Quote</span>
-                      <ShieldCheck className="w-4 h-4 text-[#101114]" />
+                      <ShieldCheck className="w-4 h-4 text-[#242520]" />
                     </Link>
                   </div>
                 </div>
@@ -250,7 +250,7 @@ export default async function BombSheltersPage() {
           {/* Defense Engineering Pillars */}
           <div className="bg-[#09151e] text-white rounded-3xl p-8 sm:p-12 space-y-8">
             <div className="max-w-2xl space-y-2">
-              <span className="text-xs font-bold text-[#fcb907] uppercase tracking-wider">Engineering Standards</span>
+              <span className="text-xs font-bold text-[#ffab46] uppercase tracking-wider">Engineering Standards</span>
               <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
                 Built to Survive Nuclear, Biological, Chemical &amp; Natural Disasters
               </h2>
@@ -325,8 +325,8 @@ export default async function BombSheltersPage() {
           {/* Frequently Asked Questions */}
           <div className="space-y-6">
             <div className="max-w-2xl space-y-1">
-              <span className="text-xs font-bold text-[#d97706] uppercase tracking-wider">Buyer Insights &amp; Logistics</span>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#101114] tracking-tight">
+              <span className="text-xs font-bold text-[#ba470c] uppercase tracking-wider">Buyer Insights &amp; Logistics</span>
+              <h2 className="text-2xl sm:text-3xl font-black text-[#242520] tracking-tight">
                 Frequently Asked Bomb Shelter Questions
               </h2>
             </div>
@@ -335,10 +335,10 @@ export default async function BombSheltersPage() {
               {SHELTER_FAQS.map((faq, idx) => (
                 <div
                   key={idx}
-                  className="bg-white border border-[#e7e9ee] rounded-2xl p-5 sm:p-6 space-y-2 shadow-xs"
+                  className="bg-white border border-[#e3dfd5] rounded-2xl p-5 sm:p-6 space-y-2 shadow-xs"
                 >
-                  <h4 className="text-sm font-bold text-[#101114] flex items-start gap-2">
-                    <HelpCircle className="w-4 h-4 text-[#d97706] shrink-0 mt-0.5" />
+                  <h4 className="text-sm font-bold text-[#242520] flex items-start gap-2">
+                    <HelpCircle className="w-4 h-4 text-[#ba470c] shrink-0 mt-0.5" />
                     <span>{faq.q}</span>
                   </h4>
                   <p className="text-xs text-[#4b5563] leading-relaxed pl-6">

@@ -52,8 +52,8 @@ export default function CustomerOrderDetailPage() {
   if (isLoading) {
     return (
       <div className="py-24 flex flex-col items-center justify-center text-gray-500 space-y-3">
-        <Loader2 className="w-8 h-8 animate-spin text-[#fcb907]" />
-        <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#101114]">
+        <Loader2 className="w-8 h-8 animate-spin text-[#ffab46]" />
+        <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#242520]">
           Loading Order Details...
         </span>
       </div>
@@ -64,11 +64,11 @@ export default function CustomerOrderDetailPage() {
     return (
       <div className="bg-white rounded-2xl p-8 border border-gray-200 text-center space-y-4 max-w-md mx-auto">
         <AlertCircle className="w-10 h-10 text-red-500 mx-auto" />
-        <h3 className="text-base font-bold text-[#101114]">Order Not Available</h3>
+        <h3 className="text-base font-bold text-[#242520]">Order Not Available</h3>
         <p className="text-xs text-gray-500">{errorMsg || "Unable to find the requested order record."}</p>
         <Link
           href="/account"
-          className="inline-block bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] font-bold text-xs px-5 py-2.5 rounded-xl shadow-xs"
+          className="inline-block bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-bold text-xs px-5 py-2.5 rounded-xl shadow-xs"
         >
           ← Return to Dashboard
         </Link>
@@ -85,7 +85,7 @@ export default function CustomerOrderDetailPage() {
       <div className="flex items-center justify-between">
         <Link
           href="/account"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-[#101114] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-[#242520] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to My Orders</span>
@@ -93,9 +93,9 @@ export default function CustomerOrderDetailPage() {
         <Link
           href={`/account/invoices/${order.id}`}
           target="_blank"
-          className="inline-flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 text-[#101114] font-bold text-xs px-3.5 py-2 rounded-xl transition-colors border border-gray-300"
+          className="inline-flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 text-[#242520] font-bold text-xs px-3.5 py-2 rounded-xl transition-colors border border-gray-300"
         >
-          <FileText className="w-4 h-4 text-[#d97706]" />
+          <FileText className="w-4 h-4 text-[#ba470c]" />
           <span>View Tax Invoice</span>
         </Link>
       </div>
@@ -103,9 +103,9 @@ export default function CustomerOrderDetailPage() {
       {/* Main Order Card */}
       <div className="bg-white rounded-3xl border border-gray-200 shadow-xs overflow-hidden">
         {/* Order Banner */}
-        <div className="bg-[#101114] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bg-[#242520] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="text-xs font-mono font-bold text-[#fcb907] uppercase tracking-wider">
+            <div className="text-xs font-mono font-bold text-[#ffab46] uppercase tracking-wider">
               Official Order Confirmation
             </div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight">{order.order_number}</h1>
@@ -140,11 +140,11 @@ export default function CustomerOrderDetailPage() {
         {order.payment_status === "PAID" && primaryDownload && (
           <div className="p-6 sm:p-8 bg-amber-50/60 border-b border-amber-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#b45309]">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#953606]">
                 <ShieldCheck className="w-4 h-4" />
                 <span>Single-Build Construction Blueprint License Active</span>
               </div>
-              <h3 className="text-base font-black text-[#101114]">
+              <h3 className="text-base font-black text-[#242520]">
                 Download Complete Architectural &amp; CAD Package
               </h3>
               <p className="text-xs text-gray-600">
@@ -155,7 +155,7 @@ export default function CustomerOrderDetailPage() {
               href={`/api/downloads/${primaryDownload.download_token}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] font-black text-sm px-6 py-3.5 rounded-xl shadow-md transition-all shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-sm px-6 py-3.5 rounded-xl shadow-md transition-all shrink-0 cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>Download Blueprint (PDF)</span>
@@ -165,18 +165,18 @@ export default function CustomerOrderDetailPage() {
 
         {/* Line Items List */}
         <div className="p-6 sm:p-8 space-y-6">
-          <h3 className="text-base font-black text-[#101114] tracking-tight">Purchased Items</h3>
+          <h3 className="text-base font-black text-[#242520] tracking-tight">Purchased Items</h3>
 
           <div className="divide-y divide-gray-100 border-y border-gray-100">
             {(order.order_items || []).map((item: any) => (
               <div key={item.id} className="py-4 flex items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <h4 className="text-sm font-black text-[#101114]">{item.title}</h4>
+                  <h4 className="text-sm font-black text-[#242520]">{item.title}</h4>
                   <p className="text-xs text-gray-500">
                     Architectural Blueprint Construction Package (DWG + PDF) • Qty: {item.quantity || 1}
                   </p>
                 </div>
-                <div className="text-sm font-black text-[#101114]">
+                <div className="text-sm font-black text-[#242520]">
                   ${(Number(item.price) * Number(item.quantity || 1)).toLocaleString()} USD
                 </div>
               </div>
@@ -193,9 +193,9 @@ export default function CustomerOrderDetailPage() {
               <span>Tax</span>
               <span>$0.00 USD</span>
             </div>
-            <div className="flex justify-between text-sm font-black text-[#101114] pt-2 border-t border-gray-200">
+            <div className="flex justify-between text-sm font-black text-[#242520] pt-2 border-t border-gray-200">
               <span>Total Paid</span>
-              <span className="text-[#d97706] text-base">${Number(order.total_amount).toLocaleString()} USD</span>
+              <span className="text-[#ba470c] text-base">${Number(order.total_amount).toLocaleString()} USD</span>
             </div>
           </div>
         </div>
@@ -204,11 +204,11 @@ export default function CustomerOrderDetailPage() {
       {/* Customer Support Context */}
       <div className="bg-white rounded-2xl p-6 border border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#fcb907] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#ffab46] flex items-center justify-center shrink-0">
             <HelpCircle className="w-5 h-5" />
           </div>
           <div>
-            <h4 className="text-sm font-bold text-[#101114]">Questions Regarding Order {order.order_number}?</h4>
+            <h4 className="text-sm font-bold text-[#242520]">Questions Regarding Order {order.order_number}?</h4>
             <p className="text-xs text-gray-500">
               Our engineering support team is available at amishbuiltbuildings@gmail.com or +1 (812) 595-4033.
             </p>
@@ -216,7 +216,7 @@ export default function CustomerOrderDetailPage() {
         </div>
         <Link
           href={`/contact?subject=${encodeURIComponent(`Order Inquiry: ${order.order_number}`)}`}
-          className="bg-gray-100 hover:bg-gray-200 text-[#101114] font-bold text-xs px-4 py-2.5 rounded-xl border border-gray-300 transition-colors shrink-0 text-center"
+          className="bg-gray-100 hover:bg-gray-200 text-[#242520] font-bold text-xs px-4 py-2.5 rounded-xl border border-gray-300 transition-colors shrink-0 text-center"
         >
           Contact Support About This Order
         </Link>

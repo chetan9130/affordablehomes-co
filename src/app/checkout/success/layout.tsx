@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Order Confirmed & Blueprint Downloads | ModularHome.com",
+  title: "Order Confirmed & Blueprint Downloads | TinyHomes.co",
   description: "Your order is confirmed. Access and download your architectural floor plans, CAD drawings, and blueprint kits.",
   robots: {
     index: false,

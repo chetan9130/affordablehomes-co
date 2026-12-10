@@ -25,7 +25,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const TITLE = "Modular Homes & Modern Prefab Floor Plans | ModularHome.com";
+const TITLE = "Modular Homes & Modern Prefab Floor Plans | TinyHomes.co";
 const DESCRIPTION =
   "Explore precision-engineered modular homes, custom prefab floor plans, and turnkey residences. Factory-built with commercial-grade steel framing, superior insulation, and nationwide delivery.";
 const CANONICAL = getCanonicalUrl("/modular-homes");
@@ -43,10 +43,10 @@ export async function generateMetadata(): Promise<Metadata> {
     robots,
     alternates: { canonical: CANONICAL },
     openGraph: {
-      title: `${TITLE} | ModularHome.com`,
+      title: `${TITLE} | TinyHomes.co`,
       description: DESCRIPTION,
       url: CANONICAL,
-      siteName: "ModularHome.com",
+      siteName: "TinyHomes.co",
       images: [
         {
           url: HERO_IMAGE,
@@ -57,7 +57,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${TITLE} | ModularHome.com`,
+      title: `${TITLE} | TinyHomes.co`,
       description: DESCRIPTION,
       images: [HERO_IMAGE],
     },
@@ -156,8 +156,8 @@ export default async function ModularHomesPage() {
     numberOfItems: modularProducts.length,
     publisher: {
       "@type": "Organization",
-      name: "ModularHome.com",
-      url: "https://modularhome.com",
+      name: "TinyHomes.co",
+      url: "https://tinyhomes.co",
     },
     mainEntity: {
       "@type": "ItemList",
@@ -209,40 +209,40 @@ export default async function ModularHomesPage() {
         categoryKey="modular-homes"
       >
         {/* COMPREHENSIVE MODULAR HOME BUYER & ARCHITECTURAL GUIDE */}
-        <section className="mt-16 pt-12 border-t border-[#e7e9ee] space-y-16">
+        <section className="mt-16 pt-12 border-t border-[#e3dfd5] space-y-16">
           {/* Key Metric Highlights Bar */}
-          <div className="bg-[#f8f9fa] border border-[#e7e9ee] rounded-2xl p-6 sm:p-8">
+          <div className="bg-[#f8f9fa] border border-[#e3dfd5] rounded-2xl p-6 sm:p-8">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
               <div className="space-y-1">
-                <div className="text-xs uppercase tracking-wider text-[#6b7280] font-bold">Living Space</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#101114] font-display">400 – 4,500+</div>
+                <div className="text-xs uppercase tracking-wider text-[#676860] font-bold">Living Space</div>
+                <div className="text-2xl sm:text-3xl font-black text-[#242520] font-display">400 – 4,500+</div>
                 <div className="text-[11px] text-[#059669] font-medium">Usable Square Feet</div>
               </div>
               <div className="space-y-1">
-                <div className="text-xs uppercase tracking-wider text-[#6b7280] font-bold">Cost Savings</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#101114] font-display">20% – 35%</div>
-                <div className="text-[11px] text-[#6b7280]">vs Traditional Stick-Built</div>
+                <div className="text-xs uppercase tracking-wider text-[#676860] font-bold">Cost Savings</div>
+                <div className="text-2xl sm:text-3xl font-black text-[#242520] font-display">20% – 35%</div>
+                <div className="text-[11px] text-[#676860]">vs Traditional Stick-Built</div>
               </div>
               <div className="space-y-1">
-                <div className="text-xs uppercase tracking-wider text-[#6b7280] font-bold">Factory Build Window</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#101114] font-display">6 – 10 Wks</div>
-                <div className="text-[11px] text-[#6b7280]">Climate-Controlled Facility</div>
+                <div className="text-xs uppercase tracking-wider text-[#676860] font-bold">Factory Build Window</div>
+                <div className="text-2xl sm:text-3xl font-black text-[#242520] font-display">6 – 10 Wks</div>
+                <div className="text-[11px] text-[#676860]">Climate-Controlled Facility</div>
               </div>
               <div className="space-y-1">
-                <div className="text-xs uppercase tracking-wider text-[#6b7280] font-bold">Structural Warranty</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#101114] font-display">Up to 50 Yrs</div>
-                <div className="text-[11px] text-[#d97706] font-medium">Commercial-Grade Steel</div>
+                <div className="text-xs uppercase tracking-wider text-[#676860] font-bold">Structural Warranty</div>
+                <div className="text-2xl sm:text-3xl font-black text-[#242520] font-display">Up to 50 Yrs</div>
+                <div className="text-[11px] text-[#ba470c] font-medium">Commercial-Grade Steel</div>
               </div>
             </div>
           </div>
 
           {/* Editorial Section 1: Overview & Advantages */}
           <div className="space-y-4 max-w-4xl">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#d97706]">
-              <span className="w-2 h-2 rounded-full bg-[#fcb907]"></span>
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
+              <span className="w-2 h-2 rounded-full bg-[#ffab46]"></span>
               <span>Architectural Innovation</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-[#101114] font-display">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-[#242520] font-display">
               The Architecture of Precision: Why Modern Modular Construction Outperforms Stick-Built
             </h2>
             <div className="prose prose-neutral max-w-none text-[#4b5563] text-sm sm:text-base leading-relaxed space-y-4">
@@ -258,14 +258,14 @@ export default async function ModularHomesPage() {
           {/* Editorial Section 2: Modular Home Pricing Tiers */}
           <div className="space-y-6">
             <div className="max-w-3xl space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#d97706]">
-                <span className="w-2 h-2 rounded-full bg-[#fcb907]"></span>
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
+                <span className="w-2 h-2 rounded-full bg-[#ffab46]"></span>
                 <span>Transparent Cost Architecture</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#101114] font-display">
+              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#242520] font-display">
                 Modular Home Pricing Breakdown: Price Per Square Foot
               </h2>
-              <p className="text-sm text-[#6b7280]">
+              <p className="text-sm text-[#676860]">
                 Understand your investment options. From structural kits to full turnkey luxury living, our modular construction packages are tailored to your budget and site requirements.
               </p>
             </div>
@@ -274,17 +274,17 @@ export default async function ModularHomesPage() {
               {COST_TIERS.map((tier, idx) => (
                 <div
                   key={idx}
-                  className="bg-white border border-[#e7e9ee] rounded-2xl p-6 flex flex-col justify-between hover:border-[#fcb907] transition-all hover:shadow-md"
+                  className="bg-white border border-[#e3dfd5] rounded-2xl p-6 flex flex-col justify-between hover:border-[#ffab46] transition-all hover:shadow-md"
                 >
                   <div className="space-y-4">
                     <div>
-                      <span className="text-[10px] font-black uppercase tracking-wider text-[#d97706]">Package Tier {idx + 1}</span>
-                      <h3 className="text-lg font-black text-[#101114] mt-0.5">{tier.tier}</h3>
-                      <div className="text-xl font-black text-[#101114] mt-2 font-display">{tier.range}</div>
+                      <span className="text-[10px] font-black uppercase tracking-wider text-[#ba470c]">Package Tier {idx + 1}</span>
+                      <h3 className="text-lg font-black text-[#242520] mt-0.5">{tier.tier}</h3>
+                      <div className="text-xl font-black text-[#242520] mt-2 font-display">{tier.range}</div>
                     </div>
-                    <p className="text-xs text-[#6b7280] font-medium leading-relaxed">{tier.idealFor}</p>
+                    <p className="text-xs text-[#676860] font-medium leading-relaxed">{tier.idealFor}</p>
                     <div className="pt-2 border-t border-[#f0f2f5] space-y-2">
-                      <div className="text-[10px] uppercase font-bold text-[#6b7280] tracking-wider">Package Highlights</div>
+                      <div className="text-[10px] uppercase font-bold text-[#676860] tracking-wider">Package Highlights</div>
                       <ul className="space-y-1.5 text-xs text-[#4b5563]">
                         {tier.inclusions.map((item, itemIdx) => (
                           <li key={itemIdx} className="flex items-start gap-1.5">
@@ -302,30 +302,30 @@ export default async function ModularHomesPage() {
 
           {/* Editorial Section 3: Engineering & Foundation Types */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#f8f9fa] border border-[#e7e9ee] rounded-2xl p-6 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-white border border-[#e7e9ee] flex items-center justify-center text-[#d97706]">
+            <div className="bg-[#f8f9fa] border border-[#e3dfd5] rounded-2xl p-6 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-white border border-[#e3dfd5] flex items-center justify-center text-[#ba470c]">
                 <Layers className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-black text-[#101114]">Stem Wall & Crawlspace</h3>
-              <p className="text-xs text-[#6b7280] leading-relaxed">
+              <h3 className="text-base font-black text-[#242520]">Stem Wall & Crawlspace</h3>
+              <p className="text-xs text-[#676860] leading-relaxed">
                 The most popular modular foundation. Reinforced concrete stem walls elevate the structure, allowing clean mechanical access for plumbing and electrical inspection while protecting against ground moisture.
               </p>
             </div>
-            <div className="bg-[#f8f9fa] border border-[#e7e9ee] rounded-2xl p-6 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-white border border-[#e7e9ee] flex items-center justify-center text-[#d97706]">
+            <div className="bg-[#f8f9fa] border border-[#e3dfd5] rounded-2xl p-6 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-white border border-[#e3dfd5] flex items-center justify-center text-[#ba470c]">
                 <Home className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-black text-[#101114]">Full Concrete Basement</h3>
-              <p className="text-xs text-[#6b7280] leading-relaxed">
+              <h3 className="text-base font-black text-[#242520]">Full Concrete Basement</h3>
+              <p className="text-xs text-[#676860] leading-relaxed">
                 Instantly double your home&apos;s usable square footage. Poured concrete basement walls support the modular floor spans above, offering space for additional bedrooms, storm shelters, or entertainment rooms.
               </p>
             </div>
-            <div className="bg-[#f8f9fa] border border-[#e7e9ee] rounded-2xl p-6 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-white border border-[#e7e9ee] flex items-center justify-center text-[#d97706]">
+            <div className="bg-[#f8f9fa] border border-[#e3dfd5] rounded-2xl p-6 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-white border border-[#e3dfd5] flex items-center justify-center text-[#ba470c]">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-black text-[#101114]">Engineered Monolithic Slab</h3>
-              <p className="text-xs text-[#6b7280] leading-relaxed">
+              <h3 className="text-base font-black text-[#242520]">Engineered Monolithic Slab</h3>
+              <p className="text-xs text-[#676860] leading-relaxed">
                 Ideal for level parcels with stable soil composition. Concrete slab-on-grade provides a solid thermal mass foundation with integrated radiant floor heating compatibility and rapid turnaround.
               </p>
             </div>
@@ -334,14 +334,14 @@ export default async function ModularHomesPage() {
           {/* Editorial Section 4: Frequently Asked Questions */}
           <div className="space-y-6">
             <div className="max-w-3xl space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#d97706]">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
                 <HelpCircle className="w-3.5 h-3.5" />
                 <span>Buyer Guidance</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#101114] font-display">
+              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#242520] font-display">
                 Frequently Asked Questions About Modular Homes
               </h2>
-              <p className="text-sm text-[#6b7280]">
+              <p className="text-sm text-[#676860]">
                 Everything you need to know about zoning, appraisals, delivery, financing, and building codes.
               </p>
             </div>
@@ -350,9 +350,9 @@ export default async function ModularHomesPage() {
               {MODULAR_HOME_FAQS.map((faq, idx) => (
                 <div
                   key={idx}
-                  className="bg-white border border-[#e7e9ee] rounded-xl p-5 hover:border-[#fcb907] transition-colors"
+                  className="bg-white border border-[#e3dfd5] rounded-xl p-5 hover:border-[#ffab46] transition-colors"
                 >
-                  <h3 className="text-sm font-bold text-[#101114] mb-2">
+                  <h3 className="text-sm font-bold text-[#242520] mb-2">
                     {faq.q}
                   </h3>
                   <p className="text-xs text-[#4b5563] leading-relaxed">
@@ -364,9 +364,9 @@ export default async function ModularHomesPage() {
           </div>
 
           {/* Editorial Section 5: Internal Linking Hub */}
-          <div className="bg-[#101114] text-white rounded-2xl p-8 sm:p-10 space-y-6">
+          <div className="bg-[#242520] text-white rounded-2xl p-8 sm:p-10 space-y-6">
             <div className="max-w-2xl space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#fcb907]">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ffab46]">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Start Your Build Journey</span>
               </div>
@@ -383,43 +383,43 @@ export default async function ModularHomesPage() {
                 href="/floor-plans"
                 className="bg-white/10 hover:bg-white/20 transition-colors p-3.5 rounded-xl text-center group"
               >
-                <div className="text-xs font-bold text-white group-hover:text-[#fcb907]">Floor Plans</div>
+                <div className="text-xs font-bold text-white group-hover:text-[#ffab46]">Floor Plans</div>
                 <div className="text-[10px] text-gray-400 mt-0.5">2D &amp; 3D Layouts</div>
               </Link>
               <Link
                 href="/modular-homes-under-100k"
                 className="bg-white/10 hover:bg-white/20 transition-colors p-3.5 rounded-xl text-center group"
               >
-                <div className="text-xs font-bold text-white group-hover:text-[#fcb907]">Under $100k</div>
+                <div className="text-xs font-bold text-white group-hover:text-[#ffab46]">Under $100k</div>
                 <div className="text-[10px] text-gray-400 mt-0.5">Affordable Prefabs</div>
               </Link>
               <Link
                 href="/pricing"
                 className="bg-white/10 hover:bg-white/20 transition-colors p-3.5 rounded-xl text-center group"
               >
-                <div className="text-xs font-bold text-white group-hover:text-[#fcb907]">Pricing Guide</div>
+                <div className="text-xs font-bold text-white group-hover:text-[#ffab46]">Pricing Guide</div>
                 <div className="text-[10px] text-gray-400 mt-0.5">Transparent Costs</div>
               </Link>
               <Link
                 href="/financing"
                 className="bg-white/10 hover:bg-white/20 transition-colors p-3.5 rounded-xl text-center group"
               >
-                <div className="text-xs font-bold text-white group-hover:text-[#fcb907]">Financing</div>
+                <div className="text-xs font-bold text-white group-hover:text-[#ffab46]">Financing</div>
                 <div className="text-[10px] text-gray-400 mt-0.5">Mortgage Partners</div>
               </Link>
               <Link
                 href="/blogs"
                 className="bg-white/10 hover:bg-white/20 transition-colors p-3.5 rounded-xl text-center group"
               >
-                <div className="text-xs font-bold text-white group-hover:text-[#fcb907]">Builder Journal</div>
+                <div className="text-xs font-bold text-white group-hover:text-[#ffab46]">Builder Journal</div>
                 <div className="text-[10px] text-gray-400 mt-0.5">Guides &amp; Case Studies</div>
               </Link>
               <Link
                 href="/quote"
-                className="bg-[#fcb907] hover:bg-[#e5a806] text-[#101114] transition-colors p-3.5 rounded-xl text-center font-bold"
+                className="bg-[#ffab46] hover:bg-[#e5a806] text-[#242520] transition-colors p-3.5 rounded-xl text-center font-bold"
               >
                 <div className="text-xs font-bold">Request Quote</div>
-                <div className="text-[10px] text-[#101114]/80 mt-0.5">Custom Estimate</div>
+                <div className="text-[10px] text-[#242520]/80 mt-0.5">Custom Estimate</div>
               </Link>
             </div>
           </div>

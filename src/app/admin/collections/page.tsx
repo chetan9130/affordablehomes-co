@@ -175,12 +175,12 @@ export default function AdminCollectionsPage() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300 pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e7e9ee] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e3dfd5] pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#101114] font-serif">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#242520] font-serif">
             Collection & Series Management
           </h1>
-          <p className="text-xs sm:text-sm text-[#6b7280] mt-1 font-medium">
+          <p className="text-xs sm:text-sm text-[#676860] mt-1 font-medium">
             Organize steel modular models into curated architectural series, themes, and promotional lines.
           </p>
         </div>
@@ -192,15 +192,15 @@ export default function AdminCollectionsPage() {
               setImportResult(null);
               setImportError("");
             }}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#d5d9e0] hover:bg-[#f8f9fa] text-[#101114] text-xs font-bold shadow-xs transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#d5d9e0] hover:bg-[#f8f9fa] text-[#242520] text-xs font-bold shadow-xs transition-all cursor-pointer"
           >
-            <FileSpreadsheet className="w-4 h-4 text-[#d97706]" />
+            <FileSpreadsheet className="w-4 h-4 text-[#ba470c]" />
             <span>Import Matrixify CSV / Excel</span>
           </button>
 
           <button
             onClick={() => setCreateModalOpen(true)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>New Collection</span>
@@ -211,18 +211,18 @@ export default function AdminCollectionsPage() {
       {/* Search Bar */}
       <div className="flex items-center gap-3">
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6b7280]" />
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#676860]" />
           <input
             type="text"
             placeholder="Search collections by title or handle..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2.5 bg-white border border-[#d5d9e0] rounded-xl text-xs text-[#101114] placeholder-[#6b7280] font-medium focus:outline-none focus:ring-2 focus:ring-[#fcb907]"
+            className="w-full pl-9 pr-4 py-2.5 bg-white border border-[#d5d9e0] rounded-xl text-xs text-[#242520] placeholder-[#676860] font-medium focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
           />
         </div>
         <button
           onClick={fetchCollections}
-          className="p-2.5 bg-white border border-[#d5d9e0] rounded-xl text-[#6b7280] hover:text-[#101114] hover:bg-[#f8f9fa] transition-colors"
+          className="p-2.5 bg-white border border-[#d5d9e0] rounded-xl text-[#676860] hover:text-[#242520] hover:bg-[#f8f9fa] transition-colors"
           title="Refresh collections"
         >
           <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
@@ -231,12 +231,12 @@ export default function AdminCollectionsPage() {
 
       {/* Collections Grid */}
       {isLoading ? (
-        <div className="py-24 text-center text-[#6b7280] text-xs flex flex-col items-center gap-2 font-medium">
-          <Loader2 className="w-6 h-6 animate-spin text-[#fcb907]" />
+        <div className="py-24 text-center text-[#676860] text-xs flex flex-col items-center gap-2 font-medium">
+          <Loader2 className="w-6 h-6 animate-spin text-[#ffab46]" />
           <span>Loading collections...</span>
         </div>
       ) : collections.length === 0 ? (
-        <div className="bg-white rounded-[20px] p-12 text-center text-[#6b7280] text-xs border border-[#e7e9ee] font-medium shadow-[0_12px_35px_rgba(16,24,40,0.04)]">
+        <div className="bg-white rounded-[20px] p-12 text-center text-[#676860] text-xs border border-[#e3dfd5] font-medium shadow-[0_12px_35px_rgba(16,24,40,0.04)]">
           No collections found. Click &quot;New Collection&quot; or &quot;Import Matrixify CSV / Excel&quot; to import your catalogue.
         </div>
       ) : (
@@ -246,7 +246,7 @@ export default function AdminCollectionsPage() {
             return (
               <div
                 key={collId}
-                className="bg-white rounded-[20px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] overflow-hidden flex flex-col group hover:shadow-[0_18px_45px_rgba(16,24,40,0.08)] hover:border-[#fcb907] transition-all duration-200"
+                className="bg-white rounded-[20px] border border-[#e3dfd5] shadow-[0_12px_35px_rgba(16,24,40,0.04)] overflow-hidden flex flex-col group hover:shadow-[0_18px_45px_rgba(16,24,40,0.08)] hover:border-[#ffab46] transition-all duration-200"
               >
                 {/* Image Banner */}
                 <div className="relative aspect-[16/10] w-full bg-[#f8f9fa] overflow-hidden">
@@ -258,7 +258,7 @@ export default function AdminCollectionsPage() {
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-[#6b7280]">
+                    <div className="w-full h-full flex items-center justify-center text-[#676860]">
                       <FolderOpen className="w-8 h-8 opacity-40" />
                     </div>
                   )}
@@ -273,7 +273,7 @@ export default function AdminCollectionsPage() {
                 <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                   <div>
                     <div className="flex items-center justify-between">
-                      <h3 className="font-bold text-base text-[#101114] font-serif line-clamp-1">{coll.name || coll.title}</h3>
+                      <h3 className="font-bold text-base text-[#242520] font-serif line-clamp-1">{coll.name || coll.title}</h3>
                       <span
                         className={`text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${
                           coll.status === "PUBLISHED"
@@ -284,17 +284,17 @@ export default function AdminCollectionsPage() {
                         {coll.status}
                       </span>
                     </div>
-                    <p className="text-[11px] font-mono text-[#6b7280] mt-0.5">/{coll.slug || coll.handle}</p>
+                    <p className="text-[11px] font-mono text-[#676860] mt-0.5">/{coll.slug || coll.handle}</p>
                     {coll.tagline && (
-                      <p className="text-xs text-[#6b7280] mt-2 line-clamp-2 font-medium">{coll.tagline}</p>
+                      <p className="text-xs text-[#676860] mt-2 line-clamp-2 font-medium">{coll.tagline}</p>
                     )}
                   </div>
 
                   {/* Card Footer Actions */}
-                  <div className="pt-4 border-t border-[#e7e9ee] flex items-center justify-between">
+                  <div className="pt-4 border-t border-[#e3dfd5] flex items-center justify-between">
                     <Link
                       href={`/admin/collections/${collId}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#b45309] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#953606] hover:underline"
                     >
                       <Edit2 className="w-3.5 h-3.5" />
                       <span>Edit & Assign Models</span>
@@ -302,7 +302,7 @@ export default function AdminCollectionsPage() {
 
                     <button
                       onClick={() => handleDelete(collId, coll.name || coll.title)}
-                      className="p-2 rounded-xl text-[#6b7280] hover:text-[#d97706] hover:bg-red-50 transition-colors cursor-pointer"
+                      className="p-2 rounded-xl text-[#676860] hover:text-[#ba470c] hover:bg-red-50 transition-colors cursor-pointer"
                       title="Delete Collection"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -318,24 +318,24 @@ export default function AdminCollectionsPage() {
       {/* Import Modal */}
       {importModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-[24px] max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-[#e7e9ee] animate-in zoom-in-95 space-y-6 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[#e7e9ee] pb-4">
+          <div className="bg-white rounded-[24px] max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-[#e3dfd5] animate-in zoom-in-95 space-y-6 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#e3dfd5] pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#b45309] border border-amber-200 flex items-center justify-center font-bold">
+                <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#953606] border border-amber-200 flex items-center justify-center font-bold">
                   <FileSpreadsheet className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-[#101114] font-serif">
+                  <h3 className="text-base font-bold text-[#242520] font-serif">
                     Import Matrixify / Shopify Collections
                   </h3>
-                  <p className="text-xs text-[#6b7280] font-medium">
+                  <p className="text-xs text-[#676860] font-medium">
                     Upload your source Matrixify export (.xlsx or .csv) with automatic column classification.
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setImportModalOpen(false)}
-                className="p-1.5 rounded-lg text-[#6b7280] hover:text-[#101114] hover:bg-[#f8f9fa] cursor-pointer"
+                className="p-1.5 rounded-lg text-[#676860] hover:text-[#242520] hover:bg-[#f8f9fa] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -352,7 +352,7 @@ export default function AdminCollectionsPage() {
             <div
               onClick={() => fileInputRef.current?.click()}
               className={`border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-colors ${
-                selectedFile ? "border-emerald-500 bg-emerald-50/30" : "border-[#d5d9e0] hover:border-[#fcb907] bg-[#f8f9fa]"
+                selectedFile ? "border-emerald-500 bg-emerald-50/30" : "border-[#d5d9e0] hover:border-[#ffab46] bg-[#f8f9fa]"
               }`}
             >
               <input
@@ -367,25 +367,25 @@ export default function AdminCollectionsPage() {
                   }
                 }}
               />
-              <UploadCloud className="w-10 h-10 mx-auto text-[#6b7280] mb-3" />
+              <UploadCloud className="w-10 h-10 mx-auto text-[#676860] mb-3" />
               {selectedFile ? (
                 <div>
-                  <p className="text-xs font-bold text-[#101114]">{selectedFile.name}</p>
-                  <p className="text-[11px] text-[#6b7280] mt-1">{(selectedFile.size / (1024 * 1024)).toFixed(2)} MB — Click to choose different file</p>
+                  <p className="text-xs font-bold text-[#242520]">{selectedFile.name}</p>
+                  <p className="text-[11px] text-[#676860] mt-1">{(selectedFile.size / (1024 * 1024)).toFixed(2)} MB — Click to choose different file</p>
                 </div>
               ) : (
                 <div>
-                  <p className="text-xs font-bold text-[#101114]">Click to upload or drag & drop</p>
-                  <p className="text-[11px] text-[#6b7280] mt-1">Matrixify Collections.xlsx or Collections.csv (Supports 45+ source columns)</p>
+                  <p className="text-xs font-bold text-[#242520]">Click to upload or drag & drop</p>
+                  <p className="text-[11px] text-[#676860] mt-1">Matrixify Collections.xlsx or Collections.csv (Supports 45+ source columns)</p>
                 </div>
               )}
             </div>
 
             {/* Mode selection */}
-            <div className="flex items-center justify-between p-4 bg-[#f8f9fa] rounded-xl border border-[#e7e9ee] text-xs">
+            <div className="flex items-center justify-between p-4 bg-[#f8f9fa] rounded-xl border border-[#e3dfd5] text-xs">
               <div className="space-y-0.5">
-                <span className="font-bold text-[#101114]">Dry Run Validation Mode</span>
-                <p className="text-[11px] text-[#6b7280]">Validates headers and mapping without modifying the database.</p>
+                <span className="font-bold text-[#242520]">Dry Run Validation Mode</span>
+                <p className="text-[11px] text-[#676860]">Validates headers and mapping without modifying the database.</p>
               </div>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input
@@ -394,7 +394,7 @@ export default function AdminCollectionsPage() {
                   onChange={(e) => setIsDryRun(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-9 h-5 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#fcb907]"></div>
+                <div className="w-9 h-5 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#ffab46]"></div>
               </label>
             </div>
 
@@ -444,7 +444,7 @@ export default function AdminCollectionsPage() {
                       type="button"
                       disabled={isImporting}
                       onClick={() => handleImportSubmit(false)}
-                      className="w-full py-3 bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3 bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       {isImporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
                       <span>Proceed to Live Supabase Import</span>
@@ -455,11 +455,11 @@ export default function AdminCollectionsPage() {
             )}
 
             {/* Actions */}
-            <div className="flex justify-end gap-2.5 pt-4 border-t border-[#e7e9ee]">
+            <div className="flex justify-end gap-2.5 pt-4 border-t border-[#e3dfd5]">
               <button
                 type="button"
                 onClick={() => setImportModalOpen(false)}
-                className="px-4 py-2.5 rounded-xl text-[#101114] font-bold hover:bg-[#f8f9fa] border border-[#d5d9e0] cursor-pointer text-xs"
+                className="px-4 py-2.5 rounded-xl text-[#242520] font-bold hover:bg-[#f8f9fa] border border-[#d5d9e0] cursor-pointer text-xs"
               >
                 Close
               </button>
@@ -467,7 +467,7 @@ export default function AdminCollectionsPage() {
                 type="button"
                 onClick={() => handleImportSubmit()}
                 disabled={!selectedFile || isImporting}
-                className="px-5 py-2.5 rounded-xl bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] font-bold disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-xs text-xs"
+                className="px-5 py-2.5 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-bold disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-xs text-xs"
               >
                 {isImporting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>{isDryRun ? "Execute Dry Run" : "Execute Live Import"}</span>
@@ -480,14 +480,14 @@ export default function AdminCollectionsPage() {
       {/* Create Modal */}
       {createModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-[22px] max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-[#e7e9ee] animate-in zoom-in-95 space-y-4 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[#e7e9ee] pb-3">
-              <h3 className="text-base font-bold text-[#101114] font-serif">
+          <div className="bg-white rounded-[22px] max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-[#e3dfd5] animate-in zoom-in-95 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#e3dfd5] pb-3">
+              <h3 className="text-base font-bold text-[#242520] font-serif">
                 Create New Collection
               </h3>
               <button
                 onClick={() => setCreateModalOpen(false)}
-                className="p-1.5 rounded-lg text-[#6b7280] hover:text-[#101114] hover:bg-[#f8f9fa] cursor-pointer"
+                className="p-1.5 rounded-lg text-[#676860] hover:text-[#242520] hover:bg-[#f8f9fa] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -502,7 +502,7 @@ export default function AdminCollectionsPage() {
 
             <form onSubmit={handleCreate} className="space-y-4 text-xs">
               <div>
-                <label className="block font-bold text-[#101114] mb-1.5">Collection Name *</label>
+                <label className="block font-bold text-[#242520] mb-1.5">Collection Name *</label>
                 <input
                   type="text"
                   required
@@ -513,56 +513,56 @@ export default function AdminCollectionsPage() {
                     setCreateForm({ ...createForm, name, slug });
                   }}
                   placeholder="e.g. Modern Minimalist Series"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#101114] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#242520] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-[#101114] mb-1.5">Slug / URL Path *</label>
+                <label className="block font-bold text-[#242520] mb-1.5">Slug / URL Path *</label>
                 <input
                   type="text"
                   required
                   value={createForm.slug}
                   onChange={(e) => setCreateForm({ ...createForm, slug: e.target.value })}
                   placeholder="modern-minimalist"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] font-mono text-[11px] text-[#101114] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] font-mono text-[11px] text-[#242520] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-[#101114] mb-1.5">Tagline</label>
+                <label className="block font-bold text-[#242520] mb-1.5">Tagline</label>
                 <input
                   type="text"
                   value={createForm.tagline}
                   onChange={(e) => setCreateForm({ ...createForm, tagline: e.target.value })}
                   placeholder="e.g. Clean architectural lines with panoramic glass walls."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#101114] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#242520] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-[#101114] mb-1.5">Cover Image URL</label>
+                <label className="block font-bold text-[#242520] mb-1.5">Cover Image URL</label>
                 <input
                   type="text"
                   value={createForm.image}
                   onChange={(e) => setCreateForm({ ...createForm, image: e.target.value })}
                   placeholder="https://images.unsplash.com/..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#101114] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#242520] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
                 />
               </div>
 
-              <div className="pt-3 flex justify-end gap-2.5 border-t border-[#e7e9ee]">
+              <div className="pt-3 flex justify-end gap-2.5 border-t border-[#e3dfd5]">
                 <button
                   type="button"
                   onClick={() => setCreateModalOpen(false)}
-                  className="px-4 py-2.5 rounded-xl text-[#101114] font-bold hover:bg-[#f8f9fa] border border-[#d5d9e0] cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl text-[#242520] font-bold hover:bg-[#f8f9fa] border border-[#d5d9e0] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isCreating}
-                  className="px-5 py-2.5 rounded-xl bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] font-bold disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="px-5 py-2.5 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-bold disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
                   {isCreating && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Create Collection</span>

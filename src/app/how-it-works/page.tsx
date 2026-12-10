@@ -32,15 +32,15 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "ModularHome.com",
-      images: [{ url: "/newmodularlogo.png", alt: "How Modular Construction Works" }],
+      siteName: "TinyHomes.co",
+      images: [{ url: "/tinyhomes-logo.png", alt: "How Modular Construction Works" }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/newmodularlogo.png"],
+      images: ["/tinyhomes-logo.png"],
     },
   };
 }
@@ -129,32 +129,32 @@ export default async function HowItWorksPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#101114]">
+    <div className="min-h-screen bg-white text-[#242520]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       {/* Breadcrumb */}
-      <div className="border-b border-[#e7e9ee] bg-[#fbfbfc]">
-        <div className="wrap py-3 text-xs text-[#6b7280] flex items-center gap-2">
-          <Link href="/" className="hover:text-[#101114] transition-colors">Home</Link>
+      <div className="border-b border-[#e3dfd5] bg-[#fbfbfc]">
+        <div className="wrap py-3 text-xs text-[#676860] flex items-center gap-2">
+          <Link href="/" className="hover:text-[#242520] transition-colors">Home</Link>
           <span>/</span>
-          <span className="text-[#d97706] font-bold">How It Works</span>
+          <span className="text-[#ba470c] font-bold">How It Works</span>
         </div>
       </div>
 
       {/* Hero */}
-      <section className="py-12 sm:py-16 bg-gradient-to-b from-[#f8f9fa] to-white border-b border-[#e7e9ee]">
+      <section className="py-12 sm:py-16 bg-gradient-to-b from-[#f8f9fa] to-white border-b border-[#e3dfd5]">
         <div className="wrap max-w-4xl text-center mx-auto">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#d97706] mb-3 bg-[#fef3c7] px-3 py-1 rounded-full">
-            <Clock className="w-3.5 h-3.5 text-[#d97706]" />
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c] mb-3 bg-[#fef3c7] px-3 py-1 rounded-full">
+            <Clock className="w-3.5 h-3.5 text-[#ba470c]" />
             <span>Faster, Smarter, Stronger</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#101114] leading-[1.05]">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#242520] leading-[1.05]">
             How Modular Construction Works
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-[#6b7280] max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-[#676860] max-w-2xl mx-auto leading-relaxed">
             Discover the streamlined, factory-controlled building method that delivers superior structural strength in half the time of traditional stick-built construction.
           </p>
         </div>
@@ -169,21 +169,21 @@ export default async function HowItWorksPage() {
               return (
                 <div
                   key={step.step}
-                  className="flex flex-col md:flex-row items-start gap-6 sm:gap-10 p-6 sm:p-8 rounded-[20px] bg-[#f8f9fa] border border-[#e7e9ee] hover:border-[#fcb907] transition-all"
+                  className="flex flex-col md:flex-row items-start gap-6 sm:gap-10 p-6 sm:p-8 rounded-[20px] bg-[#f8f9fa] border border-[#e3dfd5] hover:border-[#ffab46] transition-all"
                 >
                   <div className="shrink-0 flex md:flex-col items-center gap-3">
-                    <div className="w-14 h-14 rounded-2xl bg-[#101114] text-[#fcb907] flex items-center justify-center font-black text-xl shadow-md">
+                    <div className="w-14 h-14 rounded-2xl bg-[#242520] text-[#ffab46] flex items-center justify-center font-black text-xl shadow-md">
                       {step.step}
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#d97706] bg-[#fef3c7] px-2.5 py-1 rounded-md">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#ba470c] bg-[#fef3c7] px-2.5 py-1 rounded-md">
                       {step.subtitle}
                     </span>
                   </div>
 
                   <div className="flex-1 space-y-3">
                     <div className="flex items-center gap-2.5">
-                      <Icon className="w-5 h-5 text-[#d97706]" />
-                      <h2 className="text-xl sm:text-2xl font-black text-[#101114] tracking-tight">
+                      <Icon className="w-5 h-5 text-[#ba470c]" />
+                      <h2 className="text-xl sm:text-2xl font-black text-[#242520] tracking-tight">
                         {step.title}
                       </h2>
                     </div>
@@ -207,21 +207,21 @@ export default async function HowItWorksPage() {
       </section>
 
       {/* Video Banner Callout */}
-      <section className="py-14 bg-[#f8f9fa] border-t border-[#e7e9ee]">
+      <section className="py-14 bg-[#f8f9fa] border-t border-[#e3dfd5]">
         <div className="wrap max-w-4xl text-center space-y-4">
-          <div className="w-12 h-12 rounded-full bg-[#101114] text-[#fcb907] flex items-center justify-center mx-auto shadow-lg">
+          <div className="w-12 h-12 rounded-full bg-[#242520] text-[#ffab46] flex items-center justify-center mx-auto shadow-lg">
             <Play className="w-5 h-5 fill-current ml-0.5" />
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#101114] tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#242520] tracking-tight">
             Watch a Real Crane Setting Day in Action
           </h2>
-          <p className="text-xs sm:text-sm text-[#6b7280] max-w-xl mx-auto">
+          <p className="text-xs sm:text-sm text-[#676860] max-w-xl mx-auto">
             Experience the precision engineering of our factory modules arriving on site and locking together in real time.
           </p>
           <div className="pt-2">
             <Link
               href="/videos"
-              className="inline-flex items-center gap-2 bg-[#101114] hover:bg-[#262830] text-white font-black text-xs uppercase tracking-wider py-3 px-6 rounded-[10px] transition-all"
+              className="inline-flex items-center gap-2 bg-[#242520] hover:bg-[#262830] text-white font-black text-xs uppercase tracking-wider py-3 px-6 rounded-[10px] transition-all"
             >
               <span>Explore Home Tours & Video Gallery</span>
               <ArrowRight className="w-4 h-4" />
@@ -231,7 +231,7 @@ export default async function HowItWorksPage() {
       </section>
 
       {/* CTA Box */}
-      <section className="py-12 bg-[#101114] text-white">
+      <section className="py-12 bg-[#242520] text-white">
         <div className="wrap max-w-4xl text-center space-y-4">
           <h2 className="text-2xl sm:text-4xl font-black tracking-tight">
             Start Your Modular Journey Today
@@ -242,7 +242,7 @@ export default async function HowItWorksPage() {
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link
               href="/floor-plans"
-              className="bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-[10px] transition-all flex items-center gap-2"
+              className="bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-[10px] transition-all flex items-center gap-2"
             >
               <span>Browse Modular Floor Plans</span>
               <ArrowRight className="w-4 h-4" />

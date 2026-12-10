@@ -71,7 +71,7 @@ export default function CategoryCollectionRenderer({
   };
 
   return (
-    <div className="min-h-screen bg-white pt-3 pb-16 text-[#101114]">
+    <div className="min-h-screen bg-white pt-3 pb-16 text-[#242520]">
       {/* Schema.org Injection */}
       <script
         type="application/ld+json"
@@ -80,25 +80,25 @@ export default function CategoryCollectionRenderer({
 
       <div className="wrap">
         {/* Breadcrumb Navigation & Share */}
-        <div className="py-2.5 text-xs text-[#6b7280] flex items-center justify-between border-b border-[#e7e9ee] mb-4 gap-4">
+        <div className="py-2.5 text-xs text-[#676860] flex items-center justify-between border-b border-[#e3dfd5] mb-4 gap-4">
           <div className="flex items-center gap-2 overflow-hidden truncate">
-            <Link href="/" className="hover:text-[#101114] transition-colors flex items-center gap-1">
+            <Link href="/" className="hover:text-[#242520] transition-colors flex items-center gap-1">
               <Home className="w-3.5 h-3.5" />
               <span>Home</span>
             </Link>
             <span>/</span>
-            <Link href="/collections" className="hover:text-[#101114] transition-colors">
+            <Link href="/collections" className="hover:text-[#242520] transition-colors">
               Collections
             </Link>
             <span>/</span>
-            <span className="text-[#d97706] font-bold truncate">{title}</span>
+            <span className="text-[#ba470c] font-bold truncate">{title}</span>
           </div>
 
           <ShareButton
             variant="button"
             label="Share Collection"
             item={{
-              title: `${title} - ModularHome.com`,
+              title: `${title} - TinyHomes.co`,
               url: canonicalPath,
               description: defaultTagline,
               image: heroImage,
@@ -109,16 +109,16 @@ export default function CategoryCollectionRenderer({
         </div>
 
         {/* Clean Page Title Header */}
-        <div className="pb-6 border-b border-[#e7e9ee] mb-6">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#d97706] mb-1.5">
-            <span className="w-2 h-2 rounded-full bg-[#fcb907]"></span>
+        <div className="pb-6 border-b border-[#e3dfd5] mb-6">
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c] mb-1.5">
+            <span className="w-2 h-2 rounded-full bg-[#ffab46]"></span>
             <span>{defaultTagline}</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-[-1.5px] text-[#101114]">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-[-1.5px] text-[#242520]">
             {title}
           </h1>
           {defaultDescription && (
-            <p className="text-xs sm:text-sm text-[#6b7280] mt-1.5 max-w-3xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#676860] mt-1.5 max-w-3xl leading-relaxed">
               {defaultDescription.replace(/<[^>]*>?/gm, "")}
             </p>
           )}
@@ -138,14 +138,14 @@ export default function CategoryCollectionRenderer({
 
         {/* Related Collections Section */}
         {allCollections.length > 0 && (
-          <section className="mt-20 pt-12 border-t border-[#e7e9ee]">
+          <section className="mt-20 pt-12 border-t border-[#e3dfd5]">
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl sm:text-2xl font-black text-[#101114] font-display">
+              <h3 className="text-xl sm:text-2xl font-black text-[#242520] font-display">
                 Explore Other Building Series
               </h3>
               <Link
                 href="/collections"
-                className="text-xs font-bold text-[#d97706] hover:underline flex items-center gap-1"
+                className="text-xs font-bold text-[#ba470c] hover:underline flex items-center gap-1"
               >
                 <span>All Collections</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -163,12 +163,12 @@ export default function CategoryCollectionRenderer({
                     <Link
                       key={col.id}
                       href={colHref}
-                      className="p-4 bg-[#f8f9fa] hover:bg-[#fcb907]/15 border border-[#e7e9ee] rounded-[14px] transition-all group text-center space-y-2"
+                      className="p-4 bg-[#f8f9fa] hover:bg-[#ffab46]/15 border border-[#e3dfd5] rounded-[14px] transition-all group text-center space-y-2"
                     >
-                      <div className="text-xs font-black text-[#101114] group-hover:text-[#d97706] transition-colors leading-snug">
+                      <div className="text-xs font-black text-[#242520] group-hover:text-[#ba470c] transition-colors leading-snug">
                         {col.name}
                       </div>
-                      <div className="text-[11px] text-[#6b7280]">
+                      <div className="text-[11px] text-[#676860]">
                         {col.productCount || 0} Models
                       </div>
                     </Link>

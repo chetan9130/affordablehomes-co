@@ -159,19 +159,19 @@ export default function AdminReviewsPage() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300 pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e7e9ee] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e3dfd5] pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#101114] font-serif">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#242520] font-serif">
             Reviews & Customer Testimonials
           </h1>
-          <p className="text-xs sm:text-sm text-[#6b7280] mt-1 font-medium">
+          <p className="text-xs sm:text-sm text-[#676860] mt-1 font-medium">
             Manage verified homeowner ratings, testimonial quotes, and project build showcases displayed on the homepage and review carousels.
           </p>
         </div>
 
         <button
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>New Testimonial</span>
@@ -180,12 +180,12 @@ export default function AdminReviewsPage() {
 
       {/* Reviews Grid */}
       {isLoading ? (
-        <div className="py-24 text-center text-[#6b7280] text-xs flex flex-col items-center gap-2 font-medium">
-          <Loader2 className="w-8 h-8 animate-spin text-[#fcb907]" />
+        <div className="py-24 text-center text-[#676860] text-xs flex flex-col items-center gap-2 font-medium">
+          <Loader2 className="w-8 h-8 animate-spin text-[#ffab46]" />
           <span>Loading testimonials...</span>
         </div>
       ) : reviews.length === 0 ? (
-        <div className="bg-white rounded-[20px] p-16 text-center text-[#6b7280] text-xs border border-[#e7e9ee] font-medium shadow-xs">
+        <div className="bg-white rounded-[20px] p-16 text-center text-[#676860] text-xs border border-[#e3dfd5] font-medium shadow-xs">
           No customer reviews found. Click &quot;New Testimonial&quot; to add one.
         </div>
       ) : (
@@ -193,11 +193,11 @@ export default function AdminReviewsPage() {
           {reviews.map((rev) => (
             <div
               key={rev.id}
-              className="bg-white rounded-[20px] border border-[#e7e9ee] shadow-xs hover:shadow-md transition-all p-6 flex flex-col justify-between space-y-4"
+              className="bg-white rounded-[20px] border border-[#e3dfd5] shadow-xs hover:shadow-md transition-all p-6 flex flex-col justify-between space-y-4"
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1 text-[#fcb907]">
+                  <div className="flex items-center gap-1 text-[#ffab46]">
                     {Array.from({ length: rev.rating || 5 }).map((_, i) => (
                       <Star key={i} className="w-4 h-4 fill-current" />
                     ))}
@@ -213,16 +213,16 @@ export default function AdminReviewsPage() {
                   </span>
                 </div>
 
-                <p className="text-xs text-[#101114] mt-3 font-medium leading-relaxed line-clamp-4 italic">
+                <p className="text-xs text-[#242520] mt-3 font-medium leading-relaxed line-clamp-4 italic">
                   &ldquo;{rev.review_text}&rdquo;
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-[#e7e9ee] flex items-center justify-between">
+              <div className="pt-4 border-t border-[#e3dfd5] flex items-center justify-between">
                 <div>
-                  <h4 className="text-xs font-bold text-[#101114]">{rev.customer_name}</h4>
-                  <p className="text-[11px] text-[#6b7280] flex items-center gap-1 mt-0.5">
-                    <MapPin className="w-3 h-3 text-[#d97706]" />
+                  <h4 className="text-xs font-bold text-[#242520]">{rev.customer_name}</h4>
+                  <p className="text-[11px] text-[#676860] flex items-center gap-1 mt-0.5">
+                    <MapPin className="w-3 h-3 text-[#ba470c]" />
                     <span>{rev.location || "USA"}</span>
                   </p>
                 </div>
@@ -230,13 +230,13 @@ export default function AdminReviewsPage() {
                 <div className="flex items-center gap-1.5">
                   <button
                     onClick={() => openEditModal(rev)}
-                    className="p-2 rounded-xl text-[#6b7280] hover:text-[#b45309] hover:bg-amber-50 transition-colors"
+                    className="p-2 rounded-xl text-[#676860] hover:text-[#953606] hover:bg-amber-50 transition-colors"
                   >
                     <Edit2 className="w-4 h-4" />
                   </button>
                   <button
                     onClick={() => handleDelete(rev.id, rev.customer_name)}
-                    className="p-2 rounded-xl text-[#6b7280] hover:text-[#d97706] hover:bg-red-50 transition-colors"
+                    className="p-2 rounded-xl text-[#676860] hover:text-[#ba470c] hover:bg-red-50 transition-colors"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -250,14 +250,14 @@ export default function AdminReviewsPage() {
       {/* Create / Edit Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-[22px] max-w-lg w-full p-6 space-y-5 border border-[#e7e9ee] shadow-2xl animate-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[#e7e9ee] pb-4">
-              <h3 className="text-lg font-bold text-[#101114] font-serif">
+          <div className="bg-white rounded-[22px] max-w-lg w-full p-6 space-y-5 border border-[#e3dfd5] shadow-2xl animate-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#e3dfd5] pb-4">
+              <h3 className="text-lg font-bold text-[#242520] font-serif">
                 {editingReview ? "Edit Testimonial" : "Create Testimonial"}
               </h3>
               <button
                 onClick={() => setModalOpen(false)}
-                className="p-1.5 rounded-lg text-[#6b7280] hover:bg-gray-100"
+                className="p-1.5 rounded-lg text-[#676860] hover:bg-gray-100"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -266,7 +266,7 @@ export default function AdminReviewsPage() {
             <form onSubmit={handleSave} className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#101114] mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#242520] mb-1">
                     Customer Name *
                   </label>
                   <input
@@ -275,11 +275,11 @@ export default function AdminReviewsPage() {
                     placeholder="e.g. David & Sarah Jenkins"
                     value={form.customerName}
                     onChange={(e) => setForm({ ...form, customerName: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e7e9ee] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#fcb907] font-medium"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e3dfd5] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ffab46] font-medium"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#101114] mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#242520] mb-1">
                     Location / State
                   </label>
                   <input
@@ -287,13 +287,13 @@ export default function AdminReviewsPage() {
                     placeholder="e.g. Austin, Texas"
                     value={form.location}
                     onChange={(e) => setForm({ ...form, location: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e7e9ee] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#fcb907] font-medium"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e3dfd5] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ffab46] font-medium"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#101114] mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#242520] mb-1">
                   Project / Model Title
                 </label>
                 <input
@@ -301,12 +301,12 @@ export default function AdminReviewsPage() {
                   placeholder="e.g. The Aspen Barndominium (2,400 SQ FT)"
                   value={form.projectTitle}
                   onChange={(e) => setForm({ ...form, projectTitle: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e7e9ee] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#fcb907] font-medium"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e3dfd5] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ffab46] font-medium"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#101114] mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#242520] mb-1">
                   Rating (1 to 5 Stars)
                 </label>
                 <div className="flex items-center gap-2">
@@ -315,7 +315,7 @@ export default function AdminReviewsPage() {
                       key={star}
                       type="button"
                       onClick={() => setForm({ ...form, rating: star })}
-                      className="p-1 text-[#fcb907] hover:scale-110 transition-transform"
+                      className="p-1 text-[#ffab46] hover:scale-110 transition-transform"
                     >
                       <Star
                         className={`w-6 h-6 ${
@@ -324,12 +324,12 @@ export default function AdminReviewsPage() {
                       />
                     </button>
                   ))}
-                  <span className="text-xs font-mono font-bold text-[#101114] ml-2">{form.rating} Stars</span>
+                  <span className="text-xs font-mono font-bold text-[#242520] ml-2">{form.rating} Stars</span>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#101114] mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#242520] mb-1">
                   Testimonial Quote *
                 </label>
                 <textarea
@@ -338,49 +338,49 @@ export default function AdminReviewsPage() {
                   placeholder="Write the customer's review feedback..."
                   value={form.reviewText}
                   onChange={(e) => setForm({ ...form, reviewText: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e7e9ee] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#fcb907] font-medium resize-none"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e3dfd5] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ffab46] font-medium resize-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#101114] mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#242520] mb-1">
                     Status
                   </label>
                   <select
                     value={form.status}
                     onChange={(e) => setForm({ ...form, status: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e7e9ee] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#fcb907] font-bold"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e3dfd5] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ffab46] font-bold"
                   >
                     <option value="PUBLISHED">Published</option>
                     <option value="DRAFT">Draft</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#101114] mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#242520] mb-1">
                     Display Order
                   </label>
                   <input
                     type="number"
                     value={form.displayOrder}
                     onChange={(e) => setForm({ ...form, displayOrder: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e7e9ee] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#fcb907] font-medium"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e3dfd5] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ffab46] font-medium"
                   />
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#e7e9ee]">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#e3dfd5]">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2.5 rounded-xl border border-[#e7e9ee] text-xs font-bold text-[#6b7280] hover:bg-gray-100"
+                  className="px-4 py-2.5 rounded-xl border border-[#e3dfd5] text-xs font-bold text-[#676860] hover:bg-gray-100"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-5 py-2.5 rounded-xl bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center gap-2"
                 >
                   {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Save Review</span>

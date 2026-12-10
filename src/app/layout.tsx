@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Script from "next/script";
@@ -16,28 +16,31 @@ import "./globals.css";
 
 export const revalidate = 300;
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair-next",
+const archivo = localFont({
+  src: "./fonts/archivo.woff2",
+  weight: "100 900",
+  variable: "--font-archivo-next",
   display: "swap",
 });
 
-const manrope = Manrope({
-  subsets: ["latin"],
+const manrope = localFont({
+  src: "./fonts/manrope.woff2",
+  weight: "200 800",
   variable: "--font-manrope-next",
   display: "swap",
 });
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getPublicGlobalSettings();
-  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.NEXT_PUBLIC_SITE_URL || "modularhome.com";
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.NEXT_PUBLIC_SITE_URL || "tinyhomes.co";
   const robots = getRobotsMetadata(host);
 
-  const title = settings.defaultSeoTitle || `${settings.companyName || "ModularHome.com"} | Modern Homes. A Smarter Way to Build.`;
-  const description = settings.defaultMetaDescription || "Explore modular homes, prefab homes, cabins, ADUs, barndominiums, floor plans and custom home options.";
+  const companyName = settings.companyName || "TinyHomes.co";
+  const title = settings.defaultSeoTitle || `${companyName} | Modern Tiny Homes, Park Models, ADUs & Cabin Kits`;
+  const description = settings.defaultMetaDescription || "Browse affordable tiny homes, park models, ADUs, compact cabins, and DIY house kits delivered nationwide from TinyHomes.co.";
   const siteUrl = PRODUCTION_CANONICAL_HOST;
-  const logoUrl = settings.logoUrl || "/newmodularlogo.png";
-  const faviconUrl = settings.faviconUrl || "/favicon.png?v=4";
+  const logoUrl = settings.logoUrl || "/tinyhomes-logo.png";
+  const faviconUrl = settings.faviconUrl || "/favicon.png?v=5";
 
   return {
     metadataBase: new URL(siteUrl),
@@ -47,43 +50,50 @@ export async function generateMetadata(): Promise<Metadata> {
       template: "%s",
     },
     description,
+    applicationName: companyName,
     keywords: [
-      settings.companyName || "ModularHome.com",
+      companyName,
+      "Tiny Homes",
+      "Park Models",
+      "ADUs",
+      "Compact Cabins",
+      "DIY House Kits",
       "Modular Homes",
       "Prefab Homes",
       "Barndominiums",
-      "Cabins",
-      "Tiny Homes",
-      "ADUs",
-      "A-Frame Homes",
       "Floor Plans",
-      "Factory Built Homes",
     ],
     icons: {
       icon: [
         { url: faviconUrl, type: "image/png" },
-        { url: "/favicon-32x32.png?v=4", sizes: "32x32", type: "image/png" },
-        { url: "/favicon-16x16.png?v=4", sizes: "16x16", type: "image/png" },
-        { url: "/favicon.ico?v=4" },
+        { url: "/favicon-32x32.png?v=5", sizes: "32x32", type: "image/png" },
+        { url: "/favicon-16x16.png?v=5", sizes: "16x16", type: "image/png" },
+        { url: "/favicon.ico?v=5" },
       ],
       shortcut: faviconUrl,
       apple: [
-        { url: faviconUrl, sizes: "180x180", type: "image/png" },
+        { url: "/apple-touch-icon.png?v=5", sizes: "180x180", type: "image/png" },
       ],
     },
     openGraph: {
       title,
       description,
       type: "website",
-      siteName: settings.companyName || "ModularHome.com",
+      siteName: companyName,
       images: [
         {
           url: logoUrl,
           width: 1200,
           height: 630,
-          alt: `${settings.companyName || "ModularHome.com"} Logo`,
+          alt: `${companyName} Logo`,
         },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [logoUrl],
     },
   };
 }
@@ -100,7 +110,7 @@ export default async function RootLayout({
   ]);
 
   return (
-    <html lang="en" className={`${playfair.variable} ${manrope.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${manrope.variable}`}>
       <head>
         <link rel="preconnect" href="https://images.unsplash.com" />
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
@@ -108,7 +118,7 @@ export default async function RootLayout({
         <link rel="preconnect" href="https://code.tidio.co" />
         <link rel="dns-prefetch" href="https://code.tidio.co" />
       </head>
-      <body className={`min-h-screen flex flex-col bg-white text-[#101114] antialiased selection:bg-[#fcb907] selection:text-[#101114] ${manrope.className}`}>
+      <body className={`min-h-screen flex flex-col bg-white text-[#242520] antialiased selection:bg-[#ffab46] selection:text-[#242520] ${manrope.className}`}>
         <CustomerAuthProvider>
           <CartProvider>
             <ConfirmDialogProvider>

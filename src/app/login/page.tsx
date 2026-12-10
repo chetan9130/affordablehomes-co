@@ -2,8 +2,8 @@ import { Metadata } from "next";
 import CustomerLoginPage from "@/app/account/login/page";
 
 export const metadata: Metadata = {
-  title: "Customer Sign In | ModularHome.com",
-  description: "Sign in to your ModularHome.com customer account to access your blueprint downloads, CAD files, and orders.",
+  title: "Customer Sign In | TinyHomes.co",
+  description: "Sign in to your TinyHomes.co customer account to access your blueprint downloads, CAD files, and orders.",
   robots: {
     index: false,
     follow: false,

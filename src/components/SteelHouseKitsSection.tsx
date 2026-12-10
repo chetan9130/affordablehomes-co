@@ -18,28 +18,28 @@ export default function SteelHouseKitsSection({ products = [] }: SteelHouseKitsS
   if (steelKits.length === 0) return null;
 
   return (
-    <section className="py-12 sm:py-16 bg-[#f6f7f9] border-b border-[#e7e9ee] font-sans">
+    <section className="py-12 sm:py-16 bg-[#f7f5ef] border-b border-[#e3dfd5] font-sans">
       <div className="wrap">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fcb907]/15 border border-[#fcb907]/30 text-[#d97706] text-[11px] sm:text-xs font-black uppercase tracking-wider mb-2">
-              <HardHat className="w-3.5 h-3.5 text-[#d97706]" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ffab46]/15 border border-[#ffab46]/30 text-[#ba470c] text-[11px] sm:text-xs font-black uppercase tracking-wider mb-2">
+              <HardHat className="w-3.5 h-3.5 text-[#ba470c]" />
               <span>Amish Built Cabins Steel Kits Process</span>
               <span className="text-gray-400">•</span>
-              <span className="text-[#101114]">Professional Installation Included</span>
+              <span className="text-[#242520]">Professional Installation Included</span>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-[-1.3px] text-[#101114] m-0">
+            <h2 className="text-2xl sm:text-4xl font-black tracking-[-1.3px] text-[#242520] m-0">
               Steel House Kits & Barndominiums
             </h2>
-            <p className="text-sm sm:text-base text-[#6b7280] mt-1.5 mb-0 font-medium max-w-2xl">
+            <p className="text-sm sm:text-base text-[#676860] mt-1.5 mb-0 font-medium max-w-2xl">
               Commercial-grade 16-gauge cold-formed steel frames engineered for 140–160+ MPH winds. Every package includes certified factory on-site shell installation on your concrete slab.
             </p>
           </div>
 
           <Link
             href="/steel-house-kits"
-            className="text-[#d97706] hover:text-[#b45309] font-black text-sm sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto flex items-center gap-1 group"
+            className="text-[#ba470c] hover:text-[#953606] font-black text-sm sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto flex items-center gap-1 group"
           >
             <span>Explore All Steel Kits</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -47,22 +47,22 @@ export default function SteelHouseKitsSection({ products = [] }: SteelHouseKitsS
         </div>
 
         {/* Feature Highlights Ribbon */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 bg-white border border-[#e7e9ee] rounded-2xl mb-6 shadow-2xs text-xs">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 bg-white border border-[#e3dfd5] rounded-2xl mb-6 shadow-2xs text-xs">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-[#d97706] shrink-0" />
-            <span className="font-bold text-[#101114]">Full Installation Included</span>
+            <CheckCircle2 className="w-4 h-4 text-[#ba470c] shrink-0" />
+            <span className="font-bold text-[#242520]">Full Installation Included</span>
           </div>
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#d97706] shrink-0" />
-            <span className="font-bold text-[#101114]">16-Gauge Commercial Steel</span>
+            <ShieldCheck className="w-4 h-4 text-[#ba470c] shrink-0" />
+            <span className="font-bold text-[#242520]">16-Gauge Commercial Steel</span>
           </div>
           <div className="flex items-center gap-2">
-            <Layers className="w-4 h-4 text-[#d97706] shrink-0" />
-            <span className="font-bold text-[#101114]">ZIP Wall & Roof Sheathing</span>
+            <Layers className="w-4 h-4 text-[#ba470c] shrink-0" />
+            <span className="font-bold text-[#242520]">ZIP Wall & Roof Sheathing</span>
           </div>
           <div className="flex items-center gap-2">
-            <Zap className="w-4 h-4 text-[#d97706] shrink-0" />
-            <span className="font-bold text-[#101114]">Crew Installs Windows/Doors</span>
+            <Zap className="w-4 h-4 text-[#ba470c] shrink-0" />
+            <span className="font-bold text-[#242520]">Crew Installs Windows/Doors</span>
           </div>
         </div>
 
@@ -71,7 +71,7 @@ export default function SteelHouseKitsSection({ products = [] }: SteelHouseKitsS
           {steelKits.map((kit, idx) => {
             const rawImg = kit.primaryImage || kit.image;
             const fallbackImg = getCategoryFallbackImage(kit.category || kit.series, kit.name, kit.slug);
-            const imageSrc = (!rawImg || rawImg.includes("newmodularlogo")) ? fallbackImg : rawImg;
+            const imageSrc = (!rawImg || /tinyhomes-logo|newmodularlogo/.test(rawImg)) ? fallbackImg : rawImg;
 
             const metaParts: string[] = [];
             if (kit.bedrooms && kit.bedrooms > 0) metaParts.push(`${kit.bedrooms} Bed`);

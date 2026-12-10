@@ -186,8 +186,8 @@ export function saveCustomBlog(blogData: Partial<StoredBlog> & { title?: string;
     date: formattedDisplayDate,
     publishedAt: rawDate,
     published_at: rawDate,
-    author: blogData.author || blogData.author_name || existing?.author || "ModularHome Engineering Team",
-    author_name: blogData.author || blogData.author_name || existing?.author || "ModularHome Engineering Team",
+    author: blogData.author || blogData.author_name || existing?.author || "TinyHomes.co Engineering Team",
+    author_name: blogData.author || blogData.author_name || existing?.author || "TinyHomes.co Engineering Team",
     status: (blogData.status as any) || existing?.status || "PUBLISHED",
     categories: Array.isArray(blogData.categories)
       ? blogData.categories
@@ -195,8 +195,8 @@ export function saveCustomBlog(blogData: Partial<StoredBlog> & { title?: string;
     tags: Array.isArray(blogData.tags) ? blogData.tags : (existing?.tags || []),
     embeddedVideoUrl: blogData.embeddedVideoUrl || blogData.embedded_video_url || existing?.embeddedVideoUrl,
     embedded_video_url: blogData.embeddedVideoUrl || blogData.embedded_video_url || existing?.embedded_video_url,
-    seoTitle: blogData.seoTitle || blogData.seo_title || existing?.seoTitle || `${title} | ModularHome.com Guide`,
-    seo_title: blogData.seoTitle || blogData.seo_title || existing?.seo_title || `${title} | ModularHome.com Guide`,
+    seoTitle: blogData.seoTitle || blogData.seo_title || existing?.seoTitle || `${title} | TinyHomes.co Guide`,
+    seo_title: blogData.seoTitle || blogData.seo_title || existing?.seo_title || `${title} | TinyHomes.co Guide`,
     metaDescription:
       blogData.metaDescription ||
       blogData.meta_description ||

@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import VerifyEmailClient from "./VerifyEmailClient";
 
 export const metadata: Metadata = {
-  title: "Verify Email Address | ModularHome.com",
+  title: "Verify Email Address | TinyHomes.co",
   description: "Confirm your customer email address to unlock your blueprints and customer dashboard.",
   robots: {
     index: false,

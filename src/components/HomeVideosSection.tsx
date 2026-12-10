@@ -127,37 +127,19 @@ export default function HomeVideosSection({ videos, totalCount }: HomeVideosSect
 
   return (
     <>
-      <section className="py-10 sm:py-16 bg-[#f6f7f9] font-sans">
+      <section className="store-media">
         <div className="wrap">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-4 mb-6 sm:mb-8 font-sans">
-            <div>
-              <div className="text-[11px] sm:text-xs font-black uppercase tracking-[0.2em] text-[#d97706] mb-1.5 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#fcb907] animate-pulse"></span>
-                <span>Factory &amp; Architectural Tours</span>
-              </div>
-              <h2 className="font-sans text-2xl sm:text-4xl font-black tracking-[-1.2px] text-[#101114] m-0">
-                Watch Our Home Tours
-              </h2>
-              <p className="font-sans text-xs sm:text-base text-[#6b7280] mt-1 sm:mt-1.5 mb-0 font-medium">
-                Take a virtual tour of modular homes, steel framing, crane deliveries, and luxury interiors.
-              </p>
-            </div>
-            <Link
-              href="/videos"
-              className="font-sans text-[#d97706] hover:text-[#b45309] font-black text-xs sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto flex items-center gap-1 group"
-            >
-              <span>View All Videos ({totalVideosCount.toLocaleString()})</span>
-              <span className="group-hover:translate-x-1 transition-transform">→</span>
-            </Link>
+          <div className="store-media-title">
+            <h2>Watch <em>Tiny Home Tours</em></h2>
+            <p>Real tours, real homes, and real ideas to help you go tiny with confidence.</p>
+            <Link className="store-button" href="/videos">View All Videos &rsaquo;</Link>
           </div>
-
-          {/* 5-Video Showcase Grid (5 Cards Total) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4.5 font-sans">
+          <div className="store-media-grid" tabIndex={0} aria-label="Home tours, scroll for more">
             {displayVideos.map((vid) => (
               <div
                 key={vid.id || vid.youtubeVideoId}
                 onClick={() => setSelectedVideo(vid)}
-                className="group rounded-2xl bg-white border border-gray-200/90 hover:border-[#fcb907] overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1.5 active:scale-[0.98] transition-all duration-300 flex flex-col justify-between cursor-pointer block relative"
+                className="group rounded-2xl bg-white border border-gray-200/90 hover:border-[#ffab46] overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1.5 active:scale-[0.98] transition-all duration-300 flex flex-col justify-between cursor-pointer block relative"
               >
                 {/* Thumbnail Container */}
                 <div className="relative h-[155px] xs:h-[170px] sm:h-[185px] lg:h-[160px] xl:h-[175px] w-full overflow-hidden bg-black">
@@ -172,7 +154,7 @@ export default function HomeVideosSection({ videos, totalCount }: HomeVideosSect
 
                   {/* Centered Play Button */}
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#fcb907] text-[#101114] flex items-center justify-center transition-all duration-300 shadow-xl group-hover:scale-115 group-hover:bg-[#e5a706]">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#ffab46] text-[#242520] flex items-center justify-center transition-all duration-300 shadow-xl group-hover:scale-115 group-hover:bg-[#fb9430]">
                       <Play className="w-5 h-5 ml-0.5 fill-current" />
                     </div>
                   </div>
@@ -180,7 +162,7 @@ export default function HomeVideosSection({ videos, totalCount }: HomeVideosSect
                   {/* Category Badge */}
                   {vid.category && (
                     <div className="absolute top-3 left-3">
-                      <span className="px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider bg-black/75 backdrop-blur-xs text-[#fcb907] rounded-full shadow-xs">
+                      <span className="px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider bg-black/75 backdrop-blur-xs text-[#ffab46] rounded-full shadow-xs">
                         {vid.category}
                       </span>
                     </div>
@@ -198,11 +180,11 @@ export default function HomeVideosSection({ videos, totalCount }: HomeVideosSect
 
                 {/* Card Body */}
                 <div className="p-3.5 sm:p-4 bg-white border-t border-gray-100 font-sans flex-1 flex flex-col justify-between">
-                  <h3 className="font-sans text-xs sm:text-[13.5px] font-black text-[#101114] group-hover:text-[#b45309] transition-colors leading-snug line-clamp-2 min-h-[38px] sm:min-h-[42px] m-0">
+                  <h3 className="font-sans text-xs sm:text-[13.5px] font-black text-[#242520] group-hover:text-[#953606] transition-colors leading-snug line-clamp-2 min-h-[38px] sm:min-h-[42px] m-0">
                     {vid.title}
                   </h3>
                   <div className="pt-2">
-                    <span className="font-sans text-[11.5px] font-black text-[#d97706] group-hover:text-[#b45309] inline-flex items-center gap-1.5 transition-colors">
+                    <span className="font-sans text-[11.5px] font-black text-[#ba470c] group-hover:text-[#953606] inline-flex items-center gap-1.5 transition-colors">
                       <span>Watch Video Tour</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform stroke-[2.5]" />
                     </span>

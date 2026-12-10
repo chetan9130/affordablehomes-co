@@ -50,7 +50,7 @@ export async function GET() {
     const fullResponse = {
       ...currentSettings,
       id: dbSettings?.id || "primary",
-      logoAlt: dbSettings?.logo_alt || "ModularHome.com Logo",
+      logoAlt: dbSettings?.logo_alt || "TinyHomes.co Logo",
       headerNavigation: dbSettings?.header_navigation || currentSettings.navLinks,
       footerNavigation: dbSettings?.footer_navigation || currentSettings.footerLinks,
       footerColumns: dbSettings?.footer_columns || [],
@@ -60,7 +60,7 @@ export async function GET() {
         showPhone: true,
         showSearch: true,
       },
-      copyrightText: dbSettings?.copyright_text || "© 2026 ModularHome.com. All rights reserved.",
+      copyrightText: dbSettings?.copyright_text || "© 2026 TinyHomes.co. All rights reserved.",
     };
 
     return NextResponse.json({

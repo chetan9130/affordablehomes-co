@@ -28,10 +28,10 @@ export default function FinancingSection() {
           {/* Left: Financing Information */}
           <div className="space-y-3.5 sm:space-y-4">
             <div>
-              <h2 className="text-xl xs:text-2xl sm:text-4xl font-black tracking-[-1px] sm:tracking-[-1.3px] text-[#101114] m-0 leading-tight">
+              <h2 className="text-xl xs:text-2xl sm:text-4xl font-black tracking-[-1px] sm:tracking-[-1.3px] text-[#242520] m-0 leading-tight">
                 Financing Your Modular Home
               </h2>
-              <p className="text-xs sm:text-base text-[#6b7280] mt-1 sm:mt-1.5 mb-0">
+              <p className="text-xs sm:text-base text-[#676860] mt-1 sm:mt-1.5 mb-0">
                 Flexible options to make your dream home a reality.
               </p>
             </div>
@@ -67,17 +67,17 @@ export default function FinancingSection() {
 
           {/* Right: Interactive Mortgage Calculator Card */}
           <div className="card p-4 sm:p-7 bg-white mt-2 sm:mt-0">
-            <h3 className="text-lg sm:text-xl font-black text-[#101114] mb-3 sm:mb-4">
+            <h3 className="text-lg sm:text-xl font-black text-[#242520] mb-3 sm:mb-4">
               Estimate Your Monthly Payment
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
               {/* Home Price */}
-              <div className="border border-[#dfe2e7] rounded-[11px] p-3 bg-white focus-within:border-[#fcb907] focus-within:ring-1 focus-within:ring-[#fcb907] transition-all">
-                <label className="block text-[11px] font-semibold text-[#6b7280] mb-0.5">
+              <div className="border border-[#dfe2e7] rounded-[11px] p-3 bg-white focus-within:border-[#ffab46] focus-within:ring-1 focus-within:ring-[#ffab46] transition-all">
+                <label className="block text-[11px] font-semibold text-[#676860] mb-0.5">
                   Home Price
                 </label>
-                <div className="flex items-center gap-1 font-bold text-sm text-[#101114]">
+                <div className="flex items-center gap-1 font-bold text-sm text-[#242520]">
                   <span>$</span>
                   <input
                     type="number"
@@ -90,11 +90,11 @@ export default function FinancingSection() {
               </div>
 
               {/* Down Payment */}
-              <div className="border border-[#dfe2e7] rounded-[11px] p-3 bg-white focus-within:border-[#fcb907] focus-within:ring-1 focus-within:ring-[#fcb907] transition-all">
-                <label className="block text-[11px] font-semibold text-[#6b7280] mb-0.5">
+              <div className="border border-[#dfe2e7] rounded-[11px] p-3 bg-white focus-within:border-[#ffab46] focus-within:ring-1 focus-within:ring-[#ffab46] transition-all">
+                <label className="block text-[11px] font-semibold text-[#676860] mb-0.5">
                   Down Payment
                 </label>
-                <div className="flex items-center gap-1 font-bold text-sm text-[#101114]">
+                <div className="flex items-center gap-1 font-bold text-sm text-[#242520]">
                   <span>$</span>
                   <input
                     type="number"
@@ -107,14 +107,14 @@ export default function FinancingSection() {
               </div>
 
               {/* Loan Term */}
-              <div className="border border-[#dfe2e7] rounded-[11px] p-3 bg-white focus-within:border-[#fcb907] focus-within:ring-1 focus-within:ring-[#fcb907] transition-all">
-                <label className="block text-[11px] font-semibold text-[#6b7280] mb-0.5">
+              <div className="border border-[#dfe2e7] rounded-[11px] p-3 bg-white focus-within:border-[#ffab46] focus-within:ring-1 focus-within:ring-[#ffab46] transition-all">
+                <label className="block text-[11px] font-semibold text-[#676860] mb-0.5">
                   Loan Term
                 </label>
                 <select
                   value={loanTermYears}
                   onChange={(e) => setLoanTermYears(Number(e.target.value))}
-                  className="w-full bg-transparent font-bold text-sm text-[#101114] focus:outline-none cursor-pointer"
+                  className="w-full bg-transparent font-bold text-sm text-[#242520] focus:outline-none cursor-pointer"
                 >
                   <option value={30}>30 Years</option>
                   <option value={20}>20 Years</option>
@@ -124,11 +124,11 @@ export default function FinancingSection() {
               </div>
 
               {/* Interest Rate */}
-              <div className="border border-[#dfe2e7] rounded-[11px] p-3 bg-white focus-within:border-[#fcb907] focus-within:ring-1 focus-within:ring-[#fcb907] transition-all">
-                <label className="block text-[11px] font-semibold text-[#6b7280] mb-0.5">
+              <div className="border border-[#dfe2e7] rounded-[11px] p-3 bg-white focus-within:border-[#ffab46] focus-within:ring-1 focus-within:ring-[#ffab46] transition-all">
+                <label className="block text-[11px] font-semibold text-[#676860] mb-0.5">
                   Interest Rate
                 </label>
-                <div className="flex items-center gap-1 font-bold text-sm text-[#101114]">
+                <div className="flex items-center gap-1 font-bold text-sm text-[#242520]">
                   <input
                     type="number"
                     step={0.1}
@@ -142,13 +142,13 @@ export default function FinancingSection() {
             </div>
 
             {/* Calculated Monthly Payment Output */}
-            <div className="pt-2 border-t border-[#e7e9ee]">
-              <div className="text-xs sm:text-sm text-[#6b7280] font-semibold">
+            <div className="pt-2 border-t border-[#e3dfd5]">
+              <div className="text-xs sm:text-sm text-[#676860] font-semibold">
                 Estimated Monthly Payment
               </div>
-              <div className="text-3xl sm:text-[35px] font-black text-[#101114] tracking-tight mt-1">
+              <div className="text-3xl sm:text-[35px] font-black text-[#242520] tracking-tight mt-1">
                 ${new Intl.NumberFormat("en-US").format(monthlyPayment)}
-                <span className="text-sm font-semibold text-[#6b7280] ml-1.5 font-normal">
+                <span className="text-sm font-semibold text-[#676860] ml-1.5 font-normal">
                   / month
                 </span>
               </div>

@@ -31,7 +31,7 @@ export default function InvoicePage() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-white flex flex-col items-center justify-center space-y-3">
-        <Loader2 className="w-8 h-8 animate-spin text-[#fcb907]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#ffab46]" />
         <span className="text-xs font-mono font-bold text-gray-500 uppercase">Generating Invoice...</span>
       </div>
     );
@@ -40,9 +40,9 @@ export default function InvoicePage() {
   if (!order) {
     return (
       <div className="min-h-screen bg-white flex flex-col items-center justify-center p-4 text-center space-y-4">
-        <h2 className="text-lg font-bold text-[#101114]">Invoice Not Found</h2>
+        <h2 className="text-lg font-bold text-[#242520]">Invoice Not Found</h2>
         <p className="text-xs text-gray-500">The requested invoice could not be located.</p>
-        <Link href="/account" className="text-xs font-bold text-[#d97706] hover:underline">
+        <Link href="/account" className="text-xs font-bold text-[#ba470c] hover:underline">
           Return to Customer Portal
         </Link>
       </div>
@@ -62,16 +62,16 @@ export default function InvoicePage() {
       <div className="max-w-3xl mx-auto mb-6 flex items-center justify-between print:hidden">
         <Link
           href={`/account/orders/${order.id}`}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-600 hover:text-[#101114]"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-600 hover:text-[#242520]"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Order</span>
         </Link>
         <button
           onClick={() => window.print()}
-          className="inline-flex items-center gap-2 bg-[#101114] hover:bg-black text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-md cursor-pointer transition-colors"
+          className="inline-flex items-center gap-2 bg-[#242520] hover:bg-black text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-md cursor-pointer transition-colors"
         >
-          <Printer className="w-4 h-4 text-[#fcb907]" />
+          <Printer className="w-4 h-4 text-[#ffab46]" />
           <span>Print / Save as PDF</span>
         </button>
       </div>
@@ -82,15 +82,15 @@ export default function InvoicePage() {
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 border-b border-gray-200 pb-8">
           <div className="space-y-3">
             <Image
-              src="/newmodularlogo.png"
-              alt="ModularHome"
+              src="/tinyhomes-logo.png"
+              alt="TinyHomes.co"
               width={240}
               height={56}
               className="h-10 sm:h-11 w-auto object-contain"
               priority
             />
             <div className="text-xs text-gray-500 leading-relaxed">
-              <div className="font-bold text-[#101114]">ModularHome LLC</div>
+              <div className="font-bold text-[#242520]">TinyHomes.co LLC</div>
               <div>100 Industrial Parkway</div>
               <div>Austin, TX 78701</div>
               <div>Phone: +1 (812) 595-4033</div>
@@ -99,8 +99,8 @@ export default function InvoicePage() {
           </div>
 
           <div className="sm:text-right space-y-1">
-            <h1 className="text-2xl font-black text-[#101114] tracking-tight">TAX INVOICE</h1>
-            <div className="text-xs font-mono font-bold text-[#d97706]">{invoiceNumber}</div>
+            <h1 className="text-2xl font-black text-[#242520] tracking-tight">TAX INVOICE</h1>
+            <div className="text-xs font-mono font-bold text-[#ba470c]">{invoiceNumber}</div>
             <div className="text-xs text-gray-500">Order Ref: {order.order_number}</div>
             <div className="text-xs text-gray-500">Date: {orderDate}</div>
             <div className="pt-2">
@@ -115,7 +115,7 @@ export default function InvoicePage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-gray-50 p-6 rounded-2xl border border-gray-100">
           <div className="space-y-1">
             <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Billed To</div>
-            <div className="text-sm font-black text-[#101114]">{order.customer_name}</div>
+            <div className="text-sm font-black text-[#242520]">{order.customer_name}</div>
             <div className="text-xs text-gray-600">{order.customer_email}</div>
             {order.customer_phone && <div className="text-xs text-gray-600">{order.customer_phone}</div>}
             {order.customer_zip && <div className="text-xs text-gray-600">ZIP: {order.customer_zip}</div>}
@@ -123,7 +123,7 @@ export default function InvoicePage() {
 
           <div className="space-y-1 sm:text-right">
             <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Payment Method</div>
-            <div className="text-sm font-bold text-[#101114]">{order.payment_provider || "Stripe Checkout"}</div>
+            <div className="text-sm font-bold text-[#242520]">{order.payment_provider || "Stripe Checkout"}</div>
             <div className="text-xs text-gray-500 font-mono truncate max-w-xs sm:ml-auto">
               Ref: {order.payment_id || "N/A"}
             </div>
@@ -146,7 +146,7 @@ export default function InvoicePage() {
               {(order.order_items || []).map((item: any) => (
                 <tr key={item.id}>
                   <td className="p-3.5">
-                    <div className="font-black text-[#101114]">{item.title}</div>
+                    <div className="font-black text-[#242520]">{item.title}</div>
                     <div className="text-[11px] text-gray-500">
                       Architectural Blueprints, Structural Framing &amp; CAD Package (DWG + PDF)
                     </div>
@@ -155,7 +155,7 @@ export default function InvoicePage() {
                   <td className="p-3.5 text-right text-gray-700">
                     ${Number(item.price).toLocaleString()} USD
                   </td>
-                  <td className="p-3.5 text-right font-black text-[#101114]">
+                  <td className="p-3.5 text-right font-black text-[#242520]">
                     ${(Number(item.price) * Number(item.quantity || 1)).toLocaleString()} USD
                   </td>
                 </tr>
@@ -173,18 +173,18 @@ export default function InvoicePage() {
               <span>Tax (0.00%)</span>
               <span>$0.00 USD</span>
             </div>
-            <div className="flex justify-between text-base font-black text-[#101114] pt-2 border-t border-gray-200">
+            <div className="flex justify-between text-base font-black text-[#242520] pt-2 border-t border-gray-200">
               <span>Total Amount</span>
-              <span className="text-[#d97706]">${Number(order.total_amount).toLocaleString()} USD</span>
+              <span className="text-[#ba470c]">${Number(order.total_amount).toLocaleString()} USD</span>
             </div>
           </div>
         </div>
 
         {/* Footer Notes */}
         <div className="pt-8 border-t border-gray-200 text-center space-y-1 text-xs text-gray-400">
-          <p className="font-bold text-gray-600">Thank you for choosing ModularHome Precision Engineering.</p>
+          <p className="font-bold text-gray-600">Thank you for choosing TinyHomes.co Precision Engineering.</p>
           <p>This invoice serves as proof of purchase and grants licensing for single-structure construction.</p>
-          <p>ModularHome.com • amishbuiltbuildings@gmail.com • +1 (812) 595-4033</p>
+          <p>TinyHomes.co • amishbuiltbuildings@gmail.com • +1 (812) 595-4033</p>
         </div>
       </div>
     </div>

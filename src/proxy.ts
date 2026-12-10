@@ -72,8 +72,8 @@ export async function proxy(request: NextRequest) {
   const hostWithoutPort = rawHost.split(":")[0].toLowerCase();
   const isWww = hostWithoutPort.startsWith("www.");
   const isProdHost =
-    hostWithoutPort === "modularhome.com" ||
-    hostWithoutPort === "www.modularhome.com";
+    hostWithoutPort === "tinyhomes.co" ||
+    hostWithoutPort === "www.tinyhomes.co";
   const isHttpUpgradeNeeded = isProdHost && proto === "http";
 
   // Determine canonical hostname

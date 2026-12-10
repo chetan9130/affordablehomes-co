@@ -82,7 +82,7 @@ export default function AdminPagesPage() {
       ...prev,
       title: val,
       slug: prev.slug === "" || prev.slug === autoSlug.slice(0, -1) ? autoSlug : prev.slug,
-      seoTitle: prev.seoTitle === "" || prev.seoTitle === `${prev.title} | ModularHome.com` ? `${val} | ModularHome.com` : prev.seoTitle,
+      seoTitle: prev.seoTitle === "" || prev.seoTitle === `${prev.title} | TinyHomes.co` ? `${val} | TinyHomes.co` : prev.seoTitle,
     }));
   };
 
@@ -167,12 +167,12 @@ export default function AdminPagesPage() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300 pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e7e9ee] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e3dfd5] pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#101114] font-serif">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#242520] font-serif">
             Page Manager & Route CMS
           </h1>
-          <p className="text-xs sm:text-sm text-[#6b7280] mt-1 font-medium">
+          <p className="text-xs sm:text-sm text-[#676860] mt-1 font-medium">
             Authoritative database management for landing pages, dynamic custom routes, and modular layout sections.
           </p>
         </div>
@@ -182,7 +182,7 @@ export default function AdminPagesPage() {
             setCreateError("");
             setCreateModalOpen(true);
           }}
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Create New Page</span>
@@ -222,24 +222,24 @@ export default function AdminPagesPage() {
       )}
 
       {/* Filter and Search Bar */}
-      <div className="bg-white p-4 sm:p-5 rounded-[20px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+      <div className="bg-white p-4 sm:p-5 rounded-[20px] border border-[#e3dfd5] shadow-[0_12px_35px_rgba(16,24,40,0.04)] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
         <form onSubmit={handleSearchSubmit} className="relative w-full sm:w-80">
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search pages by title or slug..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#101114] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#242520] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
           />
-          <Search className="w-4 h-4 text-[#6b7280] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#676860] absolute left-3.5 top-1/2 -translate-y-1/2" />
         </form>
 
         <div className="flex items-center gap-3">
-          <span className="text-xs text-[#101114] font-bold uppercase tracking-wider font-mono">Status:</span>
+          <span className="text-xs text-[#242520] font-bold uppercase tracking-wider font-mono">Status:</span>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3.5 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#101114] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907] cursor-pointer"
+            className="px-3.5 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#242520] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46] cursor-pointer"
           >
             <option value="ALL">All Statuses</option>
             <option value="PUBLISHED">Published</option>
@@ -250,21 +250,21 @@ export default function AdminPagesPage() {
       </div>
 
       {/* Pages Table */}
-      <div className="bg-white rounded-[20px] border border-[#e7e9ee] shadow-[0_12px_35px_rgba(16,24,40,0.04)] overflow-hidden">
+      <div className="bg-white rounded-[20px] border border-[#e3dfd5] shadow-[0_12px_35px_rgba(16,24,40,0.04)] overflow-hidden">
         {isLoading ? (
-          <div className="py-20 text-center text-[#6b7280] text-xs flex flex-col items-center gap-2 font-medium">
-            <Loader2 className="w-6 h-6 animate-spin text-[#fcb907]" />
+          <div className="py-20 text-center text-[#676860] text-xs flex flex-col items-center gap-2 font-medium">
+            <Loader2 className="w-6 h-6 animate-spin text-[#ffab46]" />
             <span>Loading pages from database...</span>
           </div>
         ) : pages.length === 0 ? (
-          <div className="py-20 text-center text-[#6b7280] text-xs font-medium">
+          <div className="py-20 text-center text-[#676860] text-xs font-medium">
             No pages found matching your query.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs min-w-[750px]">
               <thead>
-                <tr className="bg-[#f8f9fa] border-b border-[#e7e9ee] text-[#6b7280] font-bold uppercase tracking-wider text-[10px] font-mono">
+                <tr className="bg-[#f8f9fa] border-b border-[#e3dfd5] text-[#676860] font-bold uppercase tracking-wider text-[10px] font-mono">
                   <th className="py-4 px-5">Page Title</th>
                   <th className="py-4 px-5">URL Route</th>
                   <th className="py-4 px-5">Modular Sections</th>
@@ -273,7 +273,7 @@ export default function AdminPagesPage() {
                   <th className="py-4 px-5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e9ee]">
+              <tbody className="divide-y divide-[#e3dfd5]">
                 {pages.map((page) => {
                   const pageId = page._id || page.id;
                   const livePath = getPageUrl(page);
@@ -290,7 +290,7 @@ export default function AdminPagesPage() {
 
                   return (
                     <tr key={pageId} className="hover:bg-[#f8f9fa]/70 transition-colors">
-                      <td className="py-4 px-5 font-bold text-[#101114]">
+                      <td className="py-4 px-5 font-bold text-[#242520]">
                         <div className="flex items-center gap-2">
                           <span className="text-sm font-serif">{page.title}</span>
                           {!isSlugValid && (
@@ -301,7 +301,7 @@ export default function AdminPagesPage() {
                           )}
                         </div>
                         {page.subtitle && (
-                          <span className="block text-[11px] font-normal text-[#6b7280] truncate max-w-xs font-sans mt-0.5">
+                          <span className="block text-[11px] font-normal text-[#676860] truncate max-w-xs font-sans mt-0.5">
                             {page.subtitle}
                           </span>
                         )}
@@ -312,11 +312,11 @@ export default function AdminPagesPage() {
                             href={livePath!}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[#6b7280] hover:text-[#d97706] hover:underline inline-flex items-center gap-1 font-bold group"
+                            className="text-[#676860] hover:text-[#ba470c] hover:underline inline-flex items-center gap-1 font-bold group"
                             title="Open live page in new tab"
                           >
                             <span>{livePath}</span>
-                            <ExternalLink className="w-3 h-3 text-[#9ca3af] group-hover:text-[#d97706]" />
+                            <ExternalLink className="w-3 h-3 text-[#9ca3af] group-hover:text-[#ba470c]" />
                           </a>
                         ) : (
                           <span className="text-amber-700 italic font-sans text-[11px]">
@@ -327,7 +327,7 @@ export default function AdminPagesPage() {
                       <td className="py-4 px-5">
                         <Link
                           href={`/admin/sections?pageId=${pageId}`}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 text-[#b45309] border border-amber-200 font-bold hover:bg-amber-100 transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 text-[#953606] border border-amber-200 font-bold hover:bg-amber-100 transition-colors"
                         >
                           <Layers className="w-3.5 h-3.5" />
                           <span>
@@ -349,7 +349,7 @@ export default function AdminPagesPage() {
                           {page.status || "PUBLISHED"}
                         </span>
                       </td>
-                      <td className="py-4 px-5 text-[#6b7280] text-[11px] font-medium whitespace-nowrap">
+                      <td className="py-4 px-5 text-[#676860] text-[11px] font-medium whitespace-nowrap">
                         {formattedUpdated}
                       </td>
                       <td className="py-4 px-5 text-right space-x-2">
@@ -358,7 +358,7 @@ export default function AdminPagesPage() {
                             href={livePath!}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-2 rounded-xl text-[#d97706] hover:bg-amber-50 border border-transparent hover:border-amber-200 inline-block transition-all shadow-2xs"
+                            className="p-2 rounded-xl text-[#ba470c] hover:bg-amber-50 border border-transparent hover:border-amber-200 inline-block transition-all shadow-2xs"
                             title="View Live Page"
                           >
                             <ExternalLink className="w-4 h-4" />
@@ -374,14 +374,14 @@ export default function AdminPagesPage() {
                         )}
                         <Link
                           href={`/admin/pages/${pageId}`}
-                          className="p-2 rounded-xl text-[#101114] hover:bg-white hover:border-[#d5d9e0] border border-transparent inline-block transition-all shadow-2xs"
+                          className="p-2 rounded-xl text-[#242520] hover:bg-white hover:border-[#d5d9e0] border border-transparent inline-block transition-all shadow-2xs"
                           title="Edit Page & SEO"
                         >
                           <Edit2 className="w-4 h-4" />
                         </Link>
                         <button
                           onClick={() => handleDeletePage(pageId, page.title)}
-                          className="p-2 rounded-xl text-[#6b7280] hover:text-red-700 hover:bg-red-50 border border-transparent hover:border-red-200 inline-block transition-all cursor-pointer"
+                          className="p-2 rounded-xl text-[#676860] hover:text-red-700 hover:bg-red-50 border border-transparent hover:border-red-200 inline-block transition-all cursor-pointer"
                           title="Delete Page"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -399,14 +399,14 @@ export default function AdminPagesPage() {
       {/* Create Page Modal */}
       {createModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-[22px] max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-[#e7e9ee] animate-in zoom-in-95 space-y-4 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[#e7e9ee] pb-3">
-              <h3 className="text-base font-bold text-[#101114] font-serif">
+          <div className="bg-white rounded-[22px] max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-[#e3dfd5] animate-in zoom-in-95 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#e3dfd5] pb-3">
+              <h3 className="text-base font-bold text-[#242520] font-serif">
                 Create New Page
               </h3>
               <button
                 onClick={() => setCreateModalOpen(false)}
-                className="p-1.5 rounded-lg text-[#6b7280] hover:text-[#101114] hover:bg-[#f8f9fa] cursor-pointer"
+                className="p-1.5 rounded-lg text-[#676860] hover:text-[#242520] hover:bg-[#f8f9fa] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -421,53 +421,53 @@ export default function AdminPagesPage() {
 
             <form onSubmit={handleCreatePage} className="space-y-4 text-xs">
               <div>
-                <label className="block font-bold text-[#101114] mb-1.5">Page Title *</label>
+                <label className="block font-bold text-[#242520] mb-1.5">Page Title *</label>
                 <input
                   type="text"
                   required
                   value={createForm.title}
                   onChange={(e) => handleTitleChange(e.target.value)}
                   placeholder="e.g. Modern Steel Cabins"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-[#101114] mb-1.5">URL Slug (Path) *</label>
-                <div className="flex items-center rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] overflow-hidden focus-within:ring-2 focus-within:ring-[#fcb907] focus-within:bg-white">
-                  <span className="px-3 text-[#6b7280] font-mono text-xs border-r border-[#d5d9e0] bg-[#eef0f4] py-2.5">/</span>
+                <label className="block font-bold text-[#242520] mb-1.5">URL Slug (Path) *</label>
+                <div className="flex items-center rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] overflow-hidden focus-within:ring-2 focus-within:ring-[#ffab46] focus-within:bg-white">
+                  <span className="px-3 text-[#676860] font-mono text-xs border-r border-[#d5d9e0] bg-[#eef0f4] py-2.5">/</span>
                   <input
                     type="text"
                     required
                     value={createForm.slug}
                     onChange={(e) => setCreateForm({ ...createForm, slug: e.target.value.toLowerCase().replace(/[^a-z0-9_-]+/g, "-") })}
                     placeholder="modern-steel-cabins"
-                    className="w-full px-3 py-2.5 text-xs font-mono font-bold bg-transparent text-[#101114] focus:outline-none"
+                    className="w-full px-3 py-2.5 text-xs font-mono font-bold bg-transparent text-[#242520] focus:outline-none"
                   />
                 </div>
-                <p className="text-[10px] text-[#6b7280] mt-1 font-mono">
+                <p className="text-[10px] text-[#676860] mt-1 font-mono">
                   Live URL: /{createForm.slug ? createForm.slug.toLowerCase().replace(/[^a-z0-9_-]+/g, "-") : "..."}
                 </p>
               </div>
 
               <div>
-                <label className="block font-bold text-[#101114] mb-1.5">Subtitle</label>
+                <label className="block font-bold text-[#242520] mb-1.5">Subtitle</label>
                 <input
                   type="text"
                   value={createForm.subtitle}
                   onChange={(e) => setCreateForm({ ...createForm, subtitle: e.target.value })}
                   placeholder="e.g. Factory-built precision housing engineered for luxury mountain living"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold text-[#101114] mb-1.5">Initial Status</label>
+                  <label className="block font-bold text-[#242520] mb-1.5">Initial Status</label>
                   <select
                     value={createForm.status}
                     onChange={(e) => setCreateForm({ ...createForm, status: e.target.value })}
-                    className="w-full px-3 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907] cursor-pointer"
+                    className="w-full px-3 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46] cursor-pointer"
                   >
                     <option value="PUBLISHED">Published (Live)</option>
                     <option value="DRAFT">Draft</option>
@@ -475,29 +475,29 @@ export default function AdminPagesPage() {
                 </div>
 
                 <div>
-                  <label className="block font-bold text-[#101114] mb-1.5">SEO Title Preview</label>
+                  <label className="block font-bold text-[#242520] mb-1.5">SEO Title Preview</label>
                   <input
                     type="text"
                     value={createForm.seoTitle}
                     onChange={(e) => setCreateForm({ ...createForm, seoTitle: e.target.value })}
                     placeholder="Auto-generated from title"
-                    className="w-full px-3 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907]"
+                    className="w-full px-3 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
                   />
                 </div>
               </div>
 
-              <div className="flex justify-end gap-3 pt-3 border-t border-[#e7e9ee]">
+              <div className="flex justify-end gap-3 pt-3 border-t border-[#e3dfd5]">
                 <button
                   type="button"
                   onClick={() => setCreateModalOpen(false)}
-                  className="px-4 py-2.5 rounded-xl border border-[#d5d9e0] text-[#101114] font-bold text-xs hover:bg-[#f8f9fa] transition-all cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl border border-[#d5d9e0] text-[#242520] font-bold text-xs hover:bg-[#f8f9fa] transition-all cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isCreating}
-                  className="px-5 py-2.5 rounded-xl bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] font-black uppercase tracking-wider text-xs shadow-sm transition-all disabled:opacity-50 flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black uppercase tracking-wider text-xs shadow-sm transition-all disabled:opacity-50 flex items-center gap-2 cursor-pointer"
                 >
                   {isCreating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
                   <span>Save Page</span>

@@ -1,5 +1,5 @@
 /**
- * Text and HTML processing utilities for ModularHome.com
+ * Text and HTML processing utilities for TinyHomes.co
  */
 import sanitizeHtml from "sanitize-html";
 
@@ -185,11 +185,11 @@ export function cleanBlogHtml(html?: string | null, stripFirstIframe: boolean = 
   // 1. Repair fragmented links like <a ...>Modular</a><a ...>H</a><a ...>ome.com</a>
   cleaned = cleaned.replace(
     /<a[^>]*>Modular<\/a>\s*<a[^>]*>H<\/a>\s*<a[^>]*>ome\.com<\/a>/gi,
-    `<a href="/" class="text-[#d97706] font-bold hover:underline">ModularHome.com</a>`
+    `<a href="/" class="text-[#ba470c] font-bold hover:underline">TinyHomes.co</a>`
   );
   cleaned = cleaned.replace(
     /<a[^>]*>Modular<\/a>\s*<a[^>]*>Home\.com<\/a>/gi,
-    `<a href="/" class="text-[#d97706] font-bold hover:underline">ModularHome.com</a>`
+    `<a href="/" class="text-[#ba470c] font-bold hover:underline">TinyHomes.co</a>`
   );
 
   // 2. Strip trailing raw hashtag dumps (e.g. #modularhome #prefabhome ...)
@@ -219,7 +219,7 @@ export function cleanBlogHtml(html?: string | null, stripFirstIframe: boolean = 
         if (parsed.protocol !== "https:" || !allowedHosts.has(host)) {
           return "";
         }
-        return `<div class="my-6 relative aspect-video w-full rounded-[18px] overflow-hidden bg-black shadow-lg border border-[#e7e9ee]"><iframe${pre}src="${escapeHtml(src)}"${post} class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+        return `<div class="my-6 relative aspect-video w-full rounded-[18px] overflow-hidden bg-black shadow-lg border border-[#e3dfd5]"><iframe${pre}src="${escapeHtml(src)}"${post} class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
       } catch {
         return "";
       }

@@ -28,7 +28,7 @@ export async function GET(
     }
 
     let targetFilePath = "";
-    let downloadFilename = "modularhome-architectural-blueprint-kit.pdf";
+    let downloadFilename = "tinyhomes-architectural-blueprint-kit.pdf";
     let isAuthorized = false;
 
     // Use the database as the authority when configured; never fall back to

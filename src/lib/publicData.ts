@@ -1,3 +1,4 @@
+import { brandCopy } from "./brand";
 import { supabaseAdmin, isSupabaseConfigured } from "./supabase";
 import { FloorPlan, INITIAL_FLOOR_PLANS } from "@/data/floorPlans";
 import { BuildingModel, BUILDING_MODELS, CATEGORIES } from "@/data/models";
@@ -138,7 +139,7 @@ export function normalizeImageUrl(
   if (!url || typeof url !== "string") return fallback;
   const trimmed = url.trim();
   if (!trimmed || trimmed === "undefined" || trimmed === "null") return fallback;
-  if (trimmed.includes("newmodularlogo") || trimmed.includes("finallogo")) {
+  if (trimmed.includes("tinyhomes-logo") || trimmed.includes("finallogo")) {
     return fallback;
   }
   if (trimmed.startsWith("//")) return `https:${trimmed}`;
@@ -155,7 +156,7 @@ export function formatFloorPlan(p: any): FloorPlan {
   const rawGallery = Array.isArray(p.gallery) ? p.gallery : (p.gallery ? [p.gallery] : []);
   const gallery = rawGallery
     .map((g: any) => normalizeImageUrl(g, defaultPlanFallback))
-    .filter((g: string) => g && !g.includes("newmodularlogo") && !g.includes("finallogo"));
+    .filter((g: string) => g && !g.includes("tinyhomes-logo") && !g.includes("finallogo"));
 
   return {
     id: p.id,
@@ -311,7 +312,7 @@ export function formatProduct(p: any): BuildingModel {
 
   const galleryImgs = rawGalleryCombined
     .map((g: any) => normalizeImageUrl(g, fallbackImg))
-    .filter((g: string) => g && !g.includes("newmodularlogo") && !g.includes("finallogo"));
+    .filter((g: string) => g && !g.includes("tinyhomes-logo") && !g.includes("finallogo"));
 
   // Extract starting price from starting_price column or variants
   let startingPrice = Number(p.starting_price || p.startingPrice || p.price);
@@ -425,12 +426,12 @@ export function formatProduct(p: any): BuildingModel {
   return {
     id: String(p.id || p.handle || p.slug),
     slug: p.handle || p.slug || p.id,
-    name: cleanTitle,
+    name: brandCopy(cleanTitle),
     series: p.series || p.product_type || "Essential Series",
     category: deriveCanonicalCategory(p, collectionNames),
     architecturalStyle: p.architectural_style || p.architecturalStyle || (isCabinOrTimber ? "Rustic Cabin" : "Modern Homes"),
     tagline: safeTagline,
-    description: p.description || p.description_html || "",
+    description: brandCopy(p.description || p.description_html || ""),
     sqft,
     bedrooms,
     bathrooms,
@@ -936,7 +937,7 @@ export async function getPublicProductBySlug(slug: string): Promise<BuildingMode
 
 function resolveBlogImage(b: any): string {
   const raw = b.thumbnail_url || b.image_url || b.featured_image || b.image;
-  if (raw && !raw.includes("1600585154340-be6161a56a0c") && !raw.includes("newmodularlogo")) {
+  if (raw && !raw.includes("1600585154340-be6161a56a0c") && !raw.includes("tinyhomes-logo")) {
     return normalizeImageUrl(raw);
   }
 
@@ -991,17 +992,17 @@ export function formatBlogArticle(b: any): ResourceArticle {
 
   return {
     id: String(b.id || cleanSlug),
-    title: b.title || "Modular Home Guide",
+    title: brandCopy(b.title || "Modular Home Guide"),
     slug: cleanSlug,
     handle: cleanSlug,
-    excerpt: b.excerpt || b.seo_description || b.meta_description || b.metaDescription || "",
-    introduction: b.introduction || b.intro || b.intro_text || "",
+    excerpt: brandCopy(b.excerpt || b.seo_description || b.meta_description || b.metaDescription || ""),
+    introduction: brandCopy(b.introduction || b.intro || b.intro_text || ""),
     content: typeof b.body_html === "string" && b.body_html.trim()
-      ? [b.body_html]
+      ? [brandCopy(b.body_html)]
       : (Array.isArray(b.content) && b.content.length > 0
-          ? b.content
+          ? b.content.map((paragraph: string) => brandCopy(paragraph))
           : (typeof b.content === "string" && b.content.trim()
-              ? [b.content]
+              ? [brandCopy(b.content)]
               : (b.introduction ? [`<p>${b.introduction}</p>`] : []))),
     category: cat,
     category_slug: catSlug,
@@ -1010,10 +1011,10 @@ export function formatBlogArticle(b: any): ResourceArticle {
     published_at: b.published_at || b.publishedAt,
     created_at: b.created_at || b.createdAt,
     image: resolveBlogImage(b),
-    author: b.author || b.author_name || "ModularHome Engineering Team",
+    author: brandCopy(b.author || b.author_name || "TinyHomes.co Engineering Team"),
     embeddedVideoUrl: b.embedded_video_url || b.embeddedVideoUrl,
-    seoTitle: b.seo_title || b.seoTitle || `${b.title} | ModularHome.com Guide`,
-    metaDescription: b.seo_description || b.seoDescription || b.meta_description || b.metaDescription || b.excerpt,
+    seoTitle: brandCopy(b.seo_title || b.seoTitle || `${b.title} | TinyHomes.co Guide`),
+    metaDescription: b.seo_description || b.seoDescription || b.meta_description || b.metaDescription || b.excerpt || "",
     tags: Array.isArray(b.tags) ? b.tags : [],
     keyTakeaways: Array.isArray(b.key_takeaways || b.keyTakeaways) ? (b.key_takeaways || b.keyTakeaways) : undefined,
     sqft: b.sqft,
@@ -1238,14 +1239,14 @@ export async function getPublicBlogBySlug(slugParam: string): Promise<ResourceAr
         excerpt: `Comprehensive architectural guide, specifications, and building advice for ${words}.`,
         content: [
           `<p>Discover everything you need to know about ${words}, including architectural design principles, structural steel durability, floor plan layouts, and precision modular construction methodologies.</p>`,
-          `<p>ModularHome.com provides turnkey prefab homes and modular cabins built under climate-controlled factory environments with premium materials, energy-efficient SIP insulation, and national delivery logistics.</p>`
+          `<p>TinyHomes.co provides turnkey prefab homes and modular cabins built under climate-controlled factory environments with premium materials, energy-efficient SIP insulation, and national delivery logistics.</p>`
         ],
         category: "Building Guides",
         readTime: "5 min read",
         date: "Jan 15, 2026",
         image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80",
-        author: "ModularHome Editorial Team",
-        seoTitle: `${words} | ModularHome.com Guide`,
+        author: "TinyHomes.co Editorial Team",
+        seoTitle: `${words} | TinyHomes.co Guide`,
         metaDescription: `Comprehensive architectural guide, specifications, and building advice for ${words}.`,
       });
     }
@@ -1311,9 +1312,9 @@ export function formatCmsPage(p: any, sections: any[] = []): CmsPage {
     id: s.id,
     pageId: s.page_id || s.pageId,
     type: (s.type || "RICH_CONTENT").toUpperCase(),
-    title: s.title || "",
-    subtitle: s.subtitle || "",
-    content: s.content || "",
+    title: brandCopy(s.title || ""),
+    subtitle: brandCopy(s.subtitle || ""),
+    content: brandCopy(s.content || ""),
     displayOrder: Number(s.display_order ?? s.displayOrder) || 0,
     isVisible: s.is_visible !== false && s.isVisible !== false,
   }));
@@ -1332,19 +1333,19 @@ export function formatCmsPage(p: any, sections: any[] = []): CmsPage {
 
   return {
     id: p.id || `page_${cleanSlug}`,
-    title: p.title || "Custom Page",
+    title: brandCopy(p.title || "Custom Page"),
     slug: cleanSlug,
-    subtitle: p.subtitle || "",
-    content: p.body_html || p.content || "",
+    subtitle: brandCopy(p.subtitle || ""),
+    content: brandCopy(p.body_html || p.content || ""),
     status: status === "DRAFT" || status === "ARCHIVED" ? status : "PUBLISHED",
     featuredImage: normalizeImageUrl(p.featured_image || p.featuredImage, ""),
-    imageAlt: p.image_alt || p.imageAlt || `${p.title || "Page"} banner`,
-    seoTitle: p.seo_title || p.seoTitle || `${p.title || "Modular Home"} | ModularHome.com`,
-    metaDescription: p.seo_description || p.meta_description || p.metaDescription || p.subtitle || "",
-    canonicalUrl: p.canonical_url || p.canonicalUrl || "",
-    ogTitle: p.og_title || p.ogTitle || p.seo_title || p.seoTitle || `${p.title || "Modular Home"} | ModularHome.com`,
-    ogDescription: p.og_description || p.ogDescription || p.seo_description || p.meta_description || p.metaDescription || p.subtitle || "",
-    ogImage: normalizeImageUrl(p.og_image || p.ogImage || p.featured_image || p.featuredImage, "/newmodularlogo.png"),
+    imageAlt: brandCopy(p.image_alt || p.imageAlt || `${p.title || "Page"} banner`),
+    seoTitle: brandCopy(p.seo_title || p.seoTitle || `${p.title || "Modular Home"} | TinyHomes.co`),
+    metaDescription: brandCopy(p.seo_description || p.meta_description || p.metaDescription || p.subtitle || ""),
+    canonicalUrl: brandCopy(p.canonical_url || p.canonicalUrl || ""),
+    ogTitle: brandCopy(p.og_title || p.ogTitle || p.seo_title || p.seoTitle || `${p.title || "Modular Home"} | TinyHomes.co`),
+    ogDescription: brandCopy(p.og_description || p.ogDescription || p.seo_description || p.meta_description || p.metaDescription || p.subtitle || ""),
+    ogImage: normalizeImageUrl(p.og_image || p.ogImage || p.featured_image || p.featuredImage, "/tinyhomes-logo.png"),
     robots: p.robots || "index, follow",
     publishedAt: p.published_at || p.publishedAt || p.created_at || p.createdAt || new Date().toISOString(),
     createdAt: p.created_at || p.createdAt || new Date().toISOString(),
@@ -1358,16 +1359,16 @@ export function formatCmsPage(p: any, sections: any[] = []): CmsPage {
  */
 const FALLBACK_PAGES: Record<string, Partial<CmsPage>> = {
   about: {
-    title: "About ModularHome.com",
+    title: "About TinyHomes.co",
     subtitle: "Pioneering the Next Generation of Precision Modular Housing",
-    content: "<p>ModularHome.com is dedicated to modern precision manufacturing, exceptional architectural design, and turnkey nationwide delivery. Our steel-framed and handcrafted modular homes combine structural durability with sustainable, energy-efficient living.</p>",
-    metaDescription: "Learn about ModularHome.com - our mission, factory engineering standards, and commitment to modern modular construction.",
+    content: "<p>TinyHomes.co is dedicated to modern precision manufacturing, exceptional architectural design, and turnkey nationwide delivery. Our steel-framed and handcrafted modular homes combine structural durability with sustainable, energy-efficient living.</p>",
+    metaDescription: "Learn about TinyHomes.co - our mission, factory engineering standards, and commitment to modern modular construction.",
   },
   contact: {
     title: "Contact Us",
     subtitle: "Get in Touch With Our Modular Construction Specialists",
     content: "<p>Have questions about floor plans, pricing, site requirements, or delivery timelines? Our team is here to assist you through every phase of your modular project.</p>",
-    metaDescription: "Contact ModularHome.com for building consultations, custom floor plan quotes, and dealer inquiries.",
+    metaDescription: "Contact TinyHomes.co for building consultations, custom floor plan quotes, and dealer inquiries.",
   },
   faq: {
     title: "Frequently Asked Questions",
@@ -1384,20 +1385,20 @@ const FALLBACK_PAGES: Record<string, Partial<CmsPage>> = {
   warranty: {
     title: "Structural & Manufacturing Warranty",
     subtitle: "Industry-Leading Protection for Your Modular Home",
-    content: "<p>Every ModularHome.com residence includes a comprehensive 10-year structural warranty, 2-year mechanical systems warranty, and 1-year cosmetic craftsmanship coverage.</p>",
+    content: "<p>Every TinyHomes.co residence includes a comprehensive 10-year structural warranty, 2-year mechanical systems warranty, and 1-year cosmetic craftsmanship coverage.</p>",
     metaDescription: "Learn about our 10-year structural warranty and manufacturing coverage on all precision-built homes.",
   },
   "privacy-policy": {
     title: "Privacy Policy",
     subtitle: "How We Protect and Handle Your Personal Information",
-    content: "<p>At ModularHome.com, we respect your privacy and are committed to protecting any personal information you share with us.</p>",
-    metaDescription: "ModularHome.com official privacy policy and data protection practices.",
+    content: "<p>At TinyHomes.co, we respect your privacy and are committed to protecting any personal information you share with us.</p>",
+    metaDescription: "TinyHomes.co official privacy policy and data protection practices.",
   },
   "terms-of-service": {
     title: "Terms of Service",
     subtitle: "User Agreement and Service Conditions",
     content: "<p>Please review our terms of service governing website usage, floor plan downloads, and building inquiries.</p>",
-    metaDescription: "ModularHome.com official terms of service and website usage agreement.",
+    metaDescription: "TinyHomes.co official terms of service and website usage agreement.",
   },
   "shipping-delivery": {
     title: "Nationwide Delivery & Assembly",
@@ -1427,13 +1428,13 @@ const FALLBACK_PAGES: Record<string, Partial<CmsPage>> = {
     title: "Request a Quote Inquiry",
     subtitle: "Get a Customized Factory Pricing Estimate for Your Project",
     content: "<p>Submit your site location, desired floor plan, and customizations to receive an itemized manufacturing estimate.</p>",
-    metaDescription: "Request an instant pricing quote and custom build estimate from ModularHome.com.",
+    metaDescription: "Request an instant pricing quote and custom build estimate from TinyHomes.co.",
   },
   "builders-dealers": {
     title: "Builders & Dealer Network",
-    subtitle: "Partner With ModularHome.com as an Authorized General Contractor or Dealer",
+    subtitle: "Partner With TinyHomes.co as an Authorized General Contractor or Dealer",
     content: "<p>Join our nationwide network of certified builders, developers, and local modular installation partners.</p>",
-    metaDescription: "Become an authorized builder or dealer partner with ModularHome.com.",
+    metaDescription: "Become an authorized builder or dealer partner with TinyHomes.co.",
   },
 };
 
@@ -1509,18 +1510,18 @@ export async function getPublicPageBySlug(slugParam: string): Promise<CmsPage | 
   if (fallback) {
     return {
       id: `page_${cleanSlug}`,
-      title: fallback.title || "ModularHome Page",
+      title: fallback.title || "TinyHomes.co Page",
       slug: cleanSlug,
       subtitle: fallback.subtitle || "",
       content: fallback.content || "",
       status: "PUBLISHED",
       featuredImage: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80",
-      imageAlt: fallback.title || "ModularHome banner",
-      seoTitle: `${fallback.title} | ModularHome.com`,
-      metaDescription: fallback.metaDescription || "ModularHome.com official page",
-      canonicalUrl: `https://modularhome.com/pages/${cleanSlug}`,
-      ogTitle: `${fallback.title} | ModularHome.com`,
-      ogDescription: fallback.metaDescription || "ModularHome.com official page",
+      imageAlt: fallback.title || "TinyHomes.co banner",
+      seoTitle: `${fallback.title} | TinyHomes.co`,
+      metaDescription: fallback.metaDescription || "TinyHomes.co official page",
+      canonicalUrl: `https://tinyhomes.co/pages/${cleanSlug}`,
+      ogTitle: `${fallback.title} | TinyHomes.co`,
+      ogDescription: fallback.metaDescription || "TinyHomes.co official page",
       ogImage: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80",
       robots: "index, follow",
       publishedAt: "2026-01-01T00:00:00.000Z",
@@ -1573,10 +1574,10 @@ export async function getPublicPages(): Promise<CmsPage[]> {
         status: "PUBLISHED",
         featuredImage: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80",
         imageAlt: fb.title || slug,
-        seoTitle: `${fb.title} | ModularHome.com`,
+        seoTitle: `${fb.title} | TinyHomes.co`,
         metaDescription: fb.metaDescription || "",
-        canonicalUrl: `https://modularhome.com/pages/${slug}`,
-        ogTitle: `${fb.title} | ModularHome.com`,
+        canonicalUrl: `https://tinyhomes.co/pages/${slug}`,
+        ogTitle: `${fb.title} | TinyHomes.co`,
         ogDescription: fb.metaDescription || "",
         ogImage: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80",
         robots: "index, follow",
@@ -1673,7 +1674,7 @@ export async function getPublicCollections(): Promise<PublicCollection[]> {
               !u ||
               u.includes("unsplash.com") ||
               u.includes("placeholder") ||
-              u.includes("newmodularlogo") ||
+              u.includes("tinyhomes-logo") ||
               u.includes("finallogo") ||
               u === "undefined" ||
               u === "null";
@@ -1692,7 +1693,7 @@ export async function getPublicCollections(): Promise<PublicCollection[]> {
               isFeatured: Boolean(col.is_featured),
               status: col.published !== false ? "PUBLISHED" : "DRAFT",
               displayOrder: Number(col.display_order) || 0,
-              seoTitle: col.seo_title || `${title} | ModularHome`,
+              seoTitle: col.seo_title || `${title} | TinyHomes.co`,
               metaDescription: col.seo_description || col.meta_description || (col.description_html ? col.description_html.replace(/<[^>]*>?/gm, "").slice(0, 160) : ""),
               productCount: pIds.length,
               productIds: pIds,

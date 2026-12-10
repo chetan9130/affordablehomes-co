@@ -40,7 +40,7 @@ export default function CategoryGrid({ categories, collections }: CategoryGridPr
 
     displayItems = sortedCollections.slice(0, 10).map((col) => {
       let img = col.image || col.bannerImage;
-      if (!img || img.includes("placeholder") || img.includes("newmodularlogo") || img.includes("finallogo") || img.includes("unsplash.com")) {
+      if (!img || img.includes("placeholder") || /tinyhomes-logo|newmodularlogo/.test(img) || img.includes("finallogo") || img.includes("unsplash.com")) {
         img = getCategoryFallbackImage(col.name, col.name, col.slug);
       }
 
@@ -54,64 +54,29 @@ export default function CategoryGrid({ categories, collections }: CategoryGridPr
     });
   }
 
-  if (displayItems.length === 0) {
-    return null;
-  }
+  const styles = [
+    { name: "Tiny Homes", image: "tiny", href: "/tiny-homes", desc: "Space-smart, stylish, and affordable homes designed for simple living.", action: "Explore Tiny Homes" },
+    { name: "Park Models", image: "park", href: "/park-models", desc: "Larger, luxury-ready models perfect for full-time or vacation living.", action: "Explore Park Models" },
+    { name: "ADUs", image: "adu", href: "/adus", desc: "Add flexible, functional living space to your property with a stylish ADU.", action: "Explore ADUs" },
+    { name: "Tiny Cabins", image: "cabin", href: "/cabins", desc: "Cozy, durable cabins built for getaways, rentals, or year-round living.", action: "Explore Cabins" },
+    { name: "House Kits", image: "kit", href: "/budget-house-kits", desc: "Build your own tiny home with high-quality, easy-to-assemble house kits.", action: "Explore House Kits" },
+    { name: "Container Homes", image: "container", href: "/buildings?search=container", desc: "Modern, rugged, and affordable homes built from shipping containers.", action: "Explore Containers" },
+  ];
 
   return (
-    <section className="py-10 sm:py-16 bg-[#f6f7f9]">
-      <div className="wrap">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-4 mb-6 sm:mb-8 font-sans">
-          <div>
-            <h2 className="font-sans text-2xl sm:text-4xl font-black tracking-[-1.2px] text-[#101114] m-0">
-              Shop by Home Type
-            </h2>
-            <p className="font-sans text-xs sm:text-base text-[#6b7280] mt-1 sm:mt-1.5 mb-0 font-medium">
-              Explore our most popular home categories and engineered architectural series.
-            </p>
-          </div>
-          <Link
-            href="/buildings"
-            className="font-sans text-[#d97706] hover:text-[#b45309] font-black text-xs sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto flex items-center gap-1 group"
-          >
-            <span>View All Categories ({displayItems.length})</span>
-            <span className="group-hover:translate-x-1 transition-transform">→</span>
+    <section className="store-styles wrap">
+      <h2 className="store-heading">Explore <em>Tiny Home Styles</em></h2>
+      <div className="style-grid">
+        {styles.map(style => (
+          <Link key={style.image} href={style.href} className="style-card">
+            <Image src={`/images/style-${style.image}.webp`} width={626} height={418} alt={style.name} />
+            <div><h3>{style.name}</h3><p>{style.desc}</p><strong>{style.action} &rsaquo;</strong></div>
           </Link>
-        </div>
-
-        {/* 10 Canonical Category Cards 5-Column Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4.5 font-sans">
-          {displayItems.map((cat) => (
-            <Link
-              key={cat.id}
-              href={cat.href}
-              className="group rounded-2xl bg-white border border-gray-200/90 overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1.5 active:scale-[0.98] transition-all duration-300 block"
-            >
-              <div className="relative h-[120px] xs:h-[135px] sm:h-[155px] w-full overflow-hidden bg-gray-100">
-                <Image
-                  src={cat.image}
-                  alt={cat.name}
-                  fill
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-              </div>
-              <div className="p-3 sm:p-3.5 bg-white flex items-center justify-between gap-2 border-t border-gray-100">
-                <h3 className="font-sans text-xs sm:text-[13.5px] font-bold text-[#101114] group-hover:text-[#b45309] transition-colors m-0 truncate tracking-tight">
-                  {cat.name}
-                </h3>
-                {typeof cat.productCount === "number" && cat.productCount > 0 && (
-                  <span className="font-sans text-[10px] sm:text-[11px] font-bold text-[#6b7280] bg-gray-100 group-hover:bg-[#fcb907]/20 group-hover:text-[#926002] px-2 py-0.5 rounded-full shrink-0 transition-colors">
-                    ({cat.productCount})
-                  </span>
-                )}
-              </div>
-            </Link>
-          ))}
-        </div>
+        ))}
       </div>
+      {displayItems.length > 0 && <details className="store-more"><summary>All home categories</summary>
+        <div>{displayItems.map(cat => <Link href={cat.href} key={cat.id}>{cat.name}</Link>)}</div>
+      </details>}
     </section>
   );
 }
-

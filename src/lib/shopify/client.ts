@@ -248,10 +248,10 @@ export class ShopifyClient {
     return [
       {
         id: "shopify_page_301",
-        title: "About ModularHome Factory",
+        title: "About TinyHomes.co Factory",
         handle: "about-factory",
         body_html:
-          "<p>ModularHome is redefining modern residential construction through precision robotics, cold-formed steel framing, and climate-controlled indoor assembly.</p>",
+          "<p>TinyHomes.co is redefining modern residential construction through precision robotics, cold-formed steel framing, and climate-controlled indoor assembly.</p>",
         author: "Founder",
       },
       {
@@ -259,7 +259,7 @@ export class ShopifyClient {
         title: "Warranty & Engineering Certifications",
         handle: "warranty-certifications",
         body_html:
-          "<p>Every ModularHome structure is backed by our 10-Year Structural Steel Warranty and engineered to exceed IBC wind and snow loads nationwide.</p>",
+          "<p>Every TinyHomes.co structure is backed by our 10-Year Structural Steel Warranty and engineered to exceed IBC wind and snow loads nationwide.</p>",
         author: "Engineering Dept",
       },
     ];

@@ -127,8 +127,8 @@ export default function VideosClient({
       <div className="wrap">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-[#b45309] text-[11px] font-black uppercase tracking-wider mb-4">
-            <Film className="w-3.5 h-3.5 text-[#d97706]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-[#953606] text-[11px] font-black uppercase tracking-wider mb-4">
+            <Film className="w-3.5 h-3.5 text-[#ba470c]" />
             <span>HD Architecture & Factory Tours</span>
           </div>
 
@@ -151,7 +151,7 @@ export default function VideosClient({
                 value={searchInput}
                 onChange={(e) => handleSearchChange(e.target.value)}
                 placeholder="Search video tours by keyword or model..."
-                className="w-full bg-[var(--soft)] border border-[var(--line)] pl-11 pr-4 py-3 text-xs text-[var(--ink)] rounded-full focus:outline-none focus:border-[#d97706] shadow-xs transition-all"
+                className="w-full bg-[var(--soft)] border border-[var(--line)] pl-11 pr-4 py-3 text-xs text-[var(--ink)] rounded-full focus:outline-none focus:border-[#ba470c] shadow-xs transition-all"
               />
             </div>
           </div>
@@ -170,14 +170,14 @@ export default function VideosClient({
                   onClick={() => handleCategoryChange(category)}
                   className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-150 cursor-pointer shrink-0 ${
                     isActive
-                      ? "bg-[#101114] text-white shadow-sm ring-2 ring-[#fcb907]/60"
+                      ? "bg-[#242520] text-white shadow-sm ring-2 ring-[#ffab46]/60"
                       : "bg-gray-100/90 text-gray-700 hover:bg-gray-200/90 hover:text-black"
                   }`}
                 >
                   <span>{category}</span>
                   <span
                     className={`text-[10px] px-1.5 py-0.2 rounded-full font-black ${
-                      isActive ? "bg-[#fcb907] text-[#101114]" : "bg-gray-200/80 text-gray-600"
+                      isActive ? "bg-[#ffab46] text-[#242520]" : "bg-gray-200/80 text-gray-600"
                     }`}
                   >
                     {count.toLocaleString()}
@@ -191,15 +191,15 @@ export default function VideosClient({
           <div className="flex items-center justify-between text-xs text-[var(--muted)] mt-4 px-1 border-b border-gray-100 pb-3">
             <div>
               Showing{" "}
-              <span className="font-bold text-[#101114]">
+              <span className="font-bold text-[#242520]">
                 {initialTotalCount === 0 ? 0 : (safePage - 1) * ITEMS_PER_PAGE + 1}–
                 {Math.min(safePage * ITEMS_PER_PAGE, initialTotalCount)}
               </span>{" "}
-              of <span className="font-bold text-[#101114]">{initialTotalCount.toLocaleString()}</span> video tours
+              of <span className="font-bold text-[#242520]">{initialTotalCount.toLocaleString()}</span> video tours
               {initialCategory !== "All" && (
                 <span>
                   {" "}
-                  in <span className="font-bold text-[#d97706]">{initialCategory}</span>
+                  in <span className="font-bold text-[#ba470c]">{initialCategory}</span>
                 </span>
               )}
             </div>
@@ -210,7 +210,7 @@ export default function VideosClient({
                   setSearchInput("");
                   navigateTo(initialCategory, 1, "");
                 }}
-                className="text-xs text-[#d97706] font-bold hover:underline cursor-pointer"
+                className="text-xs text-[#ba470c] font-bold hover:underline cursor-pointer"
               >
                 Clear Search Filter
               </button>
@@ -231,7 +231,7 @@ export default function VideosClient({
                   setSearchInput("");
                   navigateTo("All", 1, "");
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#fcb907] text-[#101114] text-xs font-black rounded-xl hover:bg-amber-400 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#ffab46] text-[#242520] text-xs font-black rounded-xl hover:bg-amber-400 transition-colors cursor-pointer"
               >
                 <span>Reset All Filters</span>
               </button>
@@ -256,8 +256,8 @@ export default function VideosClient({
             className="mt-12 flex flex-col md:flex-row items-center justify-between gap-4 pt-6 border-t border-gray-100"
           >
             <div className="text-xs text-[var(--muted)]">
-              Page <span className="font-bold text-[#101114]">{safePage}</span> of{" "}
-              <span className="font-bold text-[#101114]">{initialTotalPages.toLocaleString()}</span> (
+              Page <span className="font-bold text-[#242520]">{safePage}</span> of{" "}
+              <span className="font-bold text-[#242520]">{initialTotalPages.toLocaleString()}</span> (
               {initialTotalCount.toLocaleString()} total videos)
             </div>
 
@@ -318,7 +318,7 @@ export default function VideosClient({
                     }}
                     className={`w-9 h-9 rounded-xl flex items-center justify-center text-xs font-extrabold transition-all cursor-pointer ${
                       isCurrent
-                        ? "bg-[#101114] text-[#fcb907] shadow-sm ring-2 ring-[#fcb907]/60"
+                        ? "bg-[#242520] text-[#ffab46] shadow-sm ring-2 ring-[#ffab46]/60"
                         : "border border-gray-200 text-gray-700 hover:bg-gray-100 hover:text-black bg-white"
                     }`}
                     aria-current={isCurrent ? "page" : undefined}
@@ -369,11 +369,11 @@ export default function VideosClient({
                   value={jumpPageInput}
                   onChange={(e) => setJumpPageInput(e.target.value)}
                   placeholder="#"
-                  className="w-14 px-2 py-1.5 text-xs text-center border border-gray-200 rounded-lg focus:outline-none focus:border-[#fcb907]"
+                  className="w-14 px-2 py-1.5 text-xs text-center border border-gray-200 rounded-lg focus:outline-none focus:border-[#ffab46]"
                 />
                 <button
                   type="submit"
-                  className="px-2.5 py-1.5 bg-[#101114] text-white text-[11px] font-bold rounded-lg hover:bg-gray-800 transition-colors cursor-pointer"
+                  className="px-2.5 py-1.5 bg-[#242520] text-white text-[11px] font-bold rounded-lg hover:bg-gray-800 transition-colors cursor-pointer"
                 >
                   Go
                 </button>

@@ -109,7 +109,7 @@ export default function AdminVideoManager() {
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
 
   // Dynamic Domain configuration for copying SEO links
-  const [currentDomain, setCurrentDomain] = useState("https://modularhome.com");
+  const [currentDomain, setCurrentDomain] = useState("https://tinyhomes.co");
   const [copyDomainMode, setCopyDomainMode] = useState<"current" | "production" | "relative">("current");
 
   useEffect(() => {
@@ -575,7 +575,7 @@ export default function AdminVideoManager() {
   const getFullVideoUrl = (slugText: string, mode: "current" | "production" | "relative" = copyDomainMode) => {
     const clean = slugText || "tour";
     if (mode === "relative") return `/videos/${clean}`;
-    if (mode === "production") return `https://modularhome.com/videos/${clean}`;
+    if (mode === "production") return `https://tinyhomes.co/videos/${clean}`;
     return `${currentDomain}/videos/${clean}`;
   };
 
@@ -646,12 +646,12 @@ export default function AdminVideoManager() {
   };
 
   return (
-    <div className="space-y-6 text-[#101114] animate-in fade-in">
+    <div className="space-y-6 text-[#242520] animate-in fade-in">
       {/* 1. TOP HEADER BANNER */}
-      <div className="bg-[#101114] text-white p-6 sm:p-8 rounded-[22px] shadow-[0_20px_45px_rgba(16,17,20,0.15)] space-y-4 border border-[#101114]">
+      <div className="bg-[#242520] text-white p-6 sm:p-8 rounded-[22px] shadow-[0_20px_45px_rgba(16,17,20,0.15)] space-y-4 border border-[#242520]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#fcb907] mb-2">
+            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#ffab46] mb-2">
               <span className={`w-2 h-2 rounded-full ${autoSyncConfig?.enabled ? "bg-emerald-400 animate-ping" : "bg-gray-400"}`} />
               <span>Automatic Channel Synchronization {autoSyncConfig?.enabled ? "• LIVE" : "• PAUSED"}</span>
             </div>
@@ -666,9 +666,9 @@ export default function AdminVideoManager() {
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <button
               onClick={() => setAddModalOpen(true)}
-              className="px-4 py-2.5 bg-white text-[#101114] hover:bg-[#fcb907] hover:text-[#101114] text-xs font-bold uppercase tracking-wider rounded-xl transition-colors flex items-center gap-1.5 shadow-2xs cursor-pointer"
+              className="px-4 py-2.5 bg-white text-[#242520] hover:bg-[#ffab46] hover:text-[#242520] text-xs font-bold uppercase tracking-wider rounded-xl transition-colors flex items-center gap-1.5 shadow-2xs cursor-pointer"
             >
-              <Plus className="w-4 h-4 text-[#d97706]" />
+              <Plus className="w-4 h-4 text-[#ba470c]" />
               <span>Add Video / Short</span>
             </button>
 
@@ -677,7 +677,7 @@ export default function AdminVideoManager() {
               className="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center gap-2 border border-white/20 cursor-pointer"
               title="Configure Automatic Synchronization Schedule"
             >
-              <Sliders className="w-3.5 h-3.5 text-[#fcb907]" />
+              <Sliders className="w-3.5 h-3.5 text-[#ffab46]" />
               <span>Auto-Sync Settings</span>
             </button>
 
@@ -696,7 +696,7 @@ export default function AdminVideoManager() {
               className={`px-5 py-2.5 text-xs font-black uppercase tracking-wider rounded-xl transition-all flex items-center gap-2 shadow-sm cursor-pointer ${
                 isSyncingAll
                   ? "bg-red-500 hover:bg-red-600 text-white animate-pulse"
-                  : "bg-[#fcb907] hover:bg-[#e5a706] text-[#101114]"
+                  : "bg-[#ffab46] hover:bg-[#fb9430] text-[#242520]"
               }`}
             >
               {isSyncingAll ? (
@@ -706,7 +706,7 @@ export default function AdminVideoManager() {
                 </>
               ) : (
                 <>
-                  <Sparkles className="w-4 h-4 text-[#b45309]" />
+                  <Sparkles className="w-4 h-4 text-[#953606]" />
                   <span>Sync All 23k+ Videos</span>
                 </>
               )}
@@ -719,7 +719,7 @@ export default function AdminVideoManager() {
           <div className="p-4 bg-white/10 border border-white/20 rounded-xl space-y-2.5 text-white animate-in fade-in duration-200">
             <div className="flex items-center justify-between text-xs">
               <div className="flex items-center gap-2">
-                <Loader2 className="w-4 h-4 text-[#fcb907] animate-spin" />
+                <Loader2 className="w-4 h-4 text-[#ffab46] animate-spin" />
                 <span className="font-bold">{syncAllProgress.statusText}</span>
               </div>
               <div className="text-[11px] text-white/80 font-mono">
@@ -728,7 +728,7 @@ export default function AdminVideoManager() {
             </div>
             <div className="w-full bg-white/20 rounded-full h-2.5 overflow-hidden">
               <div
-                className="bg-[#fcb907] h-2.5 rounded-full transition-all duration-300"
+                className="bg-[#ffab46] h-2.5 rounded-full transition-all duration-300"
                 style={{ width: `${Math.min(100, Math.max(2, syncAllProgress.percent))}%` }}
               />
             </div>
@@ -759,36 +759,36 @@ export default function AdminVideoManager() {
 
       {/* 2. SYNC STATS & CONFIGURATION OVERVIEW */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 bg-white border border-[#e7e9ee] rounded-[18px] space-y-1 shadow-[0_12px_35px_rgba(16,24,40,0.04)]">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Last Sync Status</div>
-          <div className="text-base font-bold text-[#101114] flex items-center gap-2">
+        <div className="p-5 bg-white border border-[#e3dfd5] rounded-[18px] space-y-1 shadow-[0_12px_35px_rgba(16,24,40,0.04)]">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-[#676860]">Last Sync Status</div>
+          <div className="text-base font-bold text-[#242520] flex items-center gap-2">
             <span className={`w-2.5 h-2.5 rounded-full ${stats?.status === "error" ? "bg-red-500" : "bg-emerald-500"}`}></span>
             <span>{stats?.status === "never" ? "Never Synced" : stats?.status === "error" ? "Failed Sync" : "Active & Synced"}</span>
           </div>
-          <div className="text-[11px] text-[#6b7280]">
+          <div className="text-[11px] text-[#676860]">
             {stats?.lastSyncAt
               ? new Date(stats.lastSyncAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
               : "Click Sync to fetch latest videos"}
           </div>
         </div>
 
-        <div className="p-5 bg-white border border-[#e7e9ee] rounded-[18px] space-y-1 shadow-[0_12px_35px_rgba(16,24,40,0.04)]">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Total Videos In Library</div>
-          <div className="text-2xl font-serif font-bold text-[#101114]">{totalCount.toLocaleString()}</div>
-          <div className="text-[11px] text-[#6b7280]">Total videos &amp; Shorts cataloged</div>
+        <div className="p-5 bg-white border border-[#e3dfd5] rounded-[18px] space-y-1 shadow-[0_12px_35px_rgba(16,24,40,0.04)]">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-[#676860]">Total Videos In Library</div>
+          <div className="text-2xl font-serif font-bold text-[#242520]">{totalCount.toLocaleString()}</div>
+          <div className="text-[11px] text-[#676860]">Total videos &amp; Shorts cataloged</div>
         </div>
 
-        <div className="p-5 bg-white border border-[#e7e9ee] rounded-[18px] space-y-1 shadow-[0_12px_35px_rgba(16,24,40,0.04)]">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">New Videos Added</div>
-          <div className="text-2xl font-serif font-bold text-[#d97706]">{stats?.newVideosAdded || 0}</div>
-          <div className="text-[11px] text-[#6b7280]">From last channel sync</div>
+        <div className="p-5 bg-white border border-[#e3dfd5] rounded-[18px] space-y-1 shadow-[0_12px_35px_rgba(16,24,40,0.04)]">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-[#676860]">New Videos Added</div>
+          <div className="text-2xl font-serif font-bold text-[#ba470c]">{stats?.newVideosAdded || 0}</div>
+          <div className="text-[11px] text-[#676860]">From last channel sync</div>
         </div>
 
         {/* 4. INTERACTIVE AUTO-SYNC CARD */}
-        <div className="p-5 bg-white border border-[#e7e9ee] rounded-[18px] space-y-2 shadow-[0_12px_35px_rgba(16,24,40,0.04)] relative overflow-hidden group">
+        <div className="p-5 bg-white border border-[#e3dfd5] rounded-[18px] space-y-2 shadow-[0_12px_35px_rgba(16,24,40,0.04)] relative overflow-hidden group">
           <div className="flex items-center justify-between">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-[#6b7280] flex items-center gap-1.5">
-              <Zap className="w-3.5 h-3.5 text-[#d97706]" />
+            <div className="text-[10px] font-bold uppercase tracking-wider text-[#676860] flex items-center gap-1.5">
+              <Zap className="w-3.5 h-3.5 text-[#ba470c]" />
               <span>Automatic Sync</span>
             </div>
             <button
@@ -816,20 +816,20 @@ export default function AdminVideoManager() {
               </span>
             </div>
             {autoSyncConfig?.enabled && (
-              <span className="text-[11px] font-mono font-bold text-[#d97706] bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
+              <span className="text-[11px] font-mono font-bold text-[#ba470c] bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
                 {formatCountdown(secondsUntilNextSync)}
               </span>
             )}
           </div>
 
-          <div className="flex items-center justify-between pt-1 border-t border-[#f0f2f5] text-[11px] text-[#6b7280]">
+          <div className="flex items-center justify-between pt-1 border-t border-[#f0f2f5] text-[11px] text-[#676860]">
             <span>Every {autoSyncConfig?.intervalMinutes || 60}m {autoSyncConfig?.syncShorts ? "(+Shorts)" : ""}</span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => handleTriggerAutoSync(false)}
                 disabled={isTriggeringAutoSync || isSyncing || isSyncingAll}
-                className="text-[#d97706] hover:text-[#b45309] font-bold text-[10px] uppercase tracking-wider cursor-pointer inline-flex items-center gap-1"
+                className="text-[#ba470c] hover:text-[#953606] font-bold text-[10px] uppercase tracking-wider cursor-pointer inline-flex items-center gap-1"
                 title="Trigger immediate auto-sync cycle"
               >
                 <RefreshCw className={`w-3 h-3 ${isTriggeringAutoSync ? "animate-spin" : ""}`} />
@@ -838,7 +838,7 @@ export default function AdminVideoManager() {
               <button
                 type="button"
                 onClick={() => setAutoSyncModalOpen(true)}
-                className="text-gray-500 hover:text-[#101114] text-[10px] font-bold uppercase tracking-wider cursor-pointer inline-flex items-center gap-0.5"
+                className="text-gray-500 hover:text-[#242520] text-[10px] font-bold uppercase tracking-wider cursor-pointer inline-flex items-center gap-0.5"
                 title="Configure Auto-Sync Schedule & Settings"
               >
                 <Settings2 className="w-3 h-3" />
@@ -850,24 +850,24 @@ export default function AdminVideoManager() {
       </div>
 
       {/* 3. FILTER, SEARCH & CONTROLS STRIP */}
-      <div className="p-4 sm:p-5 bg-white border border-[#e7e9ee] rounded-[18px] space-y-3.5 shadow-[0_12px_35px_rgba(16,24,40,0.04)]">
+      <div className="p-4 sm:p-5 bg-white border border-[#e3dfd5] rounded-[18px] space-y-3.5 shadow-[0_12px_35px_rgba(16,24,40,0.04)]">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5">
-            <div className="text-xs font-bold text-[#101114]">
+            <div className="text-xs font-bold text-[#242520]">
               Video Catalog ({totalCount.toLocaleString()} {totalCount === 1 ? "video" : "videos"})
             </div>
 
             {/* Category Filter */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#f6f7f9] border border-[#d5d9e0] rounded-xl text-xs text-[#6b7280]">
-              <Filter className="w-3.5 h-3.5 text-[#d97706] shrink-0" />
-              <span className="font-semibold text-[#101114]">Category:</span>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#f7f5ef] border border-[#d5d9e0] rounded-xl text-xs text-[#676860]">
+              <Filter className="w-3.5 h-3.5 text-[#ba470c] shrink-0" />
+              <span className="font-semibold text-[#242520]">Category:</span>
               <select
                 value={selectedCategory}
                 onChange={(e) => {
                   setSelectedCategory(e.target.value);
                   setPage(1);
                 }}
-                className="bg-transparent font-medium text-[#101114] focus:outline-none cursor-pointer pr-1"
+                className="bg-transparent font-medium text-[#242520] focus:outline-none cursor-pointer pr-1"
               >
                 {CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -878,16 +878,16 @@ export default function AdminVideoManager() {
             </div>
 
             {/* Visibility Status Filter */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#f6f7f9] border border-[#d5d9e0] rounded-xl text-xs text-[#6b7280]">
-              <Eye className="w-3.5 h-3.5 text-[#d97706] shrink-0" />
-              <span className="font-semibold text-[#101114]">Status:</span>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#f7f5ef] border border-[#d5d9e0] rounded-xl text-xs text-[#676860]">
+              <Eye className="w-3.5 h-3.5 text-[#ba470c] shrink-0" />
+              <span className="font-semibold text-[#242520]">Status:</span>
               <select
                 value={selectedStatus}
                 onChange={(e) => {
                   setSelectedStatus(e.target.value as any);
                   setPage(1);
                 }}
-                className="bg-transparent font-medium text-[#101114] focus:outline-none cursor-pointer pr-1"
+                className="bg-transparent font-medium text-[#242520] focus:outline-none cursor-pointer pr-1"
               >
                 <option value="all">All Visibility</option>
                 <option value="published">Published Only</option>
@@ -896,15 +896,15 @@ export default function AdminVideoManager() {
             </div>
 
             {/* Items Per Page */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#f6f7f9] border border-[#d5d9e0] rounded-xl text-xs text-[#6b7280]">
-              <span className="font-semibold text-[#101114]">Per Page:</span>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#f7f5ef] border border-[#d5d9e0] rounded-xl text-xs text-[#676860]">
+              <span className="font-semibold text-[#242520]">Per Page:</span>
               <select
                 value={limit}
                 onChange={(e) => {
                   setLimit(Number(e.target.value));
                   setPage(1);
                 }}
-                className="bg-transparent font-medium text-[#101114] focus:outline-none cursor-pointer pr-1"
+                className="bg-transparent font-medium text-[#242520] focus:outline-none cursor-pointer pr-1"
               >
                 <option value="15">15</option>
                 <option value="25">25</option>
@@ -914,29 +914,29 @@ export default function AdminVideoManager() {
             </div>
 
             {/* Domain copy selector */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#f6f7f9] border border-[#d5d9e0] rounded-xl text-xs text-[#6b7280]">
-              <Globe className="w-3.5 h-3.5 text-[#d97706] shrink-0" />
-              <span className="font-semibold text-[#101114]">Domain:</span>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#f7f5ef] border border-[#d5d9e0] rounded-xl text-xs text-[#676860]">
+              <Globe className="w-3.5 h-3.5 text-[#ba470c] shrink-0" />
+              <span className="font-semibold text-[#242520]">Domain:</span>
               <select
                 value={copyDomainMode}
                 onChange={(e) => setCopyDomainMode(e.target.value as any)}
-                className="bg-transparent font-medium text-[#101114] focus:outline-none cursor-pointer pr-1"
+                className="bg-transparent font-medium text-[#242520] focus:outline-none cursor-pointer pr-1"
               >
                 <option value="current">Current Host ({currentDomain.replace(/^https?:\/\//, "")})</option>
-                <option value="production">Production (modularhome.com)</option>
+                <option value="production">Production (tinyhomes.co)</option>
                 <option value="relative">Relative Path (/videos/...)</option>
               </select>
             </div>
           </div>
 
           <div className="relative w-full lg:w-80">
-            <Search className="w-4 h-4 text-[#6b7280] absolute left-3.5 top-3" />
+            <Search className="w-4 h-4 text-[#676860] absolute left-3.5 top-3" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by title, slug, or ID..."
-              className="w-full bg-[#f6f7f9] border border-[#d5d9e0] pl-10 pr-8 py-2.5 text-xs text-[#101114] font-medium rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907]"
+              className="w-full bg-[#f7f5ef] border border-[#d5d9e0] pl-10 pr-8 py-2.5 text-xs text-[#242520] font-medium rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
             />
             {searchQuery && (
               <button
@@ -951,17 +951,17 @@ export default function AdminVideoManager() {
       </div>
 
       {/* 4. VIDEO MANAGEMENT TABLE */}
-      <div className="bg-white border border-[#e7e9ee] rounded-[18px] shadow-[0_12px_35px_rgba(16,24,40,0.04)] overflow-hidden">
+      <div className="bg-white border border-[#e3dfd5] rounded-[18px] shadow-[0_12px_35px_rgba(16,24,40,0.04)] overflow-hidden">
         {isLoading ? (
-          <div className="p-16 text-center text-xs text-[#6b7280] flex flex-col items-center gap-2">
-            <RefreshCw className="w-5 h-5 animate-spin text-[#fcb907]" />
+          <div className="p-16 text-center text-xs text-[#676860] flex flex-col items-center gap-2">
+            <RefreshCw className="w-5 h-5 animate-spin text-[#ffab46]" />
             <span>Loading video database...</span>
           </div>
         ) : videos.length === 0 ? (
           <div className="p-16 text-center space-y-3">
-            <VideoIcon className="w-8 h-8 text-[#6b7280] mx-auto" />
-            <div className="text-sm font-serif font-bold text-[#101114]">No Videos Found</div>
-            <p className="text-xs text-[#6b7280] max-w-sm mx-auto">
+            <VideoIcon className="w-8 h-8 text-[#676860] mx-auto" />
+            <div className="text-sm font-serif font-bold text-[#242520]">No Videos Found</div>
+            <p className="text-xs text-[#676860] max-w-sm mx-auto">
               {searchQuery || selectedCategory !== "All" || selectedStatus !== "all"
                 ? "No videos matched your filter criteria. Try clearing filters."
                 : "Click \"Sync YouTube Now\" to fetch videos from your configured YouTube channel or add a video manually."}
@@ -971,7 +971,7 @@ export default function AdminVideoManager() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse min-w-[700px]">
               <thead>
-                <tr className="bg-[#f6f7f9] border-b border-[#e7e9ee] text-[#6b7280] uppercase text-[10px] font-bold tracking-wider">
+                <tr className="bg-[#f7f5ef] border-b border-[#e3dfd5] text-[#676860] uppercase text-[10px] font-bold tracking-wider">
                   <th className="py-3.5 px-4">Video</th>
                   <th className="py-3.5 px-4">SEO Slug / URL</th>
                   <th className="py-3.5 px-4">YouTube ID</th>
@@ -980,15 +980,15 @@ export default function AdminVideoManager() {
                   <th className="py-3.5 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e7e9ee]">
+              <tbody className="divide-y divide-[#e3dfd5]">
                 {videos.map((video) => {
                   const vId = video.id || (video as any)._id;
                   const currentSlug = video.slug || video.youtubeVideoId;
                   return (
-                    <tr key={vId} className="hover:bg-[#f6f7f9]/60 transition-colors">
+                    <tr key={vId} className="hover:bg-[#f7f5ef]/60 transition-colors">
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3.5">
-                          <div className="relative w-20 aspect-[16/10] bg-[#f6f7f9] rounded-xl overflow-hidden shrink-0 border border-[#e7e9ee]">
+                          <div className="relative w-20 aspect-[16/10] bg-[#f7f5ef] rounded-xl overflow-hidden shrink-0 border border-[#e3dfd5]">
                             <Image
                               src={video.thumbnail}
                               alt={video.title}
@@ -1007,13 +1007,13 @@ export default function AdminVideoManager() {
                                   Shorts
                                 </span>
                               )}
-                              <div className="font-bold text-[#101114] line-clamp-1 max-w-xs sm:max-w-md font-sans">
+                              <div className="font-bold text-[#242520] line-clamp-1 max-w-xs sm:max-w-md font-sans">
                                 {video.title}
                               </div>
                             </div>
-                            <div className="text-[11px] text-[#6b7280] mt-0.5 flex items-center gap-2">
+                            <div className="text-[11px] text-[#676860] mt-0.5 flex items-center gap-2">
                               <span>{video.views} • {video.date}</span>
-                              <span className="text-[10px] bg-[#f6f7f9] border border-[#e7e9ee] text-[#101114] px-1.5 py-0.2 rounded font-medium">{video.category}</span>
+                              <span className="text-[10px] bg-[#f7f5ef] border border-[#e3dfd5] text-[#242520] px-1.5 py-0.2 rounded font-medium">{video.category}</span>
                             </div>
                           </div>
                         </div>
@@ -1022,7 +1022,7 @@ export default function AdminVideoManager() {
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-1.5 max-w-[320px]">
                           <span
-                            className="font-mono text-[11px] text-[#101114] bg-[#f6f7f9] border border-[#e7e9ee] px-2.5 py-1 rounded-lg truncate select-all"
+                            className="font-mono text-[11px] text-[#242520] bg-[#f7f5ef] border border-[#e3dfd5] px-2.5 py-1 rounded-lg truncate select-all"
                             title={getFullVideoUrl(currentSlug)}
                           >
                             /{currentSlug}
@@ -1033,7 +1033,7 @@ export default function AdminVideoManager() {
                             className={`px-2 py-1 rounded-lg border transition-all shrink-0 cursor-pointer inline-flex items-center gap-1 text-[11px] ${
                               copiedSlug === currentSlug
                                 ? "bg-emerald-50 text-emerald-700 border-emerald-300 font-bold"
-                                : "bg-white text-[#6b7280] hover:text-[#101114] hover:bg-[#f6f7f9] border-[#d5d9e0]"
+                                : "bg-white text-[#676860] hover:text-[#242520] hover:bg-[#f7f5ef] border-[#d5d9e0]"
                             }`}
                           >
                             {copiedSlug === currentSlug ? (
@@ -1043,7 +1043,7 @@ export default function AdminVideoManager() {
                               </>
                             ) : (
                               <>
-                                <Copy className="w-3.5 h-3.5 text-[#6b7280]" />
+                                <Copy className="w-3.5 h-3.5 text-[#676860]" />
                                 <span className="text-[10px]">Copy</span>
                               </>
                             )}
@@ -1051,18 +1051,18 @@ export default function AdminVideoManager() {
                           <button
                             onClick={() => handleOpenEditSlug(video)}
                             title="Edit SEO Slug"
-                            className="p-1.5 text-[#b45309] hover:bg-amber-50 rounded-lg border border-transparent hover:border-amber-200 transition-colors shrink-0 cursor-pointer"
+                            className="p-1.5 text-[#953606] hover:bg-amber-50 rounded-lg border border-transparent hover:border-amber-200 transition-colors shrink-0 cursor-pointer"
                           >
-                            <Edit2 className="w-3.5 h-3.5 text-[#d97706]" />
+                            <Edit2 className="w-3.5 h-3.5 text-[#ba470c]" />
                           </button>
                         </div>
                       </td>
 
-                      <td className="py-3.5 px-4 font-mono text-xs text-[#101114]">
+                      <td className="py-3.5 px-4 font-mono text-xs text-[#242520]">
                         {video.youtubeVideoId}
                       </td>
 
-                      <td className="py-3.5 px-4 text-[#6b7280] text-[11px]">
+                      <td className="py-3.5 px-4 text-[#676860] text-[11px]">
                         {video.publishedAt
                           ? new Date(video.publishedAt).toLocaleDateString("en-US", {
                               year: "numeric",
@@ -1078,7 +1078,7 @@ export default function AdminVideoManager() {
                           className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                             video.isPublished
                               ? "bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100"
-                              : "bg-[#f6f7f9] text-[#6b7280] border border-[#d5d9e0] hover:bg-[#e7e9ee]"
+                              : "bg-[#f7f5ef] text-[#676860] border border-[#d5d9e0] hover:bg-[#e3dfd5]"
                           }`}
                         >
                           {video.isPublished ? (
@@ -1088,7 +1088,7 @@ export default function AdminVideoManager() {
                             </>
                           ) : (
                             <>
-                              <EyeOff className="w-3 h-3 text-[#6b7280]" />
+                              <EyeOff className="w-3 h-3 text-[#676860]" />
                               <span>Hidden</span>
                             </>
                           )}
@@ -1103,7 +1103,7 @@ export default function AdminVideoManager() {
                             className={`p-2 rounded-xl border transition-colors cursor-pointer ${
                               copiedSlug === currentSlug
                                 ? "bg-emerald-50 text-emerald-700 border-emerald-300"
-                                : "text-[#101114] hover:text-[#d97706] hover:bg-[#f6f7f9] border-[#d5d9e0]"
+                                : "text-[#242520] hover:text-[#ba470c] hover:bg-[#f7f5ef] border-[#d5d9e0]"
                             }`}
                           >
                             {copiedSlug === currentSlug ? (
@@ -1117,7 +1117,7 @@ export default function AdminVideoManager() {
                             href={getFullVideoUrl(currentSlug, "relative")}
                             target="_blank"
                             title="View on Website"
-                            className="p-2 text-[#101114] hover:text-[#d97706] hover:bg-[#f6f7f9] border border-[#d5d9e0] rounded-xl transition-colors"
+                            className="p-2 text-[#242520] hover:text-[#ba470c] hover:bg-[#f7f5ef] border border-[#d5d9e0] rounded-xl transition-colors"
                           >
                             <Eye className="w-3.5 h-3.5" />
                           </Link>
@@ -1127,7 +1127,7 @@ export default function AdminVideoManager() {
                             target="_blank"
                             rel="noreferrer"
                             title="Open on YouTube"
-                            className="p-2 text-[#101114] hover:text-[#d97706] hover:bg-[#f6f7f9] border border-[#d5d9e0] rounded-xl transition-colors"
+                            className="p-2 text-[#242520] hover:text-[#ba470c] hover:bg-[#f7f5ef] border border-[#d5d9e0] rounded-xl transition-colors"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
                           </a>
@@ -1135,7 +1135,7 @@ export default function AdminVideoManager() {
                           <button
                             onClick={() => handleDeleteLocal(vId, video.title)}
                             title="Remove Local Record (Does not delete on YouTube)"
-                            className="p-2 text-[#6b7280] hover:text-red-600 hover:bg-red-50 border border-transparent hover:border-red-200 rounded-xl transition-colors cursor-pointer"
+                            className="p-2 text-[#676860] hover:text-red-600 hover:bg-red-50 border border-transparent hover:border-red-200 rounded-xl transition-colors cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -1151,11 +1151,11 @@ export default function AdminVideoManager() {
 
         {/* 4a. PAGINATION CONTROLS BAR */}
         {!isLoading && totalPages > 1 && (
-          <div className="p-4 sm:p-5 bg-[#f6f7f9] border-t border-[#e7e9ee] flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="text-xs text-[#6b7280]">
-              Showing <span className="font-bold text-[#101114]">{((page - 1) * limit + 1).toLocaleString()}</span> to{" "}
-              <span className="font-bold text-[#101114]">{Math.min(page * limit, totalCount).toLocaleString()}</span> of{" "}
-              <span className="font-bold text-[#101114]">{totalCount.toLocaleString()}</span> videos
+          <div className="p-4 sm:p-5 bg-[#f7f5ef] border-t border-[#e3dfd5] flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="text-xs text-[#676860]">
+              Showing <span className="font-bold text-[#242520]">{((page - 1) * limit + 1).toLocaleString()}</span> to{" "}
+              <span className="font-bold text-[#242520]">{Math.min(page * limit, totalCount).toLocaleString()}</span> of{" "}
+              <span className="font-bold text-[#242520]">{totalCount.toLocaleString()}</span> videos
             </div>
 
             <div className="flex items-center gap-1.5 flex-wrap justify-center">
@@ -1164,7 +1164,7 @@ export default function AdminVideoManager() {
                 onClick={() => handlePageChange(1)}
                 disabled={page <= 1}
                 title="First Page"
-                className="p-2 rounded-xl bg-white border border-[#d5d9e0] text-[#101114] hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="p-2 rounded-xl bg-white border border-[#d5d9e0] text-[#242520] hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 <ChevronsLeft className="w-3.5 h-3.5" />
               </button>
@@ -1174,7 +1174,7 @@ export default function AdminVideoManager() {
                 onClick={() => handlePageChange(page - 1)}
                 disabled={page <= 1}
                 title="Previous Page"
-                className="p-2 rounded-xl bg-white border border-[#d5d9e0] text-[#101114] hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="p-2 rounded-xl bg-white border border-[#d5d9e0] text-[#242520] hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
               </button>
@@ -1209,8 +1209,8 @@ export default function AdminVideoManager() {
                       onClick={() => handlePageChange(p as number)}
                       className={`min-w-8 h-8 px-2 text-xs font-bold rounded-xl transition-all ${
                         isCurrent
-                          ? "bg-[#fcb907] text-[#101114] shadow-xs"
-                          : "bg-white border border-[#d5d9e0] text-[#101114] hover:bg-gray-100"
+                          ? "bg-[#ffab46] text-[#242520] shadow-xs"
+                          : "bg-white border border-[#d5d9e0] text-[#242520] hover:bg-gray-100"
                       }`}
                     >
                       {p}
@@ -1224,7 +1224,7 @@ export default function AdminVideoManager() {
                 onClick={() => handlePageChange(page + 1)}
                 disabled={page >= totalPages}
                 title="Next Page"
-                className="p-2 rounded-xl bg-white border border-[#d5d9e0] text-[#101114] hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="p-2 rounded-xl bg-white border border-[#d5d9e0] text-[#242520] hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
@@ -1234,14 +1234,14 @@ export default function AdminVideoManager() {
                 onClick={() => handlePageChange(totalPages)}
                 disabled={page >= totalPages}
                 title="Last Page"
-                className="p-2 rounded-xl bg-white border border-[#d5d9e0] text-[#101114] hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="p-2 rounded-xl bg-white border border-[#d5d9e0] text-[#242520] hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 <ChevronsRight className="w-3.5 h-3.5" />
               </button>
             </div>
 
             {/* Jump to page */}
-            <div className="flex items-center gap-1.5 text-xs text-[#6b7280]">
+            <div className="flex items-center gap-1.5 text-xs text-[#676860]">
               <span>Go to:</span>
               <input
                 type="number"
@@ -1259,7 +1259,7 @@ export default function AdminVideoManager() {
                   }
                 }}
                 placeholder={String(page)}
-                className="w-14 px-2 py-1 bg-white border border-[#d5d9e0] rounded-lg text-center text-xs font-medium text-[#101114] focus:outline-none focus:ring-1 focus:ring-[#fcb907]"
+                className="w-14 px-2 py-1 bg-white border border-[#d5d9e0] rounded-lg text-center text-xs font-medium text-[#242520] focus:outline-none focus:ring-1 focus:ring-[#ffab46]"
               />
               <button
                 onClick={() => {
@@ -1269,7 +1269,7 @@ export default function AdminVideoManager() {
                     setJumpPageInput("");
                   }
                 }}
-                className="px-2.5 py-1 bg-[#101114] hover:bg-black text-white text-xs font-bold rounded-lg transition-colors cursor-pointer"
+                className="px-2.5 py-1 bg-[#242520] hover:bg-black text-white text-xs font-bold rounded-lg transition-colors cursor-pointer"
               >
                 Go
               </button>
@@ -1281,22 +1281,22 @@ export default function AdminVideoManager() {
       {/* 5. ADD YOUTUBE VIDEO BY URL MODAL */}
       {addModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="relative max-w-lg w-full bg-white border border-[#e7e9ee] rounded-[22px] p-6 sm:p-7 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-[#e7e9ee]">
-              <h3 className="text-base font-serif font-bold text-[#101114] flex items-center gap-2">
-                <Plus className="w-4 h-4 text-[#fcb907]" />
+          <div className="relative max-w-lg w-full bg-white border border-[#e3dfd5] rounded-[22px] p-6 sm:p-7 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#e3dfd5]">
+              <h3 className="text-base font-serif font-bold text-[#242520] flex items-center gap-2">
+                <Plus className="w-4 h-4 text-[#ffab46]" />
                 Add YouTube Video by URL
               </h3>
               <button
                 onClick={() => setAddModalOpen(false)}
-                className="p-1.5 rounded-xl text-[#6b7280] hover:text-[#101114] hover:bg-[#f6f7f9] cursor-pointer"
+                className="p-1.5 rounded-xl text-[#676860] hover:text-[#242520] hover:bg-[#f7f5ef] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs text-[#6b7280] leading-relaxed">
-              Paste any YouTube video or Shorts URL (e.g. <span className="font-mono text-[#101114]">https://www.youtube.com/watch?v=...</span> or <span className="font-mono text-[#101114]">https://youtube.com/shorts/...</span>) to extract metadata and publish it to the website.
+            <p className="text-xs text-[#676860] leading-relaxed">
+              Paste any YouTube video or Shorts URL (e.g. <span className="font-mono text-[#242520]">https://www.youtube.com/watch?v=...</span> or <span className="font-mono text-[#242520]">https://youtube.com/shorts/...</span>) to extract metadata and publish it to the website.
             </p>
 
             {/* URL Input Form */}
@@ -1306,13 +1306,13 @@ export default function AdminVideoManager() {
                 value={pastedUrl}
                 onChange={(e) => setPastedUrl(e.target.value)}
                 placeholder="https://www.youtube.com/watch?v=... or https://youtube.com/shorts/..."
-                className="w-full bg-[#f6f7f9] border border-[#d5d9e0] px-4 py-2.5 text-xs text-[#101114] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907] rounded-xl"
+                className="w-full bg-[#f7f5ef] border border-[#d5d9e0] px-4 py-2.5 text-xs text-[#242520] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46] rounded-xl"
               />
               <button
                 type="button"
                 onClick={handleFetchUrl}
                 disabled={isFetchingUrl || !pastedUrl.trim()}
-                className="px-5 py-2.5 bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] text-xs font-black uppercase tracking-wider rounded-xl transition-all shrink-0 disabled:opacity-50 cursor-pointer shadow-xs"
+                className="px-5 py-2.5 bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider rounded-xl transition-all shrink-0 disabled:opacity-50 cursor-pointer shadow-xs"
               >
                 {isFetchingUrl ? "Fetching..." : "Fetch"}
               </button>
@@ -1327,9 +1327,9 @@ export default function AdminVideoManager() {
 
             {/* Fetched Preview */}
             {fetchedVideo && (
-              <div className="p-4 bg-[#f6f7f9] border border-[#e7e9ee] rounded-[16px] space-y-3 animate-in zoom-in-95 duration-150">
+              <div className="p-4 bg-[#f7f5ef] border border-[#e3dfd5] rounded-[16px] space-y-3 animate-in zoom-in-95 duration-150">
                 <div className="flex items-start gap-3">
-                  <div className="relative w-24 aspect-[16/10] bg-gray-200 rounded-xl overflow-hidden shrink-0 border border-[#e7e9ee]">
+                  <div className="relative w-24 aspect-[16/10] bg-gray-200 rounded-xl overflow-hidden shrink-0 border border-[#e3dfd5]">
                     <Image
                       src={fetchedVideo.thumbnail || ""}
                       alt={fetchedVideo.title || "Video Preview"}
@@ -1338,17 +1338,17 @@ export default function AdminVideoManager() {
                     />
                   </div>
                   <div className="space-y-1">
-                    <div className="text-xs font-bold text-[#101114] leading-tight font-sans">
+                    <div className="text-xs font-bold text-[#242520] leading-tight font-sans">
                       {fetchedVideo.title}
                     </div>
-                    <div className="text-[11px] text-[#6b7280]">
+                    <div className="text-[11px] text-[#676860]">
                       Duration: {fetchedVideo.duration} • ID: {fetchedVideo.youtubeVideoId}
                     </div>
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-[#e7e9ee]">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-[#101114] mb-1">
+                <div className="pt-2 border-t border-[#e3dfd5]">
+                  <label className="block text-[10px] font-bold uppercase tracking-wider text-[#242520] mb-1">
                     Website Visibility
                   </label>
                   <button
@@ -1356,8 +1356,8 @@ export default function AdminVideoManager() {
                     onClick={() => setManualPublish(!manualPublish)}
                     className={`w-full py-2 text-xs font-bold uppercase tracking-wider rounded-xl border transition-colors cursor-pointer ${
                       manualPublish
-                        ? "bg-[#fcb907] text-[#101114] border-[#fcb907]"
-                        : "bg-white text-[#6b7280] border-[#d5d9e0]"
+                        ? "bg-[#ffab46] text-[#242520] border-[#ffab46]"
+                        : "bg-white text-[#676860] border-[#d5d9e0]"
                     }`}
                   >
                     {manualPublish ? "Published" : "Hidden (Draft)"}
@@ -1366,11 +1366,11 @@ export default function AdminVideoManager() {
               </div>
             )}
 
-            <div className="pt-3 flex items-center justify-end gap-2 border-t border-[#e7e9ee]">
+            <div className="pt-3 flex items-center justify-end gap-2 border-t border-[#e3dfd5]">
               <button
                 type="button"
                 onClick={() => setAddModalOpen(false)}
-                className="px-4 py-2 bg-white hover:bg-[#f6f7f9] text-[#101114] border border-[#d5d9e0] text-xs font-bold uppercase tracking-wider rounded-xl transition-colors cursor-pointer"
+                className="px-4 py-2 bg-white hover:bg-[#f7f5ef] text-[#242520] border border-[#d5d9e0] text-xs font-bold uppercase tracking-wider rounded-xl transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -1378,7 +1378,7 @@ export default function AdminVideoManager() {
                 type="button"
                 onClick={handleSaveManualVideo}
                 disabled={!fetchedVideo}
-                className="px-5 py-2 bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] text-xs font-black uppercase tracking-wider rounded-xl transition-all disabled:opacity-50 cursor-pointer shadow-xs"
+                className="px-5 py-2 bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider rounded-xl transition-all disabled:opacity-50 cursor-pointer shadow-xs"
               >
                 Publish To Website
               </button>
@@ -1390,22 +1390,22 @@ export default function AdminVideoManager() {
       {/* 6. EDIT VIDEO SEO SLUG MODAL */}
       {editingSlugVideo && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="relative max-w-lg w-full bg-white border border-[#e7e9ee] rounded-[22px] p-6 sm:p-7 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-[#e7e9ee]">
-              <h3 className="text-base font-serif font-bold text-[#101114] flex items-center gap-2">
-                <Edit2 className="w-4 h-4 text-[#fcb907]" />
+          <div className="relative max-w-lg w-full bg-white border border-[#e3dfd5] rounded-[22px] p-6 sm:p-7 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#e3dfd5]">
+              <h3 className="text-base font-serif font-bold text-[#242520] flex items-center gap-2">
+                <Edit2 className="w-4 h-4 text-[#ffab46]" />
                 Edit Video SEO Slug
               </h3>
               <button
                 onClick={() => setEditingSlugVideo(null)}
-                className="p-1.5 rounded-xl text-[#6b7280] hover:text-[#101114] hover:bg-[#f6f7f9] cursor-pointer"
+                className="p-1.5 rounded-xl text-[#676860] hover:text-[#242520] hover:bg-[#f7f5ef] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="flex items-center gap-3 p-3 bg-[#f6f7f9] border border-[#e7e9ee] rounded-xl">
-              <div className="relative w-16 aspect-[16/10] bg-gray-200 rounded-lg overflow-hidden shrink-0 border border-[#e7e9ee]">
+            <div className="flex items-center gap-3 p-3 bg-[#f7f5ef] border border-[#e3dfd5] rounded-xl">
+              <div className="relative w-16 aspect-[16/10] bg-gray-200 rounded-lg overflow-hidden shrink-0 border border-[#e3dfd5]">
                 <Image
                   src={editingSlugVideo.thumbnail}
                   alt={editingSlugVideo.title}
@@ -1414,13 +1414,13 @@ export default function AdminVideoManager() {
                 />
               </div>
               <div className="min-w-0">
-                <div className="text-xs font-bold text-[#101114] line-clamp-1">{editingSlugVideo.title}</div>
-                <div className="text-[11px] text-[#6b7280] font-mono">YouTube ID: {editingSlugVideo.youtubeVideoId}</div>
+                <div className="text-xs font-bold text-[#242520] line-clamp-1">{editingSlugVideo.title}</div>
+                <div className="text-[11px] text-[#676860] font-mono">YouTube ID: {editingSlugVideo.youtubeVideoId}</div>
               </div>
             </div>
 
             <div className="space-y-2">
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#101114]">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#242520]">
                 Custom URL Slug (Kebab-case)
               </label>
               <input
@@ -1431,40 +1431,40 @@ export default function AdminVideoManager() {
                   setSlugError("");
                 }}
                 placeholder="descriptive-video-title-slug"
-                className="w-full bg-[#f6f7f9] border border-[#d5d9e0] px-4 py-2.5 text-xs text-[#101114] font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907] rounded-xl"
+                className="w-full bg-[#f7f5ef] border border-[#d5d9e0] px-4 py-2.5 text-xs text-[#242520] font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46] rounded-xl"
               />
-              <div className="p-3 bg-[#f6f7f9] border border-[#e7e9ee] rounded-xl space-y-2">
+              <div className="p-3 bg-[#f7f5ef] border border-[#e3dfd5] rounded-xl space-y-2">
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="font-bold text-[#101114] flex items-center gap-1.5">
-                    <Globe className="w-3.5 h-3.5 text-[#d97706]" />
+                  <span className="font-bold text-[#242520] flex items-center gap-1.5">
+                    <Globe className="w-3.5 h-3.5 text-[#ba470c]" />
                     Full Link According to Domain:
                   </span>
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
                       onClick={() => handleCopySlug(newSlugInput, "current")}
-                      className="px-2 py-0.5 rounded-md bg-white border border-[#d5d9e0] hover:bg-amber-50 hover:border-amber-300 text-[10px] font-bold text-[#101114] cursor-pointer inline-flex items-center gap-1 transition-colors"
+                      className="px-2 py-0.5 rounded-md bg-white border border-[#d5d9e0] hover:bg-amber-50 hover:border-amber-300 text-[10px] font-bold text-[#242520] cursor-pointer inline-flex items-center gap-1 transition-colors"
                     >
-                      <Copy className="w-3 h-3 text-[#d97706]" />
+                      <Copy className="w-3 h-3 text-[#ba470c]" />
                       <span>Copy Current ({currentDomain.replace(/^https?:\/\//, "")})</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => handleCopySlug(newSlugInput, "production")}
-                      className="px-2 py-0.5 rounded-md bg-white border border-[#d5d9e0] hover:bg-amber-50 hover:border-amber-300 text-[10px] font-bold text-[#101114] cursor-pointer inline-flex items-center gap-1 transition-colors"
+                      className="px-2 py-0.5 rounded-md bg-white border border-[#d5d9e0] hover:bg-amber-50 hover:border-amber-300 text-[10px] font-bold text-[#242520] cursor-pointer inline-flex items-center gap-1 transition-colors"
                     >
-                      <Copy className="w-3 h-3 text-[#d97706]" />
+                      <Copy className="w-3 h-3 text-[#ba470c]" />
                       <span>Copy Production</span>
                     </button>
                   </div>
                 </div>
 
-                <div className="font-mono text-[11px] text-[#101114] font-medium break-all select-all bg-white p-2 rounded-lg border border-[#e7e9ee]">
+                <div className="font-mono text-[11px] text-[#242520] font-medium break-all select-all bg-white p-2 rounded-lg border border-[#e3dfd5]">
                   {getFullVideoUrl(newSlugInput.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "slug", "current")}
                 </div>
               </div>
 
-              <p className="text-[10px] text-[#6b7280] leading-relaxed">
+              <p className="text-[10px] text-[#676860] leading-relaxed">
                 Note: Updating this slug automatically creates permanent 301 redirects from the YouTube ID and any previous slug.
               </p>
             </div>
@@ -1476,11 +1476,11 @@ export default function AdminVideoManager() {
               </div>
             )}
 
-            <div className="pt-3 flex items-center justify-end gap-2 border-t border-[#e7e9ee]">
+            <div className="pt-3 flex items-center justify-end gap-2 border-t border-[#e3dfd5]">
               <button
                 type="button"
                 onClick={() => setEditingSlugVideo(null)}
-                className="px-4 py-2 bg-white hover:bg-[#f6f7f9] text-[#101114] border border-[#d5d9e0] text-xs font-bold uppercase tracking-wider rounded-xl transition-colors cursor-pointer"
+                className="px-4 py-2 bg-white hover:bg-[#f7f5ef] text-[#242520] border border-[#d5d9e0] text-xs font-bold uppercase tracking-wider rounded-xl transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -1488,7 +1488,7 @@ export default function AdminVideoManager() {
                 type="button"
                 onClick={handleSaveSlug}
                 disabled={isSavingSlug || !newSlugInput.trim()}
-                className="px-5 py-2 bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] text-xs font-black uppercase tracking-wider rounded-xl transition-all disabled:opacity-50 cursor-pointer shadow-xs inline-flex items-center gap-1.5"
+                className="px-5 py-2 bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider rounded-xl transition-all disabled:opacity-50 cursor-pointer shadow-xs inline-flex items-center gap-1.5"
               >
                 {isSavingSlug ? (
                   <>
@@ -1507,16 +1507,16 @@ export default function AdminVideoManager() {
       {/* MODAL 3: AUTOMATIC SYNC CONFIGURATION & HISTORY */}
       {autoSyncModalOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center z-50 p-4 animate-in fade-in">
-          <div className="bg-white rounded-[22px] max-w-xl w-full p-6 sm:p-7 space-y-6 border border-[#e7e9ee] shadow-2xl animate-in zoom-in-95 max-h-[92vh] overflow-y-auto">
+          <div className="bg-white rounded-[22px] max-w-xl w-full p-6 sm:p-7 space-y-6 border border-[#e3dfd5] shadow-2xl animate-in zoom-in-95 max-h-[92vh] overflow-y-auto">
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-[#e7e9ee] pb-4">
+            <div className="flex items-center justify-between border-b border-[#e3dfd5] pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-[#d97706]">
+                <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-[#ba470c]">
                   <Zap className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-[#101114]">Automatic YouTube Sync Settings</h3>
-                  <p className="text-xs text-[#6b7280]">Fully automated synchronization without manual intervention</p>
+                  <h3 className="text-base font-bold text-[#242520]">Automatic YouTube Sync Settings</h3>
+                  <p className="text-xs text-[#676860]">Fully automated synchronization without manual intervention</p>
                 </div>
               </div>
               <button
@@ -1564,7 +1564,7 @@ export default function AdminVideoManager() {
 
             {/* Sync Frequency */}
             <div className="space-y-2.5">
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#101114]">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#242520]">
                 Sync Frequency Interval
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -1583,8 +1583,8 @@ export default function AdminVideoManager() {
                       onClick={() => setPendingIntervalMinutes(item.val)}
                       className={`px-3 py-2 text-xs font-bold rounded-xl border text-center transition-all cursor-pointer ${
                         isSelected
-                          ? "bg-[#101114] text-white border-[#101114] shadow-xs"
-                          : "bg-white text-[#101114] border-[#d5d9e0] hover:bg-gray-50"
+                          ? "bg-[#242520] text-white border-[#242520] shadow-xs"
+                          : "bg-white text-[#242520] border-[#d5d9e0] hover:bg-gray-50"
                       }`}
                     >
                       {item.label}
@@ -1592,34 +1592,34 @@ export default function AdminVideoManager() {
                   );
                 })}
               </div>
-              <p className="text-[11px] text-[#6b7280]">
+              <p className="text-[11px] text-[#676860]">
                 Every {pendingIntervalMinutes} minutes, the background runner scans the YouTube channel for new items.
               </p>
             </div>
 
             {/* Content Options */}
-            <div className="space-y-3 pt-2 border-t border-[#e7e9ee]">
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#101114]">
+            <div className="space-y-3 pt-2 border-t border-[#e3dfd5]">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#242520]">
                 Content Options
               </label>
 
-              <label className="flex items-start gap-3 p-3 bg-[#f6f7f9] border border-[#e7e9ee] rounded-xl cursor-pointer hover:bg-gray-100 transition-colors">
+              <label className="flex items-start gap-3 p-3 bg-[#f7f5ef] border border-[#e3dfd5] rounded-xl cursor-pointer hover:bg-gray-100 transition-colors">
                 <input
                   type="checkbox"
                   checked={pendingSyncShorts}
                   onChange={(e) => setPendingSyncShorts(e.target.checked)}
-                  className="mt-0.5 w-4 h-4 text-[#fcb907] rounded border-[#d5d9e0] focus:ring-[#fcb907]"
+                  className="mt-0.5 w-4 h-4 text-[#ffab46] rounded border-[#d5d9e0] focus:ring-[#ffab46]"
                 />
                 <div className="text-xs">
-                  <span className="font-bold text-[#101114] block">Include YouTube Shorts</span>
-                  <span className="text-[#6b7280] block text-[11px] mt-0.5">
+                  <span className="font-bold text-[#242520] block">Include YouTube Shorts</span>
+                  <span className="text-[#676860] block text-[11px] mt-0.5">
                     Automatically tag videos &le; 60 seconds as Shorts and categorize them appropriately.
                   </span>
                 </div>
               </label>
 
               <div className="space-y-2">
-                <div className="text-xs font-semibold text-[#101114]">Sync Scope:</div>
+                <div className="text-xs font-semibold text-[#242520]">Sync Scope:</div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <label className={`p-3 rounded-xl border cursor-pointer text-xs transition-colors flex items-start gap-2.5 ${
                     pendingSyncScope === "latest" ? "bg-amber-50/60 border-amber-300" : "bg-white border-[#d5d9e0]"
@@ -1629,11 +1629,11 @@ export default function AdminVideoManager() {
                       name="syncScope"
                       checked={pendingSyncScope === "latest"}
                       onChange={() => setPendingSyncScope("latest")}
-                      className="mt-0.5 text-[#fcb907]"
+                      className="mt-0.5 text-[#ffab46]"
                     />
                     <div>
-                      <span className="font-bold text-[#101114] block">Latest Uploads &amp; Shorts</span>
-                      <span className="text-[11px] text-[#6b7280]">Fetches the most recent ~100 uploads. Fast, reliable, low API quota.</span>
+                      <span className="font-bold text-[#242520] block">Latest Uploads &amp; Shorts</span>
+                      <span className="text-[11px] text-[#676860]">Fetches the most recent ~100 uploads. Fast, reliable, low API quota.</span>
                     </div>
                   </label>
 
@@ -1645,11 +1645,11 @@ export default function AdminVideoManager() {
                       name="syncScope"
                       checked={pendingSyncScope === "full"}
                       onChange={() => setPendingSyncScope("full")}
-                      className="mt-0.5 text-[#fcb907]"
+                      className="mt-0.5 text-[#ffab46]"
                     />
                     <div>
-                      <span className="font-bold text-[#101114] block">Continuous Deep Crawl</span>
-                      <span className="text-[11px] text-[#6b7280]">Fetches up to 250 videos per cycle to continuously refresh older videos.</span>
+                      <span className="font-bold text-[#242520] block">Continuous Deep Crawl</span>
+                      <span className="text-[11px] text-[#676860]">Fetches up to 250 videos per cycle to continuously refresh older videos.</span>
                     </div>
                   </label>
                 </div>
@@ -1659,34 +1659,34 @@ export default function AdminVideoManager() {
             {/* Live Status Details */}
             <div className="p-3.5 bg-gray-50 border border-gray-200 rounded-xl space-y-2 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-[#6b7280] font-medium">Next Automatic Run:</span>
-                <span className="font-bold text-[#101114] font-mono">
+                <span className="text-[#676860] font-medium">Next Automatic Run:</span>
+                <span className="font-bold text-[#242520] font-mono">
                   {autoSyncConfig?.enabled ? formatCountdown(secondsUntilNextSync) : "Paused"}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#6b7280] font-medium">Last Run Time:</span>
-                <span className="text-[#101114]">
+                <span className="text-[#676860] font-medium">Last Run Time:</span>
+                <span className="text-[#242520]">
                   {autoSyncConfig?.lastRunAt
                     ? new Date(autoSyncConfig.lastRunAt).toLocaleString()
                     : "No runs yet"}
                 </span>
               </div>
               {autoSyncConfig?.lastRunMessage && (
-                <div className="text-[11px] text-[#6b7280] border-t border-gray-200 pt-1.5">
-                  <span className="font-medium text-[#101114]">Status:</span> {autoSyncConfig.lastRunMessage}
+                <div className="text-[11px] text-[#676860] border-t border-gray-200 pt-1.5">
+                  <span className="font-medium text-[#242520]">Status:</span> {autoSyncConfig.lastRunMessage}
                 </div>
               )}
             </div>
 
             {/* Recent History Logs */}
             {autoSyncConfig?.history && autoSyncConfig.history.length > 0 && (
-              <div className="space-y-2 pt-2 border-t border-[#e7e9ee]">
-                <div className="text-xs font-bold uppercase tracking-wider text-[#101114] flex items-center gap-1.5">
-                  <History className="w-3.5 h-3.5 text-[#d97706]" />
+              <div className="space-y-2 pt-2 border-t border-[#e3dfd5]">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#242520] flex items-center gap-1.5">
+                  <History className="w-3.5 h-3.5 text-[#ba470c]" />
                   <span>Recent Automatic Sync Logs</span>
                 </div>
-                <div className="max-h-32 overflow-y-auto rounded-xl border border-[#e7e9ee] divide-y divide-[#e7e9ee] text-[11px]">
+                <div className="max-h-32 overflow-y-auto rounded-xl border border-[#e3dfd5] divide-y divide-[#e3dfd5] text-[11px]">
                   {autoSyncConfig.history.slice(0, 5).map((log, idx) => (
                     <div key={idx} className="p-2.5 flex items-center justify-between bg-white">
                       <div className="flex items-center gap-2">
@@ -1695,7 +1695,7 @@ export default function AdminVideoManager() {
                           {new Date(log.executedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                         </span>
                       </div>
-                      <span className="font-medium text-[#101114]">
+                      <span className="font-medium text-[#242520]">
                         +{log.newVideos} new, {log.updatedVideos} updated
                       </span>
                     </div>
@@ -1705,12 +1705,12 @@ export default function AdminVideoManager() {
             )}
 
             {/* Footer Buttons */}
-            <div className="pt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#e7e9ee]">
+            <div className="pt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#e3dfd5]">
               <button
                 type="button"
                 onClick={() => handleTriggerAutoSync(false)}
                 disabled={isTriggeringAutoSync || isSyncing || isSyncingAll}
-                className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-[#101114] text-xs font-bold rounded-xl transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-[#242520] text-xs font-bold rounded-xl transition-colors cursor-pointer inline-flex items-center gap-1.5"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isTriggeringAutoSync ? "animate-spin" : ""}`} />
                 <span>{isTriggeringAutoSync ? "Triggering..." : "Test Run Auto-Sync Now"}</span>
@@ -1720,7 +1720,7 @@ export default function AdminVideoManager() {
                 <button
                   type="button"
                   onClick={() => setAutoSyncModalOpen(false)}
-                  className="px-4 py-2 bg-white hover:bg-gray-50 text-[#101114] border border-[#d5d9e0] text-xs font-bold uppercase tracking-wider rounded-xl transition-colors cursor-pointer"
+                  className="px-4 py-2 bg-white hover:bg-gray-50 text-[#242520] border border-[#d5d9e0] text-xs font-bold uppercase tracking-wider rounded-xl transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1728,7 +1728,7 @@ export default function AdminVideoManager() {
                   type="button"
                   onClick={handleSaveAutoSyncConfig}
                   disabled={isUpdatingAutoSync}
-                  className="px-5 py-2 bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] text-xs font-black uppercase tracking-wider rounded-xl transition-all disabled:opacity-50 cursor-pointer shadow-xs inline-flex items-center gap-1.5"
+                  className="px-5 py-2 bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider rounded-xl transition-all disabled:opacity-50 cursor-pointer shadow-xs inline-flex items-center gap-1.5"
                 >
                   {isUpdatingAutoSync ? (
                     <>

@@ -64,7 +64,7 @@ export default function StatsSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-16 sm:py-20 bg-[#f6f7f9] border-y border-[#e7e9ee] relative overflow-hidden">
+    <section ref={sectionRef} className="py-16 sm:py-20 bg-[#f7f5ef] border-y border-[#e3dfd5] relative overflow-hidden">
       <div className="wrap relative z-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {STATS.map((stat, idx) => (
@@ -72,24 +72,24 @@ export default function StatsSection() {
               key={idx}
               className="card p-6 flex flex-col justify-between group hover:-translate-y-1 transition-all bg-white"
             >
-              <div className="flex items-center justify-between pb-3 border-b border-[#e7e9ee]">
-                <span className="text-xs font-black uppercase tracking-[0.2em] text-[#d97706]">
+              <div className="flex items-center justify-between pb-3 border-b border-[#e3dfd5]">
+                <span className="text-xs font-black uppercase tracking-[0.2em] text-[#ba470c]">
                   0{idx + 1}
                 </span>
-                <stat.icon className="w-5 h-5 text-[#6b7280] group-hover:text-[#fcb907] transition-colors" />
+                <stat.icon className="w-5 h-5 text-[#676860] group-hover:text-[#ffab46] transition-colors" />
               </div>
 
               <div className="py-5">
-                <div className="text-4xl sm:text-5xl font-black text-[#101114] tracking-tight flex items-baseline">
+                <div className="text-4xl sm:text-5xl font-black text-[#242520] tracking-tight flex items-baseline">
                   <span>{isVisible ? stat.value : 0}</span>
-                  <span className="text-[#d97706] ml-0.5">{stat.suffix}</span>
+                  <span className="text-[#ba470c] ml-0.5">{stat.suffix}</span>
                 </div>
-                <div className="text-sm sm:text-base font-black text-[#101114] mt-2">
+                <div className="text-sm sm:text-base font-black text-[#242520] mt-2">
                   {stat.label}
                 </div>
               </div>
 
-              <p className="text-xs text-[#6b7280] leading-relaxed m-0 font-medium">
+              <p className="text-xs text-[#676860] leading-relaxed m-0 font-medium">
                 {stat.sublabel}
               </p>
             </div>

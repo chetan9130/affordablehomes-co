@@ -9,8 +9,8 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("shipping-delivery-policy");
-  const title = page?.seoTitle || "Shipping & Delivery Policy | ModularHome.com";
-  const description = page?.metaDescription || "Review ModularHome.com's Shipping & Delivery Policy detailing oversized transport, state DOT permits, escort requirements, and delivery day staging.";
+  const title = page?.seoTitle || "Shipping & Delivery Policy | TinyHomes.co";
+  const description = page?.metaDescription || "Review TinyHomes.co's Shipping & Delivery Policy detailing oversized transport, state DOT permits, escort requirements, and delivery day staging.";
   const canonical = getCanonicalUrl("/shipping-delivery-policy");
 
   return {
@@ -21,15 +21,15 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "ModularHome.com",
-      images: [{ url: "/newmodularlogo.png", alt: "Shipping & Delivery Policy" }],
+      siteName: "TinyHomes.co",
+      images: [{ url: "/tinyhomes-logo.png", alt: "Shipping & Delivery Policy" }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/newmodularlogo.png"],
+      images: ["/tinyhomes-logo.png"],
     },
   };
 }
@@ -44,28 +44,28 @@ export default async function ShippingDeliveryPolicyPage() {
   const lastUpdated = "October 2026";
 
   return (
-    <div className="min-h-screen bg-white text-[#101114]">
+    <div className="min-h-screen bg-white text-[#242520]">
       {/* Breadcrumb */}
-      <div className="border-b border-[#e7e9ee] bg-[#fbfbfc]">
-        <div className="wrap py-3 text-xs text-[#6b7280] flex items-center gap-2">
-          <Link href="/" className="hover:text-[#101114] transition-colors">Home</Link>
+      <div className="border-b border-[#e3dfd5] bg-[#fbfbfc]">
+        <div className="wrap py-3 text-xs text-[#676860] flex items-center gap-2">
+          <Link href="/" className="hover:text-[#242520] transition-colors">Home</Link>
           <span>/</span>
-          <span className="text-[#d97706] font-bold">Shipping & Delivery Policy</span>
+          <span className="text-[#ba470c] font-bold">Shipping & Delivery Policy</span>
         </div>
       </div>
 
       {/* Hero Header */}
-      <section className="py-10 sm:py-14 bg-gradient-to-b from-[#f8f9fa] to-white border-b border-[#e7e9ee]">
+      <section className="py-10 sm:py-14 bg-gradient-to-b from-[#f8f9fa] to-white border-b border-[#e3dfd5]">
         <div className="wrap max-w-4xl">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#d97706] mb-3 bg-[#fef3c7] px-3 py-1 rounded-full">
-            <Truck className="w-3.5 h-3.5 text-[#d97706]" />
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c] mb-3 bg-[#fef3c7] px-3 py-1 rounded-full">
+            <Truck className="w-3.5 h-3.5 text-[#ba470c]" />
             <span>Transport Standards & Freight Terms</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-[-1.5px] text-[#101114]">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-[-1.5px] text-[#242520]">
             Shipping & Delivery Policy
           </h1>
-          <p className="mt-2 text-xs sm:text-sm text-[#6b7280]">
-            Last Updated: {lastUpdated} • ModularHome.com
+          <p className="mt-2 text-xs sm:text-sm text-[#676860]">
+            Last Updated: {lastUpdated} • TinyHomes.co
           </p>
         </div>
       </section>
@@ -73,14 +73,14 @@ export default async function ShippingDeliveryPolicyPage() {
       {/* Policy Content */}
       <section className="py-12 bg-white">
         <div className="wrap max-w-4xl space-y-8 text-xs sm:text-sm text-[#374151] leading-relaxed">
-          <div className="p-4 sm:p-5 rounded-[14px] bg-[#f8f9fa] border border-[#e7e9ee]">
-            <p className="font-medium text-[#101114]">
-              ModularHome.com coordinates freight transport of modular residences and building kits across the continental United States. This policy outlines transport responsibilities, oversize DOT permits, site accessibility requirements, and delivery day staging protocols.
+          <div className="p-4 sm:p-5 rounded-[14px] bg-[#f8f9fa] border border-[#e3dfd5]">
+            <p className="font-medium text-[#242520]">
+              TinyHomes.co coordinates freight transport of modular residences and building kits across the continental United States. This policy outlines transport responsibilities, oversize DOT permits, site accessibility requirements, and delivery day staging protocols.
             </p>
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-base sm:text-lg font-black text-[#101114] tracking-tight">
+            <h2 className="text-base sm:text-lg font-black text-[#242520] tracking-tight">
               1. Delivery Scheduling & Transit Windows
             </h2>
             <p>
@@ -89,7 +89,7 @@ export default async function ShippingDeliveryPolicyPage() {
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-base sm:text-lg font-black text-[#101114] tracking-tight">
+            <h2 className="text-base sm:text-lg font-black text-[#242520] tracking-tight">
               2. Oversized DOT Permits & Escort Vehicles
             </h2>
             <p>
@@ -98,7 +98,7 @@ export default async function ShippingDeliveryPolicyPage() {
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-base sm:text-lg font-black text-[#101114] tracking-tight">
+            <h2 className="text-base sm:text-lg font-black text-[#242520] tracking-tight">
               3. Buyer Property Accessibility Obligations
             </h2>
             <p>
@@ -112,7 +112,7 @@ export default async function ShippingDeliveryPolicyPage() {
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-base sm:text-lg font-black text-[#101114] tracking-tight">
+            <h2 className="text-base sm:text-lg font-black text-[#242520] tracking-tight">
               4. Delivery Day Inspection & Bill of Lading
             </h2>
             <p>
@@ -121,7 +121,7 @@ export default async function ShippingDeliveryPolicyPage() {
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-base sm:text-lg font-black text-[#101114] tracking-tight">
+            <h2 className="text-base sm:text-lg font-black text-[#242520] tracking-tight">
               5. Weather Delays & Safety Protocols
             </h2>
             <p>
@@ -130,12 +130,12 @@ export default async function ShippingDeliveryPolicyPage() {
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-base sm:text-lg font-black text-[#101114] tracking-tight">
+            <h2 className="text-base sm:text-lg font-black text-[#242520] tracking-tight">
               6. Freight Questions & Support
             </h2>
-            <div className="p-4 bg-[#f8f9fa] rounded-[12px] border border-[#e7e9ee] space-y-1 text-xs">
-              <div className="font-bold text-[#101114]">ModularHome.com Logistics Dispatch</div>
-              <div>Email: <a href="mailto:amishbuiltbuildings@gmail.com" className="text-[#d97706]">amishbuiltbuildings@gmail.com</a></div>
+            <div className="p-4 bg-[#f8f9fa] rounded-[12px] border border-[#e3dfd5] space-y-1 text-xs">
+              <div className="font-bold text-[#242520]">TinyHomes.co Logistics Dispatch</div>
+              <div>Email: <a href="mailto:amishbuiltbuildings@gmail.com" className="text-[#ba470c]">amishbuiltbuildings@gmail.com</a></div>
               <div>Direct Dispatch Hotline: +1 (812) 595-4033</div>
             </div>
           </div>

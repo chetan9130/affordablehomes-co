@@ -205,7 +205,7 @@ function CheckoutSuccessContent() {
               </div>
               <h3 className="font-bold text-stone-900 text-sm">Factory Build or DIY</h3>
               <p className="text-stone-500 leading-relaxed">
-                Hand plans to your general contractor or contact ModularHome for complete factory framing delivery.
+                Hand plans to your general contractor or contact TinyHomes.co for complete factory framing delivery.
               </p>
             </div>
           </div>

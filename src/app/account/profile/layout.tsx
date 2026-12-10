@@ -2,7 +2,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Account Profile & Settings | Customer Portal",
-  description: "Manage your personal profile, contact information, and security preferences on ModularHome.com.",
+  description: "Manage your personal profile, contact information, and security preferences on TinyHomes.co.",
   robots: {
     index: false,
     follow: false,

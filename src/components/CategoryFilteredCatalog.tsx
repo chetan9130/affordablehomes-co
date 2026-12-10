@@ -254,6 +254,7 @@ export default function CategoryFilteredCatalog({
       // 8. Budget Tier Filter
       if (budgetFilter !== "all") {
         const price = p.startingPrice || 0;
+        if (budgetFilter === "under-50k" && (price <= 0 || price >= 50000)) return false;
         if (price > 0) {
           if (budgetFilter === "under-75k" && price > 75000) return false;
           if (budgetFilter === "75k-150k" && (price < 75000 || price > 150000)) return false;
@@ -391,7 +392,7 @@ export default function CategoryFilteredCatalog({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={isShelter ? "Search bunker plans by name, sqft, or type..." : "Search floor plans by name, style, or type..."}
-              className="w-full bg-white border border-gray-200 pl-10 pr-8 py-2.5 text-xs sm:text-[13px] text-[#101114] placeholder-gray-400 focus:outline-none focus:border-[#fcb907] focus:ring-2 focus:ring-[#fcb907]/20 rounded-xl transition-all shadow-2xs"
+              className="w-full bg-white border border-gray-200 pl-10 pr-8 py-2.5 text-xs sm:text-[13px] text-[#242520] placeholder-gray-400 focus:outline-none focus:border-[#ffab46] focus:ring-2 focus:ring-[#ffab46]/20 rounded-xl transition-all shadow-2xs"
             />
             {searchQuery && (
               <button
@@ -408,9 +409,9 @@ export default function CategoryFilteredCatalog({
           <button
             type="button"
             onClick={handleResetFilters}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-[#101114] hover:text-[#b45309] hover:border-amber-300 transition-all cursor-pointer shadow-2xs self-start sm:self-auto shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-[#242520] hover:text-[#953606] hover:border-amber-300 transition-all cursor-pointer shadow-2xs self-start sm:self-auto shrink-0"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-[#fcb907]" />
+            <RotateCcw className="w-3.5 h-3.5 text-[#ffab46]" />
             <span>Reset All Filters</span>
           </button>
         </div>
@@ -424,7 +425,7 @@ export default function CategoryFilteredCatalog({
               <select
                 value={selectedCategory}
                 onChange={handleCategoryChange}
-                className="w-full bg-transparent text-xs font-bold text-[#101114] focus:outline-none cursor-pointer appearance-none pr-4 py-0.5 truncate"
+                className="w-full bg-transparent text-xs font-bold text-[#242520] focus:outline-none cursor-pointer appearance-none pr-4 py-0.5 truncate"
               >
                 {CATEGORY_SELECT_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -443,7 +444,7 @@ export default function CategoryFilteredCatalog({
               <select
                 value={selectedStyle}
                 onChange={(e) => setSelectedStyle(e.target.value)}
-                className="w-full bg-transparent text-xs font-bold text-[#101114] focus:outline-none cursor-pointer appearance-none pr-4 py-0.5 truncate"
+                className="w-full bg-transparent text-xs font-bold text-[#242520] focus:outline-none cursor-pointer appearance-none pr-4 py-0.5 truncate"
               >
                 {ARCHITECTURAL_STYLES.map((st) => (
                   <option key={st.value} value={st.value}>
@@ -462,7 +463,7 @@ export default function CategoryFilteredCatalog({
               <select
                 value={bedroomFilter}
                 onChange={(e) => setBedroomFilter(e.target.value)}
-                className="w-full bg-transparent text-xs font-bold text-[#101114] focus:outline-none cursor-pointer appearance-none pr-4 py-0.5 truncate"
+                className="w-full bg-transparent text-xs font-bold text-[#242520] focus:outline-none cursor-pointer appearance-none pr-4 py-0.5 truncate"
               >
                 <option value="all">Any Beds</option>
                 <option value="1">1 Bed</option>
@@ -481,7 +482,7 @@ export default function CategoryFilteredCatalog({
               <select
                 value={bathroomFilter}
                 onChange={(e) => setBathroomFilter(e.target.value)}
-                className="w-full bg-transparent text-xs font-bold text-[#101114] focus:outline-none cursor-pointer appearance-none pr-4 py-0.5 truncate"
+                className="w-full bg-transparent text-xs font-bold text-[#242520] focus:outline-none cursor-pointer appearance-none pr-4 py-0.5 truncate"
               >
                 <option value="all">Any Baths</option>
                 <option value="1">1 Bath</option>
@@ -499,7 +500,7 @@ export default function CategoryFilteredCatalog({
               <select
                 value={storiesFilter}
                 onChange={(e) => setStoriesFilter(e.target.value)}
-                className="w-full bg-transparent text-xs font-bold text-[#101114] focus:outline-none cursor-pointer appearance-none pr-4 py-0.5 truncate"
+                className="w-full bg-transparent text-xs font-bold text-[#242520] focus:outline-none cursor-pointer appearance-none pr-4 py-0.5 truncate"
               >
                 <option value="all">Any Levels</option>
                 <option value="1">1 Story</option>
@@ -517,7 +518,7 @@ export default function CategoryFilteredCatalog({
               <select
                 value={minSqft}
                 onChange={(e) => setMinSqft(Number(e.target.value))}
-                className="w-full bg-transparent text-xs font-bold text-[#101114] focus:outline-none cursor-pointer appearance-none pr-4 py-0.5 truncate"
+                className="w-full bg-transparent text-xs font-bold text-[#242520] focus:outline-none cursor-pointer appearance-none pr-4 py-0.5 truncate"
               >
                 <option value={0}>Any Size</option>
                 <option value={500}>500+ sq ft</option>
@@ -537,9 +538,10 @@ export default function CategoryFilteredCatalog({
               <select
                 value={budgetFilter}
                 onChange={(e) => setBudgetFilter(e.target.value)}
-                className="w-full bg-transparent text-xs font-bold text-[#101114] focus:outline-none cursor-pointer appearance-none pr-4 py-0.5 truncate"
+                className="w-full bg-transparent text-xs font-bold text-[#242520] focus:outline-none cursor-pointer appearance-none pr-4 py-0.5 truncate"
               >
                 <option value="all">All Budgets</option>
+                <option value="under-50k">Under $50K</option>
                 <option value="under-75k">Under $75K</option>
                 <option value="75k-150k">$75K – $150K</option>
                 <option value="150k-250k">$150K – $250K</option>
@@ -558,14 +560,14 @@ export default function CategoryFilteredCatalog({
       <div className="py-1 flex items-center justify-between text-xs text-gray-500 border-b border-gray-200/80 pb-3.5">
         <div>
           Showing{" "}
-          <span className="text-[#101114] font-extrabold">
+          <span className="text-[#242520] font-extrabold">
             {filteredProducts.length === 0
               ? 0
               : `${(safePage - 1) * PRODUCTS_PER_PAGE + 1} – ${Math.min(safePage * PRODUCTS_PER_PAGE, filteredProducts.length)}`}
           </span>{" "}
-          of <span className="text-[#101114] font-extrabold">{filteredProducts.length}</span> models
+          of <span className="text-[#242520] font-extrabold">{filteredProducts.length}</span> models
           {selectedCategory !== "All" && (
-            <span className="ml-1 text-[#d97706] font-bold">
+            <span className="ml-1 text-[#ba470c] font-bold">
               in {selectedCategory}
             </span>
           )}
@@ -573,11 +575,11 @@ export default function CategoryFilteredCatalog({
         <div className="flex items-center gap-3">
           {totalPages > 1 && (
             <span className="text-gray-500 font-medium">
-              Page <strong className="text-[#101114]">{safePage}</strong> of {totalPages}
+              Page <strong className="text-[#242520]">{safePage}</strong> of {totalPages}
             </span>
           )}
           {isFiltered && (
-            <span className="text-[#d97706] font-bold text-[11px] sm:text-xs">
+            <span className="text-[#ba470c] font-bold text-[11px] sm:text-xs">
               Filtered results active
             </span>
           )}
@@ -612,7 +614,7 @@ export default function CategoryFilteredCatalog({
                 type="button"
                 onClick={() => handlePageChange(safePage - 1)}
                 disabled={safePage <= 1}
-                className="flex items-center gap-1 px-3.5 py-2 text-xs font-bold rounded-xl border border-gray-200 bg-white text-[#101114] hover:bg-gray-50 hover:border-gray-300 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-2xs"
+                className="flex items-center gap-1 px-3.5 py-2 text-xs font-bold rounded-xl border border-gray-200 bg-white text-[#242520] hover:bg-gray-50 hover:border-gray-300 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-2xs"
                 aria-label="Previous page"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -639,8 +641,8 @@ export default function CategoryFilteredCatalog({
                     aria-current={isActive ? "page" : undefined}
                     className={`min-w-9 h-9 px-3 text-xs font-black rounded-xl transition-all ${
                       isActive
-                        ? "bg-[#101114] text-[#fcb907] shadow-sm"
-                        : "bg-white border border-gray-200 text-[#101114] hover:bg-gray-50 hover:border-gray-300 shadow-2xs"
+                        ? "bg-[#242520] text-[#ffab46] shadow-sm"
+                        : "bg-white border border-gray-200 text-[#242520] hover:bg-gray-50 hover:border-gray-300 shadow-2xs"
                     }`}
                   >
                     {page}
@@ -652,7 +654,7 @@ export default function CategoryFilteredCatalog({
                 type="button"
                 onClick={() => handlePageChange(safePage + 1)}
                 disabled={safePage >= totalPages}
-                className="flex items-center gap-1 px-3.5 py-2 text-xs font-bold rounded-xl border border-gray-200 bg-white text-[#101114] hover:bg-gray-50 hover:border-gray-300 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-2xs"
+                className="flex items-center gap-1 px-3.5 py-2 text-xs font-bold rounded-xl border border-gray-200 bg-white text-[#242520] hover:bg-gray-50 hover:border-gray-300 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-2xs"
                 aria-label="Next page"
               >
                 <span className="hidden sm:inline">Next</span>
@@ -664,7 +666,7 @@ export default function CategoryFilteredCatalog({
       ) : (
         <div className="text-center py-16 bg-[#f8f9fa] border border-gray-200 rounded-2xl p-8 space-y-3">
           <Building2 className="w-12 h-12 text-gray-400 mx-auto" />
-          <h3 className="text-lg font-black uppercase text-[#101114]">
+          <h3 className="text-lg font-black uppercase text-[#242520]">
             No Models Match Your Filter Criteria
           </h3>
           <p className="text-xs text-gray-500 max-w-md mx-auto">
@@ -674,7 +676,7 @@ export default function CategoryFilteredCatalog({
             <button
               type="button"
               onClick={handleResetFilters}
-              className="bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] py-2.5 px-6 text-xs font-extrabold rounded-xl inline-flex items-center gap-2 cursor-pointer shadow-xs transition-all"
+              className="bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] py-2.5 px-6 text-xs font-extrabold rounded-xl inline-flex items-center gap-2 cursor-pointer shadow-xs transition-all"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Reset All Filters</span>

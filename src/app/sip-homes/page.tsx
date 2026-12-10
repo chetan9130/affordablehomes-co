@@ -25,7 +25,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const TITLE = "SIP Homes & Panelized House Kits | Structural Insulated Panels | ModularHome.com";
+const TITLE = "SIP Homes & Panelized House Kits | Structural Insulated Panels | TinyHomes.co";
 const DESCRIPTION =
   "Explore energy-efficient SIP homes and panelized house kits. Engineered structural insulated panels deliver extreme thermal performance (R-24 to R-40) and fast on-site envelope assembly. Installation excluded.";
 const CANONICAL = getCanonicalUrl("/sip-homes");
@@ -43,10 +43,10 @@ export async function generateMetadata(): Promise<Metadata> {
     robots,
     alternates: { canonical: CANONICAL },
     openGraph: {
-      title: `${TITLE} | ModularHome.com`,
+      title: `${TITLE} | TinyHomes.co`,
       description: DESCRIPTION,
       url: CANONICAL,
-      siteName: "ModularHome.com",
+      siteName: "TinyHomes.co",
       images: [
         {
           url: HERO_IMAGE,
@@ -57,7 +57,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${TITLE} | ModularHome.com`,
+      title: `${TITLE} | TinyHomes.co`,
       description: DESCRIPTION,
       images: [HERO_IMAGE],
     },
@@ -185,10 +185,10 @@ export default async function SipHomesPage() {
               <span className="text-xs font-black uppercase tracking-widest text-teal-600">
                 Explore Models
               </span>
-              <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#101114] m-0">
+              <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#242520] m-0">
                 All SIP Home Kit Models ({sipProducts.length})
               </h2>
-              <p className="text-sm text-[#6b7280] mt-1.5 mb-0">
+              <p className="text-sm text-[#676860] mt-1.5 mb-0">
                 Precision-engineered structural insulated panel packages. Verified factory pricing, specs, and architectural layouts.
               </p>
             </div>
@@ -203,7 +203,7 @@ export default async function SipHomesPage() {
               <span className="text-gray-300 hidden sm:inline">•</span>
               <Link
                 href="/steel-house-kits"
-                className="text-xs sm:text-sm font-bold text-[#d97706] hover:text-[#b45309] hover:underline"
+                className="text-xs sm:text-sm font-bold text-[#ba470c] hover:text-[#953606] hover:underline"
               >
                 Switch to Steel House Kits (Installed) →
               </Link>
@@ -227,10 +227,10 @@ export default async function SipHomesPage() {
             <span className="text-xs font-black uppercase tracking-widest text-teal-600 mb-2.5 block">
               Transparent Package Breakdown
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#101114] mb-3">
+            <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#242520] mb-3">
               What Is Included In A SIP Home Kit
             </h2>
-            <p className="text-xs sm:text-base text-[#6b7280] leading-relaxed max-w-2xl mx-auto">
+            <p className="text-xs sm:text-base text-[#676860] leading-relaxed max-w-2xl mx-auto">
               Every package is factory-engineered for extreme thermal efficiency, airtight envelope integrity, and rapid jobsite erection.
             </p>
           </div>
@@ -242,7 +242,7 @@ export default async function SipHomesPage() {
                 <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-5 shadow-xs">
                   <Layers className="w-6 h-6 stroke-[2]" />
                 </div>
-                <h3 className="text-base sm:text-lg font-black text-[#101114] mb-2.5">
+                <h3 className="text-base sm:text-lg font-black text-[#242520] mb-2.5">
                   Structural Insulated Wall Panels (SIP)
                 </h3>
                 <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed m-0">
@@ -257,7 +257,7 @@ export default async function SipHomesPage() {
                 <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-5 shadow-xs">
                   <Home className="w-6 h-6 stroke-[2]" />
                 </div>
-                <h3 className="text-base sm:text-lg font-black text-[#101114] mb-2.5">
+                <h3 className="text-base sm:text-lg font-black text-[#242520] mb-2.5">
                   26-Gauge Metal Roof & Siding
                 </h3>
                 <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed m-0">
@@ -272,7 +272,7 @@ export default async function SipHomesPage() {
                 <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-5 shadow-xs">
                   <ShieldCheck className="w-6 h-6 stroke-[2]" />
                 </div>
-                <h3 className="text-base sm:text-lg font-black text-[#101114] mb-2.5">
+                <h3 className="text-base sm:text-lg font-black text-[#242520] mb-2.5">
                   Engineered Roof Trusses & SIP Roof Panels
                 </h3>
                 <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed m-0">
@@ -287,7 +287,7 @@ export default async function SipHomesPage() {
                 <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-5 shadow-xs">
                   <Zap className="w-6 h-6 stroke-[2]" />
                 </div>
-                <h3 className="text-base sm:text-lg font-black text-[#101114] mb-2.5">
+                <h3 className="text-base sm:text-lg font-black text-[#242520] mb-2.5">
                   Pre-Cut Electrical Chases & Openings
                 </h3>
                 <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed m-0">
@@ -302,7 +302,7 @@ export default async function SipHomesPage() {
                 <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-5 shadow-xs">
                   <FileText className="w-6 h-6 stroke-[2]" />
                 </div>
-                <h3 className="text-base sm:text-lg font-black text-[#101114] mb-2.5">
+                <h3 className="text-base sm:text-lg font-black text-[#242520] mb-2.5">
                   Architectural Blueprints & Fastener Pack
                 </h3>
                 <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed m-0">
@@ -317,7 +317,7 @@ export default async function SipHomesPage() {
                 <div className="w-12 h-12 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center mb-5 shadow-xs">
                   <AlertTriangle className="w-6 h-6 stroke-[2]" />
                 </div>
-                <h3 className="text-base sm:text-lg font-black text-[#101114] mb-2.5">
+                <h3 className="text-base sm:text-lg font-black text-[#242520] mb-2.5">
                   Installation & Slab Excluded
                 </h3>
                 <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed m-0">
@@ -336,10 +336,10 @@ export default async function SipHomesPage() {
             <span className="text-xs font-black uppercase tracking-widest text-teal-600 mb-2.5 block">
               Got Questions?
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#101114] mb-3">
+            <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#242520] mb-3">
               Frequently Asked Questions About SIP Homes
             </h2>
-            <p className="text-xs sm:text-base text-[#6b7280]">
+            <p className="text-xs sm:text-base text-[#676860]">
               Everything you need to know about structural insulated panels, thermal efficiency, delivery, and assembly.
             </p>
           </div>
@@ -350,7 +350,7 @@ export default async function SipHomesPage() {
                 key={idx}
                 className="group bg-white rounded-2xl border border-gray-200/70 p-6 [&_summary::-webkit-details-marker]:hidden transition-all duration-200 hover:border-teal-400"
               >
-                <summary className="flex cursor-pointer items-center justify-between gap-4 font-black text-[#101114] text-base sm:text-lg">
+                <summary className="flex cursor-pointer items-center justify-between gap-4 font-black text-[#242520] text-base sm:text-lg">
                   <span>{faq.q}</span>
                   <span className="shrink-0 rounded-full bg-gray-50 p-1.5 text-gray-900 group-open:rotate-180 transition-transform">
                     <svg

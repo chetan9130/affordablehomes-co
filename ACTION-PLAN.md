@@ -1,4 +1,4 @@
-# SEO Action Plan — ModularHome.com (`SteelWeb`)
+# SEO Action Plan — TinyHomes.co
 
 **Generated:** 2026-11-13  
 **Source Audit:** [FULL-AUDIT-REPORT.md](./FULL-AUDIT-REPORT.md)
@@ -19,7 +19,7 @@
 
 ## 2. Quick Wins (High Impact, Low Effort — Fix Within 1 Week)
 
-2. **Fix Duplicate `| ModularHome.com | ModularHome.com` in `og:title` and `twitter:title`**
+2. **Fix Duplicate `| TinyHomes.co | TinyHomes.co` in `og:title` and `twitter:title`**
    - **Impact:** High (Prevents truncated/spammy social & search previews)
    - **Effort:** Low (5–10 mins)
    - **Files:**
@@ -29,7 +29,7 @@
      - `src/app/modular-homes/page.tsx` (lines 46, 60)
      - `src/app/modular-cabins/page.tsx` (lines 44, 58)
      - `src/app/[slug]/page.tsx` (lines 132, 140)
-   - **Fix:** Remove the extra `| ModularHome.com` concatenation when `TITLE` already includes it.
+   - **Fix:** Remove the extra `| TinyHomes.co` concatenation when `TITLE` already includes it.
 
 3. **Remove Restricted `FAQPage` JSON-LD from Commercial Product Pages**
    - **Impact:** Medium–High (Schema compliance with Google's Aug 2023 policy)
@@ -41,13 +41,13 @@
    - **Impact:** Medium
    - **Effort:** Low
    - **File:** `src/app/page.tsx` (`generateMetadata`)
-   - **Fix:** Include `url: "https://modularhome.com"`, `type: "website"`, and `siteName: "ModularHome.com"` inside `openGraph`, and always set `alternates.canonical` fallback to `https://modularhome.com`.
+   - **Fix:** Include `url: "https://tinyhomes.co"`, `type: "website"`, and `siteName: "TinyHomes.co"` inside `openGraph`, and always set `alternates.canonical` fallback to `https://tinyhomes.co`.
 
 5. **Shorten `/sip-homes` Title & Meta Description**
    - **Impact:** Medium (Prevents SERP truncation)
    - **Effort:** Low
    - **File:** `src/app/sip-homes/page.tsx`
-   - **Fix:** Trim `TITLE` to `≤ 60` chars (e.g., `"SIP Homes & Panelized Kits | ModularHome.com"`) and `DESCRIPTION` to `145–155` chars.
+   - **Fix:** Trim `TITLE` to `≤ 60` chars (e.g., `"SIP Homes & Panelized Kits | TinyHomes.co"`) and `DESCRIPTION` to `145–155` chars.
 
 6. **Create `public/llms.txt` & Add Explicit AI Crawler Rules in `robots.ts`**
    - **Impact:** Medium (AI Search / GEO readiness)
@@ -82,8 +82,8 @@
     - **Effort:** Low (once PSI API key is set)
     - **Commands:**
       ```bash
-      python .agent/skills/seo/scripts/pagespeed.py https://modularhome.com --strategy mobile
-      python .agent/skills/seo/scripts/broken_links.py https://modularhome.com --workers 5
-      python .agent/skills/seo/scripts/internal_links.py https://modularhome.com --depth 2 --max-pages 50
+      python .agent/skills/seo/scripts/pagespeed.py https://tinyhomes.co --strategy mobile
+      python .agent/skills/seo/scripts/broken_links.py https://tinyhomes.co --workers 5
+      python .agent/skills/seo/scripts/internal_links.py https://tinyhomes.co --depth 2 --max-pages 50
       ```
 

@@ -13,7 +13,7 @@ async function runProductionImport() {
 ==============================================================================
 ⚠️  CRITICAL SAFETY WARNING: PRODUCTION SUPABASE WRITE
 ==============================================================================
-This command will write live data to ModularHome Production Supabase.
+This command will write live data to TinyHomes.co Production Supabase.
 
 To proceed, you MUST explicitly confirm by setting the environment variable:
   $env:CONFIRM_PRODUCTION_MIGRATION="true"; npm run migration:production
@@ -30,7 +30,7 @@ Migration aborted for safety.
 ==============================================================================
 🚀 CONFIRMED: EXECUTING LIVE PRODUCTION SUPABASE IMPORT
 ==============================================================================
-Target Database: ModularHome Supabase PostgreSQL
+Target Database: TinyHomes.co Supabase PostgreSQL
 Timestamp: ${new Date().toISOString()}
 ==============================================================================
 `);
@@ -59,7 +59,7 @@ All stages processed in locked sequence:
 6. Pages
 7. Blogs
 8. Existing Redirects
-9. ModularHome Old → New URL Mappings
+9. TinyHomes.co Old → New URL Mappings
 ==============================================================================
 `);
 }

@@ -9,12 +9,12 @@ import { logAdminActivity } from "@/lib/activityLog";
 const memoryMediaAssets: any[] = [
   {
     id: "med-1",
-    filename: "newmodularlogo.png",
-    file_path: "/newmodularlogo.png",
-    public_url: "/newmodularlogo.png",
+    filename: "tinyhomes-logo.png",
+    file_path: "/tinyhomes-logo.png",
+    public_url: "/tinyhomes-logo.png",
     mime_type: "image/png",
-    file_size: 45000,
-    alt_text: "ModularHome Official Brand Logo",
+    file_size: 17868,
+    alt_text: "TinyHomes.co Official Brand Logo",
     created_at: new Date().toISOString(),
   },
   {

@@ -5,7 +5,7 @@ import { headers } from "next/headers";
 import { Phone, ArrowRight, Trees } from "lucide-react";
 import { getCanonicalUrl, getRobotsMetadata } from "@/lib/seo";
 
-const TITLE = "Wood Cabins | Rustic Series Amish-Built Cabins | ModularHome.com";
+const TITLE = "Wood Cabins | Rustic Series Amish-Built Cabins | TinyHomes.co";
 const DESCRIPTION =
   "Rustic Series wood cabins handcrafted by Old Order Amish builders from solid Southern Yellow Pine timber. Tiny Tim, Carrot Top, El Chapo Muchacho and Big Bertha models.";
 const CANONICAL = getCanonicalUrl("/wood-cabins");
@@ -88,7 +88,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: TITLE,
       description: DESCRIPTION,
       url: CANONICAL,
-      siteName: "ModularHome.com",
+      siteName: "TinyHomes.co",
       images: [{ url: CABINS[0].image, alt: "Rustic Series Wood Cabins" }],
       type: "website",
     },
@@ -99,10 +99,10 @@ const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 export default function WoodCabinsPage() {
   return (
-    <main className="bg-[#f6f7f9] min-h-screen">
-      <section className="bg-[#101114] text-white">
+    <main className="bg-[#f7f5ef] min-h-screen">
+      <section className="bg-[#242520] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-          <div className="flex items-center gap-2 text-[#fcb907] text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="flex items-center gap-2 text-[#ffab46] text-xs font-bold uppercase tracking-wider mb-3">
             <Trees className="w-4 h-4" />
             Rustic Series
           </div>
@@ -120,7 +120,7 @@ export default function WoodCabinsPage() {
           {CABINS.map((c) => (
             <article
               key={c.name}
-              className="bg-white rounded-2xl border border-[#e7e9ee] overflow-hidden flex flex-col"
+              className="bg-white rounded-2xl border border-[#e3dfd5] overflow-hidden flex flex-col"
             >
               <div className="relative aspect-[4/3] bg-gray-100">
                 <Image
@@ -132,8 +132,8 @@ export default function WoodCabinsPage() {
                 />
               </div>
               <div className="p-5 flex flex-col flex-1">
-                <h2 className="text-lg font-black text-[#101114]">{c.name}</h2>
-                <p className="mt-1 text-[#d97706] font-black text-xl">
+                <h2 className="text-lg font-black text-[#242520]">{c.name}</h2>
+                <p className="mt-1 text-[#ba470c] font-black text-xl">
                   From {usd(c.priceFrom)}
                 </p>
                 <p className="text-xs text-gray-500">{c.priceNote}</p>
@@ -145,14 +145,14 @@ export default function WoodCabinsPage() {
                 <div className="mt-5 flex gap-2">
                   <Link
                     href="/quote"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#fcb907] text-[#101114] font-bold text-sm rounded-xl py-2.5 hover:bg-[#e5a806]"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#ffab46] text-[#242520] font-bold text-sm rounded-xl py-2.5 hover:bg-[#e5a806]"
                   >
                     Get a Quote <ArrowRight className="w-4 h-4" />
                   </Link>
                   <a
                     href="tel:+18125954033"
                     aria-label="Call 812-595-4033"
-                    className="inline-flex items-center justify-center px-3 rounded-xl border border-[#dfe2e7] text-[#101114] hover:bg-[#f6f7f9]"
+                    className="inline-flex items-center justify-center px-3 rounded-xl border border-[#dfe2e7] text-[#242520] hover:bg-[#f7f5ef]"
                   >
                     <Phone className="w-4 h-4" />
                   </a>

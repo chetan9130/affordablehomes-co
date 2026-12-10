@@ -170,7 +170,7 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
 
     return [
       {
-        q: "What makes ModularHome.com steel structures superior?",
+        q: "What makes TinyHomes.co steel structures superior?",
         a: "Our structures are built with cold-formed galvanized steel framing engineered for hurricane resistance (up to 150 MPH) and extreme longevity with a 50-year structural frame guarantee."
       },
       {
@@ -207,7 +207,7 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
             <div className="wrap py-16 sm:py-20 relative z-10 w-full">
               <div className="max-w-2xl text-left space-y-4">
                 {section.subtitle && (
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#fcb907]/20 border border-[#fcb907]/40 text-[#fcb907] text-xs font-black uppercase tracking-wider">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ffab46]/20 border border-[#ffab46]/40 text-[#ffab46] text-xs font-black uppercase tracking-wider">
                     <span>{section.subtitle}</span>
                   </div>
                 )}
@@ -222,14 +222,14 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
                 <div className="pt-3 flex flex-wrap gap-3">
                   <Link
                     href={primaryLink}
-                    className="bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] py-3 px-6 text-sm font-black rounded-xl shadow-lg transition-all hover:shadow-xl"
+                    className="bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] py-3 px-6 text-sm font-black rounded-xl shadow-lg transition-all hover:shadow-xl"
                   >
                     {primaryLabel}
                   </Link>
                   {secondaryLabel && (
                     <Link
                       href={secondaryLink}
-                      className="bg-white/95 hover:bg-white text-[#101114] py-3 px-6 text-sm font-extrabold rounded-xl transition-all"
+                      className="bg-white/95 hover:bg-white text-[#242520] py-3 px-6 text-sm font-extrabold rounded-xl transition-all"
                     >
                       {secondaryLabel}
                     </Link>
@@ -247,22 +247,22 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
           <div key={section.id || index} className="my-10">
             {section.title && (
               <div className="wrap text-center mb-6">
-                <h3 className="text-xl sm:text-2xl font-black text-[#101114]">{section.title}</h3>
-                {section.subtitle && <p className="text-xs sm:text-sm text-[#6b7280] mt-1">{section.subtitle}</p>}
+                <h3 className="text-xl sm:text-2xl font-black text-[#242520]">{section.title}</h3>
+                {section.subtitle && <p className="text-xs sm:text-sm text-[#676860] mt-1">{section.subtitle}</p>}
               </div>
             )}
             {hasCustomCards ? (
               <div className="wrap">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {data.cards!.map((card, cIdx) => (
-                    <div key={cIdx} className="p-6 rounded-2xl bg-white border border-[#e7e9ee] shadow-sm hover:shadow-md transition-shadow">
-                      <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#d97706] flex items-center justify-center mb-4">
+                    <div key={cIdx} className="p-6 rounded-2xl bg-white border border-[#e3dfd5] shadow-sm hover:shadow-md transition-shadow">
+                      <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#ba470c] flex items-center justify-center mb-4">
                         <CheckCircle2 className="w-5 h-5" />
                       </div>
-                      <h4 className="text-base font-bold text-[#101114]">{card.title}</h4>
-                      <p className="text-xs sm:text-sm text-[#6b7280] mt-2 leading-relaxed">{card.description}</p>
+                      <h4 className="text-base font-bold text-[#242520]">{card.title}</h4>
+                      <p className="text-xs sm:text-sm text-[#676860] mt-2 leading-relaxed">{card.description}</p>
                       {card.link && (
-                        <Link href={card.link} className="inline-flex items-center gap-1 text-xs font-bold text-[#d97706] hover:underline mt-4">
+                        <Link href={card.link} className="inline-flex items-center gap-1 text-xs font-bold text-[#ba470c] hover:underline mt-4">
                           <span>Learn more</span>
                           <ChevronRight className="w-3.5 h-3.5" />
                         </Link>
@@ -280,13 +280,13 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
 
       case "COLLECTION_GRID":
         return (
-          <div key={section.id || index} className="py-12 bg-[#f8f9fa] border-y border-[#e7e9ee]">
+          <div key={section.id || index} className="py-12 bg-[#f8f9fa] border-y border-[#e3dfd5]">
             <div className="wrap">
               <div className="text-center max-w-2xl mx-auto mb-8">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#d97706]">
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
                   {section.subtitle || "Browse By Architectural Style"}
                 </span>
-                <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#101114] mt-1">
+                <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#242520] mt-1">
                   {section.title || "Shop By Home Type"}
                 </h2>
               </div>
@@ -300,26 +300,26 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
         return (
           <div key={section.id || index}>
             {hasCustomSteps ? (
-              <section className="py-16 bg-[#f8f9fa] border-y border-[#e7e9ee]">
+              <section className="py-16 bg-[#f8f9fa] border-y border-[#e3dfd5]">
                 <div className="wrap">
                   <div className="text-center max-w-2xl mx-auto mb-12">
                     {section.subtitle && (
-                      <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#d97706]">
+                      <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
                         {section.subtitle}
                       </span>
                     )}
-                    <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#101114] mt-1">
+                    <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#242520] mt-1">
                       {section.title || "How It Works"}
                     </h2>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                     {data.steps!.map((step, sIdx) => (
-                      <div key={sIdx} className="bg-white p-6 rounded-2xl border border-[#e7e9ee] shadow-sm relative">
-                        <span className="w-9 h-9 rounded-xl bg-[#fcb907] text-[#101114] font-black text-sm flex items-center justify-center mb-4">
+                      <div key={sIdx} className="bg-white p-6 rounded-2xl border border-[#e3dfd5] shadow-sm relative">
+                        <span className="w-9 h-9 rounded-xl bg-[#ffab46] text-[#242520] font-black text-sm flex items-center justify-center mb-4">
                           {step.stepNumber || sIdx + 1}
                         </span>
-                        <h3 className="text-base font-bold text-[#101114] mb-2">{step.title}</h3>
-                        <p className="text-xs sm:text-sm text-[#6b7280] leading-relaxed">{step.description}</p>
+                        <h3 className="text-base font-bold text-[#242520] mb-2">{step.title}</h3>
+                        <p className="text-xs sm:text-sm text-[#676860] leading-relaxed">{step.description}</p>
                       </div>
                     ))}
                   </div>
@@ -341,7 +341,7 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
               <div className="wrap text-center pb-8">
                 <Link
                   href={data.ctaLink || "/quote"}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] font-bold text-xs shadow-md"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-bold text-xs shadow-md"
                 >
                   <span>{data.ctaLabel || "Apply for Financing"}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -357,10 +357,10 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
         return (
           <div key={section.id || index}>
             {embedUrl ? (
-              <section className="py-16 bg-[#101114] text-white">
+              <section className="py-16 bg-[#242520] text-white">
                 <div className="wrap max-w-4xl space-y-6 text-center">
                   {section.subtitle && (
-                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#fcb907]">
+                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#ffab46]">
                       {section.subtitle}
                     </span>
                   )}
@@ -380,7 +380,7 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
                     <div className="pt-2">
                       <Link
                         href={data.ctaLink || "/videos"}
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] font-bold text-xs"
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-bold text-xs"
                       >
                         <span>{data.ctaLabel}</span>
                         <ArrowRight className="w-4 h-4" />
@@ -401,22 +401,22 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
         return (
           <div key={section.id || index}>
             {hasCustomTestimonials ? (
-              <section className="py-16 bg-white border-y border-[#e7e9ee]">
+              <section className="py-16 bg-white border-y border-[#e3dfd5]">
                 <div className="wrap">
                   <div className="text-center max-w-2xl mx-auto mb-10">
                     {section.subtitle && (
-                      <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#d97706]">
+                      <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
                         {section.subtitle}
                       </span>
                     )}
-                    <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#101114] mt-1">
+                    <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#242520] mt-1">
                       {section.title || "Homeowner Reviews"}
                     </h2>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {data.testimonials!.map((t, tIdx) => (
-                      <div key={tIdx} className="p-6 rounded-2xl bg-[#f8f9fa] border border-[#e7e9ee] space-y-3">
-                        <div className="flex items-center gap-1 text-[#fcb907]">
+                      <div key={tIdx} className="p-6 rounded-2xl bg-[#f8f9fa] border border-[#e3dfd5] space-y-3">
+                        <div className="flex items-center gap-1 text-[#ffab46]">
                           {[...Array(t.rating || 5)].map((_, s) => (
                             <Star key={s} className="w-4 h-4 fill-current" />
                           ))}
@@ -424,9 +424,9 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
                         <p className="text-xs sm:text-sm text-[#374151] italic leading-relaxed">
                           &ldquo;{t.text}&rdquo;
                         </p>
-                        <div className="pt-2 border-t border-[#e7e9ee]">
-                          <div className="font-bold text-xs text-[#101114]">{t.name}</div>
-                          {t.location && <div className="text-[11px] text-[#6b7280]">{t.location}</div>}
+                        <div className="pt-2 border-t border-[#e3dfd5]">
+                          <div className="font-bold text-xs text-[#242520]">{t.name}</div>
+                          {t.location && <div className="text-[11px] text-[#676860]">{t.location}</div>}
                         </div>
                       </div>
                     ))}
@@ -448,16 +448,16 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
               : (data.image ? [{ url: data.image, alt: section.title || "Gallery image", caption: "" }] : []));
 
         return (
-          <section key={section.id || index} className="py-12 sm:py-16 bg-[#f8f9fa] border-y border-[#e7e9ee]">
+          <section key={section.id || index} className="py-12 sm:py-16 bg-[#f8f9fa] border-y border-[#e3dfd5]">
             <div className="wrap">
               {section.title && (
                 <div className="text-center max-w-2xl mx-auto mb-8">
                   {section.subtitle && (
-                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#d97706]">
+                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
                       {section.subtitle}
                     </span>
                   )}
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#101114] mt-1">
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#242520] mt-1">
                     {section.title}
                   </h2>
                 </div>
@@ -474,7 +474,7 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
                   {galleryItems.map((item, gIdx) => (
                     <div
                       key={gIdx}
-                      className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#e7e9ee] shadow-sm group bg-gray-100"
+                      className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#e3dfd5] shadow-sm group bg-gray-100"
                     >
                       <Image
                         src={item.url}
@@ -495,7 +495,7 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
               )}
 
               {data.text && (
-                <p className="text-center text-sm text-[#6b7280] mt-6 max-w-2xl mx-auto font-medium">
+                <p className="text-center text-sm text-[#676860] mt-6 max-w-2xl mx-auto font-medium">
                   {data.text}
                 </p>
               )}
@@ -506,17 +506,17 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
 
       case "PRODUCT_GRID": {
         return (
-          <section key={section.id || index} className="py-12 sm:py-16 bg-white border-y border-[#e7e9ee]">
+          <section key={section.id || index} className="py-12 sm:py-16 bg-white border-y border-[#e3dfd5]">
             <div className="wrap space-y-8">
               {(section.title || section.subtitle) && (
                 <div className="text-center max-w-2xl mx-auto">
                   {section.subtitle && (
-                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#d97706]">
+                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
                       {section.subtitle}
                     </span>
                   )}
                   {section.title && (
-                    <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#101114] mt-1">
+                    <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#242520] mt-1">
                       {section.title}
                     </h2>
                   )}
@@ -524,7 +524,7 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
               )}
 
               {data.image && (
-                <div className="relative aspect-[16/9] sm:aspect-[21/9] max-w-4xl mx-auto rounded-2xl overflow-hidden border border-[#e7e9ee] shadow-md bg-gray-50">
+                <div className="relative aspect-[16/9] sm:aspect-[21/9] max-w-4xl mx-auto rounded-2xl overflow-hidden border border-[#e3dfd5] shadow-md bg-gray-50">
                   <Image
                     src={data.image}
                     alt={data.imageAlt || section.title || "Featured Visual"}
@@ -550,13 +550,13 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
       case "FAQ": {
         const faqList = parseFaqItems(section.content, data.faqs);
         return (
-          <section key={section.id || index} className="py-16 sm:py-20 bg-white border-t border-[#e7e9ee]">
+          <section key={section.id || index} className="py-16 sm:py-20 bg-white border-t border-[#e3dfd5]">
             <div className="wrap max-w-4xl">
               <div className="text-center mb-12">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#d97706]">
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
                   {section.subtitle || "Got Questions?"}
                 </span>
-                <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#101114] mt-2">
+                <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#242520] mt-2">
                   {section.title || "Frequently Asked Questions"}
                 </h2>
               </div>
@@ -567,24 +567,24 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
                   return (
                     <div
                       key={fIdx}
-                      className="border border-[#e7e9ee] rounded-[16px] overflow-hidden bg-[#f8f9fa] transition-all"
+                      className="border border-[#e3dfd5] rounded-[16px] overflow-hidden bg-[#f8f9fa] transition-all"
                     >
                       <button
                         onClick={() => setOpenFaqIndex(isOpen ? null : fIdx)}
-                        className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#101114] cursor-pointer hover:bg-[#f1f3f7] transition-colors"
+                        className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#242520] cursor-pointer hover:bg-[#f1f3f7] transition-colors"
                       >
                         <span className="flex items-center gap-3">
-                          <HelpCircle className="w-5 h-5 text-[#fcb907] shrink-0" />
+                          <HelpCircle className="w-5 h-5 text-[#ffab46] shrink-0" />
                           <span>{item.q}</span>
                         </span>
                         {isOpen ? (
-                          <ChevronUp className="w-5 h-5 text-[#6b7280] shrink-0" />
+                          <ChevronUp className="w-5 h-5 text-[#676860] shrink-0" />
                         ) : (
-                          <ChevronDown className="w-5 h-5 text-[#6b7280] shrink-0" />
+                          <ChevronDown className="w-5 h-5 text-[#676860] shrink-0" />
                         )}
                       </button>
                       {isOpen && (
-                        <div className="px-6 pb-6 pt-2 text-xs sm:text-sm text-[#4b5563] leading-relaxed border-t border-[#e7e9ee]/60 bg-white">
+                        <div className="px-6 pb-6 pt-2 text-xs sm:text-sm text-[#4b5563] leading-relaxed border-t border-[#e3dfd5]/60 bg-white">
                           {item.a}
                         </div>
                       )}
@@ -602,10 +602,10 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
         return (
           <div key={section.id || index}>
             {hasCustomCTA ? (
-              <section className="py-16 bg-[#101114] text-white">
+              <section className="py-16 bg-[#242520] text-white">
                 <div className="wrap max-w-3xl text-center space-y-4">
                   {section.subtitle && (
-                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#fcb907]">
+                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#ffab46]">
                       {section.subtitle}
                     </span>
                   )}
@@ -620,7 +620,7 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
                   <div className="pt-4 flex flex-wrap justify-center gap-3">
                     <Link
                       href={data.ctaLink || "/quote"}
-                      className="px-6 py-3 rounded-xl bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] font-black text-sm shadow-lg"
+                      className="px-6 py-3 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-sm shadow-lg"
                     >
                       {data.ctaLabel || "Get Free Quote"}
                     </Link>
@@ -649,14 +649,14 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
             <div className="wrap max-w-4xl space-y-6">
               {section.title && (
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#101114] font-serif">{section.title}</h2>
-                  {section.subtitle && <p className="text-sm text-[#6b7280] mt-1 font-medium">{section.subtitle}</p>}
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#242520] font-serif">{section.title}</h2>
+                  {section.subtitle && <p className="text-sm text-[#676860] mt-1 font-medium">{section.subtitle}</p>}
                 </div>
               )}
 
               {/* Render Section Image if provided */}
               {data.image && (
-                <div className="relative aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden border border-[#e7e9ee] shadow-md bg-gray-50">
+                <div className="relative aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden border border-[#e3dfd5] shadow-md bg-gray-50">
                   <Image
                     src={data.image}
                     alt={data.imageAlt || section.title || page.title || "Section Media"}
@@ -670,7 +670,7 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
               {data.gallery && data.gallery.length > 0 && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 pt-2">
                   {data.gallery.map((imgUrl, gIdx) => (
-                    <div key={gIdx} className="relative aspect-[4/3] rounded-xl overflow-hidden border border-[#e7e9ee] shadow-xs">
+                    <div key={gIdx} className="relative aspect-[4/3] rounded-xl overflow-hidden border border-[#e3dfd5] shadow-xs">
                       <Image
                         src={imgUrl}
                         alt={`${section.title || "Gallery"} ${gIdx + 1}`}
@@ -685,7 +685,7 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
               {/* Render Rich Text Content if present */}
               {data.text && (
                 <div
-                  className="prose prose-lg max-w-none text-[#374151] leading-relaxed prose-headings:font-black prose-headings:text-[#101114] prose-a:text-[#d97706] prose-a:underline hover:prose-a:text-[#b45309]"
+                  className="prose prose-lg max-w-none text-[#374151] leading-relaxed prose-headings:font-black prose-headings:text-[#242520] prose-a:text-[#ba470c] prose-a:underline hover:prose-a:text-[#953606]"
                   dangerouslySetInnerHTML={{ __html: data.text }}
                 />
               )}
@@ -699,28 +699,28 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
   const parsedPageContent = parseContentData(page.content);
 
   return (
-    <div className="min-h-screen bg-white text-[#101114] pt-0 pb-20">
+    <div className="min-h-screen bg-white text-[#242520] pt-0 pb-20">
       {/* 1. Header Banner / Hero */}
-      <section className="relative py-6 sm:py-8 bg-gradient-to-b from-[#f8f9fa] to-white border-b border-[#e7e9ee]">
+      <section className="relative py-6 sm:py-8 bg-gradient-to-b from-[#f8f9fa] to-white border-b border-[#e3dfd5]">
         <div className="wrap">
           {/* Breadcrumbs */}
-          <nav className="flex items-center gap-2 text-xs text-[#6b7280] mb-4 flex-wrap" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#101114] flex items-center gap-1 transition-colors">
+          <nav className="flex items-center gap-2 text-xs text-[#676860] mb-4 flex-wrap" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-[#242520] flex items-center gap-1 transition-colors">
               <Home className="w-3.5 h-3.5" />
               <span>Home</span>
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-[#9ca3af]" />
-            <span className="text-[#101114] font-bold truncate max-w-xs sm:max-w-md">{page.title}</span>
+            <span className="text-[#242520] font-bold truncate max-w-xs sm:max-w-md">{page.title}</span>
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-[#b45309] text-xs font-black uppercase tracking-wider">
-                <span className="w-2 h-2 rounded-full bg-[#fcb907] animate-pulse"></span>
-                <span>ModularHome.com Official Page</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-[#953606] text-xs font-black uppercase tracking-wider">
+                <span className="w-2 h-2 rounded-full bg-[#ffab46] animate-pulse"></span>
+                <span>TinyHomes.co Official Page</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-[#101114] leading-[1.05] font-serif">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-[#242520] leading-[1.05] font-serif">
                 {page.title}
               </h1>
 
@@ -731,10 +731,10 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
               )}
 
               {/* Meta & Share bar */}
-              <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-[#6b7280]">
+              <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-[#676860]">
                 {page.updatedAt && (
                   <span className="flex items-center gap-1.5" suppressHydrationWarning>
-                    <Calendar className="w-3.5 h-3.5 text-[#fcb907]" />
+                    <Calendar className="w-3.5 h-3.5 text-[#ffab46]" />
                     <span suppressHydrationWarning>
                       Updated {(() => {
                         try {
@@ -750,12 +750,12 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
                   </span>
                 )}
                 <span className="flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-[#fcb907]" />
+                  <Clock className="w-3.5 h-3.5 text-[#ffab46]" />
                   <span>3 min read</span>
                 </span>
                 <button
                   onClick={handleShare}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#d5d9e0] bg-white hover:bg-[#f8f9fa] text-[#101114] font-bold text-xs transition-colors cursor-pointer shadow-2xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#d5d9e0] bg-white hover:bg-[#f8f9fa] text-[#242520] font-bold text-xs transition-colors cursor-pointer shadow-2xs"
                 >
                   <Share2 className="w-3.5 h-3.5" />
                   <span>{copied ? "Link Copied!" : "Share Page"}</span>
@@ -765,7 +765,7 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
 
             {page.featuredImage && (
               <div className="lg:col-span-4">
-                <div className="relative aspect-[16/10] sm:aspect-[4/3] rounded-[20px] overflow-hidden border border-[#e7e9ee] shadow-lg">
+                <div className="relative aspect-[16/10] sm:aspect-[4/3] rounded-[20px] overflow-hidden border border-[#e3dfd5] shadow-lg">
                   <Image
                     src={page.featuredImage}
                     alt={page.title}
@@ -785,7 +785,7 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
         <section className="py-12 sm:py-16 bg-white">
           <div className="wrap max-w-4xl space-y-6">
             {parsedPageContent.image && parsedPageContent.image !== page.featuredImage && (
-              <div className="relative aspect-[16/9] rounded-2xl overflow-hidden border border-[#e7e9ee] shadow-md bg-gray-50">
+              <div className="relative aspect-[16/9] rounded-2xl overflow-hidden border border-[#e3dfd5] shadow-md bg-gray-50">
                 <Image
                   src={parsedPageContent.image}
                   alt={page.title}
@@ -797,7 +797,7 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
 
             {parsedPageContent.text && (
               <div
-                className="prose prose-lg max-w-none text-[#374151] leading-relaxed prose-headings:font-black prose-headings:text-[#101114] prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:border-b prose-h2:border-[#e7e9ee] prose-h2:pb-3 prose-h2:mt-10 prose-h3:text-xl prose-h3:mt-8 prose-p:text-[#4b5563] prose-p:leading-relaxed prose-li:text-[#4b5563] prose-strong:text-[#101114] prose-a:text-[#d97706] prose-a:underline hover:prose-a:text-[#b45309]"
+                className="prose prose-lg max-w-none text-[#374151] leading-relaxed prose-headings:font-black prose-headings:text-[#242520] prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:border-b prose-h2:border-[#e3dfd5] prose-h2:pb-3 prose-h2:mt-10 prose-h3:text-xl prose-h3:mt-8 prose-p:text-[#4b5563] prose-p:leading-relaxed prose-li:text-[#4b5563] prose-strong:text-[#242520] prose-a:text-[#ba470c] prose-a:underline hover:prose-a:text-[#953606]"
                 dangerouslySetInnerHTML={{
                   __html: sanitizeHtmlContent(parsedPageContent.text),
                 }}

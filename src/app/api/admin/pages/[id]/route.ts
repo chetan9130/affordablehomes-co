@@ -197,7 +197,7 @@ export async function PUT(
     const content = body.content !== undefined ? body.content : (body.body_html || "");
     const featuredImage = body.featuredImage || body.featured_image || null;
     const imageAlt = body.imageAlt || body.image_alt || `${title} banner`;
-    const seoTitle = body.seoTitle || body.seo_title || `${title} | ModularHome.com`;
+    const seoTitle = body.seoTitle || body.seo_title || `${title} | TinyHomes.co`;
     const metaDescription = body.metaDescription || body.meta_description || subtitle || null;
     const canonicalUrl = body.canonicalUrl || body.canonical_url || null;
     const ogTitle = body.ogTitle || body.og_title || seoTitle;

@@ -22,7 +22,7 @@ export function mapBlogRow(row: Record<string, any>): MappedBlogPost {
   const rawTitle = String(row["Title"] || "").trim();
   const rawBody = String(row["Body HTML"] || "");
   const rawExcerpt = String(row["Excerpt HTML"] || row["Summary HTML"] || row["Excerpt"] || "");
-  const author = String(row["Author"] || "ModularHome Editorial Team").trim();
+  const author = String(row["Author"] || "TinyHomes.co Editorial Team").trim();
   const tags = String(row["Tags"] || "").trim();
   const sourceId = String(row["ID"] || "").trim();
 

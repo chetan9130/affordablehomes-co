@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("floor-plans");
   if (page) {
-    const title = page.seoTitle || `${page.title} | ModularHome.com`;
+    const title = page.seoTitle || `${page.title} | TinyHomes.co`;
     const description = page.metaDescription || page.subtitle || "Download builder-grade floor plans, structural framing plans, and CAD drawings for modular homes, cabins, ADUs, and barndominiums.";
     return {
       title,
@@ -15,14 +15,14 @@ export async function generateMetadata(): Promise<Metadata> {
       openGraph: {
         title: page.ogTitle || title,
         description: page.ogDescription || description,
-        images: page.ogImage ? [{ url: page.ogImage }] : (page.featuredImage ? [{ url: page.featuredImage }] : [{ url: "/newmodularlogo.png" }]),
+        images: page.ogImage ? [{ url: page.ogImage }] : (page.featuredImage ? [{ url: page.featuredImage }] : [{ url: "/tinyhomes-logo.png" }]),
       },
       alternates: page.canonicalUrl ? { canonical: page.canonicalUrl } : undefined,
     };
   }
 
   return {
-    title: "Architectural Floor Plans & Construction Blueprints | ModularHome.com",
+    title: "Architectural Floor Plans & Construction Blueprints | TinyHomes.co",
     description: "Download builder-grade floor plans, structural framing plans, and CAD drawings for modular homes, cabins, ADUs, and barndominiums.",
   };
 }

@@ -76,7 +76,7 @@ export async function GET(request: NextRequest) {
       description: `Admin exported ${customers.length} customer records to CSV`,
     });
 
-    const filename = `modularhome-customers-export-${new Date().toISOString().slice(0, 10)}.csv`;
+    const filename = `tinyhomes-customers-export-${new Date().toISOString().slice(0, 10)}.csv`;
 
     return new NextResponse(csvData, {
       headers: {

@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = reqHeaders.get("host") || "";
   const robots = getRobotsMetadata(host);
 
-  const title = "Modular Home Blog, News & Construction Guides | ModularHome.com";
+  const title = "Modular Home Blog, News & Construction Guides | TinyHomes.co";
   const description =
     "Explore comprehensive modular home building guides, cost breakdowns, factory tours, permitting advice, and architectural floor plan comparisons.";
   const canonical = getCanonicalUrl("/blogs");
@@ -26,15 +26,15 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "ModularHome.com",
-      images: [{ url: "/newmodularlogo.png", alt: title }],
+      siteName: "TinyHomes.co",
+      images: [{ url: "/tinyhomes-logo.png", alt: title }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/newmodularlogo.png"],
+      images: ["/tinyhomes-logo.png"],
     },
   };
 }
@@ -46,15 +46,15 @@ export default async function BlogsIndexPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "ModularHome Blog & Educational Guides",
+    "name": "TinyHomes.co Blog & Educational Guides",
     "description": "Comprehensive educational guides on modular home construction, pricing, financing, land preparation, delivery, and custom floor plans.",
     "url": canonical,
     "publisher": {
       "@type": "Organization",
-      "name": "ModularHome.com",
+      "name": "TinyHomes.co",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://modularhome.com/newmodularlogo.png",
+        "url": "https://tinyhomes.co/tinyhomes-logo.png",
       },
     },
     "mainEntity": {
@@ -65,14 +65,14 @@ export default async function BlogsIndexPage() {
           "@type": "ListItem",
           "position": idx + 1,
           "name": art.title,
-          "url": `https://modularhome.com/blogs/${catSlug}/${art.slug}`,
+          "url": `https://tinyhomes.co/blogs/${catSlug}/${art.slug}`,
         };
       }),
     },
   };
 
   return (
-    <div className="min-h-screen bg-white pt-4 pb-20 text-[#101114]">
+    <div className="min-h-screen bg-white pt-4 pb-20 text-[#242520]">
       {/* Schema.org CollectionPage Injection */}
       <script
         type="application/ld+json"
@@ -81,15 +81,15 @@ export default async function BlogsIndexPage() {
 
       <div className="wrap">
         {/* Header */}
-        <div className="py-6 border-b border-[#e7e9ee] mb-8">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#d97706] mb-2">
-            <BookOpen className="w-4 h-4 text-[#fcb907]" />
-            <span>ModularHome Knowledge Hub</span>
+        <div className="py-6 border-b border-[#e3dfd5] mb-8">
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c] mb-2">
+            <BookOpen className="w-4 h-4 text-[#ffab46]" />
+            <span>TinyHomes.co Knowledge Hub</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#101114]">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#242520]">
             All Blogs &amp; Construction Guides
           </h1>
-          <p className="text-sm sm:text-base text-[#6b7280] max-w-2xl mt-2 leading-relaxed">
+          <p className="text-sm sm:text-base text-[#676860] max-w-2xl mt-2 leading-relaxed">
             Browse all {articles.length} comprehensive guides, cost breakdowns, factory tours, and permitting advice to help you build your dream home.
           </p>
         </div>
