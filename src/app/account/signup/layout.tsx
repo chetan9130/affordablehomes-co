@@ -1,8 +1,8 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Create Customer Account | TinyHomes.co",
-  description: "Create an account to manage orders, floor plan downloads, and quotes on TinyHomes.co.",
+  title: "Create Customer Account | AffordableHomes.co",
+  description: "Create an account to manage orders, floor plan downloads, and quotes on AffordableHomes.co.",
   robots: {
     index: false,
     follow: false,

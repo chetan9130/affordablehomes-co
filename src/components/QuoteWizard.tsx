@@ -260,7 +260,7 @@ export default function QuoteWizard() {
     Boolean(selectedModel.primaryImage && selectedModel.primaryImage.includes("/shelter-plans/"));
 
   const rawImage = selectedModel.primaryImage || selectedModel.image;
-  const imageSrc = (!rawImage || /tinyhomes-logo|newmodularlogo/.test(rawImage))
+  const imageSrc = (!rawImage || /affordablehomes-logo|tinyhomes-logo|newmodularlogo/.test(rawImage))
     ? "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
     : rawImage;
 

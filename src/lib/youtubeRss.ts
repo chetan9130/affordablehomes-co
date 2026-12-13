@@ -39,7 +39,7 @@ export function parseYouTubeAtomFeed(xml: string, fallbackChannelId: string): Vi
 
   // Extract author / channel name
   const channelTitleMatch = xml.match(/<author>[\s\S]*?<name>([\s\S]*?)<\/name>/i);
-  const channelTitle = channelTitleMatch ? channelTitleMatch[1].trim() : "TinyHomes.co";
+  const channelTitle = channelTitleMatch ? channelTitleMatch[1].trim() : "AffordableHomes.co";
 
   // Split into entry blocks
   const entryMatches = xml.match(/<entry>[\s\S]*?<\/entry>/gi);

@@ -66,8 +66,8 @@ function getStoredLastActivity(): number {
 }
 
 function getAdminPageTitle(pathname: string): string {
-  if (!pathname || pathname === "/admin") return "Admin Dashboard | TinyHomes.co";
-  if (pathname === "/admin/login") return "Admin Sign In | TinyHomes.co";
+  if (!pathname || pathname === "/admin") return "Admin Dashboard | AffordableHomes.co";
+  if (pathname === "/admin/login") return "Admin Sign In | AffordableHomes.co";
   if (pathname === "/admin/products") return "Home Models Catalog | Admin Dashboard";
   if (pathname === "/admin/products/new") return "New Home Model | Admin Dashboard";
   if (pathname.startsWith("/admin/products/")) return "Edit Home Model | Admin Dashboard";
@@ -103,7 +103,7 @@ function getAdminPageTitle(pathname: string): string {
   if (pathname === "/admin/settings/navigation") return "Navigation Menus | Admin Dashboard";
   if (pathname === "/admin/shopify") return "Shopify Catalog Sync | Admin Dashboard";
   if (pathname === "/admin/users") return "Admin Team Users | Admin Dashboard";
-  return "TinyHomes.co Admin";
+  return "AffordableHomes.co Admin";
 }
 
 export default function AdminLayout({
@@ -528,8 +528,8 @@ export default function AdminLayout({
             <Link href="/admin" className="flex items-center gap-3 group">
               <div className="bg-white/95 px-3 py-2 rounded-xl border border-white/20 shadow-xs group-hover:scale-102 transition-transform">
                 <Image
-                  src="/tinyhomes-logo.png"
-                  alt="TinyHomes.co Logo"
+                  src="/affordablehomes-logo.png"
+                  alt="AffordableHomes.co Logo"
                   width={170}
                   height={40}
                   className="h-7 sm:h-8 w-auto object-contain"

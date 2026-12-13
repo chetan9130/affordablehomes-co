@@ -16,7 +16,7 @@ export function generateProductUrlMigration(handle: string, title: string): Mapp
     new_path: `/buildings/${handle}`,
     action: "REDIRECT_301",
     verified: true,
-    notes: `Shopify product path to TinyHomes.co buildings route for ${title}`,
+    notes: `Shopify product path to AffordableHomes.co buildings route for ${title}`,
   };
 }
 
@@ -52,6 +52,6 @@ export function generateBlogUrlMigration(blogHandle: string, handle: string, tit
     new_path: `/resources/${handle}`,
     action: "REDIRECT_301",
     verified: true,
-    notes: `Shopify blog path to TinyHomes.co resources route for ${title}`,
+    notes: `Shopify blog path to AffordableHomes.co resources route for ${title}`,
   };
 }

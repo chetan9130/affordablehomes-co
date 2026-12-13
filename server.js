@@ -29,7 +29,7 @@ app
         process.exit(1);
       })
       .listen(port, () => {
-        console.log(`> TinyHomes.co Application ready on port ${port} (mode: ${process.env.NODE_ENV || "production"})`);
+        console.log(`> AffordableHomes.co Application ready on port ${port} (mode: ${process.env.NODE_ENV || "production"})`);
       });
   })
   .catch((err) => {

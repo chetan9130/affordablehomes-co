@@ -53,7 +53,7 @@ export default function BuildingCard({ model, priority = false, categorySlug }: 
 
   const fallbackImg = getCategoryFallbackImage(model.category || model.series, model.name, model.slug);
   const rawImage = model.primaryImage || model.image;
-  const imageSrc = (!rawImage || /tinyhomes-logo|newmodularlogo/.test(rawImage) || rawImage.includes("finallogo"))
+  const imageSrc = (!rawImage || /affordablehomes-logo|tinyhomes-logo|newmodularlogo/.test(rawImage) || rawImage.includes("finallogo"))
     ? fallbackImg
     : rawImage;
 
@@ -148,7 +148,7 @@ export default function BuildingCard({ model, priority = false, categorySlug }: 
           </div>
         </div>
 
-        {/* Action Buttons: View Model, Get Quote & Call Icon in TinyHomes.co Theme */}
+        {/* Action Buttons: View Model, Get Quote & Call Icon in AffordableHomes.co Theme */}
         <div className="pt-2 flex items-center gap-1.5 min-w-0 font-sans">
           <Link
             href={modelUrl}

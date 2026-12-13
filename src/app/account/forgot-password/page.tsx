@@ -44,8 +44,8 @@ export default function ForgotPasswordPage() {
       <div className="w-full max-w-md bg-white rounded-3xl border border-gray-200 shadow-xl p-8 sm:p-10 space-y-6 text-center">
         <Link href="/" className="inline-block hover:opacity-90 transition-opacity">
           <Image
-            src="/tinyhomes-logo.png"
-            alt="TinyHomes.co"
+            src="/affordablehomes-logo.png"
+            alt="AffordableHomes.co"
             width={280}
             height={60}
             className="h-11 sm:h-12 w-auto mx-auto object-contain"

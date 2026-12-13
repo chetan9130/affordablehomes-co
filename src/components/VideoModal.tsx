@@ -38,12 +38,12 @@ export default function VideoModal({ video, onClose }: VideoModalProps) {
   const isDirectVideo = embedSrc.endsWith(".mp4") || embedSrc.endsWith(".webm") || embedSrc.endsWith(".mov");
   const watchUrl = video.youtubeUrl || (video.youtubeVideoId ? `https://www.youtube.com/watch?v=${video.youtubeVideoId}` : "");
   const detailSlug = getVideoSlug(video);
-  const canonicalUrl = `https://tinyhomes.co/videos/${detailSlug}`;
+  const canonicalUrl = `https://affordablehomes.co/videos/${detailSlug}`;
 
   const shareItem = {
-    title: `${video.title} | TinyHomes.co Video Tour`,
+    title: `${video.title} | AffordableHomes.co Video Tour`,
     url: canonicalUrl,
-    description: video.description || `Watch this official video tour on TinyHomes.co`,
+    description: video.description || `Watch this official video tour on AffordableHomes.co`,
     image: video.thumbnail,
     category: video.category,
   };
@@ -111,7 +111,7 @@ export default function VideoModal({ video, onClose }: VideoModalProps) {
         <div className="p-4 sm:p-5 bg-[#161a22] border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1 min-w-0">
             <p className="text-xs text-white/75 line-clamp-2 leading-relaxed">
-              {video.description || "Official architectural tour and modular home build guide by TinyHomes.co."}
+              {video.description || "Official architectural tour and modular home build guide by AffordableHomes.co."}
             </p>
             <div className="flex items-center gap-3 text-[11px] text-white/60 font-mono">
               {video.duration && <span>Duration: {video.duration}</span>}
@@ -131,7 +131,7 @@ export default function VideoModal({ video, onClose }: VideoModalProps) {
               label="Share"
               buttonTitle="Share video tour with SEO link"
               modalTitle="Share Video Tour"
-              modalSubtitle="Share this video tour with canonical TinyHomes.co link"
+              modalSubtitle="Share this video tour with canonical AffordableHomes.co link"
               className="!bg-[var(--r)] hover:!bg-[var(--r-dark)] !text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5"
               iconClassName="w-3.5 h-3.5"
             />

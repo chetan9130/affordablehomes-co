@@ -5,7 +5,7 @@ import { getVideoSitemapChunks } from "@/lib/videoSitemap";
 export const revalidate = 3600;
 
 export async function GET() {
-  const baseUrl = PRODUCTION_CANONICAL_HOST || "https://tinyhomes.co";
+  const baseUrl = PRODUCTION_CANONICAL_HOST || "https://affordablehomes.co";
   const chunks = await getVideoSitemapChunks();
   const lastMod = new Date().toISOString();
 

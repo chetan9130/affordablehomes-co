@@ -54,7 +54,7 @@ export async function GET(
       !u ||
       u.includes("unsplash.com") ||
       u.includes("placeholder") ||
-      u.includes("tinyhomes-logo") ||
+      u.includes("affordablehomes-logo") || u.includes("tinyhomes-logo") ||
       u.includes("finallogo") ||
       u === "undefined" ||
       u === "null";

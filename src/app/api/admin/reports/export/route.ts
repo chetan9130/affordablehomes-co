@@ -66,7 +66,7 @@ export async function GET(request: NextRequest) {
       return new NextResponse(csvContent, {
         headers: {
           "Content-Type": "text/csv; charset=utf-8",
-          "Content-Disposition": `attachment; filename="tinyhomes-orders-register-${new Date().toISOString().slice(0, 10)}.csv"`,
+          "Content-Disposition": `attachment; filename="affordablehomes-orders-register-${new Date().toISOString().slice(0, 10)}.csv"`,
           "Cache-Control": "no-store",
         },
       });
@@ -109,7 +109,7 @@ export async function GET(request: NextRequest) {
       return new NextResponse(csvContent, {
         headers: {
           "Content-Type": "text/csv; charset=utf-8",
-          "Content-Disposition": `attachment; filename="tinyhomes-download-activity-${new Date().toISOString().slice(0, 10)}.csv"`,
+          "Content-Disposition": `attachment; filename="affordablehomes-download-activity-${new Date().toISOString().slice(0, 10)}.csv"`,
           "Cache-Control": "no-store",
         },
       });

@@ -23,7 +23,7 @@ const ACCURATE_FAQS_HERO_IMAGE = "https://cdn.shopify.com/s/files/1/0897/2959/77
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("faqs");
-  const title = page?.seoTitle || "Frequently Asked Questions (FAQs) | TinyHomes.co";
+  const title = page?.seoTitle || "Frequently Asked Questions (FAQs) | AffordableHomes.co";
   const description = page?.metaDescription || "Find clear answers to common questions regarding modular homes, factory construction, building permits, financing, delivery logistics, and warranties.";
   const canonical = getCanonicalUrl("/faqs");
   const metaImage = page?.featuredImage || ACCURATE_FAQS_HERO_IMAGE;
@@ -36,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "TinyHomes.co",
+      siteName: "AffordableHomes.co",
       images: [{ url: metaImage, alt: "Modular Home FAQs" }],
       type: "website",
     },
@@ -97,7 +97,7 @@ const MODULAR_FAQS: FaqItem[] = [
   },
   {
     category: "Financing & Mortgages",
-    question: "Does TinyHomes.co work with approved construction lenders?",
+    question: "Does AffordableHomes.co work with approved construction lenders?",
     answer: "Yes. We partner with national and regional mortgage lenders who specialize in factory modular single-close financing. We provide all required factory draw schedules, builder risk insurance, and architectural specifications directly to your loan officer.",
   },
 

@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: CANONICAL,
-    siteName: "TinyHomes.co",
+    siteName: "AffordableHomes.co",
     images: [{ url: IMAGE, alt: "Modular storage buildings and steel pole barns" }],
   },
   twitter: {
@@ -137,8 +137,8 @@ export default async function ModularStoragePage() {
     numberOfItems: storageProducts.length,
     publisher: {
       "@type": "Organization",
-      name: "TinyHomes.co",
-      url: "https://tinyhomes.co",
+      name: "AffordableHomes.co",
+      url: "https://affordablehomes.co",
     },
     mainEntity: {
       "@type": "ItemList",

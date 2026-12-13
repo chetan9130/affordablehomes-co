@@ -31,8 +31,8 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("about");
-  const title = page?.seoTitle || "About Modular Homes & TinyHomes.co | Modern Prefab Guide";
-  const description = page?.metaDescription || "Learn what modular homes are, how factory precision construction works, the key differences between modular, manufactured, and traditional site-built homes, and why TinyHomes.co is America's leading modern housing marketplace.";
+  const title = page?.seoTitle || "About Modular Homes & AffordableHomes.co | Modern Prefab Guide";
+  const description = page?.metaDescription || "Learn what modular homes are, how factory precision construction works, the key differences between modular, manufactured, and traditional site-built homes, and why AffordableHomes.co is America's leading modern housing marketplace.";
   const canonical = page?.canonicalUrl || getCanonicalUrl("/about");
 
   return {
@@ -43,15 +43,15 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "TinyHomes.co",
-      images: page?.featuredImage ? [{ url: page.featuredImage }] : [{ url: "/tinyhomes-logo.png" }],
+      siteName: "AffordableHomes.co",
+      images: page?.featuredImage ? [{ url: page.featuredImage }] : [{ url: "/affordablehomes-logo.png" }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: page?.featuredImage ? [page.featuredImage] : ["/tinyhomes-logo.png"],
+      images: page?.featuredImage ? [page.featuredImage] : ["/affordablehomes-logo.png"],
     },
   };
 }
@@ -60,7 +60,7 @@ export default async function AboutPage() {
   const page = await getPublicPageBySlug("about");
 
   // High-performance, comprehensive About Us & Modular Housing Knowledge Center
-  const heroBadge = "TinyHomes.co • The Modern Housing Marketplace";
+  const heroBadge = "AffordableHomes.co • The Modern Housing Marketplace";
   const heroTitle = "THE FUTURE OF HOME BUILDING IS MODULAR.";
   const heroSubtitle = "Factory precision engineering, modern architectural design, and 30–50% faster build times across America.";
   const heroImage = page?.featuredImage || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80";
@@ -85,7 +85,7 @@ export default async function AboutPage() {
     },
     {
       q: "Can I customize a modular home floor plan?",
-      a: "Absolutely. At TinyHomes.co, almost every floor plan can be customized. You can reconfigure bedroom and bathroom layouts, adjust ceiling heights, add covered porches or attached garages, upgrade kitchen islands, choose custom siding and metal roofing, and select interior finishes to match your exact vision."
+      a: "Absolutely. At AffordableHomes.co, almost every floor plan can be customized. You can reconfigure bedroom and bathroom layouts, adjust ceiling heights, add covered porches or attached garages, upgrade kitchen islands, choose custom siding and metal roofing, and select interior finishes to match your exact vision."
     },
     {
       q: "Do modular homes have superior energy efficiency?",
@@ -98,29 +98,29 @@ export default async function AboutPage() {
     "@graph": [
       {
         "@type": "AboutPage",
-        "@id": "https://tinyhomes.co/about#webpage",
-        "url": "https://tinyhomes.co/about",
-        "name": "About Modular Homes & TinyHomes.co",
+        "@id": "https://affordablehomes.co/about#webpage",
+        "url": "https://affordablehomes.co/about",
+        "name": "About Modular Homes & AffordableHomes.co",
         "description": "Comprehensive guide to modular homes, factory precision construction methods, and modern prefabricated housing solutions.",
         "isPartOf": {
           "@type": "WebSite",
-          "@id": "https://tinyhomes.co/#website",
-          "name": "TinyHomes.co",
-          "url": "https://tinyhomes.co"
+          "@id": "https://affordablehomes.co/#website",
+          "name": "AffordableHomes.co",
+          "url": "https://affordablehomes.co"
         }
       },
       {
         "@type": "Organization",
-        "@id": "https://tinyhomes.co/#organization",
-        "name": "TinyHomes.co",
-        "url": "https://tinyhomes.co",
-        "logo": "https://tinyhomes.co/tinyhomes-logo.png",
+        "@id": "https://affordablehomes.co/#organization",
+        "name": "AffordableHomes.co",
+        "url": "https://affordablehomes.co",
+        "logo": "https://affordablehomes.co/affordablehomes-logo.png",
         "telephone": "+1-812-595-4033",
         "description": "America's premier marketplace for modular homes, prefab cabins, modern barndominiums, and engineered house kits."
       },
       {
         "@type": "FAQPage",
-        "@id": "https://tinyhomes.co/about#faq",
+        "@id": "https://affordablehomes.co/about#faq",
         "mainEntity": faqs.map(faq => ({
           "@type": "Question",
           "name": faq.q,
@@ -160,7 +160,7 @@ export default async function AboutPage() {
               </p>
 
               <p className="text-sm sm:text-base text-[#4b5563] leading-relaxed max-w-2xl font-body">
-                TinyHomes.co is the nation’s leading marketplace connecting homeowners, landowners, and commercial developers with certified modular manufacturers and turnkey builders. We replace the stress, weather delays, and unpredictability of traditional construction with climate-controlled indoor precision, guaranteed upfront pricing, and nationwide delivery.
+                AffordableHomes.co is the nation’s leading marketplace connecting homeowners, landowners, and commercial developers with certified modular manufacturers and turnkey builders. We replace the stress, weather delays, and unpredictability of traditional construction with climate-controlled indoor precision, guaranteed upfront pricing, and nationwide delivery.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -192,7 +192,7 @@ export default async function AboutPage() {
               <div className="relative aspect-[4/3] rounded-[24px] overflow-hidden border border-[#e3dfd5] shadow-2xl">
                 <Image
                   src={heroImage}
-                  alt="Precision Engineered Modular Home by TinyHomes.co"
+                  alt="Precision Engineered Modular Home by AffordableHomes.co"
                   fill
                   priority
                   className="object-cover"
@@ -331,7 +331,7 @@ export default async function AboutPage() {
                       Feature / Standard
                     </th>
                     <th className="py-4.5 px-6 text-xs font-black uppercase tracking-wider text-[#953606] bg-amber-50/70 border-x border-amber-200 w-1/3">
-                      ⭐ Modular Homes (TinyHomes.co)
+                      ⭐ Modular Homes (AffordableHomes.co)
                     </th>
                     <th className="py-4.5 px-6 text-xs font-bold uppercase tracking-wider text-[#676860] w-1/5">
                       Manufactured (HUD / Mobile)

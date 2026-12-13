@@ -70,7 +70,7 @@ export default function AdminNewProductPage() {
       ...form,
       name: val,
       slug,
-      seoTitle: `${val} | TinyHomes.co`,
+      seoTitle: `${val} | AffordableHomes.co`,
       metaDescription: `Explore ${val} factory-engineered home with modern architectural design.`,
       imageAltText: val,
     });

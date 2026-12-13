@@ -170,8 +170,8 @@ function VerifyEmailInner() {
       {/* Brand */}
       <Link href="/" className="inline-block hover:opacity-90 transition-opacity">
         <Image
-          src="/tinyhomes-logo.png"
-          alt="TinyHomes.co"
+          src="/affordablehomes-logo.png"
+          alt="AffordableHomes.co"
           width={280}
           height={60}
           className="h-11 sm:h-12 w-auto mx-auto object-contain"
@@ -372,7 +372,7 @@ function VerifyEmailInner() {
       {/* Security Footer */}
       <div className="flex items-center justify-center gap-1.5 text-[11px] text-gray-400 text-center pt-2">
         <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-        <span>TinyHomes.co Identity Security Protocol</span>
+        <span>AffordableHomes.co Identity Security Protocol</span>
       </div>
     </div>
   );

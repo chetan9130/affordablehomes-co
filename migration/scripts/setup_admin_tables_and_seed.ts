@@ -100,7 +100,7 @@ async function setupAdminTablesAndSeed() {
   console.log("✓ Admin tables and indexes verified/created successfully.");
 
   // Seed Admin Credentials
-  const adminEmail = (process.env.ADMIN_DEFAULT_EMAIL || "admin@tinyhomes.co").toLowerCase().trim();
+  const adminEmail = (process.env.ADMIN_DEFAULT_EMAIL || "amishbuiltbuildings@gmail.com").toLowerCase().trim();
   const adminPassword = process.env.ADMIN_DEFAULT_PASSWORD || "admin@26";
   const adminName = "Admin Superuser";
   const adminRole = "SUPER_ADMIN";

@@ -84,7 +84,7 @@ const DEFAULT_RULES: PricingRule[] = [
 ];
 
 export const STANDARD_DISCLAIMER =
-  "Preliminary deterministic estimate generated in accordance with TinyHomes.co factory rates (Rule Version v2026.1). Pricing excludes site-specific foundation excavation, local utility hookups, crane offloading, and municipal permit taxes.";
+  "Preliminary deterministic estimate generated in accordance with AffordableHomes.co factory rates (Rule Version v2026.1). Pricing excludes site-specific foundation excavation, local utility hookups, crane offloading, and municipal permit taxes.";
 
 export const STANDARD_INCLUSIONS = [
   "Engineered structural light-gauge steel framing panels",

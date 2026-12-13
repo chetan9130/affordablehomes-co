@@ -37,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "TinyHomes.co",
+      siteName: "AffordableHomes.co",
       images: [{ url: metaImage, alt: "Modular Home Pricing & Packages" }],
       type: "website",
     },
@@ -150,15 +150,15 @@ export default async function PricingPage() {
     "@type": "WebPage",
     name: "Modular Home Pricing & Packages",
     description: "Transparent pricing breakdown for precision modular homes and prefab packages.",
-    url: "https://tinyhomes.co/pricing",
+    url: "https://affordablehomes.co/pricing",
     primaryImageOfPage: {
       "@type": "ImageObject",
       url: ACCURATE_MODULAR_HERO_IMAGE,
     },
     publisher: {
       "@type": "Organization",
-      name: "TinyHomes.co",
-      logo: "https://tinyhomes.co/tinyhomes-logo.png",
+      name: "AffordableHomes.co",
+      logo: "https://affordablehomes.co/affordablehomes-logo.png",
     },
   };
 
@@ -234,7 +234,7 @@ export default async function PricingPage() {
               <div className="relative aspect-[4/3] rounded-[22px] overflow-hidden border border-[#e3dfd5] shadow-2xl group">
                 <Image
                   src={ACCURATE_MODULAR_HERO_IMAGE}
-                  alt="The Modern Craftsman Modular Residence — Precision Factory-Built Modular Home by TinyHomes.co"
+                  alt="The Modern Craftsman Modular Residence — Precision Factory-Built Modular Home by AffordableHomes.co"
                   fill
                   priority
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -410,7 +410,7 @@ export default async function PricingPage() {
               <thead>
                 <tr className="bg-[#242520] text-white">
                   <th className="p-4.5 font-bold text-xs uppercase tracking-wider">Factor</th>
-                  <th className="p-4.5 font-bold text-xs uppercase tracking-wider text-[#ffab46]">TinyHomes.co</th>
+                  <th className="p-4.5 font-bold text-xs uppercase tracking-wider text-[#ffab46]">AffordableHomes.co</th>
                   <th className="p-4.5 font-bold text-xs uppercase tracking-wider text-gray-400">Traditional Site-Built</th>
                 </tr>
               </thead>

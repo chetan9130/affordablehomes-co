@@ -293,7 +293,7 @@ export default function AdminSettingsPage() {
               type="text"
               value={settings.companyName || ""}
               onChange={(e) => setSettings({ ...settings, companyName: e.target.value })}
-              placeholder="e.g. TinyHomes.co"
+              placeholder="e.g. AffordableHomes.co"
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#242520] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46] font-medium"
             />
           </div>
@@ -393,7 +393,7 @@ export default function AdminSettingsPage() {
               </span>
               <div className="bg-white rounded-lg border border-[#e3dfd5] px-4 py-3 flex items-center min-h-[76px] overflow-x-auto">
                 <img
-                  src={settings.logoUrl || "/tinyhomes-logo.png"}
+                  src={settings.logoUrl || "/affordablehomes-logo.png"}
                   alt={settings.companyName || "Company Logo Preview"}
                   style={{ height: `${Number(settings.logoSize) || 56}px`, width: "auto" }}
                   className="object-contain transition-all duration-150"
@@ -605,7 +605,7 @@ export default function AdminSettingsPage() {
               rows={3}
               value={settings.footerText || ""}
               onChange={(e) => setSettings({ ...settings, footerText: e.target.value })}
-              placeholder="TinyHomes.co leads the American prefabricated housing movement..."
+              placeholder="AffordableHomes.co leads the American prefabricated housing movement..."
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#242520] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46] font-medium leading-relaxed"
             />
             <p className="text-[11px] text-[#676860] mt-1">Appears underneath the brand logo in the website footer.</p>
@@ -659,7 +659,7 @@ export default function AdminSettingsPage() {
                 type="text"
                 value={settings.defaultSeoTitle || ""}
                 onChange={(e) => setSettings({ ...settings, defaultSeoTitle: e.target.value })}
-                placeholder="TinyHomes.co | Modern Homes. A Smarter Way to Build."
+                placeholder="AffordableHomes.co | Modern Homes. A Smarter Way to Build."
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#242520] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46] font-medium"
               />
             </div>
@@ -707,7 +707,7 @@ export default function AdminSettingsPage() {
                 Active Sender Address
               </span>
               <span className="text-xs font-mono font-bold text-[#242520] break-all">
-                {emailInfo?.fromEmail || "TinyHomes.co <onboarding@resend.dev>"}
+                {emailInfo?.fromEmail || "AffordableHomes.co <onboarding@resend.dev>"}
               </span>
             </div>
 

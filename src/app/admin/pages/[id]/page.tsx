@@ -289,7 +289,7 @@ export default function AdminEditPage() {
                 type="text"
                 value={page.seoTitle || ""}
                 onChange={(e) => setPage({ ...page, seoTitle: e.target.value })}
-                placeholder="e.g. Modern Steel Cabins | TinyHomes.co"
+                placeholder="e.g. Modern Steel Cabins | AffordableHomes.co"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f7f5ef] text-xs text-[#242520] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
               />
             </div>
@@ -317,7 +317,7 @@ export default function AdminEditPage() {
                   type="text"
                   value={page.canonicalUrl || ""}
                   onChange={(e) => setPage({ ...page, canonicalUrl: e.target.value })}
-                  placeholder="https://tinyhomes.co/..."
+                  placeholder="https://affordablehomes.co/..."
                   className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f7f5ef] text-xs text-[#242520] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
                 />
               </div>

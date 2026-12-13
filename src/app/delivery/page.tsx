@@ -28,7 +28,7 @@ const ACCURATE_DELIVERY_HERO_IMAGE = "https://cdn.shopify.com/s/files/1/0897/295
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("delivery");
-  const title = page?.seoTitle || "Nationwide Delivery & Crane Installation | TinyHomes.co";
+  const title = page?.seoTitle || "Nationwide Delivery & Crane Installation | AffordableHomes.co";
   const description = page?.metaDescription || "Learn about our nationwide modular home delivery network, oversized transport logistics, site access requirements, and precision crane installation procedures.";
   const canonical = getCanonicalUrl("/delivery");
   const metaImage = page?.featuredImage || ACCURATE_DELIVERY_HERO_IMAGE;
@@ -41,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "TinyHomes.co",
+      siteName: "AffordableHomes.co",
       images: [{ url: metaImage, alt: "Modular Home Delivery & Crane Installation" }],
       type: "website",
     },
@@ -138,7 +138,7 @@ const SET_DAY_TIMELINE = [
 
 const DELIVERY_FAQS = [
   {
-    q: "How far nationwide does TinyHomes.co deliver?",
+    q: "How far nationwide does AffordableHomes.co deliver?",
     a: "We ship nationwide across all 48 contiguous United States. Modules are dispatched from regional climate-controlled manufacturing hubs to keep transit mileage and shipping costs as economical as possible.",
   },
   {
@@ -161,11 +161,11 @@ export default async function DeliveryPage() {
     "@type": "WebPage",
     name: "Modular Home Delivery & Crane Installation",
     description: "Nationwide freight logistics, crane placement, and site access requirements for modular homes.",
-    url: "https://tinyhomes.co/delivery",
+    url: "https://affordablehomes.co/delivery",
     publisher: {
       "@type": "Organization",
-      name: "TinyHomes.co",
-      logo: "https://tinyhomes.co/tinyhomes-logo.png",
+      name: "AffordableHomes.co",
+      logo: "https://affordablehomes.co/affordablehomes-logo.png",
     },
   };
 

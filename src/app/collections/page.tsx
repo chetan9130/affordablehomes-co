@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = reqHeaders.get("host") || "";
   const robots = getRobotsMetadata(host);
 
-  const title = "Modular & Prefab Home Collections | TinyHomes.co";
+  const title = "Modular & Prefab Home Collections | AffordableHomes.co";
   const description =
     "Explore our complete curated collections of modular homes, prefab houses, log cabins, barndominiums, ADUs, and house kits.";
   const canonical = getCanonicalUrl("/collections");
@@ -26,14 +26,14 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "TinyHomes.co",
-      images: [{ url: "/tinyhomes-logo.png", alt: title }],
+      siteName: "AffordableHomes.co",
+      images: [{ url: "/affordablehomes-logo.png", alt: title }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/tinyhomes-logo.png"],
+      images: ["/affordablehomes-logo.png"],
     },
   };
 }

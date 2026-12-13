@@ -32,14 +32,14 @@ const manrope = localFont({
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getPublicGlobalSettings();
-  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.NEXT_PUBLIC_SITE_URL || "tinyhomes.co";
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.NEXT_PUBLIC_SITE_URL || "affordablehomes.co";
   const robots = getRobotsMetadata(host);
 
-  const companyName = settings.companyName || "TinyHomes.co";
+  const companyName = settings.companyName || "AffordableHomes.co";
   const title = settings.defaultSeoTitle || `${companyName} | Modern Tiny Homes, Park Models, ADUs & Cabin Kits`;
-  const description = settings.defaultMetaDescription || "Browse affordable tiny homes, park models, ADUs, compact cabins, and DIY house kits delivered nationwide from TinyHomes.co.";
+  const description = settings.defaultMetaDescription || "Browse affordable tiny homes, park models, ADUs, compact cabins, and DIY house kits delivered nationwide from AffordableHomes.co.";
   const siteUrl = PRODUCTION_CANONICAL_HOST;
-  const logoUrl = settings.logoUrl || "/tinyhomes-logo.png";
+  const logoUrl = settings.logoUrl || "/affordablehomes-logo.png";
   const faviconUrl = settings.faviconUrl || "/favicon.png?v=5";
 
   return {

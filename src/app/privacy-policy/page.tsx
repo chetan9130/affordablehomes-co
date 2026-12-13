@@ -9,8 +9,8 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("privacy-policy");
-  const title = page?.seoTitle || "Privacy Policy | TinyHomes.co";
-  const description = page?.metaDescription || "Read TinyHomes.co's Privacy Policy to learn how we protect your personal information, quote requests, and browsing data.";
+  const title = page?.seoTitle || "Privacy Policy | AffordableHomes.co";
+  const description = page?.metaDescription || "Read AffordableHomes.co's Privacy Policy to learn how we protect your personal information, quote requests, and browsing data.";
   const canonical = getCanonicalUrl("/privacy-policy");
 
   return {
@@ -21,15 +21,15 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "TinyHomes.co",
-      images: [{ url: "/tinyhomes-logo.png", alt: "TinyHomes.co Privacy Policy" }],
+      siteName: "AffordableHomes.co",
+      images: [{ url: "/affordablehomes-logo.png", alt: "AffordableHomes.co Privacy Policy" }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/tinyhomes-logo.png"],
+      images: ["/affordablehomes-logo.png"],
     },
   };
 }
@@ -65,7 +65,7 @@ export default async function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="mt-2 text-xs sm:text-sm text-[#676860]">
-            Last Updated: {lastUpdated} • TinyHomes.co
+            Last Updated: {lastUpdated} • AffordableHomes.co
           </p>
         </div>
       </section>
@@ -75,7 +75,7 @@ export default async function PrivacyPolicyPage() {
         <div className="wrap max-w-4xl space-y-8 text-xs sm:text-sm text-[#374151] leading-relaxed">
           <div className="p-4 sm:p-5 rounded-[14px] bg-[#f8f9fa] border border-[#e3dfd5]">
             <p className="font-medium text-[#242520]">
-              TinyHomes.co (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) is committed to safeguarding your personal privacy. This Privacy Policy outlines how we collect, use, disclose, and secure your information when you browse our website, request floor plan quotes, upload custom floor plans, or interact with our sales and customer care teams.
+              AffordableHomes.co (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) is committed to safeguarding your personal privacy. This Privacy Policy outlines how we collect, use, disclose, and secure your information when you browse our website, request floor plan quotes, upload custom floor plans, or interact with our sales and customer care teams.
             </p>
           </div>
 
@@ -154,7 +154,7 @@ export default async function PrivacyPolicyPage() {
               7. Contact Our Privacy Officer
             </h2>
             <div className="p-4 bg-[#f8f9fa] rounded-[12px] border border-[#e3dfd5] space-y-1 text-xs">
-              <div className="font-bold text-[#242520]">TinyHomes.co Privacy Team</div>
+              <div className="font-bold text-[#242520]">AffordableHomes.co Privacy Team</div>
               <div>Email: <a href="mailto:amishbuiltbuildings@gmail.com" className="text-[#ba470c]">amishbuiltbuildings@gmail.com</a></div>
               <div>Phone: +1 (812) 595-4033</div>
             </div>

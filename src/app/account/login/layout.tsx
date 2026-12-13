@@ -1,8 +1,8 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Customer Login | TinyHomes.co",
-  description: "Secure customer account login portal for TinyHomes.co.",
+  title: "Customer Login | AffordableHomes.co",
+  description: "Secure customer account login portal for AffordableHomes.co.",
   robots: {
     index: false,
     follow: false,

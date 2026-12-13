@@ -82,7 +82,7 @@ export default function AdminPagesPage() {
       ...prev,
       title: val,
       slug: prev.slug === "" || prev.slug === autoSlug.slice(0, -1) ? autoSlug : prev.slug,
-      seoTitle: prev.seoTitle === "" || prev.seoTitle === `${prev.title} | TinyHomes.co` ? `${val} | TinyHomes.co` : prev.seoTitle,
+      seoTitle: prev.seoTitle === "" || prev.seoTitle === `${prev.title} | AffordableHomes.co` ? `${val} | AffordableHomes.co` : prev.seoTitle,
     }));
   };
 

@@ -109,7 +109,7 @@ export default function AdminVideoManager() {
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
 
   // Dynamic Domain configuration for copying SEO links
-  const [currentDomain, setCurrentDomain] = useState("https://tinyhomes.co");
+  const [currentDomain, setCurrentDomain] = useState("https://affordablehomes.co");
   const [copyDomainMode, setCopyDomainMode] = useState<"current" | "production" | "relative">("current");
 
   useEffect(() => {
@@ -575,7 +575,7 @@ export default function AdminVideoManager() {
   const getFullVideoUrl = (slugText: string, mode: "current" | "production" | "relative" = copyDomainMode) => {
     const clean = slugText || "tour";
     if (mode === "relative") return `/videos/${clean}`;
-    if (mode === "production") return `https://tinyhomes.co/videos/${clean}`;
+    if (mode === "production") return `https://affordablehomes.co/videos/${clean}`;
     return `${currentDomain}/videos/${clean}`;
   };
 
@@ -923,7 +923,7 @@ export default function AdminVideoManager() {
                 className="bg-transparent font-medium text-[#242520] focus:outline-none cursor-pointer pr-1"
               >
                 <option value="current">Current Host ({currentDomain.replace(/^https?:\/\//, "")})</option>
-                <option value="production">Production (tinyhomes.co)</option>
+                <option value="production">Production (affordablehomes.co)</option>
                 <option value="relative">Relative Path (/videos/...)</option>
               </select>
             </div>

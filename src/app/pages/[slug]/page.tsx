@@ -18,7 +18,7 @@ export async function generateMetadata({
 }: PagesSlugProps): Promise<Metadata> {
   const { slug } = await params;
   if (!slug || slug === "undefined" || slug === "null") {
-    return { title: "Page Not Found | TinyHomes.co" };
+    return { title: "Page Not Found | AffordableHomes.co" };
   }
 
   const model = BUILDING_MODELS.find(
@@ -27,7 +27,7 @@ export async function generateMetadata({
   if (model) {
     const canonical = getCanonicalUrl(`/models/${model.slug}`);
     return {
-      title: `${model.name} | TinyHomes.co`,
+      title: `${model.name} | AffordableHomes.co`,
       description: model.tagline || `Explore the ${model.name} modular home kit.`,
       alternates: { canonical },
     };
@@ -37,7 +37,7 @@ export async function generateMetadata({
 
   if (!page || page.status === "DRAFT" || page.status === "ARCHIVED") {
     return {
-      title: "Page Not Found | TinyHomes.co",
+      title: "Page Not Found | AffordableHomes.co",
       robots: { index: false, follow: false },
     };
   }
@@ -46,10 +46,10 @@ export async function generateMetadata({
   const host = reqHeaders.get("host") || "";
   const robots = getRobotsMetadata(host);
 
-  const title = page.seoTitle || `${page.title} | TinyHomes.co`;
-  const description = page.metaDescription || page.subtitle || `Explore ${page.title} on TinyHomes.co`;
+  const title = page.seoTitle || `${page.title} | AffordableHomes.co`;
+  const description = page.metaDescription || page.subtitle || `Explore ${page.title} on AffordableHomes.co`;
   const canonical = getCanonicalUrl(`/pages/${page.slug}`);
-  const ogImage = page.ogImage || page.featuredImage || "/tinyhomes-logo.png";
+  const ogImage = page.ogImage || page.featuredImage || "/affordablehomes-logo.png";
 
   return {
     title,
@@ -60,7 +60,7 @@ export async function generateMetadata({
       title: page.ogTitle || title,
       description: page.ogDescription || description,
       url: canonical,
-      siteName: "TinyHomes.co",
+      siteName: "AffordableHomes.co",
       images: [{ url: ogImage, alt: page.imageAlt || page.title }],
       type: "website",
     },
@@ -103,10 +103,10 @@ export default async function PagesSlugPage({ params }: PagesSlugProps) {
     ...(page.featuredImage && { image: page.featuredImage }),
     publisher: {
       "@type": "Organization",
-      name: "TinyHomes.co",
+      name: "AffordableHomes.co",
       logo: {
         "@type": "ImageObject",
-        url: "https://tinyhomes.co/tinyhomes-logo.png",
+        url: "https://affordablehomes.co/affordablehomes-logo.png",
       },
     },
   };

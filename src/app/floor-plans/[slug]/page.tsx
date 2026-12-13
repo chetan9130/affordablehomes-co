@@ -28,7 +28,7 @@ async function getFloorPlan(slug: string): Promise<FloorPlan | null> {
       price: Number(foundCustom.price) || 495,
       salePrice: foundCustom.salePrice || foundCustom.sale_price,
       currency: foundCustom.currency || "USD",
-      previewImage: foundCustom.previewImage || foundCustom.preview_image || "/tinyhomes-logo.png",
+      previewImage: foundCustom.previewImage || foundCustom.preview_image || "/affordablehomes-logo.png",
       gallery: foundCustom.gallery || [],
       filePath: foundCustom.filePath || foundCustom.file_path,
       fileFormat: foundCustom.fileFormat || foundCustom.file_format || "PDF + CAD (DWG)",
@@ -70,12 +70,12 @@ export async function generateMetadata({
 
   if (!plan) {
     return {
-      title: "Floor Plan Not Found | TinyHomes.co",
+      title: "Floor Plan Not Found | AffordableHomes.co",
       robots: { index: false, follow: false },
     };
   }
 
-  const title = `${plan.title} - Architectural Floor Plan & Blueprints | TinyHomes.co`;
+  const title = `${plan.title} - Architectural Floor Plan & Blueprints | AffordableHomes.co`;
   const description =
     plan.tagline ||
     plan.description ||
@@ -91,10 +91,10 @@ export async function generateMetadata({
       title,
       description,
       url: canonical,
-      siteName: "TinyHomes.co",
+      siteName: "AffordableHomes.co",
       images: [
         {
-          url: plan.previewImage || "/tinyhomes-logo.png",
+          url: plan.previewImage || "/affordablehomes-logo.png",
           alt: plan.title,
         },
       ],
@@ -104,7 +104,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [plan.previewImage || "/tinyhomes-logo.png"],
+      images: [plan.previewImage || "/affordablehomes-logo.png"],
     },
   };
 }

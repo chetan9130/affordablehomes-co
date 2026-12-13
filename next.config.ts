@@ -125,11 +125,11 @@ const nextConfig: NextConfig = {
       // Local / Custom domains
       {
         protocol: "https",
-        hostname: "*.tinyhomes.co",
+        hostname: "*.affordablehomes.co",
       },
       {
         protocol: "https",
-        hostname: "tinyhomes.co",
+        hostname: "affordablehomes.co",
       },
       {
         protocol: "http",

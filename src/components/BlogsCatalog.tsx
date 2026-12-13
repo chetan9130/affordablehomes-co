@@ -225,7 +225,7 @@ export default function BlogsCatalog({ initialArticles }: BlogsCatalogProps) {
                 {/* Card Footer */}
                 <div className="p-5 pt-0 flex items-center justify-between border-t border-gray-50 mt-2">
                   <span className="text-[11px] font-bold text-[#676860] truncate max-w-[150px]">
-                    By {article.author || "TinyHomes.co Team"}
+                    By {article.author || "AffordableHomes.co Team"}
                   </span>
                   <span className="text-xs font-bold text-[#ba470c] inline-flex items-center gap-1 group-hover:underline">
                     <span>Read Article</span>

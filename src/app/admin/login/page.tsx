@@ -183,7 +183,7 @@ function LoginForm() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="admin@tinyhomes.co"
+                    placeholder="admin@affordablehomes.co"
                     className="block w-full pl-10 pr-4 py-2.5 bg-[#f8f9fa] hover:bg-[#f1f3f6] focus:bg-white border border-gray-200 rounded-xl text-[#242520] text-xs sm:text-sm placeholder-gray-400 focus:outline-none focus:border-[#ffab46] focus:ring-2 focus:ring-[#ffab46]/20 transition-all font-medium"
                   />
                 </div>
@@ -306,7 +306,7 @@ function LoginForm() {
           className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-[#ba470c] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Return to TinyHomes.co</span>
+          <span>Return to AffordableHomes.co</span>
         </Link>
       </div>
     </div>
@@ -330,8 +330,8 @@ export default function AdminLoginPage() {
       <header className="relative z-20 wrap py-3 sm:py-4 flex items-center justify-between shrink-0">
         <Link href="/" className="flex items-center gap-3 group">
           <Image
-            src="/tinyhomes-logo.png"
-            alt="TinyHomes.co Logo"
+            src="/affordablehomes-logo.png"
+            alt="AffordableHomes.co Logo"
             width={200}
             height={45}
             className="h-7 sm:h-8 md:h-9 w-auto object-contain hover:opacity-90 transition-opacity"
@@ -415,7 +415,7 @@ export default function AdminLoginPage() {
       <footer className="relative z-20 border-t border-gray-200/80 py-2.5 bg-white/90 backdrop-blur-xs shrink-0">
         <div className="wrap flex flex-col sm:flex-row items-center justify-between gap-1 text-[11px] text-gray-500">
           <div>
-            © {new Date().getFullYear()} TinyHomes.co Inc. All rights reserved. Executive Management System.
+            © {new Date().getFullYear()} AffordableHomes.co Inc. All rights reserved. Executive Management System.
           </div>
           <div className="flex items-center gap-3">
             <span className="hover:text-gray-700 transition-colors">SSL 256-Bit</span>

@@ -101,7 +101,7 @@ export default function HomeProductCard({ product }: HomeProductCardProps) {
           </div>
         </div>
 
-        {/* Action Buttons: View Model, Get Quote & Call Icon in TinyHomes.co Theme */}
+        {/* Action Buttons: View Model, Get Quote & Call Icon in AffordableHomes.co Theme */}
         <div className="pt-2 flex items-center gap-1.5 min-w-0 font-sans">
           <Link
             href={href}

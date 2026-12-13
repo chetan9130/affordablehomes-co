@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("warranty");
-  const title = page?.seoTitle || "10-Year Structural Warranty & Homeowner Guarantee | TinyHomes.co";
+  const title = page?.seoTitle || "10-Year Structural Warranty & Homeowner Guarantee | AffordableHomes.co";
   const description = page?.metaDescription || "Learn about our comprehensive 10-year major structural warranty, 2-year mechanical protection, and 1-year fit-and-finish homeowner guarantee.";
   const canonical = getCanonicalUrl("/warranty");
 
@@ -31,15 +31,15 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "TinyHomes.co",
-      images: [{ url: "/tinyhomes-logo.png", alt: "Modular Home Warranty Coverage" }],
+      siteName: "AffordableHomes.co",
+      images: [{ url: "/affordablehomes-logo.png", alt: "Modular Home Warranty Coverage" }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/tinyhomes-logo.png"],
+      images: ["/affordablehomes-logo.png"],
     },
   };
 }
@@ -114,11 +114,11 @@ export default async function WarrantyPage() {
     "@type": "WebPage",
     name: "Modular Home Warranty Coverage",
     description: "10-year structural warranty and homeowner protection policies for modular residences.",
-    url: "https://tinyhomes.co/warranty",
+    url: "https://affordablehomes.co/warranty",
     publisher: {
       "@type": "Organization",
-      name: "TinyHomes.co",
-      logo: "https://tinyhomes.co/tinyhomes-logo.png",
+      name: "AffordableHomes.co",
+      logo: "https://affordablehomes.co/affordablehomes-logo.png",
     },
   };
 
@@ -149,7 +149,7 @@ export default async function WarrantyPage() {
             10-Year Structural Warranty & Guarantee
           </h1>
           <p className="mt-4 text-base sm:text-lg text-[#676860] max-w-2xl mx-auto leading-relaxed">
-            Every home manufactured through TinyHomes.co is backed by our multi-tiered warranty coverage, protecting your investment with absolute peace of mind.
+            Every home manufactured through AffordableHomes.co is backed by our multi-tiered warranty coverage, protecting your investment with absolute peace of mind.
           </p>
         </div>
       </section>

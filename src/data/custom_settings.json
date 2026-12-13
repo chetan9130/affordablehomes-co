@@ -1,6 +1,6 @@
 {
-  "companyName": "TinyHomes.co",
-  "logoUrl": "/tinyhomes-logo.png",
+  "companyName": "AffordableHomes.co",
+  "logoUrl": "/affordablehomes-logo.png",
   "faviconUrl": "/favicon.png?v=5",
   "phone": "+1 (812) 595-4033",
   "email": "amishbuiltbuildings@gmail.com",
@@ -76,7 +76,7 @@
       "isVisible": true
     }
   ],
-  "footerText": "TinyHomes.co is the leading precision steel-frame and modular home manufacturer delivering sustainable, energy-efficient luxury homes in record time.",
+  "footerText": "AffordableHomes.co is the leading precision steel-frame and modular home manufacturer delivering sustainable, energy-efficient luxury homes in record time.",
   "footerLinks": [
     {
       "href": "/privacy",
@@ -95,8 +95,8 @@
       "label": "Admin Portal"
     }
   ],
-  "defaultSeoTitle": "TinyHomes.co | Modern Tiny Homes, Park Models, ADUs & Cabin Kits",
-  "defaultMetaDescription": "Browse affordable tiny homes, park models, ADUs, compact cabins, and DIY house kits delivered nationwide from TinyHomes.co.",
+  "defaultSeoTitle": "AffordableHomes.co | Modern Tiny Homes, Park Models, ADUs & Cabin Kits",
+  "defaultMetaDescription": "Browse affordable tiny homes, park models, ADUs, compact cabins, and DIY house kits delivered nationwide from AffordableHomes.co.",
   "ctaLabel": "Get Your Free Quote",
   "ctaLink": "/quote"
 }

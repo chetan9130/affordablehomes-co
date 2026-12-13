@@ -106,7 +106,7 @@ export default function AdminEditBlogPage() {
             price: b.price || b.startingPrice || "$265,000",
             qualityBadge: b.qualityBadge || "Amish-Built Quality",
             pullQuote: b.pullQuote || "A spacious, stylish, and affordable modular cabin — perfect for your forever home, vacation retreat, or rental property.",
-            pullQuoteAuthor: b.pullQuoteAuthor || "TinyHomes.co Architectural Review",
+            pullQuoteAuthor: b.pullQuoteAuthor || "AffordableHomes.co Architectural Review",
             customFeatures: parsedFeatures,
           });
 
@@ -482,7 +482,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 type="text"
                 value={blog.pullQuoteAuthor || ""}
                 onChange={(e) => setBlog({ ...blog, pullQuoteAuthor: e.target.value })}
-                placeholder="e.g. TinyHomes.co Architectural Review"
+                placeholder="e.g. AffordableHomes.co Architectural Review"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f7f5ef] text-xs text-[#242520] font-medium focus:bg-white focus:ring-2 focus:ring-[#ffab46]"
               />
             </div>

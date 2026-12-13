@@ -35,27 +35,27 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
   useEffect(() => {
     if (typeof document === "undefined") return;
     if (pathname === "/account") {
-      document.title = "My Account Dashboard | TinyHomes.co";
+      document.title = "My Account Dashboard | AffordableHomes.co";
     } else if (pathname === "/account/orders") {
-      document.title = "My Orders & Receipts | TinyHomes.co";
+      document.title = "My Orders & Receipts | AffordableHomes.co";
     } else if (pathname.startsWith("/account/orders/")) {
-      document.title = "Order Details | TinyHomes.co";
+      document.title = "Order Details | AffordableHomes.co";
     } else if (pathname === "/account/downloads") {
-      document.title = "My Blueprint Downloads | TinyHomes.co";
+      document.title = "My Blueprint Downloads | AffordableHomes.co";
     } else if (pathname === "/account/profile") {
-      document.title = "Account Profile & Settings | TinyHomes.co";
+      document.title = "Account Profile & Settings | AffordableHomes.co";
     } else if (pathname === "/account/forgot-password") {
-      document.title = "Forgot Password | TinyHomes.co";
+      document.title = "Forgot Password | AffordableHomes.co";
     } else if (pathname === "/account/reset-password") {
-      document.title = "Reset Password | TinyHomes.co";
+      document.title = "Reset Password | AffordableHomes.co";
     } else if (pathname.startsWith("/account/invoices/")) {
-      document.title = "Order Invoice & Receipt | TinyHomes.co";
+      document.title = "Order Invoice & Receipt | AffordableHomes.co";
     } else if (pathname === "/account/verify") {
-      document.title = "Verify Customer Email | TinyHomes.co";
+      document.title = "Verify Customer Email | AffordableHomes.co";
     } else if (pathname === "/account/login") {
-      document.title = "Customer Sign In | TinyHomes.co";
+      document.title = "Customer Sign In | AffordableHomes.co";
     } else if (pathname === "/account/signup") {
-      document.title = "Create Customer Account | TinyHomes.co";
+      document.title = "Create Customer Account | AffordableHomes.co";
     }
   }, [pathname]);
 

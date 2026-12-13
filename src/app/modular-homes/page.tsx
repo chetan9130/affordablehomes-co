@@ -25,7 +25,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const TITLE = "Modular Homes & Modern Prefab Floor Plans | TinyHomes.co";
+const TITLE = "Modular Homes & Modern Prefab Floor Plans | AffordableHomes.co";
 const DESCRIPTION =
   "Explore precision-engineered modular homes, custom prefab floor plans, and turnkey residences. Factory-built with commercial-grade steel framing, superior insulation, and nationwide delivery.";
 const CANONICAL = getCanonicalUrl("/modular-homes");
@@ -43,10 +43,10 @@ export async function generateMetadata(): Promise<Metadata> {
     robots,
     alternates: { canonical: CANONICAL },
     openGraph: {
-      title: `${TITLE} | TinyHomes.co`,
+      title: `${TITLE} | AffordableHomes.co`,
       description: DESCRIPTION,
       url: CANONICAL,
-      siteName: "TinyHomes.co",
+      siteName: "AffordableHomes.co",
       images: [
         {
           url: HERO_IMAGE,
@@ -57,7 +57,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${TITLE} | TinyHomes.co`,
+      title: `${TITLE} | AffordableHomes.co`,
       description: DESCRIPTION,
       images: [HERO_IMAGE],
     },
@@ -156,8 +156,8 @@ export default async function ModularHomesPage() {
     numberOfItems: modularProducts.length,
     publisher: {
       "@type": "Organization",
-      name: "TinyHomes.co",
-      url: "https://tinyhomes.co",
+      name: "AffordableHomes.co",
+      url: "https://affordablehomes.co",
     },
     mainEntity: {
       "@type": "ItemList",

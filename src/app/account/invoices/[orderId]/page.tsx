@@ -82,15 +82,15 @@ export default function InvoicePage() {
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 border-b border-gray-200 pb-8">
           <div className="space-y-3">
             <Image
-              src="/tinyhomes-logo.png"
-              alt="TinyHomes.co"
+              src="/affordablehomes-logo.png"
+              alt="AffordableHomes.co"
               width={240}
               height={56}
               className="h-10 sm:h-11 w-auto object-contain"
               priority
             />
             <div className="text-xs text-gray-500 leading-relaxed">
-              <div className="font-bold text-[#242520]">TinyHomes.co LLC</div>
+              <div className="font-bold text-[#242520]">AffordableHomes.co LLC</div>
               <div>100 Industrial Parkway</div>
               <div>Austin, TX 78701</div>
               <div>Phone: +1 (812) 595-4033</div>
@@ -182,9 +182,9 @@ export default function InvoicePage() {
 
         {/* Footer Notes */}
         <div className="pt-8 border-t border-gray-200 text-center space-y-1 text-xs text-gray-400">
-          <p className="font-bold text-gray-600">Thank you for choosing TinyHomes.co Precision Engineering.</p>
+          <p className="font-bold text-gray-600">Thank you for choosing AffordableHomes.co Precision Engineering.</p>
           <p>This invoice serves as proof of purchase and grants licensing for single-structure construction.</p>
-          <p>TinyHomes.co • amishbuiltbuildings@gmail.com • +1 (812) 595-4033</p>
+          <p>AffordableHomes.co • amishbuiltbuildings@gmail.com • +1 (812) 595-4033</p>
         </div>
       </div>
     </div>

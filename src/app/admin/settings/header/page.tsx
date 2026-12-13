@@ -141,7 +141,7 @@ export default function AdminHeaderSettingsPage() {
 
           <ImageUpload
             label="Header Brand Logo"
-            value={settings?.logoUrl || "/tinyhomes-logo.png"}
+            value={settings?.logoUrl || "/affordablehomes-logo.png"}
             onChange={(url) => setSettings({ ...settings, logoUrl: url })}
             folder="branding"
             aspectRatio="logo"

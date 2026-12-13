@@ -52,7 +52,7 @@ export async function GET(request: NextRequest) {
         !u ||
         u.includes("unsplash.com") ||
         u.includes("placeholder") ||
-        u.includes("tinyhomes-logo") ||
+        u.includes("affordablehomes-logo") || u.includes("tinyhomes-logo") ||
         u.includes("finallogo") ||
         u === "undefined" ||
         u === "null";
@@ -103,7 +103,7 @@ export async function GET(request: NextRequest) {
             handle: handle,
             description: col.description || "",
             description_html: col.description || "",
-            seo_title: `${col.name} | TinyHomes.co`,
+            seo_title: `${col.name} | AffordableHomes.co`,
             seo_description: col.description || "",
             published: true,
             status: "PUBLISHED",
@@ -183,7 +183,7 @@ export async function POST(request: NextRequest) {
       handle: cleanSlug,
       title: name,
       description_html: description || null,
-      seo_title: seoTitle || `${name} | TinyHomes.co`,
+      seo_title: seoTitle || `${name} | AffordableHomes.co`,
       seo_description: seoDescription || (description ? description.replace(/<[^>]*>?/gm, "").slice(0, 160) : null),
       image,
       banner_image: bannerImage,

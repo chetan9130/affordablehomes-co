@@ -98,7 +98,7 @@ export default function CategoryCollectionRenderer({
             variant="button"
             label="Share Collection"
             item={{
-              title: `${title} - TinyHomes.co`,
+              title: `${title} - AffordableHomes.co`,
               url: canonicalPath,
               description: defaultTagline,
               image: heroImage,

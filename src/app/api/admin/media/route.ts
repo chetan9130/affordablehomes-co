@@ -9,12 +9,12 @@ import { logAdminActivity } from "@/lib/activityLog";
 const memoryMediaAssets: any[] = [
   {
     id: "med-1",
-    filename: "tinyhomes-logo.png",
-    file_path: "/tinyhomes-logo.png",
-    public_url: "/tinyhomes-logo.png",
+    filename: "affordablehomes-logo.png",
+    file_path: "/affordablehomes-logo.png",
+    public_url: "/affordablehomes-logo.png",
     mime_type: "image/png",
     file_size: 17868,
-    alt_text: "TinyHomes.co Official Brand Logo",
+    alt_text: "AffordableHomes.co Official Brand Logo",
     created_at: new Date().toISOString(),
   },
   {

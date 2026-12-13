@@ -24,8 +24,8 @@ export interface PublicGlobalSettings {
 }
 
 export const DEFAULT_SETTINGS: PublicGlobalSettings = {
-  companyName: "TinyHomes.co",
-  logoUrl: "/tinyhomes-logo.png",
+  companyName: "AffordableHomes.co",
+  logoUrl: "/affordablehomes-logo.png",
   logoSize: 56,
   faviconUrl: "/favicon.png?v=5",
   phone: "+1 (812) 595-4033",
@@ -55,7 +55,7 @@ export const DEFAULT_SETTINGS: PublicGlobalSettings = {
     { label: "A-Frames", href: "/a-frame-homes" },
     { label: "Commercial", href: "/commercial-modular-buildings" },
   ],
-  footerText: "TinyHomes.co leads the American prefabricated housing movement with precision-engineered modular residences, luxury barndominiums, and rapid-deployment cabin kits.",
+  footerText: "AffordableHomes.co leads the American prefabricated housing movement with precision-engineered modular residences, luxury barndominiums, and rapid-deployment cabin kits.",
   footerLinks: [
     { label: "Modular Homes", href: "/modular-homes" },
     { label: "Cabins", href: "/cabins" },
@@ -65,8 +65,8 @@ export const DEFAULT_SETTINGS: PublicGlobalSettings = {
     { label: "Video Gallery", href: "/videos" },
     { label: "Quote Wizard", href: "/quote" },
   ],
-  defaultSeoTitle: "TinyHomes.co | Modern Tiny Homes, Park Models, ADUs & Cabin Kits",
-  defaultMetaDescription: "Browse affordable tiny homes, park models, ADUs, compact cabins, and DIY house kits delivered nationwide from TinyHomes.co.",
+  defaultSeoTitle: "AffordableHomes.co | Modern Tiny Homes, Park Models, ADUs & Cabin Kits",
+  defaultMetaDescription: "Browse affordable tiny homes, park models, ADUs, compact cabins, and DIY house kits delivered nationwide from AffordableHomes.co.",
   ctaLabel: "Get Your Free Quote",
   ctaLink: "/quote",
 };
@@ -201,10 +201,14 @@ export async function getPublicGlobalSettings(): Promise<PublicGlobalSettings> {
 
     const companyName = brandCopy(merged.companyName);
     const legacyIdentity = companyName !== merged.companyName;
+    const isLegacyLogo =
+      legacyIdentity ||
+      !merged.logoUrl ||
+      /tinyhomes-logo|newmodularlogo|affordable-houses-logo|^\/logo\.png$/i.test(merged.logoUrl);
     return {
       ...merged,
       companyName,
-      logoUrl: legacyIdentity ? "/tinyhomes-logo.png" : merged.logoUrl,
+      logoUrl: isLegacyLogo ? "/affordablehomes-logo.png" : merged.logoUrl,
       faviconUrl: legacyIdentity ? "/favicon.png?v=5" : merged.faviconUrl,
       announcementText: brandCopy(merged.announcementText),
       defaultSeoTitle: legacyIdentity ? DEFAULT_SETTINGS.defaultSeoTitle : brandCopy(merged.defaultSeoTitle),

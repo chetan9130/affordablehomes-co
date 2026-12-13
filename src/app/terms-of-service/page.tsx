@@ -9,8 +9,8 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("terms-of-service");
-  const title = page?.seoTitle || "Terms of Service | TinyHomes.co";
-  const description = page?.metaDescription || "Read TinyHomes.co's Terms of Service governing website usage, floor plan quotes, architectural blueprints, and sales agreements.";
+  const title = page?.seoTitle || "Terms of Service | AffordableHomes.co";
+  const description = page?.metaDescription || "Read AffordableHomes.co's Terms of Service governing website usage, floor plan quotes, architectural blueprints, and sales agreements.";
   const canonical = getCanonicalUrl("/terms-of-service");
 
   return {
@@ -21,15 +21,15 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "TinyHomes.co",
-      images: [{ url: "/tinyhomes-logo.png", alt: "TinyHomes.co Terms of Service" }],
+      siteName: "AffordableHomes.co",
+      images: [{ url: "/affordablehomes-logo.png", alt: "AffordableHomes.co Terms of Service" }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/tinyhomes-logo.png"],
+      images: ["/affordablehomes-logo.png"],
     },
   };
 }
@@ -65,7 +65,7 @@ export default async function TermsOfServicePage() {
             Terms of Service
           </h1>
           <p className="mt-2 text-xs sm:text-sm text-[#676860]">
-            Last Updated: {lastUpdated} • TinyHomes.co
+            Last Updated: {lastUpdated} • AffordableHomes.co
           </p>
         </div>
       </section>
@@ -75,7 +75,7 @@ export default async function TermsOfServicePage() {
         <div className="wrap max-w-4xl space-y-8 text-xs sm:text-sm text-[#374151] leading-relaxed">
           <div className="p-4 sm:p-5 rounded-[14px] bg-[#f8f9fa] border border-[#e3dfd5]">
             <p className="font-medium text-[#242520]">
-              Welcome to TinyHomes.co. By accessing or using our website, requesting pricing quotes, downloading or uploading floor plan assets, or placing an order, you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, please discontinue use of this website.
+              Welcome to AffordableHomes.co. By accessing or using our website, requesting pricing quotes, downloading or uploading floor plan assets, or placing an order, you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, please discontinue use of this website.
             </p>
           </div>
 
@@ -93,7 +93,7 @@ export default async function TermsOfServicePage() {
               2. Floor Plans, Pricing & Quotations
             </h2>
             <p>
-              All renderings, floor plans, dimensions, and specifications displayed on TinyHomes.co are architectural representations designed to illustrate potential configurations.
+              All renderings, floor plans, dimensions, and specifications displayed on AffordableHomes.co are architectural representations designed to illustrate potential configurations.
             </p>
             <ul className="list-disc pl-5 space-y-1.5 text-[#4b5563]">
               <li><strong>Price Estimates:</strong> Online price calculations and base model rates are estimates subject to regional site conditions, engineering customizations, local snow/wind load adjustments, and current material market indexes.</li>
@@ -106,7 +106,7 @@ export default async function TermsOfServicePage() {
               3. Intellectual Property Rights
             </h2>
             <p>
-              All content on TinyHomes.co—including architectural floor plans, 3D renderings, photography, trademarks, text, code, and graphical logos—is the exclusive intellectual property of TinyHomes.co and protected under United States and international copyright laws. Unauthorized reproduction, commercial redistribution, or reverse engineering of proprietary designs without prior written permission is strictly prohibited.
+              All content on AffordableHomes.co—including architectural floor plans, 3D renderings, photography, trademarks, text, code, and graphical logos—is the exclusive intellectual property of AffordableHomes.co and protected under United States and international copyright laws. Unauthorized reproduction, commercial redistribution, or reverse engineering of proprietary designs without prior written permission is strictly prohibited.
             </p>
           </div>
 
@@ -115,7 +115,7 @@ export default async function TermsOfServicePage() {
               4. Custom Floor Plan Uploads & User Submissions
             </h2>
             <p>
-              When you submit or upload sketches, blueprints, or documents via our &ldquo;Upload Floor Plan&rdquo; portal, you grant TinyHomes.co a non-exclusive license to review, analyze, engineer, and generate cost estimates based on those materials. You warrant that you own or have obtained the necessary legal rights to provide any submitted plans without infringing on third-party copyrights.
+              When you submit or upload sketches, blueprints, or documents via our &ldquo;Upload Floor Plan&rdquo; portal, you grant AffordableHomes.co a non-exclusive license to review, analyze, engineer, and generate cost estimates based on those materials. You warrant that you own or have obtained the necessary legal rights to provide any submitted plans without infringing on third-party copyrights.
             </p>
           </div>
 
@@ -139,7 +139,7 @@ export default async function TermsOfServicePage() {
               6. Limitation of Liability & Disclaimers
             </h2>
             <p>
-              To the maximum extent permitted by applicable law, TinyHomes.co provides this website &ldquo;as is&rdquo; without warranties of any kind, whether express or implied. TinyHomes.co shall not be liable for indirect, incidental, or consequential damages resulting from website downtime, third-party contractor delays, or force majeure events beyond our reasonable control.
+              To the maximum extent permitted by applicable law, AffordableHomes.co provides this website &ldquo;as is&rdquo; without warranties of any kind, whether express or implied. AffordableHomes.co shall not be liable for indirect, incidental, or consequential damages resulting from website downtime, third-party contractor delays, or force majeure events beyond our reasonable control.
             </p>
           </div>
 
@@ -157,7 +157,7 @@ export default async function TermsOfServicePage() {
               8. Contact Information
             </h2>
             <div className="p-4 bg-[#f8f9fa] rounded-[12px] border border-[#e3dfd5] space-y-1 text-xs">
-              <div className="font-bold text-[#242520]">TinyHomes.co Legal Department</div>
+              <div className="font-bold text-[#242520]">AffordableHomes.co Legal Department</div>
               <div>Email: <a href="mailto:amishbuiltbuildings@gmail.com" className="text-[#ba470c]">amishbuiltbuildings@gmail.com</a></div>
               <div>Headquarters Phone: +1 (812) 595-4033</div>
             </div>

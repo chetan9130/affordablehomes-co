@@ -14,19 +14,19 @@ export async function generateMetadata({
 }: BlogCategoryPageProps): Promise<Metadata> {
   const { blog } = await params;
   if (!blog || blog === "undefined" || blog === "null") {
-    return { title: "Blogs | TinyHomes.co" };
+    return { title: "Blogs | AffordableHomes.co" };
   }
 
   const directArticle = await getPublicBlogBySlug(blog);
   if (directArticle) {
     return {
-      title: directArticle.seoTitle || `${directArticle.title} | TinyHomes.co Guide`,
+      title: directArticle.seoTitle || `${directArticle.title} | AffordableHomes.co Guide`,
       description: directArticle.metaDescription || directArticle.excerpt,
     };
   }
 
   return {
-    title: "All Modular Home Blogs & Guides | TinyHomes.co",
+    title: "All Modular Home Blogs & Guides | AffordableHomes.co",
     description: "Explore all modular home building guides, cost breakdowns, and floor plan insights.",
     alternates: { canonical: getCanonicalUrl("/blogs") },
   };

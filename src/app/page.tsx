@@ -25,9 +25,9 @@ import { getPublishedVideos, getTotalVideoCount, getHomepageVideos } from "@/lib
 
 export const revalidate = 300;
 
-const DEFAULT_HOME_TITLE = "TinyHomes.co | Modern Tiny Homes, Park Models, ADUs & Cabin Kits";
+const DEFAULT_HOME_TITLE = "AffordableHomes.co | Modern Tiny Homes, Park Models, ADUs & Cabin Kits";
 const DEFAULT_HOME_DESCRIPTION =
-  "Browse affordable tiny homes, park models, ADUs, compact cabins, and DIY house kits delivered nationwide. Factory-direct pricing and instant quotes at TinyHomes.co.";
+  "Browse affordable tiny homes, park models, ADUs, compact cabins, and DIY house kits delivered nationwide. Factory-direct pricing and instant quotes at AffordableHomes.co.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("home");
@@ -48,7 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ? [{ url: page.ogImage }]
     : page?.featuredImage
     ? [{ url: page.featuredImage }]
-    : [{ url: "/tinyhomes-logo.png" }];
+    : [{ url: "/affordablehomes-logo.png" }];
 
   return {
     title,
@@ -56,7 +56,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: ogTitle,
       description: ogDescription,
-      siteName: "TinyHomes.co",
+      siteName: "AffordableHomes.co",
       type: "website",
       images: ogImages,
     },
@@ -124,7 +124,7 @@ export default async function HomePage() {
           : idx === 9
           ? "Customer Favorite"
           : undefined,
-      image: ((!p.primaryImage && !p.image) || /tinyhomes-logo|newmodularlogo/.test((p.primaryImage || p.image || ""))
+      image: ((!p.primaryImage && !p.image) || /affordablehomes-logo|tinyhomes-logo|newmodularlogo/.test((p.primaryImage || p.image || ""))
         ? getCategoryFallbackImage(p.category || p.series, p.name, p.slug)
         : (p.primaryImage || p.image)) || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
       bedrooms: p.bedrooms || 3,
@@ -146,7 +146,7 @@ export default async function HomePage() {
       slug: p.slug,
       name: cleanName,
       badge: idx === 0 ? "Trending" : idx === 3 ? "Staff Pick" : undefined,
-      image: ((!p.primaryImage && !p.image) || /tinyhomes-logo|newmodularlogo/.test((p.primaryImage || p.image || ""))
+      image: ((!p.primaryImage && !p.image) || /affordablehomes-logo|tinyhomes-logo|newmodularlogo/.test((p.primaryImage || p.image || ""))
         ? getCategoryFallbackImage(p.category || p.series, p.name, p.slug)
         : (p.primaryImage || p.image)) || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
       bedrooms: p.bedrooms || 3,
