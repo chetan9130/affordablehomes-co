@@ -58,7 +58,7 @@ export default function Footer({ initialSettings, customPages = [] }: FooterProp
 
   const companyName = initialSettings?.companyName || "AffordableHomes.co";
   const logoUrl = initialSettings?.logoUrl || "/affordablehomes-logo.png";
-  const footerLogoHeight = Math.min(64, Math.max(28, Math.round((Number(initialSettings?.logoSize) || 56) * 0.65)));
+  const footerLogoHeight = Math.min(64, Math.max(28, Math.round((Number(initialSettings?.logoSize) || 72) * 0.65)));
   const phone = initialSettings?.phone || "+1 (812) 595-4033";
   const emailAddress = initialSettings?.email || "amishbuiltbuildings@gmail.com";
   const address = initialSettings?.address || "Factory Headquarters, IN & Nationwide Delivery";

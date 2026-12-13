@@ -242,7 +242,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
   const phone = initialSettings?.phone || "+1 (812) 595-4033";
   const email = initialSettings?.email || "amishbuiltbuildings@gmail.com";
   const logoUrl = initialSettings?.logoUrl || "/affordablehomes-logo.png";
-  const logoSize = Math.min(96, Math.max(28, Number(initialSettings?.logoSize) || 56));
+  const logoSize = Math.min(96, Math.max(28, Number(initialSettings?.logoSize) || 72));
   const announcementText = initialSettings?.announcementText || "Direct Factory Modular & Prefab Home Builder • 2026 Models Released";
   const announcementLink = initialSettings?.announcementLink || "/buildings";
   const announcementEnabled = initialSettings?.announcementEnabled !== false;
@@ -593,7 +593,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
           <div className="wrap h-[62px] sm:h-[76px] md:h-[84px] flex items-center justify-between gap-1.5 xs:gap-2 sm:gap-4 md:gap-6">
             
             {/* Left: Mobile Hamburger Toggle + Logo */}
-            <div className="flex items-center gap-1.5 xs:gap-2.5 sm:gap-3 shrink-0 min-w-0">
+            <div className="flex items-center gap-1.5 xs:gap-2.5 sm:gap-3 min-w-0">
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="lg:hidden p-1.5 -ml-1 text-[#242520] hover:text-[#ba470c] rounded-lg hover:bg-gray-100 transition-colors cursor-pointer shrink-0"
@@ -606,7 +606,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                 href="/"
                 prefetch={true}
                 onMouseEnter={() => router.prefetch("/")}
-                className="flex items-center group select-none shrink-0 py-0.5"
+                className="flex items-center group select-none min-w-0 py-0.5"
               >
                 <Image
                   src={logoUrl}
@@ -616,7 +616,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                   priority
                   unoptimized
                   style={{ height: `${logoSize}px`, width: "auto" }}
-                  className="max-h-[44px] sm:max-h-none w-auto max-w-[185px] xs:max-w-[235px] sm:max-w-[310px] md:max-w-[360px] lg:max-w-[440px] xl:max-w-none object-contain hover:opacity-90 transition-opacity"
+                  className="max-h-[52px] sm:max-h-none w-auto max-w-[min(100%,62vw,280px)] sm:max-w-[350px] md:max-w-[min(48vw,400px)] lg:max-w-[min(46vw,500px)] xl:max-w-[560px] object-contain hover:opacity-90 transition-opacity"
                 />
               </Link>
             </div>

@@ -30,7 +30,7 @@ export default function AdminSettingsPage() {
   const [settings, setSettings] = useState<any>({
     companyName: "",
     logoUrl: "",
-    logoSize: 56,
+    logoSize: 72,
     faviconUrl: "",
     phone: "",
     email: "",
@@ -332,7 +332,7 @@ export default function AdminSettingsPage() {
                   min={28}
                   max={96}
                   step={2}
-                  value={Number(settings.logoSize) || 56}
+                  value={Number(settings.logoSize) || 72}
                   onChange={(e) => {
                     const v = Math.min(96, Math.max(28, Number(e.target.value) || 56));
                     setSettings({ ...settings, logoSize: v });
@@ -342,7 +342,7 @@ export default function AdminSettingsPage() {
                 <span className="text-xs font-semibold text-[#676860]">px</span>
                 <button
                   type="button"
-                  onClick={() => setSettings({ ...settings, logoSize: 56 })}
+                  onClick={() => setSettings({ ...settings, logoSize: 72 })}
                   className="text-[11px] font-bold text-[#ba470c] hover:underline cursor-pointer"
                 >
                   Reset
@@ -356,7 +356,7 @@ export default function AdminSettingsPage() {
               min={28}
               max={96}
               step={2}
-              value={Number(settings.logoSize) || 56}
+              value={Number(settings.logoSize) || 72}
               onChange={(e) => setSettings({ ...settings, logoSize: Number(e.target.value) })}
               className="w-full accent-[#ffab46] cursor-pointer"
             />
@@ -368,7 +368,7 @@ export default function AdminSettingsPage() {
                 { label: "Large (72px)", size: 72 },
                 { label: "XL (88px)", size: 88 },
               ].map((preset) => {
-                const active = (Number(settings.logoSize) || 56) === preset.size;
+                const active = (Number(settings.logoSize) || 72) === preset.size;
                 return (
                   <button
                     key={preset.size}
@@ -389,13 +389,13 @@ export default function AdminSettingsPage() {
             {/* Live Navbar Logo Preview */}
             <div className="p-4 rounded-xl bg-[#f8f9fa] border border-[#e3dfd5] flex flex-col gap-2">
               <span className="text-[10px] font-bold uppercase tracking-wider text-[#676860]">
-                Live Navbar Size Preview ({Number(settings.logoSize) || 56}px)
+                Live Navbar Size Preview ({Number(settings.logoSize) || 72}px)
               </span>
               <div className="bg-white rounded-lg border border-[#e3dfd5] px-4 py-3 flex items-center min-h-[76px] overflow-x-auto">
                 <img
                   src={settings.logoUrl || "/affordablehomes-logo.png"}
                   alt={settings.companyName || "Company Logo Preview"}
-                  style={{ height: `${Number(settings.logoSize) || 56}px`, width: "auto" }}
+                  style={{ height: `${Number(settings.logoSize) || 72}px`, width: "auto" }}
                   className="object-contain transition-all duration-150"
                 />
               </div>

@@ -26,7 +26,7 @@ export interface PublicGlobalSettings {
 export const DEFAULT_SETTINGS: PublicGlobalSettings = {
   companyName: "AffordableHomes.co",
   logoUrl: "/affordablehomes-logo.png",
-  logoSize: 56,
+  logoSize: 72,
   faviconUrl: "/favicon.png?v=5",
   phone: "+1 (812) 595-4033",
   email: "amishbuiltbuildings@gmail.com",
@@ -173,9 +173,9 @@ export async function getPublicGlobalSettings(): Promise<PublicGlobalSettings> {
     } catch {}
 
     const rawLogoSize = Number(
-      raw.logo_size ?? raw.logoSize ?? parsedHeaderVisibility?.logoSize ?? localSettings.logoSize ?? 56
+      raw.logo_size ?? raw.logoSize ?? parsedHeaderVisibility?.logoSize ?? localSettings.logoSize ?? 72
     );
-    const logoSize = Number.isFinite(rawLogoSize) && rawLogoSize >= 28 && rawLogoSize <= 96 ? rawLogoSize : 56;
+    const logoSize = Number.isFinite(rawLogoSize) && rawLogoSize >= 28 && rawLogoSize <= 96 ? rawLogoSize : 72;
 
     const merged: PublicGlobalSettings = {
       companyName: raw.company_name || raw.companyName || localSettings.companyName,
