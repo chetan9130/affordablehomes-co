@@ -505,7 +505,7 @@ export default function AdminSettingsPage() {
                     socialLinks: { ...settings.socialLinks, facebook: e.target.value },
                   })
                 }
-                placeholder="https://facebook.com/modularhome"
+                placeholder="https://facebook.com/modularcabins"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium"
               />
             </div>
@@ -521,7 +521,7 @@ export default function AdminSettingsPage() {
                     socialLinks: { ...settings.socialLinks, instagram: e.target.value },
                   })
                 }
-                placeholder="https://instagram.com/modularhome"
+                placeholder="https://instagram.com/modularcabins"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium"
               />
             </div>
@@ -537,7 +537,7 @@ export default function AdminSettingsPage() {
                     socialLinks: { ...settings.socialLinks, youtube: e.target.value },
                   })
                 }
-                placeholder="https://youtube.com/@modularhome"
+                placeholder="https://youtube.com/@modularcabins"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium"
               />
             </div>
@@ -553,7 +553,7 @@ export default function AdminSettingsPage() {
                     socialLinks: { ...settings.socialLinks, tiktok: e.target.value },
                   })
                 }
-                placeholder="https://tiktok.com/@modularhome"
+                placeholder="https://tiktok.com/@modularcabins"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium"
               />
             </div>
@@ -569,7 +569,7 @@ export default function AdminSettingsPage() {
                     socialLinks: { ...settings.socialLinks, twitter: e.target.value },
                   })
                 }
-                placeholder="https://x.com/modularhome"
+                placeholder="https://x.com/modularcabins"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium"
               />
             </div>
@@ -585,7 +585,7 @@ export default function AdminSettingsPage() {
                     socialLinks: { ...settings.socialLinks, linkedin: e.target.value },
                   })
                 }
-                placeholder="https://linkedin.com/company/modularhome"
+                placeholder="https://linkedin.com/company/modularcabins"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium"
               />
             </div>

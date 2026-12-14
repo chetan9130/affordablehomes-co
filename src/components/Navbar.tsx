@@ -516,7 +516,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                   </span>
                   {socialLinks.facebook !== "" && (
                     <a
-                      href={socialLinks.facebook || "https://facebook.com/modularhome"}
+                      href={socialLinks.facebook || "https://facebook.com/modularcabins"}
                       target="_blank"
                       rel="noreferrer"
                       aria-label="Facebook"
@@ -529,7 +529,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                   )}
                   {socialLinks.instagram !== "" && (
                     <a
-                      href={socialLinks.instagram || "https://instagram.com/modularhome"}
+                      href={socialLinks.instagram || "https://instagram.com/modularcabins"}
                       target="_blank"
                       rel="noreferrer"
                       aria-label="Instagram"
@@ -542,7 +542,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                   )}
                   {socialLinks.youtube !== "" && (
                     <a
-                      href={socialLinks.youtube || "https://youtube.com/@modularhome"}
+                      href={socialLinks.youtube || "https://youtube.com/@modularcabins"}
                       target="_blank"
                       rel="noreferrer"
                       aria-label="YouTube"
@@ -555,7 +555,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                   )}
                   {socialLinks.tiktok !== "" && (
                     <a
-                      href={socialLinks.tiktok || "https://tiktok.com/@modularhome"}
+                      href={socialLinks.tiktok || "https://tiktok.com/@modularcabins"}
                       target="_blank"
                       rel="noreferrer"
                       aria-label="TikTok"

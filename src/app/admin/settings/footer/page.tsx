@@ -222,7 +222,7 @@ export default function AdminFooterSettingsPage() {
                   socialLinks: { ...settings.socialLinks, youtube: e.target.value },
                 })
               }
-              placeholder="https://www.youtube.com/@modularhome"
+              placeholder="https://www.youtube.com/@modularcabins"
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
             />
           </div>
@@ -238,7 +238,7 @@ export default function AdminFooterSettingsPage() {
                   socialLinks: { ...settings.socialLinks, facebook: e.target.value },
                 })
               }
-              placeholder="https://www.facebook.com/modularhome"
+              placeholder="https://www.facebook.com/modularcabins"
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
             />
           </div>
@@ -254,7 +254,7 @@ export default function AdminFooterSettingsPage() {
                   socialLinks: { ...settings.socialLinks, instagram: e.target.value },
                 })
               }
-              placeholder="https://www.instagram.com/modularhome"
+              placeholder="https://www.instagram.com/modularcabins"
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
             />
           </div>
@@ -270,7 +270,7 @@ export default function AdminFooterSettingsPage() {
                   socialLinks: { ...settings.socialLinks, tiktok: e.target.value },
                 })
               }
-              placeholder="https://www.tiktok.com/@modularhome"
+              placeholder="https://www.tiktok.com/@modularcabins"
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
             />
           </div>
@@ -286,7 +286,7 @@ export default function AdminFooterSettingsPage() {
                   socialLinks: { ...settings.socialLinks, x: e.target.value, twitter: e.target.value },
                 })
               }
-              placeholder="https://x.com/modularhome"
+              placeholder="https://x.com/modularcabins"
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
             />
           </div>

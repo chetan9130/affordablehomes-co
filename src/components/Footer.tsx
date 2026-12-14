@@ -371,7 +371,7 @@ export default function Footer({ initialSettings, customPages = [] }: FooterProp
                  
                   {socialLinks.facebook !== "" && (
                     <a
-                      href={socialLinks.facebook || "https://facebook.com/modularhome"}
+                      href={socialLinks.facebook || "https://facebook.com/modularcabins"}
                       target="_blank"
                       rel="noreferrer"
                       aria-label="ModularCabins.com on Facebook"
@@ -386,7 +386,7 @@ export default function Footer({ initialSettings, customPages = [] }: FooterProp
                   
                   {socialLinks.instagram !== "" && (
                     <a
-                      href={socialLinks.instagram || "https://instagram.com/modularhome"}
+                      href={socialLinks.instagram || "https://instagram.com/modularcabins"}
                       target="_blank"
                       rel="noreferrer"
                       aria-label="ModularCabins.com on Instagram"
@@ -401,7 +401,7 @@ export default function Footer({ initialSettings, customPages = [] }: FooterProp
                  
                   {socialLinks.youtube !== "" && (
                     <a
-                      href={socialLinks.youtube || "https://youtube.com/@modularhome"}
+                      href={socialLinks.youtube || "https://youtube.com/@modularcabins"}
                       target="_blank"
                       rel="noreferrer"
                       aria-label="ModularCabins.com on YouTube"
@@ -415,7 +415,7 @@ export default function Footer({ initialSettings, customPages = [] }: FooterProp
 
                   {socialLinks.tiktok !== "" && (
                     <a
-                      href={socialLinks.tiktok || "https://tiktok.com/@modularhome"}
+                      href={socialLinks.tiktok || "https://tiktok.com/@modularcabins"}
                       target="_blank"
                       rel="noreferrer"
                       aria-label="ModularCabins.com on TikTok"
