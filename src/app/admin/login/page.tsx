@@ -145,7 +145,7 @@ function LoginForm() {
       {/* Main Authentication Card */}
       <div className="bg-white border border-gray-200 p-5 sm:p-7 rounded-[22px] shadow-[0_15px_40px_rgba(0,0,0,0.06)] relative overflow-hidden">
         {/* Top Gold Accent Stripe */}
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#38bdf8] via-[#f59e0b] to-[#38bdf8]" />
+        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#38bdf8] via-[#2563eb] to-[#38bdf8]" />
 
         <div className="mb-4 space-y-1">
           <div className="flex items-center justify-between">
@@ -324,7 +324,7 @@ export default function AdminLoginPage() {
       <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-amber-400/10 rounded-full blur-[120px] pointer-events-none" />
 
       {/* Top Gold Accent Bar */}
-      <div className="h-1 w-full bg-gradient-to-r from-[#38bdf8] via-[#f59e0b] to-[#38bdf8] relative z-20 shrink-0" />
+      <div className="h-1 w-full bg-gradient-to-r from-[#38bdf8] via-[#2563eb] to-[#38bdf8] relative z-20 shrink-0" />
 
       {/* Header Bar */}
       <header className="relative z-20 wrap py-3 sm:py-4 flex items-center justify-between shrink-0">

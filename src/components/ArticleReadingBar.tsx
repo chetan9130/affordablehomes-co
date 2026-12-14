@@ -23,7 +23,7 @@ export default function ArticleReadingBar() {
   return (
     <div className="fixed top-0 left-0 w-full h-[3px] z-[9999] bg-transparent pointer-events-none">
       <div
-        className="h-full bg-gradient-to-r from-[#38bdf8] via-[#f59e0b] to-[#1d4ed8] transition-all duration-150 ease-out shadow-xs"
+        className="h-full bg-gradient-to-r from-[#38bdf8] via-[#2563eb] to-[#1d4ed8] transition-all duration-150 ease-out shadow-xs"
         style={{ width: `${progress}%` }}
       />
     </div>

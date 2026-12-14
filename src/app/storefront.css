@@ -141,9 +141,10 @@
 
 @media (min-width: 840px) {
   .store-featured-grid .card { border-radius: 8px; }
-  .store-featured-grid .card > span { inset: 5px auto auto 5px; background: #ffcf3b; padding: 2px 7px; font-size: 10px; }
-  .store-featured-grid .card a[href^="/quote"] { background: #d95306; }
-  .store-featured-grid .card > div:last-child > div:last-child a:first-child { background: white; color: #0f172a; border: 1px solid #494944; }
+  .store-featured-grid .card > span { inset: 5px auto auto 5px; background: #38bdf8; color: #0f172a; padding: 2px 7px; font-size: 10px; }
+  .store-featured-grid .card a[href^="/quote"] { background: #1d4ed8; color: white; }
+  .store-featured-grid .card a[href^="/quote"]:hover { background: #1e40af; }
+  .store-featured-grid .card > div:last-child > div:last-child a:first-child { background: white; color: #0f172a; border: 1px solid #cbd5e1; }
   .store-featured-grid .card > div:last-child > div:last-child a { height: 27px; }
   .store-featured-grid .card .my-2\.5 { display: block; font-variant-numeric: tabular-nums; }
   .store-styles { position: relative; }
