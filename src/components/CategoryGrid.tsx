@@ -59,13 +59,13 @@ export default function CategoryGrid({ categories, collections }: CategoryGridPr
     { name: "Park Models", image: "park", href: "/park-models", desc: "Larger, luxury-ready models perfect for full-time or vacation living.", action: "Explore Park Models" },
     { name: "ADUs", image: "adu", href: "/adus", desc: "Add flexible, functional living space to your property with a stylish ADU.", action: "Explore ADUs" },
     { name: "Tiny Cabins", image: "cabin", href: "/cabins", desc: "Cozy, durable cabins built for getaways, rentals, or year-round living.", action: "Explore Cabins" },
-    { name: "House Kits", image: "kit", href: "/budget-house-kits", desc: "Build your own tiny home with high-quality, easy-to-assemble house kits.", action: "Explore House Kits" },
+    { name: "House Kits", image: "kit", href: "/budget-house-kits", desc: "Build your own cabin with high-quality, easy-to-assemble house kits.", action: "Explore House Kits" },
     { name: "Container Homes", image: "container", href: "/buildings?search=container", desc: "Modern, rugged, and affordable homes built from shipping containers.", action: "Explore Containers" },
   ];
 
   return (
     <section className="store-styles wrap">
-      <h2 className="store-heading">Explore <em>Tiny Home Styles</em></h2>
+      <h2 className="store-heading">Explore <em>Modular Cabin Styles</em></h2>
       <div className="style-grid">
         {styles.map(style => (
           <Link key={style.image} href={style.href} className="style-card">

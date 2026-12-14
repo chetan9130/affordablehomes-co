@@ -130,7 +130,7 @@ export default function HomeVideosSection({ videos, totalCount }: HomeVideosSect
       <section className="store-media">
         <div className="wrap">
           <div className="store-media-title">
-            <h2>Watch <em>Tiny Home Tours</em></h2>
+            <h2>Watch <em>Modular Cabin Tours</em></h2>
             <p>Real tours, real homes, and real ideas to help you go tiny with confidence.</p>
             <Link className="store-button" href="/videos">View All Videos &rsaquo;</Link>
           </div>
