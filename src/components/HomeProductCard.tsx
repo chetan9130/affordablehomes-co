@@ -111,7 +111,7 @@ export default function HomeProductCard({ product }: HomeProductCardProps) {
           </Link>
           <Link
             href={`/quote?model=${encodeURIComponent(product.slug || product.id)}`}
-            className="shrink-0 h-8.5 px-2.5 text-[11px] font-black rounded-md text-center justify-center bg-[#be470b] hover:bg-[#9b3907] text-white transition-all duration-200 shadow-xs flex items-center whitespace-nowrap font-sans"
+            className="shrink-0 h-8.5 px-2.5 text-[11px] font-black rounded-md text-center justify-center bg-[#1d4ed8] hover:bg-[#1e40af] text-white transition-all duration-200 shadow-xs flex items-center whitespace-nowrap font-sans"
           >
             <span>Get Quote</span>
           </Link>
