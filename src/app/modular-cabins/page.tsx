@@ -23,7 +23,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const TITLE = "Modular Cabins & Prefab Log Cabin Models | AffordableHomes.co";
+const TITLE = "Modular Cabins & Prefab Log Cabin Models | ModularCabins.com";
 const DESCRIPTION =
   "Explore precision-engineered modular cabins, prefab log cabins, and rustic mountain retreats. Built for four-season durability with high-R thermal envelopes and turnkey nationwide delivery.";
 const CANONICAL = getCanonicalUrl("/modular-cabins");
@@ -41,10 +41,10 @@ export async function generateMetadata(): Promise<Metadata> {
     robots,
     alternates: { canonical: CANONICAL },
     openGraph: {
-      title: `${TITLE} | AffordableHomes.co`,
+      title: `${TITLE} | ModularCabins.com`,
       description: DESCRIPTION,
       url: CANONICAL,
-      siteName: "AffordableHomes.co",
+      siteName: "ModularCabins.com",
       images: [
         {
           url: HERO_IMAGE,
@@ -55,7 +55,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${TITLE} | AffordableHomes.co`,
+      title: `${TITLE} | ModularCabins.com`,
       description: DESCRIPTION,
       images: [HERO_IMAGE],
     },
@@ -148,8 +148,8 @@ export default async function ModularCabinsPage() {
     numberOfItems: modularCabinProducts.length,
     publisher: {
       "@type": "Organization",
-      name: "AffordableHomes.co",
-      url: "https://affordablehomes.co",
+      name: "ModularCabins.com",
+      url: "https://modularcabins.com",
     },
     mainEntity: {
       "@type": "ItemList",

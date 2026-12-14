@@ -87,7 +87,7 @@ export async function GET(request: NextRequest) {
           slug,
           title: db.title,
           category: db.blog_title || db.category || (Array.isArray(db.categories) ? db.categories[0] : "Building Guides"),
-          author: db.author || db.author_name || "AffordableHomes.co Engineering Team",
+          author: db.author || db.author_name || "ModularCabins.com Engineering Team",
           publishedAt: db.published_at || db.created_at,
           status: db.status || "PUBLISHED",
           featuredImage: db.image_url || db.featured_image,
@@ -217,7 +217,7 @@ export async function POST(request: NextRequest) {
       featured_image:
         featuredImage ||
         "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
-      author: author || "AffordableHomes.co Editorial Team",
+      author: author || "ModularCabins.com Editorial Team",
       publishedAt: publishedAt || date || new Date().toISOString(),
       published_at: publishedAt || date || new Date().toISOString(),
       date: date || publishedAt || undefined,
@@ -227,8 +227,8 @@ export async function POST(request: NextRequest) {
       tags: Array.isArray(tags) ? tags : [],
       embeddedVideoUrl: embeddedVideoUrl || null,
       embedded_video_url: embeddedVideoUrl || null,
-      seoTitle: seoTitle || `${title} | AffordableHomes.co Guide`,
-      seo_title: seoTitle || `${title} | AffordableHomes.co Guide`,
+      seoTitle: seoTitle || `${title} | ModularCabins.com Guide`,
+      seo_title: seoTitle || `${title} | ModularCabins.com Guide`,
       metaDescription: metaDescription || excerpt || null,
       meta_description: metaDescription || excerpt || null,
       imageAltText: imageAltText || title,

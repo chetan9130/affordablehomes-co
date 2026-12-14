@@ -25,7 +25,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const TITLE = "SIP Homes & Panelized House Kits | Structural Insulated Panels | AffordableHomes.co";
+const TITLE = "SIP Homes & Panelized House Kits | Structural Insulated Panels | ModularCabins.com";
 const DESCRIPTION =
   "Explore energy-efficient SIP homes and panelized house kits. Engineered structural insulated panels deliver extreme thermal performance (R-24 to R-40) and fast on-site envelope assembly. Installation excluded.";
 const CANONICAL = getCanonicalUrl("/sip-homes");
@@ -43,10 +43,10 @@ export async function generateMetadata(): Promise<Metadata> {
     robots,
     alternates: { canonical: CANONICAL },
     openGraph: {
-      title: `${TITLE} | AffordableHomes.co`,
+      title: `${TITLE} | ModularCabins.com`,
       description: DESCRIPTION,
       url: CANONICAL,
-      siteName: "AffordableHomes.co",
+      siteName: "ModularCabins.com",
       images: [
         {
           url: HERO_IMAGE,
@@ -57,7 +57,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${TITLE} | AffordableHomes.co`,
+      title: `${TITLE} | ModularCabins.com`,
       description: DESCRIPTION,
       images: [HERO_IMAGE],
     },

@@ -28,7 +28,7 @@ async function getFloorPlan(slug: string): Promise<FloorPlan | null> {
       price: Number(foundCustom.price) || 495,
       salePrice: foundCustom.salePrice || foundCustom.sale_price,
       currency: foundCustom.currency || "USD",
-      previewImage: foundCustom.previewImage || foundCustom.preview_image || "/affordablehomes-logo.png",
+      previewImage: foundCustom.previewImage || foundCustom.preview_image || "/modularcabins-logo.png",
       gallery: foundCustom.gallery || [],
       filePath: foundCustom.filePath || foundCustom.file_path,
       fileFormat: foundCustom.fileFormat || foundCustom.file_format || "PDF + CAD (DWG)",
@@ -70,12 +70,12 @@ export async function generateMetadata({
 
   if (!plan) {
     return {
-      title: "Floor Plan Not Found | AffordableHomes.co",
+      title: "Floor Plan Not Found | ModularCabins.com",
       robots: { index: false, follow: false },
     };
   }
 
-  const title = `${plan.title} - Architectural Floor Plan & Blueprints | AffordableHomes.co`;
+  const title = `${plan.title} - Architectural Floor Plan & Blueprints | ModularCabins.com`;
   const description =
     plan.tagline ||
     plan.description ||
@@ -91,10 +91,10 @@ export async function generateMetadata({
       title,
       description,
       url: canonical,
-      siteName: "AffordableHomes.co",
+      siteName: "ModularCabins.com",
       images: [
         {
-          url: plan.previewImage || "/affordablehomes-logo.png",
+          url: plan.previewImage || "/modularcabins-logo.png",
           alt: plan.title,
         },
       ],
@@ -104,7 +104,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [plan.previewImage || "/affordablehomes-logo.png"],
+      images: [plan.previewImage || "/modularcabins-logo.png"],
     },
   };
 }

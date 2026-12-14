@@ -125,11 +125,11 @@ const nextConfig: NextConfig = {
       // Local / Custom domains
       {
         protocol: "https",
-        hostname: "*.affordablehomes.co",
+        hostname: "*.modularcabins.com",
       },
       {
         protocol: "https",
-        hostname: "affordablehomes.co",
+        hostname: "modularcabins.com",
       },
       {
         protocol: "http",

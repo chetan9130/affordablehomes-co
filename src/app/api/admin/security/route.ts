@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
     // 1. Setup 2FA: Generate secret, OTPAuth URL, and recovery codes
     if (action === "setup_2fa") {
       const { base32 } = generateTotpSecret();
-      const otpAuthUrl = generateOtpAuthUrl(authResult.email, base32, "AffordableHomes.co Admin");
+      const otpAuthUrl = generateOtpAuthUrl(authResult.email, base32, "ModularCabins.com Admin");
       const recoveryCodes = generateRecoveryCodes(8);
 
       return NextResponse.json({

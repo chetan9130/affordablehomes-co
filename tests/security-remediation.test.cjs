@@ -89,7 +89,7 @@ test("cron endpoints fail closed when CRON_SECRET is missing and reject query se
     "src/app/api/youtube/cron/route.ts",
     {
       "@/lib/youtubeService": { syncYouTubeChannel: async () => assert.fail("Must not run") },
-      "@/lib/videoStore": { readAutoSyncConfig: () => ({ enabled: true }), saveAutoSyncConfig: () => {} },
+      "@/lib/videoStore": { readAutoSyncConfigFromDb: async () => ({ enabled: true }), saveAutoSyncConfig: () => {} },
     },
     {}
   );
@@ -100,7 +100,7 @@ test("cron endpoints fail closed when CRON_SECRET is missing and reject query se
     "src/app/api/youtube/cron/route.ts",
     {
       "@/lib/youtubeService": { syncYouTubeChannel: async () => assert.fail("Must not run") },
-      "@/lib/videoStore": { readAutoSyncConfig: () => ({ enabled: false }), saveAutoSyncConfig: () => {} },
+      "@/lib/videoStore": { readAutoSyncConfigFromDb: async () => ({ enabled: false }), saveAutoSyncConfig: () => {} },
     },
     { CRON_SECRET: "super-secret-cron" }
   );

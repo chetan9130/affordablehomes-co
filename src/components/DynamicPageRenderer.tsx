@@ -170,7 +170,7 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
 
     return [
       {
-        q: "What makes AffordableHomes.co steel structures superior?",
+        q: "What makes ModularCabins.com steel structures superior?",
         a: "Our structures are built with cold-formed galvanized steel framing engineered for hurricane resistance (up to 150 MPH) and extreme longevity with a 50-year structural frame guarantee."
       },
       {
@@ -717,7 +717,7 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
             <div className="lg:col-span-8 space-y-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-[#953606] text-xs font-black uppercase tracking-wider">
                 <span className="w-2 h-2 rounded-full bg-[#ffab46] animate-pulse"></span>
-                <span>AffordableHomes.co Official Page</span>
+                <span>ModularCabins.com Official Page</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-[#242520] leading-[1.05] font-serif">

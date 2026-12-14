@@ -54,7 +54,7 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  // 1. Process AffordableHomes.co / Custom Verification Token (from Email link)
+  // 1. Process ModularCabins.com / Custom Verification Token (from Email link)
   if (token && typeof token === "string") {
     try {
       const cleanToken = token.trim();

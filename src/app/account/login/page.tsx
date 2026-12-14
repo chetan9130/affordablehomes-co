@@ -97,8 +97,8 @@ function CustomerLoginForm() {
       <div className="text-center space-y-2">
         <Link href="/" className="inline-block hover:opacity-90 transition-opacity">
           <Image
-            src="/affordablehomes-logo.png"
-            alt="AffordableHomes.co"
+            src="/modularcabins-logo.png"
+            alt="ModularCabins.com"
             width={280}
             height={60}
             className="h-11 sm:h-12 w-auto mx-auto object-contain"

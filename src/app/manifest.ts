@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "AffordableHomes.co",
-    short_name: "AffordableHomes",
+    name: "ModularCabins.com",
+    short_name: "ModularCabins",
     description:
       "Modern. Affordable. Built Right. Browse affordable modular homes, tiny homes, park models, ADUs, compact cabins, and DIY house kits delivered nationwide.",
     start_url: "/",

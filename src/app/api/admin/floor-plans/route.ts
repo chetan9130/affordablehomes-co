@@ -188,7 +188,7 @@ export async function POST(request: NextRequest) {
       status: status || "PUBLISHED",
       isFeatured: isFeatured !== undefined ? isFeatured : false,
       displayOrder: Number(displayOrder) || 0,
-      seoTitle: seoTitle || `${title} Blueprint Package | AffordableHomes.co`,
+      seoTitle: seoTitle || `${title} Blueprint Package | ModularCabins.com`,
       metaDescription: metaDescription || description?.slice(0, 160) || null,
     });
 
@@ -224,7 +224,7 @@ export async function POST(request: NextRequest) {
           status: status || "PUBLISHED",
           is_featured: isFeatured !== undefined ? isFeatured : false,
           display_order: Number(displayOrder) || 0,
-          seo_title: seoTitle || `${title} Blueprint Package | AffordableHomes.co`,
+          seo_title: seoTitle || `${title} Blueprint Package | ModularCabins.com`,
           meta_description: metaDescription || description?.slice(0, 160) || null,
         };
 

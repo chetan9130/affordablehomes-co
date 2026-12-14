@@ -1,9 +1,9 @@
 /**
- * AffordableHomes.co SEO & Branding Normalizer
+ * ModularCabins.com SEO & Branding Normalizer
  * Enforces SEO_AND_BRANDING_RULES.md:
  * - Replaces old domains & contact details in body/SEO text
  * - Preserves factual descriptive phrases like "Amish built craftsmanship"
- * - Replaces hardcoded shopify links with AffordableHomes.co routes
+ * - Replaces hardcoded shopify links with ModularCabins.com routes
  */
 
 export interface BrandingAuditFinding {
@@ -30,11 +30,11 @@ export function cleanHtmlContent(
       findings.push({
         type: "DOMAIN",
         original: m,
-        replacedWith: "https://affordablehomes.co",
+        replacedWith: "https://modularcabins.com",
         contextSnippet: entityContext,
       });
     }
-    cleaned = cleaned.replace(domainRegex, "https://affordablehomes.co");
+    cleaned = cleaned.replace(domainRegex, "https://modularcabins.com");
   }
 
   // 2. Replace old phone numbers (502-298-8946, (502) 298-8946, 502.298.8946)
@@ -77,13 +77,13 @@ export function cleanHtmlContent(
 }
 
 export function cleanSeoTitle(title: string | null | undefined, fallback: string): string {
-  if (!title || !title.trim()) return `${fallback} | AffordableHomes.co`;
+  if (!title || !title.trim()) return `${fallback} | ModularCabins.com`;
   let cleaned = title.trim();
-  cleaned = cleaned.replace(/\s*\|\s*Amish Built Cabins/gi, " | AffordableHomes.co");
-  cleaned = cleaned.replace(/\s*-\s*Amish Built Cabins/gi, " | AffordableHomes.co");
+  cleaned = cleaned.replace(/\s*\|\s*Amish Built Cabins/gi, " | ModularCabins.com");
+  cleaned = cleaned.replace(/\s*-\s*Amish Built Cabins/gi, " | ModularCabins.com");
   cleaned = cleaned.replace(/\s*-\s*Amish Made Cabins/gi, "");
-  if (!cleaned.toLowerCase().includes("affordablehomes.co")) {
-    cleaned = `${cleaned} | AffordableHomes.co`;
+  if (!cleaned.toLowerCase().includes("modularcabins.com")) {
+    cleaned = `${cleaned} | ModularCabins.com`;
   }
   return cleaned;
 }
@@ -91,10 +91,10 @@ export function cleanSeoTitle(title: string | null | undefined, fallback: string
 export function cleanSeoDescription(desc: string | null | undefined, fallback: string): string {
   if (!desc || !desc.trim()) {
     const cleanFallback = fallback.replace(/<[^>]*>?/gm, "").slice(0, 160).trim();
-    return cleanFallback || "Explore precision engineered steel-frame modular homes by AffordableHomes.co.";
+    return cleanFallback || "Explore precision engineered steel-frame modular homes by ModularCabins.com.";
   }
   let cleaned = desc.trim();
-  cleaned = cleaned.replace(/https?:\/\/(?:www\.)?amishbuiltcabins\.com/gi, "https://affordablehomes.co");
+  cleaned = cleaned.replace(/https?:\/\/(?:www\.)?amishbuiltcabins\.com/gi, "https://modularcabins.com");
   cleaned = cleaned.replace(/502-298-8946/g, "+1 (812) 595-4033");
   return cleaned.slice(0, 320);
 }

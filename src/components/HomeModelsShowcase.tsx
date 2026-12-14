@@ -182,7 +182,7 @@ export default function HomeModelsShowcase({
 
       const fallback = getCategoryFallbackImage(p.category || p.series, p.name, p.slug);
       const img =
-        (!p.primaryImage && !p.image) || /affordablehomes-logo|tinyhomes-logo|newmodularlogo/.test((p.primaryImage || p.image || ""))
+        (!p.primaryImage && !p.image) || /modularcabins-logo|affordablehomes-logo|tinyhomes-logo|newmodularlogo/.test((p.primaryImage || p.image || ""))
           ? fallback
           : p.primaryImage || p.image || fallback;
 

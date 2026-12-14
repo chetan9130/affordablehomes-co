@@ -13,7 +13,7 @@ jobs:
       - name: Trigger YouTube Video Sync Cron
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
-          SITE_URL: ${{ vars.SITE_URL || 'https://modularhome.com' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://modularcabins.com' }}
         run: |
           if [ -n "$CRON_SECRET" ]; then
             curl --fail --silent --show-error -H "Authorization: Bearer $CRON_SECRET" "$SITE_URL/api/youtube/cron"

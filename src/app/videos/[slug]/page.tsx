@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: VideoDetailPageProps) {
 
   if (!video) {
     return {
-      title: "Video Not Found | AffordableHomes.co",
+      title: "Video Not Found | ModularCabins.com",
     };
   }
 
@@ -37,16 +37,16 @@ export async function generateMetadata({ params }: VideoDetailPageProps) {
       canonical,
     },
     openGraph: {
-      title: `${metaTitle} | AffordableHomes.co`,
+      title: `${metaTitle} | ModularCabins.com`,
       description: metaDescription,
       url: canonical,
-      siteName: "AffordableHomes.co",
+      siteName: "ModularCabins.com",
       images: [{ url: video.thumbnail }],
       type: "video.other",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${metaTitle} | AffordableHomes.co`,
+      title: `${metaTitle} | ModularCabins.com`,
       description: metaDescription,
       images: [video.thumbnail],
     },
@@ -89,7 +89,7 @@ export default async function VideoDetailPage({ params }: VideoDetailPageProps) 
     "@context": "https://schema.org",
     "@type": "VideoObject",
     "name": video.title,
-    "description": video.description || `Official architectural walkthrough and video tour of ${video.title} by AffordableHomes.co.`,
+    "description": video.description || `Official architectural walkthrough and video tour of ${video.title} by ModularCabins.com.`,
     "thumbnailUrl": [video.thumbnail],
     "uploadDate": video.publishedAt,
     "duration": video.duration ? `PT${video.duration.replace(":", "M")}S` : "PT5M",
@@ -98,10 +98,10 @@ export default async function VideoDetailPage({ params }: VideoDetailPageProps) 
     "url": canonicalUrl,
     "publisher": {
       "@type": "Organization",
-      "name": "AffordableHomes.co",
+      "name": "ModularCabins.com",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://affordablehomes.co/affordablehomes-logo.png"
+        "url": "https://modularcabins.com/modularcabins-logo.png"
       }
     }
   };
@@ -158,9 +158,9 @@ export default async function VideoDetailPage({ params }: VideoDetailPageProps) 
                 {/* Share Button with proper SEO */}
                 <ShareButton
                   item={{
-                    title: `${video.title} | AffordableHomes.co Video Tour`,
+                    title: `${video.title} | ModularCabins.com Video Tour`,
                     url: canonicalUrl,
-                    description: video.description || `Official architectural walkthrough and video tour of ${video.title} by AffordableHomes.co.`,
+                    description: video.description || `Official architectural walkthrough and video tour of ${video.title} by ModularCabins.com.`,
                     image: video.thumbnail,
                     category: video.category,
                   }}
@@ -168,7 +168,7 @@ export default async function VideoDetailPage({ params }: VideoDetailPageProps) 
                   label="Share Tour"
                   buttonTitle="Share this video tour"
                   modalTitle="Share Video Tour"
-                  modalSubtitle="Share this video tour with canonical AffordableHomes.co SEO link"
+                  modalSubtitle="Share this video tour with canonical ModularCabins.com SEO link"
                   className="!bg-[var(--r)] hover:!bg-[var(--r-dark)] !text-white text-xs font-bold px-4 py-2 rounded-xl transition-all shadow-sm"
                   iconClassName="w-3.5 h-3.5"
                 />
@@ -183,7 +183,7 @@ export default async function VideoDetailPage({ params }: VideoDetailPageProps) 
                   Video Description & Details
                 </h3>
                 <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed whitespace-pre-line font-body">
-                  {video.description || "Official video tour showcasing the structural engineering and factory detail of AffordableHomes.co."}
+                  {video.description || "Official video tour showcasing the structural engineering and factory detail of ModularCabins.com."}
                 </p>
               </div>
             </div>

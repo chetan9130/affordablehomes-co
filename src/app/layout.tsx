@@ -32,15 +32,15 @@ const manrope = localFont({
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getPublicGlobalSettings();
-  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.NEXT_PUBLIC_SITE_URL || "affordablehomes.co";
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.NEXT_PUBLIC_SITE_URL || "modularcabins.com";
   const robots = getRobotsMetadata(host);
 
-  const companyName = settings.companyName || "AffordableHomes.co";
+  const companyName = settings.companyName || "ModularCabins.com";
   const title = settings.defaultSeoTitle || `${companyName} | Modern Tiny Homes, Park Models, ADUs & Cabin Kits`;
-  const description = settings.defaultMetaDescription || "Browse affordable tiny homes, park models, ADUs, compact cabins, and DIY house kits delivered nationwide from AffordableHomes.co.";
+  const description = settings.defaultMetaDescription || "Browse affordable tiny homes, park models, ADUs, compact cabins, and DIY house kits delivered nationwide from ModularCabins.com.";
   const siteUrl = PRODUCTION_CANONICAL_HOST;
-  const logoUrl = settings.logoUrl || "/affordablehomes-logo.png";
-  const faviconUrl = settings.faviconUrl || "/favicon.png?v=5";
+  const logoUrl = settings.logoUrl || "/modularcabins-logo.png";
+  const faviconUrl = settings.faviconUrl || "/favicon.png?v=6";
 
   return {
     metadataBase: new URL(siteUrl),
@@ -66,13 +66,13 @@ export async function generateMetadata(): Promise<Metadata> {
     icons: {
       icon: [
         { url: faviconUrl, type: "image/png" },
-        { url: "/favicon-32x32.png?v=5", sizes: "32x32", type: "image/png" },
-        { url: "/favicon-16x16.png?v=5", sizes: "16x16", type: "image/png" },
-        { url: "/favicon.ico?v=5" },
+        { url: "/favicon-32x32.png?v=6", sizes: "32x32", type: "image/png" },
+        { url: "/favicon-16x16.png?v=6", sizes: "16x16", type: "image/png" },
+        { url: "/favicon.ico?v=6" },
       ],
       shortcut: faviconUrl,
       apple: [
-        { url: "/apple-touch-icon.png?v=5", sizes: "180x180", type: "image/png" },
+        { url: "/apple-touch-icon.png?v=6", sizes: "180x180", type: "image/png" },
       ],
     },
     openGraph: {

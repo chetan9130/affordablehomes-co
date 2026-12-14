@@ -248,10 +248,10 @@ export class ShopifyClient {
     return [
       {
         id: "shopify_page_301",
-        title: "About AffordableHomes.co Factory",
+        title: "About ModularCabins.com Factory",
         handle: "about-factory",
         body_html:
-          "<p>AffordableHomes.co is redefining modern residential construction through precision robotics, cold-formed steel framing, and climate-controlled indoor assembly.</p>",
+          "<p>ModularCabins.com is redefining modern residential construction through precision robotics, cold-formed steel framing, and climate-controlled indoor assembly.</p>",
         author: "Founder",
       },
       {
@@ -259,7 +259,7 @@ export class ShopifyClient {
         title: "Warranty & Engineering Certifications",
         handle: "warranty-certifications",
         body_html:
-          "<p>Every AffordableHomes.co structure is backed by our 10-Year Structural Steel Warranty and engineered to exceed IBC wind and snow loads nationwide.</p>",
+          "<p>Every ModularCabins.com structure is backed by our 10-Year Structural Steel Warranty and engineered to exceed IBC wind and snow loads nationwide.</p>",
         author: "Engineering Dept",
       },
     ];

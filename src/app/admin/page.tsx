@@ -4,8 +4,8 @@ import AdminDashboardClient from "./AdminDashboardClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Admin Dashboard | AffordableHomes.co",
-  description: "AffordableHomes.co executive control center and management console.",
+  title: "Admin Dashboard | ModularCabins.com",
+  description: "ModularCabins.com executive control center and management console.",
   robots: {
     index: false,
     follow: false,

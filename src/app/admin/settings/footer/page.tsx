@@ -167,7 +167,7 @@ export default function AdminFooterSettingsPage() {
               rows={4}
               value={settings?.footerText || ""}
               onChange={(e) => setSettings({ ...settings, footerText: e.target.value })}
-              placeholder="e.g. AffordableHomes.co leads the American prefabricated housing movement..."
+              placeholder="e.g. ModularCabins.com leads the American prefabricated housing movement..."
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#242520] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
             />
           </div>

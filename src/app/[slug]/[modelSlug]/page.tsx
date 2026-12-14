@@ -44,13 +44,13 @@ export async function generateMetadata({
 }: CategoryProductPageProps): Promise<Metadata> {
   const { slug: category, modelSlug } = await params;
   if (!modelSlug || !category || RESERVED_FIRST_SEGMENTS.has(category.toLowerCase())) {
-    return { title: "Page Not Found | AffordableHomes.co" };
+    return { title: "Page Not Found | ModularCabins.com" };
   }
 
   const model = await getPublicProductBySlug(modelSlug);
   if (!model) {
     return {
-      title: "Product Not Found | AffordableHomes.co",
+      title: "Product Not Found | ModularCabins.com",
       robots: { index: false, follow: false },
     };
   }
@@ -67,14 +67,14 @@ export async function generateMetadata({
   const canonicalUrl = getCanonicalUrl(`/${canonicalCategory}/${model.slug}`);
 
   const title = model.sqft > 0
-    ? `${model.name} (${model.sqft.toLocaleString()} SQ FT) | AffordableHomes.co`
-    : `${model.name} | AffordableHomes.co`;
+    ? `${model.name} (${model.sqft.toLocaleString()} SQ FT) | ModularCabins.com`
+    : `${model.name} | ModularCabins.com`;
   const description =
     truncateText(model.description, 160) ||
-    `Explore the ${model.name} precision-engineered model on AffordableHomes.co.`;
+    `Explore the ${model.name} precision-engineered model on ModularCabins.com.`;
 
-  const productImage = (!model.primaryImage || /affordablehomes-logo|tinyhomes-logo|newmodularlogo/.test(model.primaryImage))
-    ? (model.image && !/affordablehomes-logo|tinyhomes-logo|newmodularlogo/.test(model.image) ? model.image : "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80")
+  const productImage = (!model.primaryImage || /modularcabins-logo|affordablehomes-logo|tinyhomes-logo|newmodularlogo/.test(model.primaryImage))
+    ? (model.image && !/modularcabins-logo|affordablehomes-logo|tinyhomes-logo|newmodularlogo/.test(model.image) ? model.image : "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80")
     : model.primaryImage;
 
   return {
@@ -88,7 +88,7 @@ export async function generateMetadata({
       title,
       description,
       url: canonicalUrl,
-      siteName: "AffordableHomes.co",
+      siteName: "ModularCabins.com",
       images: [
         {
           url: productImage,
@@ -150,7 +150,7 @@ export default async function CategoryProductPage({ params }: CategoryProductPag
     sku: model.slug,
     brand: {
       "@type": "Brand",
-      name: settings.companyName || "AffordableHomes.co",
+      name: settings.companyName || "ModularCabins.com",
     },
     category: model.category || categoryName,
     ...(model.startingPrice > 0 && {
@@ -174,13 +174,13 @@ export default async function CategoryProductPage({ params }: CategoryProductPag
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://affordablehomes.co",
+        item: "https://modularcabins.com",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: categoryName,
-        item: `https://affordablehomes.co/${effectiveCat}`,
+        item: `https://modularcabins.com/${effectiveCat}`,
       },
       {
         "@type": "ListItem",

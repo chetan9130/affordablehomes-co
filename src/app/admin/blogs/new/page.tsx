@@ -51,7 +51,7 @@ export default function AdminNewBlogPage() {
     content: "",
     featuredImage: "https://cdn.shopify.com/s/files/1/0897/2959/7756/files/newwow.jpg?v=1732341345",
     heroBackground: "",
-    author: "AffordableHomes.co Editorial Team",
+    author: "ModularCabins.com Editorial Team",
     publishedAt: new Date().toISOString().split("T")[0],
     status: "PUBLISHED",
     category: "Modular Cabins",
@@ -74,7 +74,7 @@ export default function AdminNewBlogPage() {
     qualityBadge: "Amish-Built Quality",
     // Pull Quote
     pullQuote: "A spacious, stylish, and affordable modular cabin — perfect for your forever home, vacation retreat, or rental property.",
-    pullQuoteAuthor: "AffordableHomes.co Architectural Review",
+    pullQuoteAuthor: "ModularCabins.com Architectural Review",
     // Custom Features
     customFeatures: [
       { title: "1,750 Sq Ft", desc: "Spacious layout with open-concept design and high volume ceilings." },
@@ -94,7 +94,7 @@ export default function AdminNewBlogPage() {
       ...prev,
       title: val,
       slug,
-      seoTitle: `${val} | AffordableHomes.co`,
+      seoTitle: `${val} | ModularCabins.com`,
       imageAltText: val,
     }));
   };
@@ -413,7 +413,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 type="text"
                 value={form.pullQuoteAuthor}
                 onChange={(e) => setForm({ ...form, pullQuoteAuthor: e.target.value })}
-                placeholder="e.g. AffordableHomes.co Architectural Review"
+                placeholder="e.g. ModularCabins.com Architectural Review"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f7f5ef] text-xs text-[#242520] font-medium focus:bg-white focus:ring-2 focus:ring-[#ffab46]"
               />
             </div>

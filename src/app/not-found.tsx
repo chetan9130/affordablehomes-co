@@ -4,7 +4,7 @@ import Image from "next/image";
 import { ArrowRight, Building2, Home } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "404 - Page Not Found | AffordableHomes.co",
+  title: "404 - Page Not Found | ModularCabins.com",
   robots: {
     index: false,
     follow: false,
@@ -17,8 +17,8 @@ export default function NotFound() {
       <div className="max-w-lg mx-auto space-y-6 flex flex-col items-center">
         <Link href="/" className="inline-block transition-transform hover:scale-105 mb-2">
           <Image
-            src="/affordablehomes-logo.png"
-            alt="AffordableHomes.co"
+            src="/modularcabins-logo.png"
+            alt="ModularCabins.com"
             width={200}
             height={46}
             className="h-8 sm:h-9 w-auto object-contain mx-auto"

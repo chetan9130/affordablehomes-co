@@ -30,7 +30,7 @@ export default function AdminSettingsPage() {
   const [settings, setSettings] = useState<any>({
     companyName: "",
     logoUrl: "",
-    logoSize: 72,
+    logoSize: 80,
     faviconUrl: "",
     phone: "",
     email: "",
@@ -293,7 +293,7 @@ export default function AdminSettingsPage() {
               type="text"
               value={settings.companyName || ""}
               onChange={(e) => setSettings({ ...settings, companyName: e.target.value })}
-              placeholder="e.g. AffordableHomes.co"
+              placeholder="e.g. ModularCabins.com"
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#242520] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46] font-medium"
             />
           </div>
@@ -332,7 +332,7 @@ export default function AdminSettingsPage() {
                   min={28}
                   max={96}
                   step={2}
-                  value={Number(settings.logoSize) || 72}
+                  value={Number(settings.logoSize) || 80}
                   onChange={(e) => {
                     const v = Math.min(96, Math.max(28, Number(e.target.value) || 56));
                     setSettings({ ...settings, logoSize: v });
@@ -342,7 +342,7 @@ export default function AdminSettingsPage() {
                 <span className="text-xs font-semibold text-[#676860]">px</span>
                 <button
                   type="button"
-                  onClick={() => setSettings({ ...settings, logoSize: 72 })}
+                  onClick={() => setSettings({ ...settings, logoSize: 80 })}
                   className="text-[11px] font-bold text-[#ba470c] hover:underline cursor-pointer"
                 >
                   Reset
@@ -356,7 +356,7 @@ export default function AdminSettingsPage() {
               min={28}
               max={96}
               step={2}
-              value={Number(settings.logoSize) || 72}
+              value={Number(settings.logoSize) || 80}
               onChange={(e) => setSettings({ ...settings, logoSize: Number(e.target.value) })}
               className="w-full accent-[#ffab46] cursor-pointer"
             />
@@ -365,10 +365,10 @@ export default function AdminSettingsPage() {
               {[
                 { label: "Compact (40px)", size: 40 },
                 { label: "Standard (56px)", size: 56 },
-                { label: "Large (72px)", size: 72 },
+                { label: "Large (80px)", size: 80 },
                 { label: "XL (88px)", size: 88 },
               ].map((preset) => {
-                const active = (Number(settings.logoSize) || 72) === preset.size;
+                const active = (Number(settings.logoSize) || 80) === preset.size;
                 return (
                   <button
                     key={preset.size}
@@ -389,13 +389,13 @@ export default function AdminSettingsPage() {
             {/* Live Navbar Logo Preview */}
             <div className="p-4 rounded-xl bg-[#f8f9fa] border border-[#e3dfd5] flex flex-col gap-2">
               <span className="text-[10px] font-bold uppercase tracking-wider text-[#676860]">
-                Live Navbar Size Preview ({Number(settings.logoSize) || 72}px)
+                Live Navbar Size Preview ({Number(settings.logoSize) || 80}px)
               </span>
               <div className="bg-white rounded-lg border border-[#e3dfd5] px-4 py-3 flex items-center min-h-[76px] overflow-x-auto">
                 <img
-                  src={settings.logoUrl || "/affordablehomes-logo.png"}
+                  src={settings.logoUrl || "/modularcabins-logo.png"}
                   alt={settings.companyName || "Company Logo Preview"}
-                  style={{ height: `${Number(settings.logoSize) || 72}px`, width: "auto" }}
+                  style={{ height: `${Number(settings.logoSize) || 80}px`, width: "auto" }}
                   className="object-contain transition-all duration-150"
                 />
               </div>
@@ -605,7 +605,7 @@ export default function AdminSettingsPage() {
               rows={3}
               value={settings.footerText || ""}
               onChange={(e) => setSettings({ ...settings, footerText: e.target.value })}
-              placeholder="AffordableHomes.co leads the American prefabricated housing movement..."
+              placeholder="ModularCabins.com leads the American prefabricated housing movement..."
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#242520] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46] font-medium leading-relaxed"
             />
             <p className="text-[11px] text-[#676860] mt-1">Appears underneath the brand logo in the website footer.</p>
@@ -659,7 +659,7 @@ export default function AdminSettingsPage() {
                 type="text"
                 value={settings.defaultSeoTitle || ""}
                 onChange={(e) => setSettings({ ...settings, defaultSeoTitle: e.target.value })}
-                placeholder="AffordableHomes.co | Modern Homes. A Smarter Way to Build."
+                placeholder="ModularCabins.com | Modern Homes. A Smarter Way to Build."
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#242520] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46] font-medium"
               />
             </div>
@@ -707,7 +707,7 @@ export default function AdminSettingsPage() {
                 Active Sender Address
               </span>
               <span className="text-xs font-mono font-bold text-[#242520] break-all">
-                {emailInfo?.fromEmail || "AffordableHomes.co <onboarding@resend.dev>"}
+                {emailInfo?.fromEmail || "ModularCabins.com <onboarding@resend.dev>"}
               </span>
             </div>
 

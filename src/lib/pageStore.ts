@@ -35,7 +35,7 @@ const SEED_PAGES: CmsPage[] = [
 </ul>`,
     status: "PUBLISHED",
     featuredImage: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80",
-    seoTitle: "New Home | AffordableHomes.co",
+    seoTitle: "New Home | ModularCabins.com",
     metaDescription: "Explore our newest modular home designs, modern floor plans, and rapid prefab delivery.",
     sections: [
       {
@@ -63,7 +63,7 @@ const SEED_PAGES: CmsPage[] = [
     slug: "warranty",
     subtitle: "Comprehensive 50-Year Structural Steel & 10-Year Weatherproofing Guarantee",
     content: `<h2>50-Year Structural Warranty</h2>
-<p>Every AffordableHomes.co structure is built with precision cold-formed galvanized steel trusses and framing members engineered to withstand hurricane winds (up to 150 MPH) and extreme snow loads (up to 50 PSF). Our structural frames are guaranteed against rust-through, rot, warping, and seismic failure for 50 full years.</p>
+<p>Every ModularCabins.com structure is built with precision cold-formed galvanized steel trusses and framing members engineered to withstand hurricane winds (up to 150 MPH) and extreme snow loads (up to 50 PSF). Our structural frames are guaranteed against rust-through, rot, warping, and seismic failure for 50 full years.</p>
 
 <h3>What Is Covered</h3>
 <ul>
@@ -78,8 +78,8 @@ const SEED_PAGES: CmsPage[] = [
 <p>All modular plans and finished modules carry stamped state engineering approvals and comply with all applicable International Building Codes (IBC) and International Residential Codes (IRC). Each home receives factory quality control stamps and state modular insignia before shipment.</p>`,
     status: "PUBLISHED",
     featuredImage: "https://images.unsplash.com/photo-1541888946425-d0fbb18f15f6?auto=format&fit=crop&w=1600&q=80",
-    seoTitle: "Warranty Information & Engineering Certifications | AffordableHomes.co",
-    metaDescription: "Learn about AffordableHomes.co's 50-year structural warranty, IBC engineering certifications, and quality standards.",
+    seoTitle: "Warranty Information & Engineering Certifications | ModularCabins.com",
+    metaDescription: "Learn about ModularCabins.com's 50-year structural warranty, IBC engineering certifications, and quality standards.",
     sections: [
       {
         id: "sec-trust-warranty",
@@ -114,7 +114,7 @@ const SEED_PAGES: CmsPage[] = [
     slug: "warranty-certifications",
     subtitle: "50-Year Structural Steel & 10-Year Systems Guarantee",
     content: `<h2>50-Year Structural Warranty</h2>
-<p>Every AffordableHomes.co structure is built with precision cold-formed galvanized steel trusses and framing members engineered to withstand hurricane winds (up to 150 MPH) and extreme snow loads (up to 50 PSF). Our structural frames are guaranteed against rust-through, rot, warping, and seismic failure for 50 full years.</p>
+<p>Every ModularCabins.com structure is built with precision cold-formed galvanized steel trusses and framing members engineered to withstand hurricane winds (up to 150 MPH) and extreme snow loads (up to 50 PSF). Our structural frames are guaranteed against rust-through, rot, warping, and seismic failure for 50 full years.</p>
 
 <h3>What Is Covered</h3>
 <ul>
@@ -128,16 +128,16 @@ const SEED_PAGES: CmsPage[] = [
 <p>All plans and builds carry stamped state engineering approvals and comply with all applicable International Building Codes (IBC) and International Residential Codes (IRC).</p>`,
     status: "PUBLISHED",
     featuredImage: "https://images.unsplash.com/photo-1541888946425-d0fbb18f15f6?auto=format&fit=crop&w=1600&q=80",
-    seoTitle: "Warranty & Engineering Certifications | AffordableHomes.co",
-    metaDescription: "Learn about AffordableHomes.co's 50-year structural warranty, IBC engineering certifications, and quality standards.",
+    seoTitle: "Warranty & Engineering Certifications | ModularCabins.com",
+    metaDescription: "Learn about ModularCabins.com's 50-year structural warranty, IBC engineering certifications, and quality standards.",
   },
   {
     id: "page-privacy",
     title: "Privacy Policy",
     slug: "privacy-policy",
-    subtitle: "How AffordableHomes.co collects, uses, and protects your personal information",
+    subtitle: "How ModularCabins.com collects, uses, and protects your personal information",
     content: `<h2>Your Privacy Matters</h2>
-<p>At AffordableHomes.co, we respect your privacy and are committed to protecting your personal data. This privacy policy describes how we collect, store, and process information when you browse our catalog, use our quotation tools, submit floor plans, or contact our customer team.</p>
+<p>At ModularCabins.com, we respect your privacy and are committed to protecting your personal data. This privacy policy describes how we collect, store, and process information when you browse our catalog, use our quotation tools, submit floor plans, or contact our customer team.</p>
 
 <h3>Information We Collect</h3>
 <ul>
@@ -160,16 +160,16 @@ const SEED_PAGES: CmsPage[] = [
 <h3>Contact Our Privacy Officer</h3>
 <p>If you have any questions regarding your data or wish to request data deletion, please contact us at <strong>amishbuiltbuildings@gmail.com</strong> or call <strong>+1 (812) 595-4033</strong>.</p>`,
     status: "PUBLISHED",
-    seoTitle: "Privacy Policy | AffordableHomes.co",
-    metaDescription: "Read the AffordableHomes.co privacy policy to understand how we safeguard your personal and project information.",
+    seoTitle: "Privacy Policy | ModularCabins.com",
+    metaDescription: "Read the ModularCabins.com privacy policy to understand how we safeguard your personal and project information.",
   },
   {
     id: "page-terms",
     title: "Terms of Service",
     slug: "terms-of-service",
-    subtitle: "Terms and conditions governing the use of AffordableHomes.co services and marketplace",
+    subtitle: "Terms and conditions governing the use of ModularCabins.com services and marketplace",
     content: `<h2>Terms of Service</h2>
-<p>By accessing or using AffordableHomes.co, you agree to comply with and be bound by these terms of service.</p>
+<p>By accessing or using ModularCabins.com, you agree to comply with and be bound by these terms of service.</p>
 
 <h3>1. Modular Home Quotes & Estimates</h3>
 <p>All preliminary pricing estimates provided by our online calculators, quotation wizards, and catalog listings are approximations based on standard site conditions. Binding turnkey contracts are subject to localized site inspection, foundation engineering, soil testing, and local municipal zoning requirements.</p>
@@ -183,8 +183,8 @@ const SEED_PAGES: CmsPage[] = [
 <h3>4. Governing Law</h3>
 <p>These terms and any disputes arising out of your use of the website or services shall be governed by and construed in accordance with the laws of the State of Indiana, United States.</p>`,
     status: "PUBLISHED",
-    seoTitle: "Terms of Service | AffordableHomes.co",
-    metaDescription: "Terms of service and customer agreements for AffordableHomes.co.",
+    seoTitle: "Terms of Service | ModularCabins.com",
+    metaDescription: "Terms of service and customer agreements for ModularCabins.com.",
   },
   {
     id: "page-refund",
@@ -192,7 +192,7 @@ const SEED_PAGES: CmsPage[] = [
     slug: "refund-cancellation-policy",
     subtitle: "Clear policies on digital floor plan licensing, design deposits, and factory order cancellations",
     content: `<h2>Refund & Cancellation Policy</h2>
-<p>At AffordableHomes.co, we strive for total transparency in all customer transactions. Please review our policies for digital products, custom architectural services, and factory build orders below.</p>
+<p>At ModularCabins.com, we strive for total transparency in all customer transactions. Please review our policies for digital products, custom architectural services, and factory build orders below.</p>
 
 <h3>1. Digital Floor Plans & CAD Blueprints</h3>
 <p>Due to the instant delivery nature of digital goods, floor plan PDF downloads and CAD file packages are non-refundable once downloaded. If you encounter any technical difficulty accessing your files, our support team will provide replacement downloads immediately.</p>
@@ -209,8 +209,8 @@ const SEED_PAGES: CmsPage[] = [
 <h3>How to Request a Cancellation</h3>
 <p>Please submit written cancellation requests to <strong>amishbuiltbuildings@gmail.com</strong> with your order reference number and project address.</p>`,
     status: "PUBLISHED",
-    seoTitle: "Refund & Cancellation Policy | AffordableHomes.co",
-    metaDescription: "Understand the AffordableHomes.co refund and cancellation terms for floor plans, design retainers, and factory build orders.",
+    seoTitle: "Refund & Cancellation Policy | ModularCabins.com",
+    metaDescription: "Understand the ModularCabins.com refund and cancellation terms for floor plans, design retainers, and factory build orders.",
   },
   {
     id: "page-shipping",
@@ -218,7 +218,7 @@ const SEED_PAGES: CmsPage[] = [
     slug: "shipping-delivery-policy",
     subtitle: "Nationwide freight logistics, oversized transport permits, and crane set coordination",
     content: `<h2>Shipping & Delivery Policy</h2>
-<p>AffordableHomes.co coordinates turnkey freight logistics for modular sections, steel barndominium kits, and prefab cabins across all 48 contiguous United States and Alaska.</p>
+<p>ModularCabins.com coordinates turnkey freight logistics for modular sections, steel barndominium kits, and prefab cabins across all 48 contiguous United States and Alaska.</p>
 
 <h3>1. Logistics & Oversized Transport</h3>
 <p>Modular units are transported via specialized heavy-duty lowboy trailers and escort vehicles. All oversized state department of transportation (DOT) permits, route surveys, and bridge clearances are managed by our logistics dispatch team.</p>
@@ -233,8 +233,8 @@ const SEED_PAGES: CmsPage[] = [
 <h3>3. Delivery Inspection & Sign-off</h3>
 <p>A certified project manager or homeowner must be present during delivery and crane setting to perform the initial arrival walkthrough and sign the delivery verification bill of lading.</p>`,
     status: "PUBLISHED",
-    seoTitle: "Shipping & Delivery Policy | AffordableHomes.co",
-    metaDescription: "Read the AffordableHomes.co shipping and delivery guidelines for nationwide modular home freight and crane installation.",
+    seoTitle: "Shipping & Delivery Policy | ModularCabins.com",
+    metaDescription: "Read the ModularCabins.com shipping and delivery guidelines for nationwide modular home freight and crane installation.",
   },
   {
     id: "page-accessibility",
@@ -242,10 +242,10 @@ const SEED_PAGES: CmsPage[] = [
     slug: "accessibility",
     subtitle: "Our commitment to digital accessibility for all home buyers and visitors",
     content: `<h2>Accessibility Statement</h2>
-<p>AffordableHomes.co is dedicated to ensuring digital accessibility for people with disabilities. We continuously enhance the user experience for everyone and apply the relevant accessibility standards to our website and web applications.</p>
+<p>ModularCabins.com is dedicated to ensuring digital accessibility for people with disabilities. We continuously enhance the user experience for everyone and apply the relevant accessibility standards to our website and web applications.</p>
 
 <h3>Conformance Status</h3>
-<p>The Web Content Accessibility Guidelines (WCAG) defines requirements for designers and developers to improve accessibility for people with disabilities. It defines three levels of conformance: Level A, Level AA, and Level AAA. AffordableHomes.co strives to conform with <strong>WCAG 2.1 Level AA</strong> standards.</p>
+<p>The Web Content Accessibility Guidelines (WCAG) defines requirements for designers and developers to improve accessibility for people with disabilities. It defines three levels of conformance: Level A, Level AA, and Level AAA. ModularCabins.com strives to conform with <strong>WCAG 2.1 Level AA</strong> standards.</p>
 
 <h3>Key Accessibility Features</h3>
 <ul>
@@ -256,10 +256,10 @@ const SEED_PAGES: CmsPage[] = [
 </ul>
 
 <h3>Feedback & Assistance</h3>
-<p>We welcome your feedback on the accessibility of AffordableHomes.co. If you encounter accessibility barriers, please contact our support team at <strong>amishbuiltbuildings@gmail.com</strong> or call <strong>+1 (812) 595-4033</strong>. We will work with you to provide the information or service you require through an accessible communication method.</p>`,
+<p>We welcome your feedback on the accessibility of ModularCabins.com. If you encounter accessibility barriers, please contact our support team at <strong>amishbuiltbuildings@gmail.com</strong> or call <strong>+1 (812) 595-4033</strong>. We will work with you to provide the information or service you require through an accessible communication method.</p>`,
     status: "PUBLISHED",
-    seoTitle: "Accessibility Statement | AffordableHomes.co",
-    metaDescription: "AffordableHomes.co is committed to WCAG 2.1 Level AA accessibility. Learn about our accessibility standards and support.",
+    seoTitle: "Accessibility Statement | ModularCabins.com",
+    metaDescription: "ModularCabins.com is committed to WCAG 2.1 Level AA accessibility. Learn about our accessibility standards and support.",
   },
   {
     id: "page-pricing",
@@ -267,7 +267,7 @@ const SEED_PAGES: CmsPage[] = [
     slug: "pricing",
     subtitle: "Transparent, itemized modular home pricing, shell kits, and turnkey build packages",
     content: `<h2>Transparent Modular Home Pricing</h2>
-<p>At AffordableHomes.co, we believe you deserve straightforward pricing without hidden contractor markups. Because modular homes are built in climate-controlled factories with zero material waste, you save an average of 15% to 25% compared to traditional stick-built construction.</p>
+<p>At ModularCabins.com, we believe you deserve straightforward pricing without hidden contractor markups. Because modular homes are built in climate-controlled factories with zero material waste, you save an average of 15% to 25% compared to traditional stick-built construction.</p>
 
 <h3>Package Comparison</h3>
 <table style="width:100%; border-collapse: collapse; margin-top: 1rem; margin-bottom: 2rem;">
@@ -306,7 +306,7 @@ const SEED_PAGES: CmsPage[] = [
 </ul>`,
     status: "PUBLISHED",
     featuredImage: "https://cdn.shopify.com/s/files/1/0897/2959/7756/files/newwow7.jpg?v=1732341691",
-    seoTitle: "Pricing & Packages | AffordableHomes.co",
+    seoTitle: "Pricing & Packages | ModularCabins.com",
     metaDescription: "Explore transparent modular home pricing, cost per square foot, shell kits, and turnkey move-in ready packages.",
     sections: [
       {
@@ -348,14 +348,14 @@ const SEED_PAGES: CmsPage[] = [
 <h3>Step-by-Step Financing Process</h3>
 <ol>
   <li><strong>Pre-Qualification:</strong> Review your credit score and determine your total purchasing power.</li>
-  <li><strong>Model & Plan Selection:</strong> Choose your floor plan and receive an itemized manufacturing quote from AffordableHomes.co.</li>
+  <li><strong>Model & Plan Selection:</strong> Choose your floor plan and receive an itemized manufacturing quote from ModularCabins.com.</li>
   <li><strong>Lender Underwriting & Appraisal:</strong> Your lender orders an appraisal based on your blueprints and comparable modular homes in your county.</li>
   <li><strong>Construction Draws:</strong> The lender releases milestone disbursements as the factory completes framing, roofing, and delivery.</li>
   <li><strong>Permanent Conversion:</strong> Final walkthrough is completed, and your loan converts to your fixed monthly mortgage.</li>
 </ol>`,
     status: "PUBLISHED",
     featuredImage: "https://cdn.shopify.com/s/files/1/0897/2959/7756/files/wow5z.jpg?v=1736124545",
-    seoTitle: "Modular Home Financing & Construction Loans | AffordableHomes.co",
+    seoTitle: "Modular Home Financing & Construction Loans | ModularCabins.com",
     metaDescription: "Learn how to finance your modular home with construction-to-permanent loans, FHA/VA options, and preferred lenders.",
     sections: [
       {
@@ -408,7 +408,7 @@ const SEED_PAGES: CmsPage[] = [
 </ul>`,
     status: "PUBLISHED",
     featuredImage: "https://cdn.shopify.com/s/files/1/0897/2959/7756/files/wow5z.jpg?v=1736124545",
-    seoTitle: "Modular Home Delivery & Installation Guide | AffordableHomes.co",
+    seoTitle: "Modular Home Delivery & Installation Guide | ModularCabins.com",
     metaDescription: "Discover how modular homes are shipped nationwide, crane-set onto foundations in 1 day, and finished for move-in.",
     sections: [
       {
@@ -436,7 +436,7 @@ const SEED_PAGES: CmsPage[] = [
     slug: "how-it-works",
     subtitle: "5 simple steps from selecting your floor plan to moving into your custom modular home",
     content: `<h2>A Smarter, Faster Way to Build</h2>
-<p>Building a custom home should be exciting, not stressful. AffordableHomes.co transforms the traditional construction nightmare into a streamlined 5-step process backed by steel engineering and precision factory automation.</p>
+<p>Building a custom home should be exciting, not stressful. ModularCabins.com transforms the traditional construction nightmare into a streamlined 5-step process backed by steel engineering and precision factory automation.</p>
 
 <h3>The 5-Step Process</h3>
 <div style="margin-top: 1.5rem; margin-bottom: 2rem;">
@@ -457,7 +457,7 @@ const SEED_PAGES: CmsPage[] = [
 </div>`,
     status: "PUBLISHED",
     featuredImage: "https://cdn.shopify.com/s/files/1/0897/2959/7756/files/prefabdua1.jpg?v=1737512098",
-    seoTitle: "How It Works: Modular Home Building Process | AffordableHomes.co",
+    seoTitle: "How It Works: Modular Home Building Process | ModularCabins.com",
     metaDescription: "Learn how the 5-step modular home building process works: from design selection and engineering to rapid factory build and move-in.",
     sections: [
       {
@@ -510,11 +510,11 @@ const SEED_PAGES: CmsPage[] = [
   <p>Because modular homes must be built to withstand highway transportation and crane lifting, they are structurally stronger than stick-built homes. Our steel-framed modular models are rated for hurricane-force winds up to 150 MPH and extreme snow loads up to 50 PSF.</p>
 
   <h4>Who handles local building permits?</h4>
-  <p>AffordableHomes.co provides full state-stamped architectural and structural engineering blueprint packages for your local building department. Your local general contractor or our turnkey build partner will submit these plans to your county permitting office.</p>
+  <p>ModularCabins.com provides full state-stamped architectural and structural engineering blueprint packages for your local building department. Your local general contractor or our turnkey build partner will submit these plans to your county permitting office.</p>
 </div>`,
     status: "PUBLISHED",
     featuredImage: "https://cdn.shopify.com/s/files/1/0897/2959/7756/files/newwow7.jpg?v=1732341691",
-    seoTitle: "Frequently Asked Questions (FAQs) | AffordableHomes.co",
+    seoTitle: "Frequently Asked Questions (FAQs) | ModularCabins.com",
     metaDescription: "Find answers to top questions about modular homes vs manufactured homes, construction timelines, costs, and customization.",
     sections: [
       {
@@ -608,12 +608,12 @@ export function saveCustomPage(page: Partial<CmsPage> & { title: string; slug: s
     status: page.status || "PUBLISHED",
     featuredImage: page.featuredImage || "",
     imageAlt: page.imageAlt || `${page.title} banner`,
-    seoTitle: page.seoTitle || `${page.title} | AffordableHomes.co`,
+    seoTitle: page.seoTitle || `${page.title} | ModularCabins.com`,
     metaDescription: page.metaDescription || page.subtitle || "",
     canonicalUrl: page.canonicalUrl || "",
-    ogTitle: page.ogTitle || page.seoTitle || `${page.title} | AffordableHomes.co`,
+    ogTitle: page.ogTitle || page.seoTitle || `${page.title} | ModularCabins.com`,
     ogDescription: page.ogDescription || page.metaDescription || page.subtitle || "",
-    ogImage: page.ogImage || page.featuredImage || "/affordablehomes-logo.png",
+    ogImage: page.ogImage || page.featuredImage || "/modularcabins-logo.png",
     robots: page.robots || "index, follow",
     publishedAt: page.publishedAt || (existingIdx >= 0 ? pages[existingIdx].publishedAt : now),
     createdAt: page.createdAt || (existingIdx >= 0 ? pages[existingIdx].createdAt : now),

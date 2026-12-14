@@ -40,7 +40,7 @@ export default function CategoryGrid({ categories, collections }: CategoryGridPr
 
     displayItems = sortedCollections.slice(0, 10).map((col) => {
       let img = col.image || col.bannerImage;
-      if (!img || img.includes("placeholder") || /affordablehomes-logo|tinyhomes-logo|newmodularlogo/.test(img) || img.includes("finallogo") || img.includes("unsplash.com")) {
+      if (!img || img.includes("placeholder") || /modularcabins-logo|affordablehomes-logo|tinyhomes-logo|newmodularlogo/.test(img) || img.includes("finallogo") || img.includes("unsplash.com")) {
         img = getCategoryFallbackImage(col.name, col.name, col.slug);
       }
 

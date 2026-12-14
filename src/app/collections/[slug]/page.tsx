@@ -36,7 +36,7 @@ export async function generateMetadata({
 }: CollectionPageProps): Promise<Metadata> {
   const { slug } = await params;
   if (!slug || slug === "undefined" || slug === "null") {
-    return { title: "Collection Not Found | AffordableHomes.co", robots: { index: false, follow: false } };
+    return { title: "Collection Not Found | ModularCabins.com", robots: { index: false, follow: false } };
   }
 
   const cleanSlug = slug.toLowerCase().trim();
@@ -49,7 +49,7 @@ export async function generateMetadata({
   const robots = getRobotsMetadata(host);
 
   if (slug === "all") {
-    const title = "All Modular Home Models & Floor Plans | AffordableHomes.co";
+    const title = "All Modular Home Models & Floor Plans | ModularCabins.com";
     const description = "Browse our complete catalog of precision-engineered modular homes, prefab houses, barndominiums, cabins, and turnkey ADUs.";
     const canonical = getCanonicalUrl("/collections/all");
     return {
@@ -61,8 +61,8 @@ export async function generateMetadata({
         title,
         description,
         url: canonical,
-        siteName: "AffordableHomes.co",
-        images: [{ url: "/affordablehomes-logo.png", alt: title }],
+        siteName: "ModularCabins.com",
+        images: [{ url: "/modularcabins-logo.png", alt: title }],
       },
     };
   }
@@ -70,10 +70,10 @@ export async function generateMetadata({
   const collection = await getPublicCollectionBySlug(slug);
 
   if (collection) {
-    const title = collection.seoTitle || `${collection.name} | AffordableHomes.co`;
+    const title = collection.seoTitle || `${collection.name} | ModularCabins.com`;
     const description = collection.metaDescription || collection.tagline || `Explore our ${collection.name} architectural collection engineered for lifetime durability.`;
     const canonical = collection.canonicalUrl || getCanonicalUrl(`/collections/${slug}`);
-    const imgUrl = collection.image || collection.bannerImage || "/affordablehomes-logo.png";
+    const imgUrl = collection.image || collection.bannerImage || "/modularcabins-logo.png";
 
     return {
       title,
@@ -84,7 +84,7 @@ export async function generateMetadata({
         title,
         description,
         url: canonical,
-        siteName: "AffordableHomes.co",
+        siteName: "ModularCabins.com",
         images: [{ url: imgUrl, alt: collection.name }],
       },
       twitter: {
@@ -100,8 +100,8 @@ export async function generateMetadata({
   const canonical = getCanonicalUrl(`/collections/${slug}`);
   const formattedName = slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   return {
-    title: `${formattedName} | AffordableHomes.co`,
-    description: `Explore the ${formattedName} collection of modular homes, cabins, and turnkey building kits on AffordableHomes.co.`,
+    title: `${formattedName} | ModularCabins.com`,
+    description: `Explore the ${formattedName} collection of modular homes, cabins, and turnkey building kits on ModularCabins.com.`,
     alternates: { canonical },
     robots,
   };

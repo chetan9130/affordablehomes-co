@@ -314,7 +314,7 @@ export default function AdminUsersPage() {
                   type="email"
                   required
                   disabled={!!editingUser}
-                  placeholder="name@affordablehomes.co"
+                  placeholder="name@modularcabins.com"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e3dfd5] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ffab46] font-mono disabled:opacity-60"

@@ -42,3 +42,6 @@ ACTION-PLAN.md
 FULL-AUDIT-REPORT.md
 prompt.md
 *.docx
+
+/scratch/
+/output/

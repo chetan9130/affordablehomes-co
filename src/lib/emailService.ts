@@ -71,12 +71,12 @@ export function getAppBaseUrl(): string {
   const url =
     process.env.NEXT_PUBLIC_APP_URL?.trim() ||
     process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-    (process.env.NODE_ENV === "production" ? "https://affordablehomes.co" : "http://localhost:3000");
+    (process.env.NODE_ENV === "production" ? "https://modularcabins.com" : "http://localhost:3000");
   return url.replace(/\/$/, "");
 }
 
 function getCompanyName(): string {
-  return process.env.NEXT_PUBLIC_COMPANY_NAME || "AffordableHomes.co";
+  return process.env.NEXT_PUBLIC_COMPANY_NAME || "ModularCabins.com";
 }
 
 function getContactPhone(): string {
@@ -163,14 +163,14 @@ export async function sendVerificationEmail(params: {
   const baseUrl = getAppBaseUrl();
   const callbackUrl = `${baseUrl}/auth/callback?token=${params.token}`;
   const directVerifyUrl = `${baseUrl}/verify-email?token=${params.token}`;
-  const subject = "Verify your AffordableHomes.co customer account";
+  const subject = "Verify your ModularCabins.com customer account";
 
   const bodyContent = `
     <h2 style="color: #242520; margin-top: 0; font-size: 22px; font-weight: 800;">
       Welcome, ${params.name || "Valued Customer"}!
     </h2>
     <p style="color: #4b5563; font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
-      Thank you for creating your customer account with AffordableHomes.co. Please confirm your email address to activate your customer portal, unlock instant CAD/PDF blueprint downloads, and track your architectural orders.
+      Thank you for creating your customer account with ModularCabins.com. Please confirm your email address to activate your customer portal, unlock instant CAD/PDF blueprint downloads, and track your architectural orders.
     </p>
 
     <!-- CTA Button -->
@@ -194,7 +194,7 @@ export async function sendVerificationEmail(params: {
   `;
 
   const html = wrapEmailTemplate(subject, bodyContent);
-  const text = `Welcome ${params.name || "Customer"}!\n\nPlease verify your AffordableHomes.co account by visiting:\n${callbackUrl}\n\nThis link expires in 24 hours.`;
+  const text = `Welcome ${params.name || "Customer"}!\n\nPlease verify your ModularCabins.com account by visiting:\n${callbackUrl}\n\nThis link expires in 24 hours.`;
 
   const result = await sendResendEmail({
     to: params.email,
@@ -238,14 +238,14 @@ export async function sendPasswordResetEmail(params: {
 }): Promise<boolean> {
   const baseUrl = getAppBaseUrl();
   const resetUrl = `${baseUrl}/account/reset-password?token=${params.token}`;
-  const subject = "Reset your AffordableHomes.co account password";
+  const subject = "Reset your ModularCabins.com account password";
 
   const bodyContent = `
     <h2 style="color: #242520; margin-top: 0; font-size: 22px; font-weight: 800;">
       Password Reset Request
     </h2>
     <p style="color: #4b5563; font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
-      Hello ${params.name || "Customer"}, we received a request to reset your password for your AffordableHomes.co account. Click the button below to choose a new secure password.
+      Hello ${params.name || "Customer"}, we received a request to reset your password for your ModularCabins.com account. Click the button below to choose a new secure password.
     </p>
 
     <!-- CTA Button -->
@@ -316,7 +316,7 @@ export async function sendOrderConfirmationEmail(params: {
   const baseUrl = getAppBaseUrl();
   const downloadUrl = params.downloadToken ? `${baseUrl}/api/downloads/${params.downloadToken}` : `${baseUrl}/account`;
   const invoiceUrl = params.orderId ? `${baseUrl}/account/invoices/${params.orderId}` : `${baseUrl}/account`;
-  const subject = `Order Confirmed: ${params.orderNumber} - AffordableHomes.co Blueprints`;
+  const subject = `Order Confirmed: ${params.orderNumber} - ModularCabins.com Blueprints`;
 
   const itemsHtml = params.items
     .map(
@@ -521,10 +521,10 @@ export async function sendLeadNotificationEmail(params: {
   });
 
   // B. Customer confirmation auto-reply
-  const custSubject = `We received your inquiry - AffordableHomes.co`;
+  const custSubject = `We received your inquiry - ModularCabins.com`;
   const custBody = `
     <h2 style="color: #242520; margin-top: 0; font-size: 22px; font-weight: 800;">
-      Thank You for Contacting AffordableHomes.co, ${params.name}!
+      Thank You for Contacting ModularCabins.com, ${params.name}!
     </h2>
     <p style="color: #4b5563; font-size: 15px; line-height: 1.6; margin-bottom: 20px;">
       We have received your project inquiry. One of our regional modular housing specialists will review your requirements and follow up within <strong>24 business hours</strong>.
@@ -620,7 +620,7 @@ export async function sendQuoteNotificationEmail(params: {
       Your Modular Home Estimate is Ready, ${params.customerName}!
     </h2>
     <p style="color: #4b5563; font-size: 15px; line-height: 1.6; margin-bottom: 20px;">
-      Thank you for designing your build with the AffordableHomes.co Quote Wizard. Below is the summary of your estimate for the <strong>${params.modelName}</strong>.
+      Thank you for designing your build with the ModularCabins.com Quote Wizard. Below is the summary of your estimate for the <strong>${params.modelName}</strong>.
     </p>
 
     <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px 24px; margin: 20px 0;">

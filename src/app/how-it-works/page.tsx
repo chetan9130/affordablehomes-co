@@ -32,15 +32,15 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "AffordableHomes.co",
-      images: [{ url: "/affordablehomes-logo.png", alt: "How Modular Construction Works" }],
+      siteName: "ModularCabins.com",
+      images: [{ url: "/modularcabins-logo.png", alt: "How Modular Construction Works" }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/affordablehomes-logo.png"],
+      images: ["/modularcabins-logo.png"],
     },
   };
 }

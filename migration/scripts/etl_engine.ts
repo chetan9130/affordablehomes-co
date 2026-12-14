@@ -173,7 +173,7 @@ export class ETLEngine {
     stageResults.push(redirectStage);
 
     // --------------------------------------------------
-    // STAGE 9: AffordableHomes.co Old → New URL Mappings
+    // STAGE 9: ModularCabins.com Old → New URL Mappings
     // --------------------------------------------------
     console.log("\n[10/10] Generating & Processing URL Mappings...");
     const urlMapStage = await this.processUrlMappings(data, options, batchSize);
@@ -1107,7 +1107,7 @@ export class ETLEngine {
     }
 
     return {
-      stageName: "9. AffordableHomes.co URL Mappings & 301s",
+      stageName: "9. ModularCabins.com URL Mappings & 301s",
       status: errors > 0 ? "FAILED" : "SUCCESS",
       sourceRecords: urlMappings.length,
       processed: urlMappings.length,
@@ -1198,7 +1198,7 @@ export class ETLEngine {
 
     // 4. Formatted Markdown Report
     const mdLines = [
-      `# AffordableHomes.co Migration Report — ${options.isDryRun ? "Dry Run" : "Production Import"}`,
+      `# ModularCabins.com Migration Report — ${options.isDryRun ? "Dry Run" : "Production Import"}`,
       ``,
       `**Generated:** ${new Date().toISOString()}`,
       `**Mode:** ${options.isDryRun ? "DRY RUN (0 Database Writes)" : "PRODUCTION (Live Supabase Postgres)"}`,
@@ -1219,7 +1219,7 @@ export class ETLEngine {
       ``,
       `## 3. SEO & Branding Audit`,
       `- **Customer-Facing References Normalized:** ${this.brandingFindings.length}`,
-      `- Replaced \`amishbuiltcabins.com\` domains with \`https://affordablehomes.co\``,
+      `- Replaced \`amishbuiltcabins.com\` domains with \`https://modularcabins.com\``,
       `- Replaced legacy phone numbers (\`502-298-8946\`) with \`+1 (812) 595-4033\``,
       `- Normalized Shopify internal links (\`/products/*\` → \`/buildings/*\`, \`/blogs/news/*\` → \`/resources/*\`)`,
       `- Preserved factual descriptive craftsmanship references ("Amish built")`,

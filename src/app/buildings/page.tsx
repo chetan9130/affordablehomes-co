@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("buildings");
   if (page) {
-    const title = page.seoTitle || `${page.title} | AffordableHomes.co`;
+    const title = page.seoTitle || `${page.title} | ModularCabins.com`;
     const description = page.metaDescription || page.subtitle || "Explore our full catalog of modular homes, prefabs, barndominiums, cabins, ADUs, and commercial building solutions.";
     return {
       title,
@@ -17,14 +17,14 @@ export async function generateMetadata(): Promise<Metadata> {
       openGraph: {
         title: page.ogTitle || title,
         description: page.ogDescription || description,
-        images: page.ogImage ? [{ url: page.ogImage }] : (page.featuredImage ? [{ url: page.featuredImage }] : [{ url: "/affordablehomes-logo.png" }]),
+        images: page.ogImage ? [{ url: page.ogImage }] : (page.featuredImage ? [{ url: page.featuredImage }] : [{ url: "/modularcabins-logo.png" }]),
       },
       alternates: { canonical: getCanonicalUrl(page.canonicalUrl || "/buildings") },
     };
   }
 
   return {
-    title: "Commercial & Residential Homes | AffordableHomes.co",
+    title: "Commercial & Residential Homes | ModularCabins.com",
     description: "Explore our full catalog of modular homes, prefabs, barndominiums, cabins, ADUs, and commercial building solutions.",
     alternates: { canonical: getCanonicalUrl("/buildings") },
   };

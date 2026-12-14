@@ -58,7 +58,7 @@ export async function generateMetadata({
 }: DynamicSlugPageProps): Promise<Metadata> {
   const { slug } = await params;
   if (!slug || slug === "undefined" || slug === "null" || RESERVED_PATHS.has(slug.toLowerCase())) {
-    return { title: "Page Not Found | AffordableHomes.co" };
+    return { title: "Page Not Found | ModularCabins.com" };
   }
 
   const cleanSlug = slug.toLowerCase().trim();
@@ -85,7 +85,7 @@ export async function generateMetadata({
     const title = `${displayName} & Floor Plans`;
     const description =
       catDef?.description ||
-      `Explore our complete collection of ${displayName.toLowerCase()} models and precision floor plans on AffordableHomes.co. Nationwide delivery.`;
+      `Explore our complete collection of ${displayName.toLowerCase()} models and precision floor plans on ModularCabins.com. Nationwide delivery.`;
     const canonical = getCanonicalUrl(`/${cleanSlug}`);
     const image =
       catDef?.image ||
@@ -98,15 +98,15 @@ export async function generateMetadata({
       description,
       alternates: { canonical },
       openGraph: {
-        title: `${displayName} | AffordableHomes.co`,
+        title: `${displayName} | ModularCabins.com`,
         description,
         url: canonical,
-        siteName: "AffordableHomes.co",
+        siteName: "ModularCabins.com",
         images: [{ url: image, alt: displayName }],
       },
       twitter: {
         card: "summary_large_image",
-        title: `${displayName} | AffordableHomes.co`,
+        title: `${displayName} | ModularCabins.com`,
         description,
         images: [image],
       },
@@ -129,15 +129,15 @@ export async function generateMetadata({
       description,
       alternates: { canonical },
       openGraph: {
-        title: `${title} | AffordableHomes.co`,
+        title: `${title} | ModularCabins.com`,
         description,
         url: canonical,
-        siteName: "AffordableHomes.co",
+        siteName: "ModularCabins.com",
         images: [{ url: image, alt: `${catDisplayName} in ${loc.state}` }],
       },
       twitter: {
         card: "summary_large_image",
-        title: `${title} | AffordableHomes.co`,
+        title: `${title} | ModularCabins.com`,
         description,
         images: [image],
       },
@@ -148,10 +148,10 @@ export async function generateMetadata({
   const page = await getPublicPageBySlug(cleanSlug);
   if (page && page.status !== "DRAFT" && page.status !== "ARCHIVED") {
     const title = page.seoTitle || page.title;
-    const description = page.metaDescription || page.subtitle || `Explore ${page.title} on AffordableHomes.co`;
+    const description = page.metaDescription || page.subtitle || `Explore ${page.title} on ModularCabins.com`;
     const ogTitle = page.ogTitle || title;
     const ogDescription = page.ogDescription || description;
-    const ogImage = page.ogImage || page.featuredImage || "/affordablehomes-logo.png";
+    const ogImage = page.ogImage || page.featuredImage || "/modularcabins-logo.png";
 
     return {
       title,
@@ -159,8 +159,8 @@ export async function generateMetadata({
       openGraph: {
         title: ogTitle,
         description: ogDescription,
-        url: `https://affordablehomes.co/${page.slug}`,
-        siteName: "AffordableHomes.co",
+        url: `https://modularcabins.com/${page.slug}`,
+        siteName: "ModularCabins.com",
         images: [{ url: ogImage, alt: page.imageAlt || page.title }],
       },
       twitter: {
@@ -176,7 +176,7 @@ export async function generateMetadata({
 
   // 4. If slug did not match category, location, or CMS page: 404 metadata
   return {
-    title: "Page Not Found | AffordableHomes.co",
+    title: "Page Not Found | ModularCabins.com",
     robots: { index: false, follow: false },
   };
 }
@@ -258,8 +258,8 @@ export default async function DynamicSlugPage({ params }: DynamicSlugPageProps) 
       "serviceType": `Modular Home Construction in ${loc.state}`,
       "provider": {
         "@type": "Organization",
-        "name": "AffordableHomes.co",
-        "url": "https://affordablehomes.co",
+        "name": "ModularCabins.com",
+        "url": "https://modularcabins.com",
       },
       "areaServed": {
         "@type": "State",
@@ -297,14 +297,14 @@ export default async function DynamicSlugPage({ params }: DynamicSlugPageProps) 
       "@type": "WebPage",
       name: page.title,
       description: page.metaDescription || page.subtitle,
-      url: `https://affordablehomes.co/${page.slug}`,
+      url: `https://modularcabins.com/${page.slug}`,
       ...(page.featuredImage && { image: page.featuredImage }),
       publisher: {
         "@type": "Organization",
-        name: "AffordableHomes.co",
+        name: "ModularCabins.com",
         logo: {
           "@type": "ImageObject",
-          url: "https://affordablehomes.co/affordablehomes-logo.png",
+          url: "https://modularcabins.com/modularcabins-logo.png",
         },
       },
     };

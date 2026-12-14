@@ -50,7 +50,7 @@ export default function ModelDetailClient({
 }: ModelDetailClientProps) {
   const fallbackImg = getCategoryFallbackImage(model?.category || model?.series, model?.name, model?.slug);
   const rawPrimary = model?.primaryImage || model?.image || (model?.gallery && model.gallery[0]) || "";
-  const primaryImg = (!rawPrimary || /affordablehomes-logo|tinyhomes-logo|newmodularlogo/.test(rawPrimary) || rawPrimary.includes("finallogo"))
+  const primaryImg = (!rawPrimary || /modularcabins-logo|affordablehomes-logo|tinyhomes-logo|newmodularlogo/.test(rawPrimary) || rawPrimary.includes("finallogo"))
     ? fallbackImg
     : rawPrimary;
   
@@ -83,7 +83,7 @@ export default function ModelDetailClient({
   const activeVariant = variants.find((v) => v.id === selectedVariantId) || (variants.length > 0 ? variants[0] : null);
 
   const rawGallery = Array.isArray(model?.gallery) && model.gallery.length > 0 ? model.gallery : [primaryImg];
-  const filteredGallery = rawGallery.filter((g) => g && !/affordablehomes-logo|tinyhomes-logo|newmodularlogo/.test(g) && !g.includes("finallogo"));
+  const filteredGallery = rawGallery.filter((g) => g && !/modularcabins-logo|affordablehomes-logo|tinyhomes-logo|newmodularlogo/.test(g) && !g.includes("finallogo"));
   const galleryList = Array.from(new Set([primaryImg, ...filteredGallery].filter(Boolean)));
 
   const featuresList = Array.isArray(model?.features) ? model.features : [];
@@ -110,7 +110,7 @@ export default function ModelDetailClient({
   // Real floor plan detection: must not be a placeholder or identical to the primary photo
   const hasRealFloorPlan = Boolean(
     rawFloorPlan &&
-    !/affordablehomes-logo|tinyhomes-logo|newmodularlogo/.test(rawFloorPlan) &&
+    !/modularcabins-logo|affordablehomes-logo|tinyhomes-logo|newmodularlogo/.test(rawFloorPlan) &&
     !rawFloorPlan.includes("finallogo") &&
     rawFloorPlan !== rawPrimary &&
     rawFloorPlan !== primaryImg &&

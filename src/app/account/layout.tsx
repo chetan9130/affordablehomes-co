@@ -35,27 +35,27 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
   useEffect(() => {
     if (typeof document === "undefined") return;
     if (pathname === "/account") {
-      document.title = "My Account Dashboard | AffordableHomes.co";
+      document.title = "My Account Dashboard | ModularCabins.com";
     } else if (pathname === "/account/orders") {
-      document.title = "My Orders & Receipts | AffordableHomes.co";
+      document.title = "My Orders & Receipts | ModularCabins.com";
     } else if (pathname.startsWith("/account/orders/")) {
-      document.title = "Order Details | AffordableHomes.co";
+      document.title = "Order Details | ModularCabins.com";
     } else if (pathname === "/account/downloads") {
-      document.title = "My Blueprint Downloads | AffordableHomes.co";
+      document.title = "My Blueprint Downloads | ModularCabins.com";
     } else if (pathname === "/account/profile") {
-      document.title = "Account Profile & Settings | AffordableHomes.co";
+      document.title = "Account Profile & Settings | ModularCabins.com";
     } else if (pathname === "/account/forgot-password") {
-      document.title = "Forgot Password | AffordableHomes.co";
+      document.title = "Forgot Password | ModularCabins.com";
     } else if (pathname === "/account/reset-password") {
-      document.title = "Reset Password | AffordableHomes.co";
+      document.title = "Reset Password | ModularCabins.com";
     } else if (pathname.startsWith("/account/invoices/")) {
-      document.title = "Order Invoice & Receipt | AffordableHomes.co";
+      document.title = "Order Invoice & Receipt | ModularCabins.com";
     } else if (pathname === "/account/verify") {
-      document.title = "Verify Customer Email | AffordableHomes.co";
+      document.title = "Verify Customer Email | ModularCabins.com";
     } else if (pathname === "/account/login") {
-      document.title = "Customer Sign In | AffordableHomes.co";
+      document.title = "Customer Sign In | ModularCabins.com";
     } else if (pathname === "/account/signup") {
-      document.title = "Create Customer Account | AffordableHomes.co";
+      document.title = "Create Customer Account | ModularCabins.com";
     }
   }, [pathname]);
 

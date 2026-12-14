@@ -31,7 +31,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const TITLE = "Steel House Kits & Barndominium Shells | Professional Installation Included | AffordableHomes.co";
+const TITLE = "Steel House Kits & Barndominium Shells | Professional Installation Included | ModularCabins.com";
 const DESCRIPTION =
   "Explore commercial-grade 16-gauge steel house kits and barndominium shells. Follows Amish Built Cabins steel kits process. Stamped blueprints and professional factory installation included on your concrete slab.";
 const CANONICAL = getCanonicalUrl("/steel-house-kits");
@@ -49,10 +49,10 @@ export async function generateMetadata(): Promise<Metadata> {
     robots,
     alternates: { canonical: CANONICAL },
     openGraph: {
-      title: `${TITLE} | AffordableHomes.co`,
+      title: `${TITLE} | ModularCabins.com`,
       description: DESCRIPTION,
       url: CANONICAL,
-      siteName: "AffordableHomes.co",
+      siteName: "ModularCabins.com",
       images: [
         {
           url: HERO_IMAGE,
@@ -63,7 +63,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${TITLE} | AffordableHomes.co`,
+      title: `${TITLE} | ModularCabins.com`,
       description: DESCRIPTION,
       images: [HERO_IMAGE],
     },

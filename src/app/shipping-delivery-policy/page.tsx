@@ -9,8 +9,8 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("shipping-delivery-policy");
-  const title = page?.seoTitle || "Shipping & Delivery Policy | AffordableHomes.co";
-  const description = page?.metaDescription || "Review AffordableHomes.co's Shipping & Delivery Policy detailing oversized transport, state DOT permits, escort requirements, and delivery day staging.";
+  const title = page?.seoTitle || "Shipping & Delivery Policy | ModularCabins.com";
+  const description = page?.metaDescription || "Review ModularCabins.com's Shipping & Delivery Policy detailing oversized transport, state DOT permits, escort requirements, and delivery day staging.";
   const canonical = getCanonicalUrl("/shipping-delivery-policy");
 
   return {
@@ -21,15 +21,15 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "AffordableHomes.co",
-      images: [{ url: "/affordablehomes-logo.png", alt: "Shipping & Delivery Policy" }],
+      siteName: "ModularCabins.com",
+      images: [{ url: "/modularcabins-logo.png", alt: "Shipping & Delivery Policy" }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/affordablehomes-logo.png"],
+      images: ["/modularcabins-logo.png"],
     },
   };
 }
@@ -65,7 +65,7 @@ export default async function ShippingDeliveryPolicyPage() {
             Shipping & Delivery Policy
           </h1>
           <p className="mt-2 text-xs sm:text-sm text-[#676860]">
-            Last Updated: {lastUpdated} • AffordableHomes.co
+            Last Updated: {lastUpdated} • ModularCabins.com
           </p>
         </div>
       </section>
@@ -75,7 +75,7 @@ export default async function ShippingDeliveryPolicyPage() {
         <div className="wrap max-w-4xl space-y-8 text-xs sm:text-sm text-[#374151] leading-relaxed">
           <div className="p-4 sm:p-5 rounded-[14px] bg-[#f8f9fa] border border-[#e3dfd5]">
             <p className="font-medium text-[#242520]">
-              AffordableHomes.co coordinates freight transport of modular residences and building kits across the continental United States. This policy outlines transport responsibilities, oversize DOT permits, site accessibility requirements, and delivery day staging protocols.
+              ModularCabins.com coordinates freight transport of modular residences and building kits across the continental United States. This policy outlines transport responsibilities, oversize DOT permits, site accessibility requirements, and delivery day staging protocols.
             </p>
           </div>
 
@@ -134,7 +134,7 @@ export default async function ShippingDeliveryPolicyPage() {
               6. Freight Questions & Support
             </h2>
             <div className="p-4 bg-[#f8f9fa] rounded-[12px] border border-[#e3dfd5] space-y-1 text-xs">
-              <div className="font-bold text-[#242520]">AffordableHomes.co Logistics Dispatch</div>
+              <div className="font-bold text-[#242520]">ModularCabins.com Logistics Dispatch</div>
               <div>Email: <a href="mailto:amishbuiltbuildings@gmail.com" className="text-[#ba470c]">amishbuiltbuildings@gmail.com</a></div>
               <div>Direct Dispatch Hotline: +1 (812) 595-4033</div>
             </div>

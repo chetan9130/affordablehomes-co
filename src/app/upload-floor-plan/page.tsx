@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("upload-floor-plan");
   if (page) {
-    const title = page.seoTitle || `${page.title} | AffordableHomes.co`;
+    const title = page.seoTitle || `${page.title} | ModularCabins.com`;
     const description = page.metaDescription || page.subtitle || "Already have a blueprint or architectural drawing? Upload your plan for a complimentary modular home engineering breakdown and custom bid package.";
     return {
       title,
@@ -16,14 +16,14 @@ export async function generateMetadata(): Promise<Metadata> {
       openGraph: {
         title: page.ogTitle || title,
         description: page.ogDescription || description,
-        images: page.ogImage ? [{ url: page.ogImage }] : (page.featuredImage ? [{ url: page.featuredImage }] : [{ url: "/affordablehomes-logo.png" }]),
+        images: page.ogImage ? [{ url: page.ogImage }] : (page.featuredImage ? [{ url: page.featuredImage }] : [{ url: "/modularcabins-logo.png" }]),
       },
       alternates: page.canonicalUrl ? { canonical: page.canonicalUrl } : undefined,
     };
   }
 
   return {
-    title: "Upload Your Floor Plan | AffordableHomes.co",
+    title: "Upload Your Floor Plan | ModularCabins.com",
     description: "Already have a blueprint or architectural drawing? Upload your plan for a complimentary modular home engineering breakdown and custom bid package.",
   };
 }

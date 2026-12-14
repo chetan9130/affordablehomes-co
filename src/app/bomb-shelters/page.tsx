@@ -24,7 +24,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const TITLE = "Bomb Shelters, Underground Bunkers & Safe Rooms | AffordableHomes.co";
+const TITLE = "Bomb Shelters, Underground Bunkers & Safe Rooms | ModularCabins.com";
 const DESCRIPTION =
   "Explore certified subterranean steel bomb shelters, disaster bunkers, and ballistic safe rooms. Engineered with Swiss NBC air filtration, blast-door airlocks, and off-grid life-support systems with nationwide delivery.";
 const CANONICAL = getCanonicalUrl("/bomb-shelters");
@@ -44,7 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: TITLE,
       description: DESCRIPTION,
       url: CANONICAL,
-      siteName: "AffordableHomes.co",
+      siteName: "ModularCabins.com",
       images: [
         {
           url: HERO_IMAGE,

@@ -36,7 +36,7 @@ function escapeXml(value: string): string {
 }
 
 export async function buildVideoSitemapChunkXml(chunkId: number): Promise<string> {
-  const baseUrl = PRODUCTION_CANONICAL_HOST || "https://affordablehomes.co";
+  const baseUrl = PRODUCTION_CANONICAL_HOST || "https://modularcabins.com";
   const from = chunkId * VIDEO_SITEMAP_CHUNK_SIZE;
   const to = from + VIDEO_SITEMAP_CHUNK_SIZE - 1;
 

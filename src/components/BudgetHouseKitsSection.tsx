@@ -71,7 +71,7 @@ export default function BudgetHouseKitsSection({ products = [] }: BudgetHouseKit
           {budgetKits.map((kit, idx) => {
             const rawImg = kit.primaryImage || kit.image;
             const fallbackImg = getCategoryFallbackImage(kit.category || kit.series, kit.name, kit.slug);
-            const imageSrc = (!rawImg || /affordablehomes-logo|tinyhomes-logo|newmodularlogo/.test(rawImg)) ? fallbackImg : rawImg;
+            const imageSrc = (!rawImg || /modularcabins-logo|affordablehomes-logo|tinyhomes-logo|newmodularlogo/.test(rawImg)) ? fallbackImg : rawImg;
 
             const metaParts: string[] = [];
             if (kit.bedrooms && kit.bedrooms > 0) metaParts.push(`${kit.bedrooms} Bed`);

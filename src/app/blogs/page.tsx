@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = reqHeaders.get("host") || "";
   const robots = getRobotsMetadata(host);
 
-  const title = "Modular Home Blog, News & Construction Guides | AffordableHomes.co";
+  const title = "Modular Home Blog, News & Construction Guides | ModularCabins.com";
   const description =
     "Explore comprehensive modular home building guides, cost breakdowns, factory tours, permitting advice, and architectural floor plan comparisons.";
   const canonical = getCanonicalUrl("/blogs");
@@ -26,15 +26,15 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "AffordableHomes.co",
-      images: [{ url: "/affordablehomes-logo.png", alt: title }],
+      siteName: "ModularCabins.com",
+      images: [{ url: "/modularcabins-logo.png", alt: title }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/affordablehomes-logo.png"],
+      images: ["/modularcabins-logo.png"],
     },
   };
 }
@@ -46,15 +46,15 @@ export default async function BlogsIndexPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "AffordableHomes.co Blog & Educational Guides",
+    "name": "ModularCabins.com Blog & Educational Guides",
     "description": "Comprehensive educational guides on modular home construction, pricing, financing, land preparation, delivery, and custom floor plans.",
     "url": canonical,
     "publisher": {
       "@type": "Organization",
-      "name": "AffordableHomes.co",
+      "name": "ModularCabins.com",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://affordablehomes.co/affordablehomes-logo.png",
+        "url": "https://modularcabins.com/modularcabins-logo.png",
       },
     },
     "mainEntity": {
@@ -65,7 +65,7 @@ export default async function BlogsIndexPage() {
           "@type": "ListItem",
           "position": idx + 1,
           "name": art.title,
-          "url": `https://affordablehomes.co/blogs/${catSlug}/${art.slug}`,
+          "url": `https://modularcabins.com/blogs/${catSlug}/${art.slug}`,
         };
       }),
     },
@@ -84,7 +84,7 @@ export default async function BlogsIndexPage() {
         <div className="py-6 border-b border-[#e3dfd5] mb-8">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c] mb-2">
             <BookOpen className="w-4 h-4 text-[#ffab46]" />
-            <span>AffordableHomes.co Knowledge Hub</span>
+            <span>ModularCabins.com Knowledge Hub</span>
           </div>
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#242520]">
             All Blogs &amp; Construction Guides

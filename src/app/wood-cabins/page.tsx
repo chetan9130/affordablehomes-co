@@ -5,7 +5,7 @@ import { headers } from "next/headers";
 import { Phone, ArrowRight, Trees } from "lucide-react";
 import { getCanonicalUrl, getRobotsMetadata } from "@/lib/seo";
 
-const TITLE = "Wood Cabins | Rustic Series Amish-Built Cabins | AffordableHomes.co";
+const TITLE = "Wood Cabins | Rustic Series Amish-Built Cabins | ModularCabins.com";
 const DESCRIPTION =
   "Rustic Series wood cabins handcrafted by Old Order Amish builders from solid Southern Yellow Pine timber. Tiny Tim, Carrot Top, El Chapo Muchacho and Big Bertha models.";
 const CANONICAL = getCanonicalUrl("/wood-cabins");
@@ -88,7 +88,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: TITLE,
       description: DESCRIPTION,
       url: CANONICAL,
-      siteName: "AffordableHomes.co",
+      siteName: "ModularCabins.com",
       images: [{ url: CABINS[0].image, alt: "Rustic Series Wood Cabins" }],
       type: "website",
     },

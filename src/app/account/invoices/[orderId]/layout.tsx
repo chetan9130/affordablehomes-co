@@ -1,8 +1,8 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Order Invoice & Receipt | AffordableHomes.co",
-  description: "Official printable invoice and receipt for order on AffordableHomes.co.",
+  title: "Order Invoice & Receipt | ModularCabins.com",
+  description: "Official printable invoice and receipt for order on ModularCabins.com.",
   robots: {
     index: false,
     follow: false,

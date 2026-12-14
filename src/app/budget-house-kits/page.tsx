@@ -33,7 +33,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const TITLE = "Budget House Kits & Affordable Home Packages | Installation Excluded | AffordableHomes.co";
+const TITLE = "Budget House Kits & Affordable Home Packages | Installation Excluded | ModularCabins.com";
 const DESCRIPTION =
   "Explore affordable budget house kits and DIY-friendly 2x6 timber-framed building shells. Designed for slab foundations with factory-direct savings. Follows Amish Built Cabins budget collection. On-site installation excluded.";
 const CANONICAL = getCanonicalUrl("/budget-house-kits");
@@ -51,10 +51,10 @@ export async function generateMetadata(): Promise<Metadata> {
     robots,
     alternates: { canonical: CANONICAL },
     openGraph: {
-      title: `${TITLE} | AffordableHomes.co`,
+      title: `${TITLE} | ModularCabins.com`,
       description: DESCRIPTION,
       url: CANONICAL,
-      siteName: "AffordableHomes.co",
+      siteName: "ModularCabins.com",
       images: [
         {
           url: HERO_IMAGE,
@@ -65,7 +65,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${TITLE} | AffordableHomes.co`,
+      title: `${TITLE} | ModularCabins.com`,
       description: DESCRIPTION,
       images: [HERO_IMAGE],
     },

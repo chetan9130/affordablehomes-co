@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("quote");
   if (page) {
-    const title = page.seoTitle || `${page.title} | AffordableHomes.co`;
+    const title = page.seoTitle || `${page.title} | ModularCabins.com`;
     const description = page.metaDescription || page.subtitle || "Calculate custom estimates for your modular home, prefab, tiny home, barndominium, or cabin. Customize square footage and options for transparent pricing.";
     return {
       title,
@@ -17,14 +17,14 @@ export async function generateMetadata(): Promise<Metadata> {
       openGraph: {
         title: page.ogTitle || title,
         description: page.ogDescription || description,
-        images: page.ogImage ? [{ url: page.ogImage }] : (page.featuredImage ? [{ url: page.featuredImage }] : [{ url: "/affordablehomes-logo.png" }]),
+        images: page.ogImage ? [{ url: page.ogImage }] : (page.featuredImage ? [{ url: page.featuredImage }] : [{ url: "/modularcabins-logo.png" }]),
       },
       alternates: page.canonicalUrl ? { canonical: page.canonicalUrl } : undefined,
     };
   }
 
   return {
-    title: "Instant Building Quote Calculator | AffordableHomes.co",
+    title: "Instant Building Quote Calculator | ModularCabins.com",
     description: "Calculate custom estimates for your modular home, prefab, tiny home, barndominium, or cabin. Customize square footage and options for transparent pricing.",
   };
 }

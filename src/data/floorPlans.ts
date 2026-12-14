@@ -77,7 +77,7 @@ export const INITIAL_FLOOR_PLANS: FloorPlan[] = [
     status: "PUBLISHED",
     isFeatured: true,
     displayOrder: 1,
-    seoTitle: "The Alpine Sanctuary 900 Floor Plan Blueprint Kit | AffordableHomes.co",
+    seoTitle: "The Alpine Sanctuary 900 Floor Plan Blueprint Kit | ModularCabins.com",
     metaDescription:
       "Download complete architectural construction blueprints for The Alpine Sanctuary 900 cabin kit. PDF + CAD formats included.",
   },
@@ -130,7 +130,7 @@ export const INITIAL_FLOOR_PLANS: FloorPlan[] = [
     status: "PUBLISHED",
     isFeatured: true,
     displayOrder: 2,
-    seoTitle: "The Haven Barndominium 2400 Architectural Kit | AffordableHomes.co",
+    seoTitle: "The Haven Barndominium 2400 Architectural Kit | ModularCabins.com",
     metaDescription:
       "Complete 4-bedroom barndominium floor plan package with shop space. Instant CAD & stamped PDF download.",
   },
@@ -180,7 +180,7 @@ export const INITIAL_FLOOR_PLANS: FloorPlan[] = [
     status: "PUBLISHED",
     isFeatured: true,
     displayOrder: 3,
-    seoTitle: "The Metro Backyard ADU 550 Plans | AffordableHomes.co",
+    seoTitle: "The Metro Backyard ADU 550 Plans | ModularCabins.com",
     metaDescription:
       "Builder-grade accessory dwelling unit floor plan blueprints. Rapid permit ready.",
   },
@@ -230,7 +230,7 @@ export const INITIAL_FLOOR_PLANS: FloorPlan[] = [
     status: "PUBLISHED",
     isFeatured: true,
     displayOrder: 4,
-    seoTitle: "The Horizon Vista Villa 1800 Blueprint Set | AffordableHomes.co",
+    seoTitle: "The Horizon Vista Villa 1800 Blueprint Set | ModularCabins.com",
     metaDescription:
       "Contemporary 3-bedroom luxury modular home architectural blueprints and engineering diagrams.",
   },
@@ -279,7 +279,7 @@ export const INITIAL_FLOOR_PLANS: FloorPlan[] = [
     status: "PUBLISHED",
     isFeatured: false,
     displayOrder: 5,
-    seoTitle: "The Cascade View SIP Home Kit Blueprint | AffordableHomes.co",
+    seoTitle: "The Cascade View SIP Home Kit Blueprint | ModularCabins.com",
     metaDescription:
       "Panelized SIP panel home kit blueprints. Rapid assembly, extreme thermal efficiency.",
   },
@@ -329,7 +329,7 @@ export const INITIAL_FLOOR_PLANS: FloorPlan[] = [
     status: "PUBLISHED",
     isFeatured: true,
     displayOrder: 6,
-    seoTitle: "The Duplex Ridge Estate 2800 Blueprints | AffordableHomes.co",
+    seoTitle: "The Duplex Ridge Estate 2800 Blueprints | ModularCabins.com",
     metaDescription:
       "Dual-unit investment modular home blueprints. Complete separate meters & acoustic isolation.",
   },
@@ -379,7 +379,7 @@ export const INITIAL_FLOOR_PLANS: FloorPlan[] = [
     status: "PUBLISHED",
     isFeatured: true,
     displayOrder: 7,
-    seoTitle: "The Summit Haven Barndo 3200 Architectural Set | AffordableHomes.co",
+    seoTitle: "The Summit Haven Barndo 3200 Architectural Set | ModularCabins.com",
     metaDescription:
       "5-bedroom grand luxury barndominium floor plan package with RV garage.",
   },
@@ -428,7 +428,7 @@ export const INITIAL_FLOOR_PLANS: FloorPlan[] = [
     status: "PUBLISHED",
     isFeatured: false,
     displayOrder: 8,
-    seoTitle: "The Tiny Mod Minimalist 400 Floor Plan | AffordableHomes.co",
+    seoTitle: "The Tiny Mod Minimalist 400 Floor Plan | ModularCabins.com",
     metaDescription:
       "Modern tiny home & ADU architectural blueprints. Optimized for rapid permitting and build.",
   },

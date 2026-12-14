@@ -133,7 +133,7 @@ const MORE_SERVICES_RESOURCES = [
     icon: Play 
   },
   { 
-    label: "About AffordableHomes.co",
+    label: "About ModularCabins.com",
     href: "/about", 
     desc: "Our story, IRC standards & warranty",
     icon: Info 
@@ -241,8 +241,8 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
 
   const phone = initialSettings?.phone || "+1 (812) 595-4033";
   const email = initialSettings?.email || "amishbuiltbuildings@gmail.com";
-  const logoUrl = initialSettings?.logoUrl || "/affordablehomes-logo.png";
-  const logoSize = Math.min(96, Math.max(28, Number(initialSettings?.logoSize) || 72));
+  const logoUrl = initialSettings?.logoUrl || "/modularcabins-logo.png";
+  const logoSize = Math.min(96, Math.max(28, Number(initialSettings?.logoSize) || 80));
   const announcementText = initialSettings?.announcementText || "Direct Factory Modular & Prefab Home Builder • 2026 Models Released";
   const announcementLink = initialSettings?.announcementLink || "/buildings";
   const announcementEnabled = initialSettings?.announcementEnabled !== false;
@@ -610,7 +610,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
               >
                 <Image
                   src={logoUrl}
-                  alt={initialSettings?.companyName || "AffordableHomes.co"}
+                  alt={initialSettings?.companyName || "ModularCabins.com"}
                   width={400}
                   height={85}
                   priority
@@ -1262,7 +1262,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
               >
                 <Image
                   src={logoUrl}
-                  alt="AffordableHomes.co"
+                  alt="ModularCabins.com"
                   width={300}
                   height={65}
                   unoptimized

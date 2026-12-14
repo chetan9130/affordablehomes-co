@@ -70,8 +70,8 @@ function ResetPasswordContent() {
     <div className="w-full max-w-md bg-white rounded-3xl border border-gray-200 shadow-xl p-8 sm:p-10 space-y-6 text-center">
       <Link href="/" className="inline-block hover:opacity-90 transition-opacity">
         <Image
-          src="/affordablehomes-logo.png"
-          alt="AffordableHomes.co"
+          src="/modularcabins-logo.png"
+          alt="ModularCabins.com"
           width={280}
           height={60}
           className="h-11 sm:h-12 w-auto mx-auto object-contain"
@@ -103,7 +103,7 @@ function ResetPasswordContent() {
               Set New Password
             </h1>
             <p className="text-xs text-gray-500">
-              Create a new secure password for your AffordableHomes.co account.
+              Create a new secure password for your ModularCabins.com account.
             </p>
           </div>
 

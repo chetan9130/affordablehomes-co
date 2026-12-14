@@ -23,7 +23,7 @@ const ACCURATE_MODULAR_FINANCING_IMAGE = "https://cdn.shopify.com/s/files/1/0897
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("financing");
-  const title = page?.seoTitle || "Modular Home Financing & Loan Programs | AffordableHomes.co";
+  const title = page?.seoTitle || "Modular Home Financing & Loan Programs | ModularCabins.com";
   const description = page?.metaDescription || "Explore flexible financing options for your modular home or prefab cabin. Construction-to-permanent loans, land-home packages, and FHA/VA options.";
   const canonical = getCanonicalUrl("/financing");
   const metaImage = page?.featuredImage || ACCURATE_MODULAR_FINANCING_IMAGE;
@@ -36,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "AffordableHomes.co",
+      siteName: "ModularCabins.com",
       images: [{ url: metaImage, alt: "Modular Home Financing & Loans" }],
       type: "website",
     },
@@ -144,15 +144,15 @@ export default async function FinancingPage() {
     "@type": "WebPage",
     name: "Modular Home Financing",
     description: "Financing guides, loan structures, and construction-to-permanent mortgages for modular homes.",
-    url: "https://affordablehomes.co/financing",
+    url: "https://modularcabins.com/financing",
     primaryImageOfPage: {
       "@type": "ImageObject",
       url: ACCURATE_MODULAR_FINANCING_IMAGE,
     },
     publisher: {
       "@type": "Organization",
-      name: "AffordableHomes.co",
-      logo: "https://affordablehomes.co/affordablehomes-logo.png",
+      name: "ModularCabins.com",
+      logo: "https://modularcabins.com/modularcabins-logo.png",
     },
   };
 
@@ -229,7 +229,7 @@ export default async function FinancingPage() {
               <div className="relative aspect-[4/3] rounded-[22px] overflow-hidden border border-[#e3dfd5] shadow-2xl group">
                 <Image
                   src={ACCURATE_MODULAR_FINANCING_IMAGE}
-                  alt="Precision Factory-Built Modular Residence with Permanent Foundation — AffordableHomes.co Financing"
+                  alt="Precision Factory-Built Modular Residence with Permanent Foundation — ModularCabins.com Financing"
                   fill
                   priority
                   className="object-cover group-hover:scale-105 transition-transform duration-700"

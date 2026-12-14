@@ -9,8 +9,8 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("refund-cancellation-policy");
-  const title = page?.seoTitle || "Refund & Cancellation Policy | AffordableHomes.co";
-  const description = page?.metaDescription || "Review AffordableHomes.co's Refund & Cancellation Policy regarding custom engineering deposits, manufacturing milestones, and order changes.";
+  const title = page?.seoTitle || "Refund & Cancellation Policy | ModularCabins.com";
+  const description = page?.metaDescription || "Review ModularCabins.com's Refund & Cancellation Policy regarding custom engineering deposits, manufacturing milestones, and order changes.";
   const canonical = getCanonicalUrl("/refund-cancellation-policy");
 
   return {
@@ -21,15 +21,15 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "AffordableHomes.co",
-      images: [{ url: "/affordablehomes-logo.png", alt: "Refund & Cancellation Policy" }],
+      siteName: "ModularCabins.com",
+      images: [{ url: "/modularcabins-logo.png", alt: "Refund & Cancellation Policy" }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/affordablehomes-logo.png"],
+      images: ["/modularcabins-logo.png"],
     },
   };
 }
@@ -65,7 +65,7 @@ export default async function RefundCancellationPolicyPage() {
             Refund & Cancellation Policy
           </h1>
           <p className="mt-2 text-xs sm:text-sm text-[#676860]">
-            Last Updated: {lastUpdated} • AffordableHomes.co
+            Last Updated: {lastUpdated} • ModularCabins.com
           </p>
         </div>
       </section>

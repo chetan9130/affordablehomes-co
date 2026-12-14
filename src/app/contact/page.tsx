@@ -28,11 +28,11 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("contact");
   if (page) {
-    const title = page.seoTitle || "Contact AffordableHomes.co | Architectural Design & Factory Consultations";
+    const title = page.seoTitle || "Contact ModularCabins.com | Architectural Design & Factory Consultations";
     const description =
       page.metaDescription ||
       page.subtitle ||
-      "Connect with AffordableHomes.co licensed structural engineers, project estimators, and designers. Request a custom quote or nationwide delivery consultation.";
+      "Connect with ModularCabins.com licensed structural engineers, project estimators, and designers. Request a custom quote or nationwide delivery consultation.";
     return {
       title,
       description,
@@ -43,16 +43,16 @@ export async function generateMetadata(): Promise<Metadata> {
           ? [{ url: page.ogImage }]
           : page.featuredImage
           ? [{ url: page.featuredImage }]
-          : [{ url: "/affordablehomes-logo.png" }],
+          : [{ url: "/modularcabins-logo.png" }],
       },
       alternates: page.canonicalUrl ? { canonical: page.canonicalUrl } : undefined,
     };
   }
 
   return {
-    title: "Contact AffordableHomes.co | Architectural Design & Factory Consultations",
+    title: "Contact ModularCabins.com | Architectural Design & Factory Consultations",
     description:
-      "Connect with AffordableHomes.co licensed structural engineers, project estimators, and designers. Request a custom quote or nationwide delivery consultation.",
+      "Connect with ModularCabins.com licensed structural engineers, project estimators, and designers. Request a custom quote or nationwide delivery consultation.",
   };
 }
 
@@ -94,7 +94,7 @@ const FAQS = [
   },
   {
     q: "Are your blueprints stamped for my specific county and building department?",
-    a: "Yes. Every AffordableHomes.co package includes state-specific and county-specific wet-stamped structural calculations engineered for your exact site coordinates, local wind velocity, snow load, and seismic category.",
+    a: "Yes. Every ModularCabins.com package includes state-specific and county-specific wet-stamped structural calculations engineered for your exact site coordinates, local wind velocity, snow load, and seismic category.",
   },
   {
     q: "What is the typical manufacturing and nationwide delivery timeline?",
@@ -129,10 +129,10 @@ export default async function ContactPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    name: "AffordableHomes.co",
-    image: "https://affordablehomes.co/affordablehomes-logo.png",
-    "@id": "https://affordablehomes.co/#organization",
-    url: "https://affordablehomes.co",
+    name: "ModularCabins.com",
+    image: "https://modularcabins.com/modularcabins-logo.png",
+    "@id": "https://modularcabins.com/#organization",
+    url: "https://modularcabins.com",
     telephone: phone,
     email: email,
     priceRange: "$$$",

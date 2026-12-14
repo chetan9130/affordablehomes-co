@@ -24,10 +24,10 @@ export interface PublicGlobalSettings {
 }
 
 export const DEFAULT_SETTINGS: PublicGlobalSettings = {
-  companyName: "AffordableHomes.co",
-  logoUrl: "/affordablehomes-logo.png",
-  logoSize: 72,
-  faviconUrl: "/favicon.png?v=5",
+  companyName: "ModularCabins.com",
+  logoUrl: "/modularcabins-logo.png",
+  logoSize: 80,
+  faviconUrl: "/favicon.png?v=6",
   phone: "+1 (812) 595-4033",
   email: "amishbuiltbuildings@gmail.com",
   address: "Factory Headquarters, IN & Nationwide Delivery",
@@ -55,7 +55,7 @@ export const DEFAULT_SETTINGS: PublicGlobalSettings = {
     { label: "A-Frames", href: "/a-frame-homes" },
     { label: "Commercial", href: "/commercial-modular-buildings" },
   ],
-  footerText: "AffordableHomes.co leads the American prefabricated housing movement with precision-engineered modular residences, luxury barndominiums, and rapid-deployment cabin kits.",
+  footerText: "ModularCabins.com leads the American prefabricated housing movement with precision-engineered modular residences, luxury barndominiums, and rapid-deployment cabin kits.",
   footerLinks: [
     { label: "Modular Homes", href: "/modular-homes" },
     { label: "Cabins", href: "/cabins" },
@@ -65,8 +65,8 @@ export const DEFAULT_SETTINGS: PublicGlobalSettings = {
     { label: "Video Gallery", href: "/videos" },
     { label: "Quote Wizard", href: "/quote" },
   ],
-  defaultSeoTitle: "AffordableHomes.co | Modern Tiny Homes, Park Models, ADUs & Cabin Kits",
-  defaultMetaDescription: "Browse affordable tiny homes, park models, ADUs, compact cabins, and DIY house kits delivered nationwide from AffordableHomes.co.",
+  defaultSeoTitle: "ModularCabins.com | Modern Tiny Homes, Park Models, ADUs & Cabin Kits",
+  defaultMetaDescription: "Browse affordable tiny homes, park models, ADUs, compact cabins, and DIY house kits delivered nationwide from ModularCabins.com.",
   ctaLabel: "Get Your Free Quote",
   ctaLink: "/quote",
 };
@@ -173,9 +173,9 @@ export async function getPublicGlobalSettings(): Promise<PublicGlobalSettings> {
     } catch {}
 
     const rawLogoSize = Number(
-      raw.logo_size ?? raw.logoSize ?? parsedHeaderVisibility?.logoSize ?? localSettings.logoSize ?? 72
+      raw.logo_size ?? raw.logoSize ?? parsedHeaderVisibility?.logoSize ?? localSettings.logoSize ?? 80
     );
-    const logoSize = Number.isFinite(rawLogoSize) && rawLogoSize >= 28 && rawLogoSize <= 96 ? rawLogoSize : 72;
+    const logoSize = Number.isFinite(rawLogoSize) && rawLogoSize >= 28 && rawLogoSize <= 96 ? rawLogoSize : 80;
 
     const merged: PublicGlobalSettings = {
       companyName: raw.company_name || raw.companyName || localSettings.companyName,
@@ -204,12 +204,13 @@ export async function getPublicGlobalSettings(): Promise<PublicGlobalSettings> {
     const isLegacyLogo =
       legacyIdentity ||
       !merged.logoUrl ||
-      /tinyhomes-logo|newmodularlogo|affordable-houses-logo|^\/logo\.png$/i.test(merged.logoUrl);
+      /affordablehomes-logo|tinyhomes-logo|newmodularlogo|affordable-houses-logo|^\/logo\.png$/i.test(merged.logoUrl);
     return {
       ...merged,
       companyName,
-      logoUrl: isLegacyLogo ? "/affordablehomes-logo.png" : merged.logoUrl,
-      faviconUrl: legacyIdentity ? "/favicon.png?v=5" : merged.faviconUrl,
+      logoSize: isLegacyLogo ? DEFAULT_SETTINGS.logoSize : merged.logoSize,
+      logoUrl: isLegacyLogo ? "/modularcabins-logo.png" : merged.logoUrl,
+      faviconUrl: legacyIdentity ? "/favicon.png?v=6" : merged.faviconUrl,
       announcementText: brandCopy(merged.announcementText),
       defaultSeoTitle: legacyIdentity ? DEFAULT_SETTINGS.defaultSeoTitle : brandCopy(merged.defaultSeoTitle),
       defaultMetaDescription: legacyIdentity ? DEFAULT_SETTINGS.defaultMetaDescription : brandCopy(merged.defaultMetaDescription),

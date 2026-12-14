@@ -113,7 +113,7 @@ export function verifyTotpCode(token: string, base32Secret: string): boolean {
 export function generateOtpAuthUrl(
   accountName: string,
   base32Secret: string,
-  issuer: string = "AffordableHomes.co Admin"
+  issuer: string = "ModularCabins.com Admin"
 ): string {
   const encodedAccount = encodeURIComponent(accountName);
   const encodedIssuer = encodeURIComponent(issuer);

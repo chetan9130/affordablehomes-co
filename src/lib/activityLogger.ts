@@ -13,7 +13,7 @@ export interface ActivityLogInput {
 export async function logActivity(input: ActivityLogInput): Promise<void> {
   try {
     let actorId = "system";
-    let actorEmail = "system@affordablehomes.co";
+    let actorEmail = "system@modularcabins.com";
 
     try {
       const session = await getAdminSession();

@@ -56,14 +56,14 @@ export default function Footer({ initialSettings, customPages = [] }: FooterProp
     return null;
   }
 
-  const companyName = initialSettings?.companyName || "AffordableHomes.co";
-  const logoUrl = initialSettings?.logoUrl || "/affordablehomes-logo.png";
-  const footerLogoHeight = Math.min(64, Math.max(28, Math.round((Number(initialSettings?.logoSize) || 72) * 0.65)));
+  const companyName = initialSettings?.companyName || "ModularCabins.com";
+  const logoUrl = initialSettings?.logoUrl || "/modularcabins-logo.png";
+  const footerLogoHeight = Math.min(76, Math.max(28, Math.round((Number(initialSettings?.logoSize) || 80) * 0.9)));
   const phone = initialSettings?.phone || "+1 (812) 595-4033";
   const emailAddress = initialSettings?.email || "amishbuiltbuildings@gmail.com";
   const address = initialSettings?.address || "Factory Headquarters, IN & Nationwide Delivery";
   const businessHours = initialSettings?.businessHours || "Mon – Fri: 8:00 AM – 6:00 PM EST";
-  const footerText = initialSettings?.footerText || "AffordableHomes.co leads the American prefabricated housing movement with precision-engineered modular residences, luxury barndominiums, and rapid-deployment cabin kits.";
+  const footerText = initialSettings?.footerText || "ModularCabins.com leads the American prefabricated housing movement with precision-engineered modular residences, luxury barndominiums, and rapid-deployment cabin kits.";
   const socialLinks = initialSettings?.socialLinks || {};
 
   const toggleSection = (sectionKey: string) => {
@@ -90,7 +90,7 @@ export default function Footer({ initialSettings, customPages = [] }: FooterProp
         body: JSON.stringify({
           name: "Newsletter Subscriber",
           email: email.trim(),
-          enquiryDetails: "Subscribed to AffordableHomes.co newsletter and new model releases.",
+          enquiryDetails: "Subscribed to ModularCabins.com newsletter and new model releases.",
           source: "NEWSLETTER",
         }),
       });
@@ -148,7 +148,7 @@ export default function Footer({ initialSettings, customPages = [] }: FooterProp
 
   // Column 3: Company & Resources (8 Destinations)
   const companyLinks = [
-    { label: "About AffordableHomes.co", href: "/about" },
+    { label: "About ModularCabins.com", href: "/about" },
     { label: "Contact Us", href: "/contact" },
     { label: "Blog & Articles", href: "/blogs" },
     { label: "Home Tours & Videos", href: "/videos" },
@@ -304,12 +304,12 @@ export default function Footer({ initialSettings, customPages = [] }: FooterProp
             <div className={`pt-3 md:pt-0 space-y-4 ${openSections.contact ? "block" : "hidden md:block"}`}>
               {/* Logo & Description */}
               <div className="space-y-2.5">
-                <Link href="/" prefetch={true} className="inline-block">
+                <Link href="/" prefetch={true} className="inline-block max-w-full">
                   <Image
                     src={
-                      logoUrl === "/affordablehomes-logo.png" ||
+                      logoUrl === "/modularcabins-logo.png" ||
                       logoUrl === "/tinyhomes-logo.png"
-                        ? "/affordablehomes-logo-light.png"
+                        ? "/modularcabins-logo-light.png"
                         : logoUrl
                     }
                     alt={companyName}
@@ -374,7 +374,7 @@ export default function Footer({ initialSettings, customPages = [] }: FooterProp
                       href={socialLinks.facebook || "https://facebook.com/modularhome"}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label="AffordableHomes.co on Facebook"
+                      aria-label="ModularCabins.com on Facebook"
                       className="w-8 h-8 rounded-full bg-[#0f1218] text-white flex items-center justify-center hover:bg-[#ffab46] hover:text-[#242520] transition-all hover:scale-110 shadow-sm"
                     >
                       <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -389,7 +389,7 @@ export default function Footer({ initialSettings, customPages = [] }: FooterProp
                       href={socialLinks.instagram || "https://instagram.com/modularhome"}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label="AffordableHomes.co on Instagram"
+                      aria-label="ModularCabins.com on Instagram"
                       className="w-8 h-8 rounded-full bg-[#0f1218] text-white flex items-center justify-center hover:bg-[#ffab46] hover:text-[#242520] transition-all hover:scale-110 shadow-sm"
                     >
                       <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -404,7 +404,7 @@ export default function Footer({ initialSettings, customPages = [] }: FooterProp
                       href={socialLinks.youtube || "https://youtube.com/@modularhome"}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label="AffordableHomes.co on YouTube"
+                      aria-label="ModularCabins.com on YouTube"
                       className="w-8 h-8 rounded-full bg-[#0f1218] text-white flex items-center justify-center hover:bg-[#ffab46] hover:text-[#242520] transition-all hover:scale-110 shadow-sm"
                     >
                       <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -418,7 +418,7 @@ export default function Footer({ initialSettings, customPages = [] }: FooterProp
                       href={socialLinks.tiktok || "https://tiktok.com/@modularhome"}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label="AffordableHomes.co on TikTok"
+                      aria-label="ModularCabins.com on TikTok"
                       className="w-8 h-8 rounded-full bg-[#0f1218] text-white flex items-center justify-center hover:bg-[#ffab46] hover:text-[#242520] transition-all hover:scale-110 shadow-sm"
                     >
                       <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -433,7 +433,7 @@ export default function Footer({ initialSettings, customPages = [] }: FooterProp
                       href={socialLinks.twitter || socialLinks.x}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label="AffordableHomes.co on X"
+                      aria-label="ModularCabins.com on X"
                       className="w-8 h-8 rounded-full bg-[#0f1218] text-white flex items-center justify-center hover:bg-[#ffab46] hover:text-[#242520] transition-all hover:scale-110 shadow-sm"
                     >
                       <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24" aria-hidden="true">
