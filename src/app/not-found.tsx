@@ -45,7 +45,7 @@ export default function NotFound() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4 w-full">
           <Link
             href="/"
-            className="w-full sm:w-auto px-6 py-3.5 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black uppercase tracking-wider rounded-[14px] transition-all flex items-center justify-center gap-2 shadow-sm"
+            className="w-full sm:w-auto px-6 py-3.5 bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-black uppercase tracking-wider rounded-[14px] transition-all flex items-center justify-center gap-2 shadow-sm"
           >
             <Home className="w-4 h-4" />
             <span>Return Home</span>

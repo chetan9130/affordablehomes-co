@@ -131,7 +131,7 @@ function CustomerLoginForm() {
           </p>
           <Link
             href={`/verify-email?email=${encodeURIComponent(unverifiedEmail)}`}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs transition-all shadow-xs"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs transition-all shadow-xs"
           >
             <span>Verify or Resend Email</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -215,7 +215,7 @@ function CustomerLoginForm() {
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-sm py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2"
+          className="w-full bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-sm py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2"
         >
           {isLoading ? (
             <>

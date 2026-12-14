@@ -187,7 +187,7 @@ export default function QuoteAndStepsSection() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="sm:col-span-2 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] w-full py-3 sm:py-3.5 text-sm font-black rounded-[11px] shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  className="sm:col-span-2 bg-[#1d4ed8] hover:bg-[#1e40af] text-white w-full py-3 sm:py-3.5 text-sm font-black rounded-[11px] shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>

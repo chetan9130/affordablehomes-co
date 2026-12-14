@@ -158,7 +158,7 @@ export default function AdminBlogsPage() {
 
         <Link
           href="/admin/blogs/new"
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Write New Article</span>

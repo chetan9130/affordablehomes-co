@@ -696,7 +696,7 @@ export default function AdminVideoManager() {
               className={`px-5 py-2.5 text-xs font-black uppercase tracking-wider rounded-xl transition-all flex items-center gap-2 shadow-sm cursor-pointer ${
                 isSyncingAll
                   ? "bg-red-500 hover:bg-red-600 text-white animate-pulse"
-                  : "bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a]"
+                  : "bg-[#1d4ed8] hover:bg-[#1e40af] text-white"
               }`}
             >
               {isSyncingAll ? (
@@ -1312,7 +1312,7 @@ export default function AdminVideoManager() {
                 type="button"
                 onClick={handleFetchUrl}
                 disabled={isFetchingUrl || !pastedUrl.trim()}
-                className="px-5 py-2.5 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black uppercase tracking-wider rounded-xl transition-all shrink-0 disabled:opacity-50 cursor-pointer shadow-xs"
+                className="px-5 py-2.5 bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-black uppercase tracking-wider rounded-xl transition-all shrink-0 disabled:opacity-50 cursor-pointer shadow-xs"
               >
                 {isFetchingUrl ? "Fetching..." : "Fetch"}
               </button>
@@ -1378,7 +1378,7 @@ export default function AdminVideoManager() {
                 type="button"
                 onClick={handleSaveManualVideo}
                 disabled={!fetchedVideo}
-                className="px-5 py-2 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black uppercase tracking-wider rounded-xl transition-all disabled:opacity-50 cursor-pointer shadow-xs"
+                className="px-5 py-2 bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-black uppercase tracking-wider rounded-xl transition-all disabled:opacity-50 cursor-pointer shadow-xs"
               >
                 Publish To Website
               </button>
@@ -1488,7 +1488,7 @@ export default function AdminVideoManager() {
                 type="button"
                 onClick={handleSaveSlug}
                 disabled={isSavingSlug || !newSlugInput.trim()}
-                className="px-5 py-2 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black uppercase tracking-wider rounded-xl transition-all disabled:opacity-50 cursor-pointer shadow-xs inline-flex items-center gap-1.5"
+                className="px-5 py-2 bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-black uppercase tracking-wider rounded-xl transition-all disabled:opacity-50 cursor-pointer shadow-xs inline-flex items-center gap-1.5"
               >
                 {isSavingSlug ? (
                   <>
@@ -1728,7 +1728,7 @@ export default function AdminVideoManager() {
                   type="button"
                   onClick={handleSaveAutoSyncConfig}
                   disabled={isUpdatingAutoSync}
-                  className="px-5 py-2 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black uppercase tracking-wider rounded-xl transition-all disabled:opacity-50 cursor-pointer shadow-xs inline-flex items-center gap-1.5"
+                  className="px-5 py-2 bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-black uppercase tracking-wider rounded-xl transition-all disabled:opacity-50 cursor-pointer shadow-xs inline-flex items-center gap-1.5"
                 >
                   {isUpdatingAutoSync ? (
                     <>

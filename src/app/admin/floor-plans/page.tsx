@@ -77,7 +77,7 @@ export default function AdminFloorPlansPage() {
         </div>
         <Link
           href="/admin/floor-plans/new"
-          className="px-5 py-3 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] rounded-xl text-xs font-black uppercase tracking-wider shadow-sm transition-all inline-flex items-center gap-2 self-start sm:self-auto cursor-pointer"
+          className="px-5 py-3 bg-[#1d4ed8] hover:bg-[#1e40af] text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-sm transition-all inline-flex items-center gap-2 self-start sm:self-auto cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Floor Plan</span>

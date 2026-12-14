@@ -257,7 +257,7 @@ function LoginForm() {
             <button
               type="submit"
               disabled={isLoading || (require2FA && !totpCode)}
-              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl shadow-sm text-xs sm:text-sm font-black text-[#0f172a] bg-[#38bdf8] hover:bg-[#0ea5e9] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#38bdf8] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-150 cursor-pointer group"
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl shadow-sm text-xs sm:text-sm font-black text-white bg-[#1d4ed8] hover:bg-[#1e40af] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#38bdf8] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-150 cursor-pointer group"
             >
               {isLoading ? (
                 <>

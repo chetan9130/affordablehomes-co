@@ -678,7 +678,7 @@ export default function ModelDetailClient({
                           setQuoteSuccess(false);
                           setQuoteModalOpen(true);
                         }}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[9px] bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black uppercase tracking-wider transition-all shadow-md cursor-pointer"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[9px] bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-black uppercase tracking-wider transition-all shadow-md cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>Request Official Floor Plan CAD & PDF</span>

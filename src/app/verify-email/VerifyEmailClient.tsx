@@ -206,7 +206,7 @@ function VerifyEmailInner() {
           </div>
           <Link
             href="/account?verified=true"
-            className="inline-flex items-center gap-2 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-sm px-8 py-3.5 rounded-xl shadow-lg transition-all"
+            className="inline-flex items-center gap-2 bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-sm px-8 py-3.5 rounded-xl shadow-lg transition-all"
           >
             <span>Enter Customer Portal</span>
             <ArrowRight className="w-4 h-4" />
@@ -275,7 +275,7 @@ function VerifyEmailInner() {
               </p>
               <Link
                 href={devDirectUrl}
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs py-2.5 px-4 rounded-xl shadow-sm transition-all"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs py-2.5 px-4 rounded-xl shadow-sm transition-all"
               >
                 <span>Verify Account Now (Local Dev)</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -350,7 +350,7 @@ function VerifyEmailInner() {
               />
               <button
                 type="submit"
-                className="w-full bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs py-2.5 rounded-xl transition-all cursor-pointer"
+                className="w-full bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs py-2.5 rounded-xl transition-all cursor-pointer"
               >
                 Submit Token
               </button>

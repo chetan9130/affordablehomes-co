@@ -215,7 +215,7 @@ export default async function PricingPage() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href="/quote"
-                  className="px-6 py-3.5 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs uppercase tracking-wider transition-all shadow-md inline-flex items-center gap-2"
+                  className="px-6 py-3.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs uppercase tracking-wider transition-all shadow-md inline-flex items-center gap-2"
                 >
                   <span>Get Instant Turnkey Quote</span>
                   <ArrowRight className="w-4 h-4" />
@@ -343,7 +343,7 @@ export default async function PricingPage() {
                     href={tier.ctaHref}
                     className={`w-full text-center py-3.5 px-4 rounded-[12px] font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
                       tier.popular
-                        ? "bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] shadow-md"
+                        ? "bg-[#1d4ed8] hover:bg-[#1e40af] text-white shadow-md"
                         : "bg-[#0f172a] hover:bg-[#262830] text-white"
                     }`}
                   >
@@ -464,7 +464,7 @@ export default async function PricingPage() {
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link
               href="/quote"
-              className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs uppercase tracking-wider py-4 px-7 rounded-[12px] transition-all flex items-center gap-2 shadow-lg hover:scale-105"
+              className="bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs uppercase tracking-wider py-4 px-7 rounded-[12px] transition-all flex items-center gap-2 shadow-lg hover:scale-105"
             >
               <span>Request Free Custom Quote</span>
               <ArrowRight className="w-4 h-4" />

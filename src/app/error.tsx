@@ -25,7 +25,7 @@ export default function AppErrorBoundary({
           <button
             type="button"
             onClick={() => reset()}
-            className="px-5 py-2.5 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-sm font-black cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-sm font-black cursor-pointer"
           >
             Try Again
           </button>

@@ -458,7 +458,7 @@ export default function AdminCustomerDetailPage() {
                       href={`/api/downloads/${dl.download_token}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-bold text-xs px-3 py-1.5 rounded-xl shadow-xs transition-colors shrink-0"
+                      className="bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold text-xs px-3 py-1.5 rounded-xl shadow-xs transition-colors shrink-0"
                     >
                       Download PDF
                     </a>
@@ -646,7 +646,7 @@ export default function AdminCustomerDetailPage() {
                 <button
                   type="submit"
                   disabled={actionLoading === "save-profile"}
-                  className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black px-5 py-2.5 rounded-xl shadow-xs cursor-pointer disabled:opacity-50"
+                  className="bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-black px-5 py-2.5 rounded-xl shadow-xs cursor-pointer disabled:opacity-50"
                 >
                   {actionLoading === "save-profile" ? "Saving..." : "Save Changes"}
                 </button>

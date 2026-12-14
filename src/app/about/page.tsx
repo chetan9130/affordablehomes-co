@@ -166,7 +166,7 @@ export default async function AboutPage() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href="/buildings"
-                  className="px-6 py-3.5 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs uppercase tracking-wider transition-all shadow-md inline-flex items-center gap-2 hover:scale-[1.02]"
+                  className="px-6 py-3.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs uppercase tracking-wider transition-all shadow-md inline-flex items-center gap-2 hover:scale-[1.02]"
                 >
                   <span>Explore Modular Homes</span>
                   <ArrowRight className="w-4 h-4" />
@@ -739,7 +739,7 @@ export default async function AboutPage() {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <Link
               href="/quote"
-              className="px-8 py-4 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs uppercase tracking-wider transition-all shadow-lg hover:scale-105 inline-flex items-center gap-2"
+              className="px-8 py-4 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs uppercase tracking-wider transition-all shadow-lg hover:scale-105 inline-flex items-center gap-2"
             >
               <span>Get An Instant Quote</span>
               <ArrowRight className="w-4 h-4" />

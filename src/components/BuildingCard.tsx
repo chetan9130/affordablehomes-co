@@ -158,7 +158,7 @@ export default function BuildingCard({ model, priority = false, categorySlug }: 
           </Link>
           <Link
             href={`/quote?model=${encodeURIComponent(model.slug || model.id)}`}
-            className="shrink-0 h-8.5 px-2.5 text-[11px] font-black rounded-[8px] text-center justify-center bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] transition-all duration-200 shadow-xs flex items-center whitespace-nowrap"
+            className="shrink-0 h-8.5 px-2.5 text-[11px] font-black rounded-[8px] text-center justify-center bg-[#1d4ed8] hover:bg-[#1e40af] text-white transition-all duration-200 shadow-xs flex items-center whitespace-nowrap"
           >
             <span>Get Quote</span>
           </Link>

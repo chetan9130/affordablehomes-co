@@ -210,7 +210,7 @@ export default async function FinancingPage() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href="/quote"
-                  className="px-6 py-3.5 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs uppercase tracking-wider transition-all shadow-md inline-flex items-center gap-2"
+                  className="px-6 py-3.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs uppercase tracking-wider transition-all shadow-md inline-flex items-center gap-2"
                 >
                   <span>Check Loan Pre-Approval</span>
                   <ArrowRight className="w-4 h-4" />
@@ -376,7 +376,7 @@ export default async function FinancingPage() {
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link
               href="/quote"
-              className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs uppercase tracking-wider py-4 px-7 rounded-[12px] transition-all flex items-center gap-2 shadow-lg hover:scale-105"
+              className="bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs uppercase tracking-wider py-4 px-7 rounded-[12px] transition-all flex items-center gap-2 shadow-lg hover:scale-105"
             >
               <span>Request Pre-Approval Assistance</span>
               <ArrowRight className="w-4 h-4" />

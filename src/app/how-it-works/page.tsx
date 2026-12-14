@@ -242,7 +242,7 @@ export default async function HowItWorksPage() {
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link
               href="/floor-plans"
-              className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-[10px] transition-all flex items-center gap-2"
+              className="bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-[10px] transition-all flex items-center gap-2"
             >
               <span>Browse Modular Floor Plans</span>
               <ArrowRight className="w-4 h-4" />

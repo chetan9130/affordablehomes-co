@@ -68,7 +68,7 @@ export default function CustomerOrderDetailPage() {
         <p className="text-xs text-gray-500">{errorMsg || "Unable to find the requested order record."}</p>
         <Link
           href="/account"
-          className="inline-block bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-bold text-xs px-5 py-2.5 rounded-xl shadow-xs"
+          className="inline-block bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-xs"
         >
           ← Return to Dashboard
         </Link>
@@ -155,7 +155,7 @@ export default function CustomerOrderDetailPage() {
               href={`/api/downloads/${primaryDownload.download_token}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-sm px-6 py-3.5 rounded-xl shadow-md transition-all shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-sm px-6 py-3.5 rounded-xl shadow-md transition-all shrink-0 cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>Download Blueprint (PDF)</span>

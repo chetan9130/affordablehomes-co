@@ -473,7 +473,7 @@ export default function Footer({ initialSettings, customPages = [] }: FooterProp
                       <button
                         type="submit"
                         disabled={isSubscribing}
-                        className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black px-3.5 py-2 text-xs rounded-[8px] transition-colors shrink-0 flex items-center gap-1 cursor-pointer disabled:opacity-60"
+                        className="bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black px-3.5 py-2 text-xs rounded-[8px] transition-colors shrink-0 flex items-center gap-1 cursor-pointer disabled:opacity-60"
                       >
                         {isSubscribing ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -695,7 +695,7 @@ export default function Footer({ initialSettings, customPages = [] }: FooterProp
                     setCookieSaved(true);
                     setTimeout(() => setShowCookieModal(false), 800);
                   }}
-                  className="text-xs font-black bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] px-4 py-2 rounded-lg transition-colors cursor-pointer"
+                  className="text-xs font-black bg-[#1d4ed8] hover:bg-[#1e40af] text-white px-4 py-2 rounded-lg transition-colors cursor-pointer"
                 >
                   Save Preferences
                 </button>

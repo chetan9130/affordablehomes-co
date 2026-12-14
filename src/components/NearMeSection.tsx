@@ -51,7 +51,7 @@ export default function NearMeSection() {
                 </div>
                 <button
                   type="submit"
-                  className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] w-full py-3 text-sm font-black rounded-[11px] shadow-sm transition-all cursor-pointer"
+                  className="bg-[#1d4ed8] hover:bg-[#1e40af] text-white w-full py-3 text-sm font-black rounded-[11px] shadow-sm transition-all cursor-pointer"
                 >
                   Search →
                 </button>

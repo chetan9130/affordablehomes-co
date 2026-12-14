@@ -200,7 +200,7 @@ export default function AdminCollectionsPage() {
 
           <button
             onClick={() => setCreateModalOpen(true)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>New Collection</span>
@@ -444,7 +444,7 @@ export default function AdminCollectionsPage() {
                       type="button"
                       disabled={isImporting}
                       onClick={() => handleImportSubmit(false)}
-                      className="w-full py-3 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3 bg-[#1d4ed8] hover:bg-[#1e40af] text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       {isImporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
                       <span>Proceed to Live Supabase Import</span>
@@ -467,7 +467,7 @@ export default function AdminCollectionsPage() {
                 type="button"
                 onClick={() => handleImportSubmit()}
                 disabled={!selectedFile || isImporting}
-                className="px-5 py-2.5 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-bold disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-xs text-xs"
+                className="px-5 py-2.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-xs text-xs"
               >
                 {isImporting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>{isDryRun ? "Execute Dry Run" : "Execute Live Import"}</span>
@@ -562,7 +562,7 @@ export default function AdminCollectionsPage() {
                 <button
                   type="submit"
                   disabled={isCreating}
-                  className="px-5 py-2.5 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-bold disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="px-5 py-2.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
                   {isCreating && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Create Collection</span>

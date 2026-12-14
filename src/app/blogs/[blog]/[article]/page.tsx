@@ -409,7 +409,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
               {/* Right Quote CTA Button */}
               <Link
                 href="/quote"
-                className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs uppercase tracking-wider px-6 py-2.5 rounded-[10px] transition-all flex items-center gap-1.5 shadow-xs ml-auto shrink-0"
+                className="bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs uppercase tracking-wider px-6 py-2.5 rounded-[10px] transition-all flex items-center gap-1.5 shadow-xs ml-auto shrink-0"
               >
                 <span>Request a Quote</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -556,7 +556,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
               <div className="pt-2 flex flex-wrap gap-3">
                 <Link
                   href="/quote"
-                  className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs uppercase tracking-wider py-3 px-5 rounded-[10px] transition-all flex items-center gap-2 shadow-sm"
+                  className="bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs uppercase tracking-wider py-3 px-5 rounded-[10px] transition-all flex items-center gap-2 shadow-sm"
                 >
                   <span>Request Custom Build Quote</span>
                   <ArrowRight className="w-4 h-4" />
@@ -615,7 +615,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
               <div className="space-y-2 pt-1">
                 <Link
                   href="/quote"
-                  className="w-full py-3 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black uppercase tracking-wider rounded-[10px] transition-all flex items-center justify-center gap-1.5 shadow-xs"
+                  className="w-full py-3 bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-black uppercase tracking-wider rounded-[10px] transition-all flex items-center justify-center gap-1.5 shadow-xs"
                 >
                   <span>Request a Quote</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -747,7 +747,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
               </div>
               <Link
                 href="/contact"
-                className="w-full py-3 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black uppercase tracking-wider rounded-[10px] transition-all flex items-center justify-center gap-1.5 shadow-xs"
+                className="w-full py-3 bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-black uppercase tracking-wider rounded-[10px] transition-all flex items-center justify-center gap-1.5 shadow-xs"
               >
                 <span>Speak with Our Experts</span>
                 <ArrowRight className="w-3.5 h-3.5" />

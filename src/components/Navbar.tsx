@@ -773,7 +773,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
 
               <Link
                 href={ctaLink}
-                className="inline-flex items-center gap-1 sm:gap-1.5 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black py-1.5 sm:py-2.5 px-2 xs:px-3 sm:px-4 text-[11px] xs:text-xs md:text-[13px] tracking-tight rounded-lg sm:rounded-xl shadow-xs hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-150 whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 sm:gap-1.5 bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black py-1.5 sm:py-2.5 px-2 xs:px-3 sm:px-4 text-[11px] xs:text-xs md:text-[13px] tracking-tight rounded-lg sm:rounded-xl shadow-xs hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-150 whitespace-nowrap shrink-0"
               >
                 <span className="hidden xs:inline">{ctaLabel}</span>
                 <span className="xs:hidden">Get Quote</span>
@@ -1481,7 +1481,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                       <Link
                         href="/account/signup"
                         onClick={() => setMobileMenuOpen(false)}
-                        className="py-2.5 px-3 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black rounded-xl flex items-center justify-center gap-1"
+                        className="py-2.5 px-3 bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-black rounded-xl flex items-center justify-center gap-1"
                       >
                         <span>Register</span>
                       </Link>
@@ -1537,7 +1537,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
               <Link
                 href={ctaLink}
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-3 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black rounded-xl flex items-center justify-center gap-2 transition-colors shadow-sm"
+                className="w-full py-3 bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-black rounded-xl flex items-center justify-center gap-2 transition-colors shadow-sm"
               >
                 <span>{ctaLabel}</span>
                 <ArrowRight className="w-4 h-4" />

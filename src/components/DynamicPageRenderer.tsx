@@ -222,7 +222,7 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
                 <div className="pt-3 flex flex-wrap gap-3">
                   <Link
                     href={primaryLink}
-                    className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] py-3 px-6 text-sm font-black rounded-xl shadow-lg transition-all hover:shadow-xl"
+                    className="bg-[#1d4ed8] hover:bg-[#1e40af] text-white py-3 px-6 text-sm font-black rounded-xl shadow-lg transition-all hover:shadow-xl"
                   >
                     {primaryLabel}
                   </Link>
@@ -341,7 +341,7 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
               <div className="wrap text-center pb-8">
                 <Link
                   href={data.ctaLink || "/quote"}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-bold text-xs shadow-md"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold text-xs shadow-md"
                 >
                   <span>{data.ctaLabel || "Apply for Financing"}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -380,7 +380,7 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
                     <div className="pt-2">
                       <Link
                         href={data.ctaLink || "/videos"}
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-bold text-xs"
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold text-xs"
                       >
                         <span>{data.ctaLabel}</span>
                         <ArrowRight className="w-4 h-4" />
@@ -620,7 +620,7 @@ export default function DynamicPageRenderer({ page }: DynamicPageRendererProps) 
                   <div className="pt-4 flex flex-wrap justify-center gap-3">
                     <Link
                       href={data.ctaLink || "/quote"}
-                      className="px-6 py-3 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-sm shadow-lg"
+                      className="px-6 py-3 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-sm shadow-lg"
                     >
                       {data.ctaLabel || "Get Free Quote"}
                     </Link>

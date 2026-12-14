@@ -676,7 +676,7 @@ export default function CategoryFilteredCatalog({
             <button
               type="button"
               onClick={handleResetFilters}
-              className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] py-2.5 px-6 text-xs font-extrabold rounded-xl inline-flex items-center gap-2 cursor-pointer shadow-xs transition-all"
+              className="bg-[#1d4ed8] hover:bg-[#1e40af] text-white py-2.5 px-6 text-xs font-extrabold rounded-xl inline-flex items-center gap-2 cursor-pointer shadow-xs transition-all"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Reset All Filters</span>

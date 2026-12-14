@@ -261,7 +261,7 @@ function CustomerDashboardContent() {
           <div className="flex flex-wrap lg:flex-col sm:flex-row items-stretch gap-2.5 shrink-0">
             <Link
               href="/floor-plans"
-              className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs px-5 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 text-center"
+              className="bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs px-5 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 text-center"
             >
               <ShoppingBag className="w-4 h-4" />
               <span>Browse Floor Plans</span>
@@ -459,7 +459,7 @@ function CustomerDashboardContent() {
                 </div>
                 <Link
                   href="/floor-plans"
-                  className="inline-flex items-center gap-2 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs px-6 py-3 rounded-xl shadow-md transition-all"
+                  className="inline-flex items-center gap-2 bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs px-6 py-3 rounded-xl shadow-md transition-all"
                 >
                   <ShoppingBag className="w-4 h-4" />
                   <span>Browse Available Plans</span>
@@ -547,7 +547,7 @@ function CustomerDashboardContent() {
               </p>
               <Link
                 href="/floor-plans"
-                className="inline-block bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-bold text-xs px-6 py-3 rounded-xl shadow-md transition-all"
+                className="inline-block bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold text-xs px-6 py-3 rounded-xl shadow-md transition-all"
               >
                 Explore Floor Plans Catalog →
               </Link>
@@ -612,7 +612,7 @@ function CustomerDashboardContent() {
                         className={`inline-flex items-center gap-2 font-bold text-xs px-5 py-2.5 rounded-xl shadow-md transition-all ${
                           isExpired
                             ? "bg-stone-100 text-stone-400 pointer-events-none"
-                            : "bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a]"
+                            : "bg-[#1d4ed8] hover:bg-[#1e40af] text-white"
                         }`}
                       >
                         <Download className="w-4 h-4" />
@@ -789,7 +789,7 @@ function CustomerDashboardContent() {
                 <button
                   type="submit"
                   disabled={isUpdatingProfile}
-                  className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs px-6 py-3 rounded-xl shadow-md transition-all cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
+                  className="bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs px-6 py-3 rounded-xl shadow-md transition-all cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
                 >
                   {isUpdatingProfile ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
                   <span>Save Profile Changes</span>

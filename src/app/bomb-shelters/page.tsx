@@ -236,7 +236,7 @@ export default async function BombSheltersPage() {
                   <div className="pt-6">
                     <Link
                       href="/quote?category=bomb-shelters"
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black transition-all shadow-xs"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-black transition-all shadow-xs"
                     >
                       <span>Request Turnkey Quote</span>
                       <ShieldCheck className="w-4 h-4 text-[#0f172a]" />
