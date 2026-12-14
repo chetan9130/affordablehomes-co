@@ -65,8 +65,8 @@ export const DEFAULT_SETTINGS: PublicGlobalSettings = {
     { label: "Video Gallery", href: "/videos" },
     { label: "Quote Wizard", href: "/quote" },
   ],
-  defaultSeoTitle: "ModularCabins.com | Modern Tiny Homes, Park Models, ADUs & Cabin Kits",
-  defaultMetaDescription: "Browse affordable tiny homes, park models, ADUs, compact cabins, and DIY house kits delivered nationwide from ModularCabins.com.",
+  defaultSeoTitle: "ModularCabins.com | Turnkey Modular Cabins, Timber Cabins, A-Frames & Cabin Kits",
+  defaultMetaDescription: "Browse turnkey modular cabins, timber cabins, A-frames, ADUs, and custom cabin kits delivered nationwide from ModularCabins.com.",
   ctaLabel: "Get Your Free Quote",
   ctaLink: "/quote",
 };

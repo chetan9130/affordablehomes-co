@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "ModularCabins.com",
     short_name: "ModularCabins",
     description:
-      "Modern. Affordable. Built Right. Browse affordable modular homes, tiny homes, park models, ADUs, compact cabins, and DIY house kits delivered nationwide.",
+      "Modern. Durable. Factory-Built. Browse turnkey modular cabins, timber cabins, A-frames, ADUs, and custom cabin kits delivered nationwide.",
     start_url: "/",
     display: "standalone",
     background_color: "#f8fafc",

@@ -36,8 +36,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const robots = getRobotsMetadata(host);
 
   const companyName = settings.companyName || "ModularCabins.com";
-  const title = settings.defaultSeoTitle || `${companyName} | Modern Tiny Homes, Park Models, ADUs & Cabin Kits`;
-  const description = settings.defaultMetaDescription || "Browse affordable tiny homes, park models, ADUs, compact cabins, and DIY house kits delivered nationwide from ModularCabins.com.";
+  const title = settings.defaultSeoTitle || `${companyName} | Turnkey Modular Cabins, Timber Cabins, A-Frames & Cabin Kits`;
+  const description = settings.defaultMetaDescription || "Browse turnkey modular cabins, timber cabins, A-frames, ADUs, and custom cabin kits delivered nationwide from ModularCabins.com.";
   const siteUrl = PRODUCTION_CANONICAL_HOST;
   const logoUrl = settings.logoUrl || "/modularcabins-logo.png";
   const faviconUrl = settings.faviconUrl || "/favicon.png?v=7";

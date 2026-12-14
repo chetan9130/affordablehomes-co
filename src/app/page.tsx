@@ -25,9 +25,9 @@ import { getPublishedVideos, getTotalVideoCount, getHomepageVideos } from "@/lib
 
 export const revalidate = 300;
 
-const DEFAULT_HOME_TITLE = "ModularCabins.com | Modern Tiny Homes, Park Models, ADUs & Cabin Kits";
+const DEFAULT_HOME_TITLE = "ModularCabins.com | Turnkey Modular Cabins, Timber Cabins, A-Frames & Cabin Kits";
 const DEFAULT_HOME_DESCRIPTION =
-  "Browse affordable tiny homes, park models, ADUs, compact cabins, and DIY house kits delivered nationwide. Factory-direct pricing and instant quotes at ModularCabins.com.";
+  "Browse turnkey modular cabins, log & timber cabins, A-frames, ADUs, and custom cabin kits delivered nationwide. Factory-direct pricing and instant quotes at ModularCabins.com.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("home");
@@ -164,11 +164,11 @@ export default async function HomePage() {
     <div className="storefront flex flex-col min-h-screen bg-white">
       <section className="store-hero" aria-labelledby="store-hero-title">
         <div className="store-hero-inner">
-          <p className="store-kicker">Modern. Affordable. Built Small.</p>
-          <h1 id="store-hero-title">Find Your Perfect <span>Tiny Home</span></h1>
-          <p className="store-intro">Browse affordable tiny homes, park models, ADUs, compact cabins, and DIY house kits delivered nationwide.</p>
+          <p className="store-kicker">Modern. Durable. Factory-Built.</p>
+          <h1 id="store-hero-title">Find Your Perfect <span>Modular Cabin</span></h1>
+          <p className="store-intro">Browse turnkey modular cabins, timber cabins, A-frames, ADUs, and custom cabin kits delivered nationwide.</p>
           <div className="store-actions">
-            <Link className="store-button" href="/tiny-homes">Browse Tiny Homes <ArrowRight size={18} /></Link>
+            <Link className="store-button" href="/modular-cabins">Browse Modular Cabins <ArrowRight size={18} /></Link>
             <Link className="store-tour" href="/videos"><Play size={16} fill="currentColor" /> Watch Video Tours</Link>
           </div>
           <TrustBar />
