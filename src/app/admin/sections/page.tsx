@@ -417,12 +417,12 @@ function SectionsManager() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300 pb-16">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e3dfd5] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e2e8f0] pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#242520] font-serif">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0f172a] font-serif">
             Modular Section Builder
           </h1>
-          <p className="text-xs sm:text-sm text-[#676860] mt-1 font-medium">
+          <p className="text-xs sm:text-sm text-[#475569] mt-1 font-medium">
             Visual block layout manager for homepage and landing pages. Reorder, edit, and configure dynamic content blocks.
           </p>
         </div>
@@ -433,7 +433,7 @@ function SectionsManager() {
               href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-amber-200 bg-amber-50 text-[#953606] hover:bg-amber-100 text-xs font-bold transition-all shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-amber-200 bg-amber-50 text-[#1e40af] hover:bg-amber-100 text-xs font-bold transition-all shadow-2xs"
             >
               <ExternalLink className="w-4 h-4" />
               <span>View Live Page</span>
@@ -441,7 +441,7 @@ function SectionsManager() {
           )}
           <button
             onClick={openCreateModal}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Add Section Block</span>
@@ -467,19 +467,19 @@ function SectionsManager() {
       )}
 
       {/* Target Page Selector Banner */}
-      <div className="bg-white p-5 rounded-[20px] border border-[#e3dfd5] shadow-[0_12px_35px_rgba(16,24,40,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white p-5 rounded-[20px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="p-3 rounded-xl bg-[#ffab46]/20 text-[#242520] shrink-0 font-bold">
+          <div className="p-3 rounded-xl bg-[#38bdf8]/20 text-[#0f172a] shrink-0 font-bold">
             <Layout className="w-5 h-5" />
           </div>
           <div>
-            <label className="block text-[10px] font-bold uppercase tracking-wider text-[#676860] font-mono">
+            <label className="block text-[10px] font-bold uppercase tracking-wider text-[#475569] font-mono">
               Currently Editing Sections For:
             </label>
             <select
               value={selectedPageId}
               onChange={(e) => setSelectedPageId(e.target.value)}
-              className="mt-1 text-sm font-bold text-[#242520] bg-transparent border-0 font-serif focus:ring-0 cursor-pointer p-0 pr-6"
+              className="mt-1 text-sm font-bold text-[#0f172a] bg-transparent border-0 font-serif focus:ring-0 cursor-pointer p-0 pr-6"
             >
               {pages.map((p) => (
                 <option key={p.id || p._id} value={p.id || p._id}>
@@ -491,12 +491,12 @@ function SectionsManager() {
         </div>
 
         <div className="flex items-center gap-3 text-xs">
-          <span className="px-3 py-1.5 rounded-xl bg-[#f8f9fa] border border-[#d5d9e0] font-bold text-[#242520]">
+          <span className="px-3 py-1.5 rounded-xl bg-[#f8f9fa] border border-[#d5d9e0] font-bold text-[#0f172a]">
             {sections.length} Active {sections.length === 1 ? "Block" : "Blocks"}
           </span>
           <Link
             href={`/admin/pages/${selectedPageId}`}
-            className="text-xs font-bold text-[#ba470c] hover:underline"
+            className="text-xs font-bold text-[#1d4ed8] hover:underline"
           >
             Edit Page SEO & Metadata →
           </Link>
@@ -504,24 +504,24 @@ function SectionsManager() {
       </div>
 
       {/* Sections List */}
-      <div className="bg-white rounded-[20px] border border-[#e3dfd5] shadow-[0_12px_35px_rgba(16,24,40,0.04)] overflow-hidden p-5 space-y-4">
+      <div className="bg-white rounded-[20px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] overflow-hidden p-5 space-y-4">
         {isLoading ? (
-          <div className="py-20 text-center text-[#676860] text-xs flex flex-col items-center gap-2">
-            <Loader2 className="w-6 h-6 animate-spin text-[#ffab46]" />
+          <div className="py-20 text-center text-[#475569] text-xs flex flex-col items-center gap-2">
+            <Loader2 className="w-6 h-6 animate-spin text-[#38bdf8]" />
             <span className="font-semibold">Loading section blocks from database...</span>
           </div>
         ) : sections.length === 0 ? (
           <div className="py-20 text-center space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-[#ba470c] flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-[#1d4ed8] flex items-center justify-center mx-auto">
               <Layers className="w-6 h-6" />
             </div>
-            <h3 className="text-sm font-bold text-[#242520]">No Section Blocks Yet</h3>
-            <p className="text-xs text-[#676860] max-w-sm mx-auto">
+            <h3 className="text-sm font-bold text-[#0f172a]">No Section Blocks Yet</h3>
+            <p className="text-xs text-[#475569] max-w-sm mx-auto">
               Add modular hero banners, trust cards, video walkthroughs, and FAQ accordions to this page.
             </p>
             <button
               onClick={openCreateModal}
-              className="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#ffab46] text-[#242520] text-xs font-bold shadow-xs cursor-pointer"
+              className="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#38bdf8] text-[#0f172a] text-xs font-bold shadow-xs cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Add First Section</span>
@@ -534,7 +534,7 @@ function SectionsManager() {
                 key={sec.id || sec._id || idx}
                 className={`p-4 sm:p-5 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                   sec.isVisible
-                    ? "bg-white border-[#e3dfd5] hover:border-[#ffab46]/50 shadow-xs"
+                    ? "bg-white border-[#e2e8f0] hover:border-[#38bdf8]/50 shadow-xs"
                     : "bg-[#f8f9fa] border-dashed border-[#d5d9e0] opacity-70"
                 }`}
               >
@@ -544,7 +544,7 @@ function SectionsManager() {
                     <button
                       disabled={idx === 0}
                       onClick={() => handleMove(idx, "up")}
-                      className="p-1 rounded-lg border border-[#d5d9e0] bg-white text-[#242520] hover:bg-[#f8f9fa] disabled:opacity-30 cursor-pointer shadow-2xs"
+                      className="p-1 rounded-lg border border-[#d5d9e0] bg-white text-[#0f172a] hover:bg-[#f8f9fa] disabled:opacity-30 cursor-pointer shadow-2xs"
                       title="Move Up"
                     >
                       <ArrowUp className="w-3.5 h-3.5" />
@@ -552,28 +552,28 @@ function SectionsManager() {
                     <button
                       disabled={idx === sections.length - 1}
                       onClick={() => handleMove(idx, "down")}
-                      className="p-1 rounded-lg border border-[#d5d9e0] bg-white text-[#242520] hover:bg-[#f8f9fa] disabled:opacity-30 cursor-pointer shadow-2xs"
+                      className="p-1 rounded-lg border border-[#d5d9e0] bg-white text-[#0f172a] hover:bg-[#f8f9fa] disabled:opacity-30 cursor-pointer shadow-2xs"
                       title="Move Down"
                     >
                       <ArrowDown className="w-3.5 h-3.5" />
                     </button>
                   </div>
 
-                  <span className="w-7 h-7 rounded-xl bg-[#f8f9fa] border border-[#d5d9e0] text-[#242520] font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                  <span className="w-7 h-7 rounded-xl bg-[#f8f9fa] border border-[#d5d9e0] text-[#0f172a] font-mono font-bold text-xs flex items-center justify-center shrink-0">
                     {idx + 1}
                   </span>
 
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="px-2 py-0.5 rounded-md bg-[#ffab46]/20 text-[#242520] font-mono text-[10px] font-black uppercase">
+                      <span className="px-2 py-0.5 rounded-md bg-[#38bdf8]/20 text-[#0f172a] font-mono text-[10px] font-black uppercase">
                         {sec.type}
                       </span>
-                      <h4 className="text-sm font-bold text-[#242520] font-serif">
+                      <h4 className="text-sm font-bold text-[#0f172a] font-serif">
                         {sec.title || "Untitled Section Block"}
                       </h4>
                     </div>
                     {sec.subtitle && (
-                      <p className="text-[11px] text-[#676860] font-sans mt-0.5 line-clamp-1">
+                      <p className="text-[11px] text-[#475569] font-sans mt-0.5 line-clamp-1">
                         {sec.subtitle}
                       </p>
                     )}
@@ -585,11 +585,11 @@ function SectionsManager() {
                   <button
                     onClick={() => handleDuplicate(sec)}
                     disabled={duplicatingId === (sec.id || sec._id)}
-                    className="p-2 rounded-xl text-[#676860] hover:text-[#242520] hover:bg-[#f8f9fa] border border-transparent hover:border-[#d5d9e0] transition-colors cursor-pointer"
+                    className="p-2 rounded-xl text-[#475569] hover:text-[#0f172a] hover:bg-[#f8f9fa] border border-transparent hover:border-[#d5d9e0] transition-colors cursor-pointer"
                     title="Duplicate Section"
                   >
                     {duplicatingId === (sec.id || sec._id) ? (
-                      <Loader2 className="w-4 h-4 animate-spin text-[#ffab46]" />
+                      <Loader2 className="w-4 h-4 animate-spin text-[#38bdf8]" />
                     ) : (
                       <Copy className="w-4 h-4" />
                     )}
@@ -597,7 +597,7 @@ function SectionsManager() {
 
                   <button
                     onClick={() => openEditModal(sec)}
-                    className="p-2 rounded-xl text-[#242520] hover:bg-[#f8f9fa] border border-[#d5d9e0] transition-colors cursor-pointer shadow-2xs"
+                    className="p-2 rounded-xl text-[#0f172a] hover:bg-[#f8f9fa] border border-[#d5d9e0] transition-colors cursor-pointer shadow-2xs"
                     title="Edit Section Content"
                   >
                     <Edit2 className="w-4 h-4" />
@@ -608,16 +608,16 @@ function SectionsManager() {
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                       sec.isVisible
                         ? "bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100"
-                        : "bg-[#f8f9fa] text-[#676860] border border-[#d5d9e0] hover:bg-[#e3dfd5]"
+                        : "bg-[#f8f9fa] text-[#475569] border border-[#d5d9e0] hover:bg-[#e2e8f0]"
                     }`}
                   >
-                    {sec.isVisible ? <Eye className="w-3.5 h-3.5 text-emerald-600" /> : <EyeOff className="w-3.5 h-3.5 text-[#676860]" />}
+                    {sec.isVisible ? <Eye className="w-3.5 h-3.5 text-emerald-600" /> : <EyeOff className="w-3.5 h-3.5 text-[#475569]" />}
                     <span>{sec.isVisible ? "Visible" : "Hidden"}</span>
                   </button>
 
                   <button
                     onClick={() => handleDelete(sec.id || sec._id)}
-                    className="p-2 rounded-xl text-[#676860] hover:text-red-700 hover:bg-red-50 border border-transparent hover:border-red-200 transition-colors cursor-pointer"
+                    className="p-2 rounded-xl text-[#475569] hover:text-red-700 hover:bg-red-50 border border-transparent hover:border-red-200 transition-colors cursor-pointer"
                     title="Delete Section"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -632,20 +632,20 @@ function SectionsManager() {
       {/* Structured Visual Modal (No Raw JSON Editing Required!) */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-[22px] max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-[#e3dfd5] animate-in zoom-in-95 space-y-4 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[#e3dfd5] pb-3">
+          <div className="bg-white rounded-[22px] max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-[#e2e8f0] animate-in zoom-in-95 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#e2e8f0] pb-3">
               <div>
-                <h3 className="text-base font-serif font-bold text-[#242520]">
+                <h3 className="text-base font-serif font-bold text-[#0f172a]">
                   {isEditing ? "Edit Section Block" : "Add Section Block"}
                 </h3>
-                <p className="text-[11px] text-[#676860]">
+                <p className="text-[11px] text-[#475569]">
                   Configure block attributes using visual controls. All changes save directly to the database.
                 </p>
               </div>
 
               <button
                 onClick={() => setModalOpen(false)}
-                className="p-1.5 rounded-xl text-[#676860] hover:text-[#242520] hover:bg-[#f8f9fa] cursor-pointer"
+                className="p-1.5 rounded-xl text-[#475569] hover:text-[#0f172a] hover:bg-[#f8f9fa] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -654,11 +654,11 @@ function SectionsManager() {
             <form onSubmit={handleSaveModal} className="space-y-4 text-xs">
               {/* Type selector */}
               <div>
-                <label className="block font-bold text-[#242520] mb-1.5">Section Type *</label>
+                <label className="block font-bold text-[#0f172a] mb-1.5">Section Type *</label>
                 <select
                   value={formType}
                   onChange={(e) => setFormType(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#242520] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46] cursor-pointer"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#0f172a] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8] cursor-pointer"
                 >
                   {SECTION_TYPES.map((t) => (
                     <option key={t.value} value={t.value}>
@@ -671,29 +671,29 @@ function SectionsManager() {
               {/* Title & Subtitle */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold text-[#242520] mb-1.5">Section Headline</label>
+                  <label className="block font-bold text-[#0f172a] mb-1.5">Section Headline</label>
                   <input
                     type="text"
                     value={formTitle}
                     onChange={(e) => setFormTitle(e.target.value)}
                     placeholder="e.g. Engineered For Life"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#242520] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-[#242520] mb-1.5">Subtitle / Description</label>
+                  <label className="block font-bold text-[#0f172a] mb-1.5">Subtitle / Description</label>
                   <input
                     type="text"
                     value={formSubtitle}
                     onChange={(e) => setFormSubtitle(e.target.value)}
                     placeholder="e.g. Precision manufactured in 4-8 weeks"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#242520] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
                   />
                 </div>
               </div>
 
               {/* Visual Form Editors for each section type */}
-              <div className="space-y-4 p-4 rounded-2xl bg-[#f8f9fa] border border-[#e3dfd5]">
+              <div className="space-y-4 p-4 rounded-2xl bg-[#f8f9fa] border border-[#e2e8f0]">
                 {/* 1. HERO / CTA */}
                 {(formType === "HERO" || formType === "CTA") && (
                   <div className="space-y-3">
@@ -706,56 +706,56 @@ function SectionsManager() {
                       helperText="High-resolution background photo for hero banner"
                     />
                     <div>
-                      <label className="block font-bold text-[#242520] mb-1">Banner Image Alt Text</label>
+                      <label className="block font-bold text-[#0f172a] mb-1">Banner Image Alt Text</label>
                       <input
                         type="text"
                         value={formSchema.imageAlt || ""}
                         onChange={(e) => setFormSchema({ ...formSchema, imageAlt: e.target.value })}
                         placeholder="Accessibility description"
-                        className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#242520]"
+                        className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#0f172a]"
                       />
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block font-bold text-[#242520] mb-1">Primary Button Label</label>
+                        <label className="block font-bold text-[#0f172a] mb-1">Primary Button Label</label>
                         <input
                           type="text"
                           value={formSchema.ctaLabel || ""}
                           onChange={(e) => setFormSchema({ ...formSchema, ctaLabel: e.target.value })}
                           placeholder="e.g. Explore Models"
-                          className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#242520]"
+                          className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#0f172a]"
                         />
                       </div>
                       <div>
-                        <label className="block font-bold text-[#242520] mb-1">Primary Button URL</label>
+                        <label className="block font-bold text-[#0f172a] mb-1">Primary Button URL</label>
                         <input
                           type="text"
                           value={formSchema.ctaLink || ""}
                           onChange={(e) => setFormSchema({ ...formSchema, ctaLink: e.target.value })}
                           placeholder="e.g. /buildings"
-                          className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#242520]"
+                          className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#0f172a]"
                         />
                       </div>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block font-bold text-[#242520] mb-1">Secondary Button Label</label>
+                        <label className="block font-bold text-[#0f172a] mb-1">Secondary Button Label</label>
                         <input
                           type="text"
                           value={formSchema.secondaryCtaLabel || ""}
                           onChange={(e) => setFormSchema({ ...formSchema, secondaryCtaLabel: e.target.value })}
                           placeholder="e.g. Instant Quote"
-                          className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#242520]"
+                          className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#0f172a]"
                         />
                       </div>
                       <div>
-                        <label className="block font-bold text-[#242520] mb-1">Secondary Button URL</label>
+                        <label className="block font-bold text-[#0f172a] mb-1">Secondary Button URL</label>
                         <input
                           type="text"
                           value={formSchema.secondaryCtaLink || ""}
                           onChange={(e) => setFormSchema({ ...formSchema, secondaryCtaLink: e.target.value })}
                           placeholder="e.g. /quote"
-                          className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#242520]"
+                          className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#0f172a]"
                         />
                       </div>
                     </div>
@@ -766,13 +766,13 @@ function SectionsManager() {
                 {formType === "VIDEO" && (
                   <div className="space-y-3">
                     <div>
-                      <label className="block font-bold text-[#242520] mb-1">YouTube Video URL</label>
+                      <label className="block font-bold text-[#0f172a] mb-1">YouTube Video URL</label>
                       <input
                         type="text"
                         value={formSchema.videoUrl || ""}
                         onChange={(e) => setFormSchema({ ...formSchema, videoUrl: e.target.value })}
                         placeholder="https://www.youtube.com/watch?v=..."
-                        className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#242520]"
+                        className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#0f172a]"
                       />
                     </div>
                     <ImageUpload
@@ -785,23 +785,23 @@ function SectionsManager() {
                     />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block font-bold text-[#242520] mb-1">CTA Button Label</label>
+                        <label className="block font-bold text-[#0f172a] mb-1">CTA Button Label</label>
                         <input
                           type="text"
                           value={formSchema.ctaLabel || ""}
                           onChange={(e) => setFormSchema({ ...formSchema, ctaLabel: e.target.value })}
                           placeholder="e.g. Watch More Tours"
-                          className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#242520]"
+                          className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#0f172a]"
                         />
                       </div>
                       <div>
-                        <label className="block font-bold text-[#242520] mb-1">CTA Button URL</label>
+                        <label className="block font-bold text-[#0f172a] mb-1">CTA Button URL</label>
                         <input
                           type="text"
                           value={formSchema.ctaLink || ""}
                           onChange={(e) => setFormSchema({ ...formSchema, ctaLink: e.target.value })}
                           placeholder="e.g. /videos"
-                          className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#242520]"
+                          className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#0f172a]"
                         />
                       </div>
                     </div>
@@ -812,11 +812,11 @@ function SectionsManager() {
                 {(formType === "PRODUCT_GRID" || formType === "COLLECTION_GRID") && (
                   <div className="space-y-3">
                     <div>
-                      <label className="block font-bold text-[#242520] mb-1">Category Filter</label>
+                      <label className="block font-bold text-[#0f172a] mb-1">Category Filter</label>
                       <select
                         value={formSchema.category || "All"}
                         onChange={(e) => setFormSchema({ ...formSchema, category: e.target.value })}
-                        className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#242520] font-bold"
+                        className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#0f172a] font-bold"
                       >
                         <option value="All">All Categories</option>
                         <option value="Cabins">Cabins</option>
@@ -828,23 +828,23 @@ function SectionsManager() {
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block font-bold text-[#242520] mb-1">View All Button Label</label>
+                        <label className="block font-bold text-[#0f172a] mb-1">View All Button Label</label>
                         <input
                           type="text"
                           value={formSchema.ctaLabel || ""}
                           onChange={(e) => setFormSchema({ ...formSchema, ctaLabel: e.target.value })}
                           placeholder="e.g. Browse All Models"
-                          className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#242520]"
+                          className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#0f172a]"
                         />
                       </div>
                       <div>
-                        <label className="block font-bold text-[#242520] mb-1">View All URL</label>
+                        <label className="block font-bold text-[#0f172a] mb-1">View All URL</label>
                         <input
                           type="text"
                           value={formSchema.ctaLink || ""}
                           onChange={(e) => setFormSchema({ ...formSchema, ctaLink: e.target.value })}
                           placeholder="e.g. /buildings"
-                          className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#242520]"
+                          className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#0f172a]"
                         />
                       </div>
                     </div>
@@ -855,7 +855,7 @@ function SectionsManager() {
                 {formType === "TRUST" && (
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-[#242520]">Trust & Feature Cards ({formSchema.cards?.length || 0})</span>
+                      <span className="font-bold text-[#0f172a]">Trust & Feature Cards ({formSchema.cards?.length || 0})</span>
                       <button
                         type="button"
                         onClick={() =>
@@ -864,7 +864,7 @@ function SectionsManager() {
                             cards: [...(formSchema.cards || []), { title: "New Feature", description: "Feature detail description", link: "/about" }],
                           })
                         }
-                        className="text-xs font-bold text-[#ba470c] hover:underline cursor-pointer"
+                        className="text-xs font-bold text-[#1d4ed8] hover:underline cursor-pointer"
                       >
                         + Add Card
                       </button>
@@ -929,7 +929,7 @@ function SectionsManager() {
                 {formType === "HOW_IT_WORKS" && (
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-[#242520]">Workflow Steps ({formSchema.steps?.length || 0})</span>
+                      <span className="font-bold text-[#0f172a]">Workflow Steps ({formSchema.steps?.length || 0})</span>
                       <button
                         type="button"
                         onClick={() =>
@@ -945,7 +945,7 @@ function SectionsManager() {
                             ],
                           })
                         }
-                        className="text-xs font-bold text-[#ba470c] hover:underline cursor-pointer"
+                        className="text-xs font-bold text-[#1d4ed8] hover:underline cursor-pointer"
                       >
                         + Add Step
                       </button>
@@ -967,7 +967,7 @@ function SectionsManager() {
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
                         <div className="flex items-center gap-2 pr-6">
-                          <span className="w-6 h-6 rounded-full bg-[#ffab46] font-bold text-[10px] flex items-center justify-center shrink-0">
+                          <span className="w-6 h-6 rounded-full bg-[#38bdf8] font-bold text-[10px] flex items-center justify-center shrink-0">
                             {sIdx + 1}
                           </span>
                           <input
@@ -1002,7 +1002,7 @@ function SectionsManager() {
                 {formType === "FAQ" && (
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-[#242520]">FAQ Questions ({formSchema.faqs?.length || 0})</span>
+                      <span className="font-bold text-[#0f172a]">FAQ Questions ({formSchema.faqs?.length || 0})</span>
                       <button
                         type="button"
                         onClick={() =>
@@ -1011,7 +1011,7 @@ function SectionsManager() {
                             faqs: [...(formSchema.faqs || []), { question: "Frequently asked question?", answer: "Clear, detailed answer for homebuyers." }],
                           })
                         }
-                        className="text-xs font-bold text-[#ba470c] hover:underline cursor-pointer"
+                        className="text-xs font-bold text-[#1d4ed8] hover:underline cursor-pointer"
                       >
                         + Add Question
                       </button>
@@ -1063,7 +1063,7 @@ function SectionsManager() {
                 {formType === "TESTIMONIALS" && (
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-[#242520]">Reviews & Testimonials ({formSchema.testimonials?.length || 0})</span>
+                      <span className="font-bold text-[#0f172a]">Reviews & Testimonials ({formSchema.testimonials?.length || 0})</span>
                       <button
                         type="button"
                         onClick={() =>
@@ -1075,7 +1075,7 @@ function SectionsManager() {
                             ],
                           })
                         }
-                        className="text-xs font-bold text-[#ba470c] hover:underline cursor-pointer"
+                        className="text-xs font-bold text-[#1d4ed8] hover:underline cursor-pointer"
                       >
                         + Add Review
                       </button>
@@ -1152,7 +1152,7 @@ function SectionsManager() {
                 {formType === "GALLERY" && (
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-[#242520]">Gallery Images ({formSchema.galleryImages?.length || 0})</span>
+                      <span className="font-bold text-[#0f172a]">Gallery Images ({formSchema.galleryImages?.length || 0})</span>
                       <button
                         type="button"
                         onClick={() =>
@@ -1164,7 +1164,7 @@ function SectionsManager() {
                             ],
                           })
                         }
-                        className="text-xs font-bold text-[#ba470c] hover:underline cursor-pointer"
+                        className="text-xs font-bold text-[#1d4ed8] hover:underline cursor-pointer"
                       >
                         + Add Image
                       </button>
@@ -1229,23 +1229,23 @@ function SectionsManager() {
                   <div className="space-y-3">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block font-bold text-[#242520] mb-1">CTA Button Label</label>
+                        <label className="block font-bold text-[#0f172a] mb-1">CTA Button Label</label>
                         <input
                           type="text"
                           value={formSchema.ctaLabel || ""}
                           onChange={(e) => setFormSchema({ ...formSchema, ctaLabel: e.target.value })}
                           placeholder="e.g. Check Your Financing Options"
-                          className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#242520]"
+                          className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#0f172a]"
                         />
                       </div>
                       <div>
-                        <label className="block font-bold text-[#242520] mb-1">CTA URL</label>
+                        <label className="block font-bold text-[#0f172a] mb-1">CTA URL</label>
                         <input
                           type="text"
                           value={formSchema.ctaLink || ""}
                           onChange={(e) => setFormSchema({ ...formSchema, ctaLink: e.target.value })}
                           placeholder="e.g. /quote"
-                          className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#242520]"
+                          className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white text-[#0f172a]"
                         />
                       </div>
                     </div>
@@ -1255,20 +1255,20 @@ function SectionsManager() {
                 {/* 10. RICH CONTENT / Narrative */}
                 {(formType === "RICH_CONTENT" || !["HERO", "TRUST", "VIDEO", "HOW_IT_WORKS", "FAQ", "TESTIMONIALS", "GALLERY", "PRODUCT_GRID", "COLLECTION_GRID", "CTA", "FINANCING"].includes(formType)) && (
                   <div>
-                    <label className="block font-bold text-[#242520] mb-1.5">Editorial Body Copy (HTML / Narrative Text)</label>
+                    <label className="block font-bold text-[#0f172a] mb-1.5">Editorial Body Copy (HTML / Narrative Text)</label>
                     <textarea
                       rows={6}
                       value={formSchema.rawText || ""}
                       onChange={(e) => setFormSchema({ ...formSchema, rawText: e.target.value })}
                       placeholder="Enter narrative text, specifications, or paragraph copy..."
-                      className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white font-mono text-xs text-[#242520]"
+                      className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white font-mono text-xs text-[#0f172a]"
                     />
                   </div>
                 )}
               </div>
 
               {/* Optional Advanced / Developer Settings (JSON Content) */}
-              <div className="border border-[#e3dfd5] rounded-2xl overflow-hidden bg-white">
+              <div className="border border-[#e2e8f0] rounded-2xl overflow-hidden bg-white">
                 <button
                   type="button"
                   onClick={() => {
@@ -1277,17 +1277,17 @@ function SectionsManager() {
                     }
                     setShowAdvancedJson(!showAdvancedJson);
                   }}
-                  className="w-full px-4 py-3 bg-[#f8f9fa] flex items-center justify-between text-xs font-bold text-[#242520] hover:bg-[#eef0f4] transition-colors cursor-pointer"
+                  className="w-full px-4 py-3 bg-[#f8f9fa] flex items-center justify-between text-xs font-bold text-[#0f172a] hover:bg-[#eef0f4] transition-colors cursor-pointer"
                 >
                   <span className="flex items-center gap-2">
-                    <Code className="w-4 h-4 text-[#ba470c]" />
+                    <Code className="w-4 h-4 text-[#1d4ed8]" />
                     <span>Advanced / Developer Settings (JSON Payload)</span>
                   </span>
                   {showAdvancedJson ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </button>
 
                 {showAdvancedJson && (
-                  <div className="p-4 space-y-2 border-t border-[#e3dfd5] bg-[#242520]">
+                  <div className="p-4 space-y-2 border-t border-[#e2e8f0] bg-[#0f172a]">
                     <p className="text-[11px] text-[#9ca3af]">
                       Direct raw payload JSON editor for custom integrations or edge cases.
                     </p>
@@ -1295,7 +1295,7 @@ function SectionsManager() {
                       rows={8}
                       value={rawJsonText}
                       onChange={(e) => setRawJsonText(e.target.value)}
-                      className="w-full p-3 rounded-xl bg-black text-amber-400 font-mono text-[11px] focus:outline-none focus:ring-1 focus:ring-[#ffab46]"
+                      className="w-full p-3 rounded-xl bg-black text-amber-400 font-mono text-[11px] focus:outline-none focus:ring-1 focus:ring-[#38bdf8]"
                     />
                   </div>
                 )}
@@ -1308,26 +1308,26 @@ function SectionsManager() {
                   id="formIsVisible"
                   checked={formIsVisible}
                   onChange={(e) => setFormIsVisible(e.target.checked)}
-                  className="rounded text-[#ffab46] focus:ring-[#ffab46] cursor-pointer"
+                  className="rounded text-[#38bdf8] focus:ring-[#38bdf8] cursor-pointer"
                 />
-                <label htmlFor="formIsVisible" className="font-bold text-[#242520] cursor-pointer">
+                <label htmlFor="formIsVisible" className="font-bold text-[#0f172a] cursor-pointer">
                   Section is visible on live page
                 </label>
               </div>
 
               {/* Action buttons */}
-              <div className="pt-3 flex justify-end gap-2.5 border-t border-[#e3dfd5]">
+              <div className="pt-3 flex justify-end gap-2.5 border-t border-[#e2e8f0]">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2.5 rounded-xl text-[#242520] font-bold hover:bg-[#f8f9fa] border border-[#d5d9e0] cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl text-[#0f172a] font-bold hover:bg-[#f8f9fa] border border-[#d5d9e0] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-5 py-2.5 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-bold disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="px-5 py-2.5 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-bold disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
                   {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>{isEditing ? "Save Changes to DB" : "Create Section in DB"}</span>
@@ -1343,7 +1343,7 @@ function SectionsManager() {
 
 export default function AdminSectionsPage() {
   return (
-    <Suspense fallback={<div className="py-20 text-center text-[#676860] text-xs font-medium">Loading section builder...</div>}>
+    <Suspense fallback={<div className="py-20 text-center text-[#475569] text-xs font-medium">Loading section builder...</div>}>
       <SectionsManager />
     </Suspense>
   );

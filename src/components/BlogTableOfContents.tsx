@@ -33,24 +33,24 @@ export default function BlogTableOfContents({
   };
 
   return (
-    <div className="bg-white border border-[#e3dfd5] rounded-[18px] p-5 sm:p-6 shadow-xs my-6">
+    <div className="bg-white border border-[#e2e8f0] rounded-[18px] p-5 sm:p-6 shadow-xs my-6">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-[#f1f3f7] pb-3 mb-4">
-        <div className="flex items-center gap-2 font-black text-base text-[#242520] tracking-tight">
-          <ListOrdered className="w-5 h-5 text-[#ba470c]" />
+        <div className="flex items-center gap-2 font-black text-base text-[#0f172a] tracking-tight">
+          <ListOrdered className="w-5 h-5 text-[#1d4ed8]" />
           <span>Table of Contents</span>
         </div>
         <button
           type="button"
           onClick={() => setCollapsed(!collapsed)}
-          className="text-xs font-bold text-[#676860] hover:text-[#242520] inline-flex items-center gap-1 cursor-pointer transition-colors"
+          className="text-xs font-bold text-[#475569] hover:text-[#0f172a] inline-flex items-center gap-1 cursor-pointer transition-colors"
           aria-expanded={!collapsed}
         >
           <span>{collapsed ? "Expand" : "Collapse"}</span>
           {collapsed ? (
-            <ChevronDown className="w-4 h-4 text-[#ba470c]" />
+            <ChevronDown className="w-4 h-4 text-[#1d4ed8]" />
           ) : (
-            <ChevronUp className="w-4 h-4 text-[#ba470c]" />
+            <ChevronUp className="w-4 h-4 text-[#1d4ed8]" />
           )}
         </button>
       </div>
@@ -63,9 +63,9 @@ export default function BlogTableOfContents({
               key={item.id}
               type="button"
               onClick={() => scrollToSection(item.id)}
-              className="text-left flex items-start gap-2.5 text-[#374151] hover:text-[#ba470c] transition-colors py-1 group cursor-pointer"
+              className="text-left flex items-start gap-2.5 text-[#374151] hover:text-[#1d4ed8] transition-colors py-1 group cursor-pointer"
             >
-              <span className="font-extrabold text-[#ba470c] group-hover:text-[#953606] shrink-0 w-4 text-right">
+              <span className="font-extrabold text-[#1d4ed8] group-hover:text-[#1e40af] shrink-0 w-4 text-right">
                 {item.number}
               </span>
               <span className="font-semibold group-hover:underline text-stone-700">

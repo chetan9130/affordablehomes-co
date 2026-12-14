@@ -84,13 +84,13 @@ function ResetPasswordContent() {
           <div className="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-8 h-8" />
           </div>
-          <h2 className="text-xl font-black text-[#242520]">Password Updated!</h2>
+          <h2 className="text-xl font-black text-[#0f172a]">Password Updated!</h2>
           <p className="text-xs text-gray-600 max-w-xs mx-auto">
             Your password has been changed successfully. Redirecting you to your account...
           </p>
           <Link
             href="/account"
-            className="inline-flex items-center gap-2 bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-xs px-6 py-3 rounded-xl shadow-md transition-all"
+            className="inline-flex items-center gap-2 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs px-6 py-3 rounded-xl shadow-md transition-all"
           >
             <span>Open Dashboard</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -99,7 +99,7 @@ function ResetPasswordContent() {
       ) : (
         <>
           <div className="space-y-1">
-            <h1 className="text-2xl font-black text-[#242520] tracking-tight">
+            <h1 className="text-2xl font-black text-[#0f172a] tracking-tight">
               Set New Password
             </h1>
             <p className="text-xs text-gray-500">
@@ -126,7 +126,7 @@ function ResetPasswordContent() {
                   value={manualToken}
                   onChange={(e) => setManualToken(e.target.value)}
                   placeholder="Paste token from email"
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs text-[#242520] font-mono focus:bg-white focus:outline-none focus:border-[#ffab46]"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs text-[#0f172a] font-mono focus:bg-white focus:outline-none focus:border-[#38bdf8]"
                 />
               </div>
             )}
@@ -144,7 +144,7 @@ function ResetPasswordContent() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-xs text-[#242520] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#ffab46] focus:ring-1 focus:ring-[#ffab46] transition-all"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-xs text-[#0f172a] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#38bdf8] focus:ring-1 focus:ring-[#38bdf8] transition-all"
                 />
               </div>
             </div>
@@ -162,7 +162,7 @@ function ResetPasswordContent() {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-xs text-[#242520] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#ffab46] focus:ring-1 focus:ring-[#ffab46] transition-all"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-xs text-[#0f172a] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#38bdf8] focus:ring-1 focus:ring-[#38bdf8] transition-all"
                 />
               </div>
             </div>
@@ -170,7 +170,7 @@ function ResetPasswordContent() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-sm py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-sm py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {isLoading ? (
                 <>

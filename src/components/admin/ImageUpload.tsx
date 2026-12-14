@@ -55,9 +55,9 @@ export default function ImageUpload({
   const getPreviewContainerClasses = () => {
     switch (aspectRatio) {
       case "logo":
-        return "h-24 sm:h-28 w-full bg-[#f8f9fa] border border-[#e3dfd5]";
+        return "h-24 sm:h-28 w-full bg-[#f8f9fa] border border-[#e2e8f0]";
       case "1/1":
-        return "h-28 w-28 sm:h-32 sm:w-32 mx-auto aspect-square bg-[#f8f9fa] border border-[#e3dfd5]";
+        return "h-28 w-28 sm:h-32 sm:w-32 mx-auto aspect-square bg-[#f8f9fa] border border-[#e2e8f0]";
       case "banner":
         return "aspect-[21/9] w-full bg-stone-900 border border-[#d5d9e0]";
       case "4/3":
@@ -153,11 +153,11 @@ export default function ImageUpload({
     <div className={`space-y-1.5 ${className}`}>
       {label && (
         <div className="flex items-center justify-between gap-2">
-          <label className="block text-xs font-bold text-[#242520] truncate">{label}</label>
+          <label className="block text-xs font-bold text-[#0f172a] truncate">{label}</label>
           <button
             type="button"
             onClick={() => setShowUrlInput(!showUrlInput)}
-            className="text-[11px] font-semibold text-[#ba470c] hover:text-[#953606] hover:underline transition-colors shrink-0"
+            className="text-[11px] font-semibold text-[#1d4ed8] hover:text-[#1e40af] hover:underline transition-colors shrink-0"
           >
             {showUrlInput ? "Hide URL Field" : "Paste Direct URL"}
           </button>
@@ -166,18 +166,18 @@ export default function ImageUpload({
 
       {/* Manual URL Input dropdown / toggle */}
       {showUrlInput && (
-        <div className="flex items-center gap-2 p-2 bg-[#f7f5ef] rounded-xl border border-[#d5d9e0] animate-in fade-in duration-200">
+        <div className="flex items-center gap-2 p-2 bg-[#f8fafc] rounded-xl border border-[#d5d9e0] animate-in fade-in duration-200">
           <input
             type="text"
             value={manualUrl}
             onChange={(e) => setManualUrl(e.target.value)}
             placeholder={placeholder}
-            className="flex-1 px-3 py-1.5 bg-white rounded-lg border border-[#e3dfd5] text-xs text-[#242520] font-medium focus:outline-none focus:ring-1 focus:ring-[#ffab46]"
+            className="flex-1 px-3 py-1.5 bg-white rounded-lg border border-[#e2e8f0] text-xs text-[#0f172a] font-medium focus:outline-none focus:ring-1 focus:ring-[#38bdf8]"
           />
           <button
             type="button"
             onClick={handleManualApply}
-            className="px-3 py-1.5 bg-[#242520] hover:bg-[#23252a] text-white text-xs font-bold rounded-lg transition-colors flex items-center gap-1 shrink-0 cursor-pointer"
+            className="px-3 py-1.5 bg-[#0f172a] hover:bg-[#23252a] text-white text-xs font-bold rounded-lg transition-colors flex items-center gap-1 shrink-0 cursor-pointer"
           >
             <Check className="w-3.5 h-3.5" />
             <span>Apply</span>
@@ -214,14 +214,14 @@ export default function ImageUpload({
         <div className={`relative rounded-2xl overflow-hidden group shadow-2xs ${getPreviewContainerClasses()}`}>
           {isPdfOrZip ? (
             <div className="w-full h-full flex flex-col items-center justify-center p-4 bg-stone-900 text-stone-300 gap-2">
-              <FileText className="w-8 h-8 text-[#ffab46]" />
+              <FileText className="w-8 h-8 text-[#38bdf8]" />
               <span className="text-xs font-bold truncate max-w-full px-4">{value.split("/").pop()}</span>
               <a
                 href={value.startsWith("http") || value.startsWith("/") ? value : `/api/downloads/${encodeURIComponent(value)}`}
                 target="_blank"
                 rel="noreferrer"
                 download
-                className="text-[11px] text-[#ffab46] hover:underline flex items-center gap-1 cursor-pointer"
+                className="text-[11px] text-[#38bdf8] hover:underline flex items-center gap-1 cursor-pointer"
               >
                 <span>Download / View File</span>
                 <ExternalLink className="w-3 h-3" />
@@ -243,12 +243,12 @@ export default function ImageUpload({
               type="button"
               disabled={isUploading}
               onClick={() => fileInputRef.current?.click()}
-              className="px-3 py-1.5 bg-white/95 hover:bg-white text-[#242520] rounded-xl text-xs font-bold shadow-lg transition-all flex items-center gap-1.5 hover:scale-105 cursor-pointer"
+              className="px-3 py-1.5 bg-white/95 hover:bg-white text-[#0f172a] rounded-xl text-xs font-bold shadow-lg transition-all flex items-center gap-1.5 hover:scale-105 cursor-pointer"
             >
               {isUploading ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin text-[#ba470c]" />
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1d4ed8]" />
               ) : (
-                <RefreshCw className="w-3.5 h-3.5 text-[#ba470c]" />
+                <RefreshCw className="w-3.5 h-3.5 text-[#1d4ed8]" />
               )}
               <span>Change</span>
             </button>
@@ -265,7 +265,7 @@ export default function ImageUpload({
           {/* Active Upload Indicator */}
           {isUploading && (
             <div className="absolute inset-0 bg-black/75 flex flex-col items-center justify-center gap-2 text-white">
-              <Loader2 className="w-7 h-7 animate-spin text-[#ffab46]" />
+              <Loader2 className="w-7 h-7 animate-spin text-[#38bdf8]" />
               <span className="text-xs font-bold tracking-wide">Uploading...</span>
             </div>
           )}
@@ -281,39 +281,39 @@ export default function ImageUpload({
             isCompact ? "p-3.5 min-h-[105px]" : "p-5 min-h-[125px]"
           } ${
             isDragging
-              ? "border-[#ffab46] bg-amber-50/50 scale-[1.01]"
-              : "border-[#d5d9e0] hover:border-[#ffab46] bg-[#f9fafb] hover:bg-white"
+              ? "border-[#38bdf8] bg-amber-50/50 scale-[1.01]"
+              : "border-[#d5d9e0] hover:border-[#38bdf8] bg-[#f9fafb] hover:bg-white"
           }`}
         >
           {isUploading ? (
-            <div className="flex flex-col items-center gap-2 text-[#676860]">
-              <Loader2 className="w-6 h-6 animate-spin text-[#ba470c]" />
-              <div className="text-xs font-bold text-[#242520]">Uploading file...</div>
-              <div className="text-[10px] text-[#676860]">Optimizing and saving to CDN storage</div>
+            <div className="flex flex-col items-center gap-2 text-[#475569]">
+              <Loader2 className="w-6 h-6 animate-spin text-[#1d4ed8]" />
+              <div className="text-xs font-bold text-[#0f172a]">Uploading file...</div>
+              <div className="text-[10px] text-[#475569]">Optimizing and saving to CDN storage</div>
             </div>
           ) : isCompact ? (
-            <div className="flex flex-col items-center gap-1 text-[#676860]">
-              <div className="w-8 h-8 rounded-xl bg-white border border-[#e3dfd5] shadow-2xs flex items-center justify-center text-[#ba470c] group-hover:scale-110 transition-transform">
+            <div className="flex flex-col items-center gap-1 text-[#475569]">
+              <div className="w-8 h-8 rounded-xl bg-white border border-[#e2e8f0] shadow-2xs flex items-center justify-center text-[#1d4ed8] group-hover:scale-110 transition-transform">
                 <Upload className="w-4 h-4" />
               </div>
-              <div className="text-[11px] font-bold text-[#242520]">
+              <div className="text-[11px] font-bold text-[#0f172a]">
                 <span className="hover:underline">Click to upload</span>
-                <span className="text-[#676860] font-normal"> or drag</span>
+                <span className="text-[#475569] font-normal"> or drag</span>
               </div>
               <p className="text-[10px] text-[#9ca3af] font-medium truncate max-w-full">
                 SVG, PNG, JPG, WebP
               </p>
             </div>
           ) : (
-            <div className="flex flex-col items-center gap-1.5 text-[#676860]">
-              <div className="w-10 h-10 rounded-xl bg-white border border-[#e3dfd5] shadow-2xs flex items-center justify-center text-[#ba470c] group-hover:scale-110 transition-transform">
+            <div className="flex flex-col items-center gap-1.5 text-[#475569]">
+              <div className="w-10 h-10 rounded-xl bg-white border border-[#e2e8f0] shadow-2xs flex items-center justify-center text-[#1d4ed8] group-hover:scale-110 transition-transform">
                 <Upload className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-xs font-bold text-[#242520] hover:underline">
+                <span className="text-xs font-bold text-[#0f172a] hover:underline">
                   Click to upload
                 </span>
-                <span className="text-xs text-[#676860]"> or drag and drop</span>
+                <span className="text-xs text-[#475569]"> or drag and drop</span>
               </div>
               <p className="text-[10px] text-[#9ca3af] font-medium max-w-[240px]">
                 PNG, JPG, WebP, AVIF, SVG or PDF (up to 30MB)
@@ -323,7 +323,7 @@ export default function ImageUpload({
         </div>
       )}
 
-      {helperText && <p className="text-[11px] text-[#676860] font-medium leading-tight">{helperText}</p>}
+      {helperText && <p className="text-[11px] text-[#475569] font-medium leading-tight">{helperText}</p>}
     </div>
   );
 }
@@ -381,20 +381,20 @@ export function GalleryUpload({
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between border-b border-[#e3dfd5] pb-2">
-        <label className="text-xs font-bold text-[#242520] uppercase tracking-wider">
+      <div className="flex items-center justify-between border-b border-[#e2e8f0] pb-2">
+        <label className="text-xs font-bold text-[#0f172a] uppercase tracking-wider">
           {label} ({values.length})
         </label>
         <button
           type="button"
           disabled={isUploading}
           onClick={() => fileInputRef.current?.click()}
-          className="px-3 py-1.5 bg-[#242520] hover:bg-[#23252a] text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
+          className="px-3 py-1.5 bg-[#0f172a] hover:bg-[#23252a] text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
         >
           {isUploading ? (
-            <Loader2 className="w-3.5 h-3.5 animate-spin text-[#ffab46]" />
+            <Loader2 className="w-3.5 h-3.5 animate-spin text-[#38bdf8]" />
           ) : (
-            <Plus className="w-3.5 h-3.5 text-[#ffab46]" />
+            <Plus className="w-3.5 h-3.5 text-[#38bdf8]" />
           )}
           <span>Add Photos</span>
         </button>
@@ -412,11 +412,11 @@ export function GalleryUpload({
       {values.length === 0 ? (
         <div
           onClick={() => !isUploading && fileInputRef.current?.click()}
-          className="p-6 border-2 border-dashed border-[#d5d9e0] hover:border-[#ffab46] bg-[#f9fafb] rounded-2xl text-center cursor-pointer transition-all flex flex-col items-center gap-2"
+          className="p-6 border-2 border-dashed border-[#d5d9e0] hover:border-[#38bdf8] bg-[#f9fafb] rounded-2xl text-center cursor-pointer transition-all flex flex-col items-center gap-2"
         >
-          <ImageIcon className="w-8 h-8 text-[#ba470c]" />
-          <span className="text-xs font-bold text-[#242520]">No gallery photos yet</span>
-          <span className="text-[11px] text-[#676860]">Click to upload multiple high-res angles & interior walkthrough photos</span>
+          <ImageIcon className="w-8 h-8 text-[#1d4ed8]" />
+          <span className="text-xs font-bold text-[#0f172a]">No gallery photos yet</span>
+          <span className="text-[11px] text-[#475569]">Click to upload multiple high-res angles & interior walkthrough photos</span>
         </div>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
@@ -439,7 +439,7 @@ export function GalleryUpload({
         </div>
       )}
 
-      {helperText && <p className="text-[11px] text-[#676860] font-medium">{helperText}</p>}
+      {helperText && <p className="text-[11px] text-[#475569] font-medium">{helperText}</p>}
     </div>
   );
 }

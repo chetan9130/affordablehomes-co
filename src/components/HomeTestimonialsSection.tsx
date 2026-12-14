@@ -24,16 +24,16 @@ export default function HomeTestimonialsSection({ initialReviews }: HomeTestimon
       <div className="wrap">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-4 mb-5 sm:mb-8">
           <div>
-            <h2 className="text-xl xs:text-2xl sm:text-4xl font-black tracking-[-1px] sm:tracking-[-1.3px] text-[#242520] m-0">
+            <h2 className="text-xl xs:text-2xl sm:text-4xl font-black tracking-[-1px] sm:tracking-[-1.3px] text-[#0f172a] m-0">
               What Our <em>Customers Say</em>
             </h2>
-            <p className="text-xs sm:text-base text-[#676860] mt-1 sm:mt-1.5 mb-0">
+            <p className="text-xs sm:text-base text-[#475569] mt-1 sm:mt-1.5 mb-0">
               Real stories and verified ratings from modular homeowners nationwide.
             </p>
           </div>
           <Link
             href="/contact"
-            className="text-[#ba470c] hover:text-[#953606] font-extrabold text-xs sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto"
+            className="text-[#1d4ed8] hover:text-[#1e40af] font-extrabold text-xs sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto"
           >
             Contact Our Team →
           </Link>
@@ -47,19 +47,19 @@ export default function HomeTestimonialsSection({ initialReviews }: HomeTestimon
               className="card p-4 sm:p-6 flex flex-col justify-between bg-white hover:-translate-y-1 transition-all"
             >
               <div>
-                <div className="text-[#ffab46] text-xl font-bold tracking-wider mb-3">
+                <div className="text-[#38bdf8] text-xl font-bold tracking-wider mb-3">
                   {rev.stars}
                 </div>
-                <p className="text-sm sm:text-base text-[#242520] font-medium leading-relaxed italic mb-4">
+                <p className="text-sm sm:text-base text-[#0f172a] font-medium leading-relaxed italic mb-4">
                   &ldquo;{rev.quote}&rdquo;
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-[#e3dfd5] flex items-center justify-between">
-                <b className="text-sm font-black text-[#242520]">
+              <div className="pt-3 border-t border-[#e2e8f0] flex items-center justify-between">
+                <b className="text-sm font-black text-[#0f172a]">
                   {rev.author}
                 </b>
-                <span className="text-xs text-[#676860] font-medium">
+                <span className="text-xs text-[#475569] font-medium">
                   {rev.location}
                 </span>
               </div>

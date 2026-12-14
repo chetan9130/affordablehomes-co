@@ -218,8 +218,8 @@ export default function HomeModelsShowcase({
                 onClick={() => setActiveTabId(tab.id)}
                 className={`whitespace-nowrap px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer shrink-0 flex items-center gap-2 border ${
                   isActive
-                    ? "bg-[#ffc377] text-[#242520] border-[#ffc377] shadow-md -translate-y-0.5"
-                    : "bg-[#f8f9fa] text-[#4b5563] border-[#e3dfd5] hover:bg-gray-100 hover:text-[#242520]"
+                    ? "bg-[#ffc377] text-[#0f172a] border-[#ffc377] shadow-md -translate-y-0.5"
+                    : "bg-[#f8f9fa] text-[#4b5563] border-[#e2e8f0] hover:bg-gray-100 hover:text-[#0f172a]"
                 }`}
               >
                 <span>{tab.label}</span>
@@ -238,16 +238,16 @@ export default function HomeModelsShowcase({
           <div className="flex items-center gap-3">
             <Link
               href={activeConfig.viewAllHref}
-              className="px-5 py-2.5 bg-[#242520] hover:bg-[#202530] text-[#ffab46] font-black text-xs rounded-xl transition-all shadow-xs flex items-center gap-1.5"
+              className="px-5 py-2.5 bg-[#0f172a] hover:bg-[#202530] text-[#38bdf8] font-black text-xs rounded-xl transition-all shadow-xs flex items-center gap-1.5"
             >
               <span>Explore All {activeConfig.label}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
             <Link
               href="/quote"
-              className="px-4 py-2.5 bg-white hover:bg-gray-50 border border-[#e3dfd5] text-[#242520] font-bold text-xs rounded-xl transition-colors flex items-center gap-1.5"
+              className="px-4 py-2.5 bg-white hover:bg-gray-50 border border-[#e2e8f0] text-[#0f172a] font-bold text-xs rounded-xl transition-colors flex items-center gap-1.5"
             >
-              <Layers className="w-3.5 h-3.5 text-[#ba470c]" />
+              <Layers className="w-3.5 h-3.5 text-[#1d4ed8]" />
               <span>Request Quote</span>
             </Link>
           </div>
@@ -260,15 +260,15 @@ export default function HomeModelsShowcase({
             ))}
           </div>
         ) : (
-          <div className="text-center py-12 px-4 bg-[#f8f9fa] rounded-[18px] border border-[#e3dfd5] text-[#676860]">
-            <p className="text-base font-bold text-[#242520]">No models currently listed in this category.</p>
-            <p className="text-xs sm:text-sm mt-1 text-[#676860]">
+          <div className="text-center py-12 px-4 bg-[#f8f9fa] rounded-[18px] border border-[#e2e8f0] text-[#475569]">
+            <p className="text-base font-bold text-[#0f172a]">No models currently listed in this category.</p>
+            <p className="text-xs sm:text-sm mt-1 text-[#475569]">
               Browse our complete catalog or request custom architectural plans for your land.
             </p>
             <div className="mt-4 flex justify-center gap-3">
               <Link
                 href="/buildings"
-                className="px-5 py-2.5 bg-[#ffab46] hover:bg-[#e0a406] text-[#242520] font-bold text-xs rounded-xl transition-all shadow-xs"
+                className="px-5 py-2.5 bg-[#38bdf8] hover:bg-[#e0a406] text-[#0f172a] font-bold text-xs rounded-xl transition-all shadow-xs"
               >
                 Browse All Models
               </Link>

@@ -110,18 +110,18 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#242520] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#FAF8F5] text-[#0f172a] flex flex-col font-sans">
       {/* Sleek Sub-Header & Breadcrumb Bar */}
-      <div className="bg-white border-b border-[#e3dfd5]/80 shadow-2xs">
+      <div className="bg-white border-b border-[#e2e8f0]/80 shadow-2xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {/* Left: Breadcrumbs & Client Portal Title */}
-          <div className="flex items-center gap-2 text-xs font-medium text-[#676860]">
-            <Link href="/" className="hover:text-[#ba470c] transition-colors">
+          <div className="flex items-center gap-2 text-xs font-medium text-[#475569]">
+            <Link href="/" className="hover:text-[#1d4ed8] transition-colors">
               Home
             </Link>
             <span className="text-gray-300">/</span>
-            <span className="font-bold text-[#242520] flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#ffab46] inline-block animate-pulse" />
+            <span className="font-bold text-[#0f172a] flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#38bdf8] inline-block animate-pulse" />
               Client Portal
             </span>
           </div>
@@ -130,11 +130,11 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
           {customer && (
             <div className="flex items-center gap-4 text-xs">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-full bg-[#ffab46]/20 text-[#ba470c] font-black flex items-center justify-center text-xs">
+                <div className="w-7 h-7 rounded-full bg-[#38bdf8]/20 text-[#1d4ed8] font-black flex items-center justify-center text-xs">
                   {customer.name ? customer.name.charAt(0).toUpperCase() : "H"}
                 </div>
                 <div>
-                  <span className="font-bold text-[#242520]">{customer.name}</span>
+                  <span className="font-bold text-[#0f172a]">{customer.name}</span>
                   <span className="text-gray-400 text-[11px] ml-1.5 hidden md:inline">
                     ({customer.email})
                   </span>

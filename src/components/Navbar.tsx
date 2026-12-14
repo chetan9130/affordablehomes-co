@@ -430,23 +430,23 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
             <div className="flex items-center gap-2 sm:gap-4 text-gray-300 overflow-hidden">
               <a
                 href={`tel:${phone.replace(/[^0-9+]/g, "")}`}
-                className="inline-flex items-center gap-1.5 sm:gap-2 hover:text-[#ffab46] transition-all text-xs sm:text-[14px] lg:text-[15px] font-extrabold text-white group shrink-0"
+                className="inline-flex items-center gap-1.5 sm:gap-2 hover:text-[#38bdf8] transition-all text-xs sm:text-[14px] lg:text-[15px] font-extrabold text-white group shrink-0"
               >
-                <span className="w-5 sm:w-6 h-5 sm:h-6 rounded-full bg-[#ffab46] text-[#242520] flex items-center justify-center group-hover:scale-105 group-hover:bg-[#fb9430] transition-transform shadow-xs shrink-0">
+                <span className="w-5 sm:w-6 h-5 sm:h-6 rounded-full bg-[#38bdf8] text-[#0f172a] flex items-center justify-center group-hover:scale-105 group-hover:bg-[#0ea5e9] transition-transform shadow-xs shrink-0">
                   <PhoneCall className="w-2.5 sm:w-3 h-2.5 sm:h-3 stroke-[2.5]" />
                 </span>
-                <span className="tracking-tight text-white group-hover:text-[#ffab46] transition-colors whitespace-nowrap">
+                <span className="tracking-tight text-white group-hover:text-[#38bdf8] transition-colors whitespace-nowrap">
                   {phone}
                 </span>
               </a>
 
-              <span className="text-[#ffab46]/40 text-[10px] hidden xs:inline">●</span>
+              <span className="text-[#38bdf8]/40 text-[10px] hidden xs:inline">●</span>
 
               <a
                 href={`mailto:${email}`}
-                className="hidden xs:inline-flex items-center gap-1.5 hover:text-[#ffab46] transition-colors text-[11px] sm:text-[12px] text-gray-300 group truncate"
+                className="hidden xs:inline-flex items-center gap-1.5 hover:text-[#38bdf8] transition-colors text-[11px] sm:text-[12px] text-gray-300 group truncate"
               >
-                <svg className="w-3 h-3 fill-current text-[#ffab46] group-hover:scale-110 transition-transform shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <svg className="w-3 h-3 fill-current text-[#38bdf8] group-hover:scale-110 transition-transform shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
                 </svg>
                 <span className="truncate">{email}</span>
@@ -455,8 +455,8 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
 
             {/* Middle: Announcement message */}
             <div className="hidden xl:flex items-center gap-2 text-[11.5px] text-gray-300 truncate max-w-md">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ffab46] animate-pulse"></span>
-              <Link href={announcementLink} className="hover:text-[#ffab46] hover:underline truncate">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] animate-pulse"></span>
+              <Link href={announcementLink} className="hover:text-[#38bdf8] hover:underline truncate">
                 {announcementText}
               </Link>
             </div>
@@ -465,18 +465,18 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
             <div className="flex items-center gap-2 sm:gap-4 shrink-0">
               {isAuthenticated && customer ? (
                 <div className="hidden lg:flex items-center gap-3 text-[11.5px] text-gray-300 font-medium">
-                  <Link rel="nofollow" href="/account" className="hover:text-[#ffab46] transition-colors flex items-center gap-1.5 text-white font-bold group">
-                    <span className="w-4 h-4 rounded-full bg-[#ffab46] text-[#242520] flex items-center justify-center text-[9px] font-black group-hover:scale-105 transition-transform">
+                  <Link rel="nofollow" href="/account" className="hover:text-[#38bdf8] transition-colors flex items-center gap-1.5 text-white font-bold group">
+                    <span className="w-4 h-4 rounded-full bg-[#38bdf8] text-[#0f172a] flex items-center justify-center text-[9px] font-black group-hover:scale-105 transition-transform">
                       {customer.name ? customer.name.charAt(0).toUpperCase() : "U"}
                     </span>
                     <span>Hi, {customer.name ? customer.name.split(" ")[0] : "Customer"}</span>
                   </Link>
                   <span className="text-gray-700">|</span>
-                  <Link rel="nofollow" href="/account?tab=downloads" className="hover:text-[#ffab46] transition-colors">
+                  <Link rel="nofollow" href="/account?tab=downloads" className="hover:text-[#38bdf8] transition-colors">
                     My Blueprints
                   </Link>
                   <span className="text-gray-700">|</span>
-                  <Link rel="nofollow" href="/account?tab=orders" className="hover:text-[#ffab46] transition-colors">
+                  <Link rel="nofollow" href="/account?tab=orders" className="hover:text-[#38bdf8] transition-colors">
                     Orders
                   </Link>
                   <span className="text-gray-700">|</span>
@@ -489,20 +489,20 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                 </div>
               ) : (
                 <div className="hidden lg:flex items-center gap-3 text-[11.5px] text-gray-400 font-medium">
-                  <Link href="/upload-floor-plan" className="hover:text-[#ffab46] transition-colors">
+                  <Link href="/upload-floor-plan" className="hover:text-[#38bdf8] transition-colors">
                     Upload Plans
                   </Link>
                   <span className="text-gray-700">|</span>
-                  <Link rel="nofollow" href="/account/login" className="hover:text-[#ffab46] transition-colors flex items-center gap-1 text-gray-200">
-                    <User className="w-3 h-3 text-[#ffab46]" />
+                  <Link rel="nofollow" href="/account/login" className="hover:text-[#38bdf8] transition-colors flex items-center gap-1 text-gray-200">
+                    <User className="w-3 h-3 text-[#38bdf8]" />
                     <span>Sign In</span>
                   </Link>
                   <span className="text-gray-700">|</span>
-                  <Link rel="nofollow" href="/account/signup" className="hover:text-[#ffab46] transition-colors">
+                  <Link rel="nofollow" href="/account/signup" className="hover:text-[#38bdf8] transition-colors">
                     Register
                   </Link>
                   <span className="text-gray-700">|</span>
-                  <Link href="/contact" className="hover:text-[#ffab46] transition-colors">
+                  <Link href="/contact" className="hover:text-[#38bdf8] transition-colors">
                     Support
                   </Link>
                 </div>
@@ -520,7 +520,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                       target="_blank"
                       rel="noreferrer"
                       aria-label="Facebook"
-                      className="w-[22px] h-[22px] rounded-full bg-white/10 text-white hover:bg-[#ffab46] hover:text-[#242520] flex items-center justify-center hover:scale-110 transition-all"
+                      className="w-[22px] h-[22px] rounded-full bg-white/10 text-white hover:bg-[#38bdf8] hover:text-[#0f172a] flex items-center justify-center hover:scale-110 transition-all"
                     >
                       <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
@@ -533,7 +533,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                       target="_blank"
                       rel="noreferrer"
                       aria-label="Instagram"
-                      className="w-[22px] h-[22px] rounded-full bg-white/10 text-white hover:bg-[#ffab46] hover:text-[#242520] flex items-center justify-center hover:scale-110 transition-all"
+                      className="w-[22px] h-[22px] rounded-full bg-white/10 text-white hover:bg-[#38bdf8] hover:text-[#0f172a] flex items-center justify-center hover:scale-110 transition-all"
                     >
                       <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
@@ -546,7 +546,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                       target="_blank"
                       rel="noreferrer"
                       aria-label="YouTube"
-                      className="w-[22px] h-[22px] rounded-full bg-white/10 text-white hover:bg-[#ffab46] hover:text-[#242520] flex items-center justify-center hover:scale-110 transition-all"
+                      className="w-[22px] h-[22px] rounded-full bg-white/10 text-white hover:bg-[#38bdf8] hover:text-[#0f172a] flex items-center justify-center hover:scale-110 transition-all"
                     >
                       <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
@@ -559,7 +559,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                       target="_blank"
                       rel="noreferrer"
                       aria-label="TikTok"
-                      className="w-[22px] h-[22px] rounded-full bg-white/10 text-white hover:bg-[#ffab46] hover:text-[#242520] flex items-center justify-center hover:scale-110 transition-all"
+                      className="w-[22px] h-[22px] rounded-full bg-white/10 text-white hover:bg-[#38bdf8] hover:text-[#0f172a] flex items-center justify-center hover:scale-110 transition-all"
                     >
                       <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-1.01-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.16 1.18 2.09 2.35 2.3 1.05.21 2.18-.08 2.96-.8.61-.53.97-1.3 1.01-2.11.05-3.87.02-7.74.03-11.61z" />
@@ -573,7 +573,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
             {/* Mobile Contact Quick Action */}
             <Link
               href="/contact"
-              className="sm:hidden text-gray-300 hover:text-[#ffab46] text-[11px] font-medium flex items-center gap-1"
+              className="sm:hidden text-gray-300 hover:text-[#38bdf8] text-[11px] font-medium flex items-center gap-1"
             >
               <span>Contact</span>
             </Link>
@@ -596,7 +596,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
             <div className="flex items-center gap-1.5 xs:gap-2.5 sm:gap-3 min-w-0">
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden p-1.5 -ml-1 text-[#242520] hover:text-[#ba470c] rounded-lg hover:bg-gray-100 transition-colors cursor-pointer shrink-0"
+                className="lg:hidden p-1.5 -ml-1 text-[#0f172a] hover:text-[#1d4ed8] rounded-lg hover:bg-gray-100 transition-colors cursor-pointer shrink-0"
                 aria-label="Toggle Menu"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
@@ -630,11 +630,11 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search 50+ modular models, floor plans, ADUs, cabins..."
-                  className="w-full bg-[#f7f5ef] hover:bg-[#f1f3f6] focus:bg-white text-xs sm:text-[13px] text-[#242520] placeholder-gray-400 pl-10 pr-24 py-2 sm:py-2.5 rounded-full border border-gray-200/90 focus:border-[#ffab46] focus:ring-3 focus:ring-[#ffab46]/20 outline-none transition-all"
+                  className="w-full bg-[#f8fafc] hover:bg-[#f1f3f6] focus:bg-white text-xs sm:text-[13px] text-[#0f172a] placeholder-gray-400 pl-10 pr-24 py-2 sm:py-2.5 rounded-full border border-gray-200/90 focus:border-[#38bdf8] focus:ring-3 focus:ring-[#38bdf8]/20 outline-none transition-all"
                 />
                 <button
                   type="submit"
-                  className="absolute right-1.5 px-3 py-1 sm:py-1.5 bg-[#242520] hover:bg-[#ffab46] hover:text-[#242520] text-white text-[11px] font-bold rounded-full transition-colors cursor-pointer"
+                  className="absolute right-1.5 px-3 py-1 sm:py-1.5 bg-[#0f172a] hover:bg-[#38bdf8] hover:text-[#0f172a] text-white text-[11px] font-bold rounded-full transition-colors cursor-pointer"
                 >
                   Search
                 </button>
@@ -648,11 +648,11 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                 type="button"
                 onClick={() => setIsCartOpen(true)}
                 aria-label={`View Cart with ${itemCount} items`}
-                className="relative p-1.5 sm:p-2 text-[#242520] hover:text-[#ba470c] hover:bg-gray-100 rounded-xl transition-colors cursor-pointer flex items-center justify-center shrink-0"
+                className="relative p-1.5 sm:p-2 text-[#0f172a] hover:text-[#1d4ed8] hover:bg-gray-100 rounded-xl transition-colors cursor-pointer flex items-center justify-center shrink-0"
               >
                 <ShoppingBag className="w-5 h-5" />
                 {itemCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 bg-[#ffab46] text-[#242520] font-black text-[10px] w-4 h-4 rounded-full flex items-center justify-center border-2 border-white shadow-xs animate-in zoom-in">
+                  <span className="absolute -top-0.5 -right-0.5 bg-[#38bdf8] text-[#0f172a] font-black text-[10px] w-4 h-4 rounded-full flex items-center justify-center border-2 border-white shadow-xs animate-in zoom-in">
                     {itemCount}
                   </span>
                 )}
@@ -674,12 +674,12 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                     }}
                     className={`inline-flex items-center gap-1.5 text-xs font-bold py-1.5 px-2.5 rounded-xl border transition-all cursor-pointer ${
                       userMenuOpen
-                        ? "bg-amber-50 border-amber-300 text-[#953606]"
-                        : "bg-[#f7f5ef] hover:bg-gray-100 border-gray-200 text-[#242520]"
+                        ? "bg-blue-50 border-blue-300 text-[#1e40af]"
+                        : "bg-[#f8fafc] hover:bg-gray-100 border-gray-200 text-[#0f172a]"
                     }`}
                     aria-expanded={userMenuOpen}
                   >
-                    <span className="w-5 h-5 rounded-full bg-[#ffab46] text-[#242520] flex items-center justify-center text-[10px] font-black shrink-0">
+                    <span className="w-5 h-5 rounded-full bg-[#38bdf8] text-[#0f172a] flex items-center justify-center text-[10px] font-black shrink-0">
                       {customer.name ? customer.name.charAt(0).toUpperCase() : "U"}
                     </span>
                     <span className="max-w-[100px] truncate hidden md:inline">
@@ -695,7 +695,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                     >
                       <div className="bg-white border border-[#e5e7eb] rounded-2xl p-2.5 shadow-2xl ring-1 ring-black/5 space-y-2">
                         <div className="px-3 py-2 bg-gray-50 rounded-xl border border-gray-100">
-                          <div className="text-xs font-extrabold text-[#242520] truncate">
+                          <div className="text-xs font-extrabold text-[#0f172a] truncate">
                             {customer.name || "Customer"}
                           </div>
                           <div className="text-[11px] text-gray-500 truncate">
@@ -713,33 +713,33 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                           <Link
                             href="/account"
                             onClick={() => setUserMenuOpen(false)}
-                            className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-[#242520] hover:bg-[#f7f5ef] hover:text-[#ba470c] transition-colors"
+                            className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-[#0f172a] hover:bg-[#f8fafc] hover:text-[#1d4ed8] transition-colors"
                           >
-                            <LayoutDashboard className="w-4 h-4 text-[#ba470c]" />
+                            <LayoutDashboard className="w-4 h-4 text-[#1d4ed8]" />
                             <span>Client Portal</span>
                           </Link>
                           <Link
                             href="/account?tab=downloads"
                             onClick={() => setUserMenuOpen(false)}
-                            className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-[#242520] hover:bg-[#f7f5ef] hover:text-[#ba470c] transition-colors"
+                            className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-[#0f172a] hover:bg-[#f8fafc] hover:text-[#1d4ed8] transition-colors"
                           >
-                            <Download className="w-4 h-4 text-[#ba470c]" />
+                            <Download className="w-4 h-4 text-[#1d4ed8]" />
                             <span>My Blueprints & CAD</span>
                           </Link>
                           <Link
                             href="/account?tab=orders"
                             onClick={() => setUserMenuOpen(false)}
-                            className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-[#242520] hover:bg-[#f7f5ef] hover:text-[#ba470c] transition-colors"
+                            className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-[#0f172a] hover:bg-[#f8fafc] hover:text-[#1d4ed8] transition-colors"
                           >
-                            <ShoppingBag className="w-4 h-4 text-[#ba470c]" />
+                            <ShoppingBag className="w-4 h-4 text-[#1d4ed8]" />
                             <span>Orders & Invoices</span>
                           </Link>
                           <Link
                             href="/account?tab=profile"
                             onClick={() => setUserMenuOpen(false)}
-                            className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-[#242520] hover:bg-[#f7f5ef] hover:text-[#ba470c] transition-colors"
+                            className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-[#0f172a] hover:bg-[#f8fafc] hover:text-[#1d4ed8] transition-colors"
                           >
-                            <User className="w-4 h-4 text-[#ba470c]" />
+                            <User className="w-4 h-4 text-[#1d4ed8]" />
                             <span>Profile & Security</span>
                           </Link>
                         </div>
@@ -764,16 +764,16 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                 <Link
                   href="/account/login"
                   title="Sign In to Customer Account"
-                  className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-[#242520] hover:text-[#ba470c] py-2 px-3 rounded-xl hover:bg-gray-100 border border-gray-200 transition-colors"
+                  className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-[#0f172a] hover:text-[#1d4ed8] py-2 px-3 rounded-xl hover:bg-gray-100 border border-gray-200 transition-colors"
                 >
-                  <User className="w-3.5 h-3.5 text-[#ffab46]" />
+                  <User className="w-3.5 h-3.5 text-[#38bdf8]" />
                   <span>Sign In</span>
                 </Link>
               )}
 
               <Link
                 href={ctaLink}
-                className="inline-flex items-center gap-1 sm:gap-1.5 bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black py-1.5 sm:py-2.5 px-2 xs:px-3 sm:px-4 text-[11px] xs:text-xs md:text-[13px] tracking-tight rounded-lg sm:rounded-xl shadow-xs hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-150 whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 sm:gap-1.5 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black py-1.5 sm:py-2.5 px-2 xs:px-3 sm:px-4 text-[11px] xs:text-xs md:text-[13px] tracking-tight rounded-lg sm:rounded-xl shadow-xs hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-150 whitespace-nowrap shrink-0"
               >
                 <span className="hidden xs:inline">{ctaLabel}</span>
                 <span className="xs:hidden">Get Quote</span>
@@ -810,8 +810,8 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                       }}
                       className={`inline-flex items-center gap-1 px-1 xl:px-1.5 2xl:px-2 py-1.5 rounded-lg text-[10.5px] lg:text-[11px] xl:text-[11px] 2xl:text-[12px] font-bold tracking-tight whitespace-nowrap transition-all duration-150 shrink-0 ${
                         activeRoute
-                          ? "bg-amber-50/90 text-[#953606] font-black"
-                          : "text-gray-700 hover:text-[#242520] hover:bg-gray-50/80"
+                          ? "bg-blue-50/90 text-[#1e40af] font-black"
+                          : "text-gray-700 hover:text-[#0f172a] hover:bg-gray-50/80"
                       }`}
                       style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                     >
@@ -856,7 +856,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                         )}
                       </span>
                       {item.badge && (
-                        <span className="hidden 2xl:inline px-1 py-0.5 rounded bg-[#ffab46] text-[#242520] text-[8px] font-black tracking-tight leading-none">
+                        <span className="hidden 2xl:inline px-1 py-0.5 rounded bg-[#38bdf8] text-[#0f172a] text-[8px] font-black tracking-tight leading-none">
                           {item.badge}
                         </span>
                       )}
@@ -895,8 +895,8 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                   }}
                   className={`inline-flex items-center gap-1 px-2 xl:px-2.5 py-1.5 rounded-lg text-[11.5px] xl:text-[12px] 2xl:text-[12.5px] font-black tracking-tight whitespace-nowrap transition-all duration-150 cursor-pointer ${
                     isMoreActive || moreDropdownOpen
-                      ? "bg-amber-50/90 text-[#953606]"
-                      : "text-gray-700 hover:text-[#242520] hover:bg-gray-50/80"
+                      ? "bg-blue-50/90 text-[#1e40af]"
+                      : "text-gray-700 hover:text-[#0f172a] hover:bg-gray-50/80"
                   }`}
                   style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                   aria-expanded={moreDropdownOpen}
@@ -942,8 +942,8 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-3">
                             {/* Column 1: Essential Buyer Guides */}
                             <div>
-                              <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#ba470c] px-2 py-1 border-b border-gray-100 mb-1.5 flex items-center gap-1.5">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#ffab46]" />
+                              <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#1d4ed8] px-2 py-1 border-b border-gray-100 mb-1.5 flex items-center gap-1.5">
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8]" />
                                 <span>Buyer Guides & Logistics</span>
                               </div>
                               <div className="space-y-0.5">
@@ -955,16 +955,16 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                                       setMoreDropdownOpen(false);
                                       setIsPinnedMore(false);
                                     }}
-                                    className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-[#f7f5ef] text-[#242520] hover:text-[#ba470c] transition-colors group"
+                                    className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-[#f8fafc] text-[#0f172a] hover:text-[#1d4ed8] transition-colors group"
                                   >
-                                    <div className="p-1.5 rounded-lg bg-[#ffab46]/15 text-[#ba470c] group-hover:bg-[#ffab46] group-hover:text-[#242520] transition-colors shrink-0 mt-0.5">
+                                    <div className="p-1.5 rounded-lg bg-[#38bdf8]/15 text-[#1d4ed8] group-hover:bg-[#38bdf8] group-hover:text-[#0f172a] transition-colors shrink-0 mt-0.5">
                                       <option.icon className="w-3.5 h-3.5" />
                                     </div>
                                     <div className="min-w-0">
-                                      <div className="text-xs font-bold leading-snug group-hover:text-[#ba470c]">
+                                      <div className="text-xs font-bold leading-snug group-hover:text-[#1d4ed8]">
                                         {option.label}
                                       </div>
-                                      <div className="text-[10.5px] text-[#676860] font-normal leading-tight mt-0.5 truncate">
+                                      <div className="text-[10.5px] text-[#475569] font-normal leading-tight mt-0.5 truncate">
                                         {option.desc}
                                       </div>
                                     </div>
@@ -988,16 +988,16 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                                       setMoreDropdownOpen(false);
                                       setIsPinnedMore(false);
                                     }}
-                                    className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-[#f7f5ef] text-[#242520] hover:text-[#ba470c] transition-colors group"
+                                    className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-[#f8fafc] text-[#0f172a] hover:text-[#1d4ed8] transition-colors group"
                                   >
-                                    <div className="p-1.5 rounded-lg bg-gray-100 text-gray-700 group-hover:bg-[#ffab46] group-hover:text-[#242520] transition-colors shrink-0 mt-0.5">
+                                    <div className="p-1.5 rounded-lg bg-gray-100 text-gray-700 group-hover:bg-[#38bdf8] group-hover:text-[#0f172a] transition-colors shrink-0 mt-0.5">
                                       <option.icon className="w-3.5 h-3.5" />
                                     </div>
                                     <div className="min-w-0">
-                                      <div className="text-xs font-bold leading-snug group-hover:text-[#ba470c]">
+                                      <div className="text-xs font-bold leading-snug group-hover:text-[#1d4ed8]">
                                         {option.label}
                                       </div>
-                                      <div className="text-[10.5px] text-[#676860] font-normal leading-tight mt-0.5 truncate">
+                                      <div className="text-[10.5px] text-[#475569] font-normal leading-tight mt-0.5 truncate">
                                         {option.desc}
                                       </div>
                                     </div>
@@ -1010,9 +1010,9 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                           {/* Extra Custom Pages (if any exist that are not core) */}
                           {publishedPages.length > 0 && (
                             <div className="border-t border-[#f0f2f5] pt-2.5">
-                              <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#ba470c] px-2 py-1 border-b border-gray-100 mb-1 flex items-center justify-between">
+                              <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#1d4ed8] px-2 py-1 border-b border-gray-100 mb-1 flex items-center justify-between">
                                 <span>Additional Resources & Pages</span>
-                                <span className="px-1.5 py-0.2 rounded-full bg-amber-100 text-[#953606] text-[9px]">
+                                <span className="px-1.5 py-0.2 rounded-full bg-blue-100 text-[#1e40af] text-[9px]">
                                   {publishedPages.length}
                                 </span>
                               </div>
@@ -1025,13 +1025,13 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                                       setMoreDropdownOpen(false);
                                       setIsPinnedMore(false);
                                     }}
-                                    className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-amber-50/70 text-[#242520] hover:text-[#ba470c] transition-colors group"
+                                    className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-blue-50/70 text-[#0f172a] hover:text-[#1d4ed8] transition-colors group"
                                   >
-                                    <div className="p-1 rounded bg-[#f7f5ef] text-[#676860] group-hover:bg-[#ffab46] group-hover:text-[#242520] transition-colors shrink-0">
+                                    <div className="p-1 rounded bg-[#f8fafc] text-[#475569] group-hover:bg-[#38bdf8] group-hover:text-[#0f172a] transition-colors shrink-0">
                                       <FileText className="w-3 h-3" />
                                     </div>
                                     <span className="text-[11px] font-bold truncate flex-1">{page.title}</span>
-                                    <ChevronRight className="w-3 h-3 text-gray-300 group-hover:text-[#ba470c] shrink-0" />
+                                    <ChevronRight className="w-3 h-3 text-gray-300 group-hover:text-[#1d4ed8] shrink-0" />
                                   </Link>
                                 ))}
                               </div>
@@ -1047,7 +1047,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                                 setMoreDropdownOpen(false);
                                 setIsPinnedMore(false);
                               }}
-                              className="text-[#ba470c] font-extrabold hover:underline flex items-center gap-1 shrink-0 ml-2"
+                              className="text-[#1d4ed8] font-extrabold hover:underline flex items-center gap-1 shrink-0 ml-2"
                             >
                               <span>Get Free Estimate</span>
                               <ArrowRight className="w-3 h-3 stroke-[2.5]" />
@@ -1080,12 +1080,12 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                   <div>
                     {/* Header */}
                     <div className="mb-4">
-                      <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#ba470c] mb-1">
-                        <span className="w-2 h-2 rounded-full bg-[#ffab46]"></span>
+                      <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#1d4ed8] mb-1">
+                        <span className="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
                         <span>{activeCategoryData.categoryLabel}</span>
                       </div>
                       <div 
-                        className="text-2xl font-black tracking-tight text-[#242520]"
+                        className="text-2xl font-black tracking-tight text-[#0f172a]"
                         style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                       >
                         {activeCategoryData.categoryLabel}
@@ -1103,18 +1103,18 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                             key={item.id}
                             href={item.href}
                             onClick={() => setOpenMegaCategory(null)}
-                            className="group flex items-center justify-between p-2.5 rounded-xl hover:bg-amber-50/60 transition-all border border-transparent hover:border-amber-200/50"
+                            className="group flex items-center justify-between p-2.5 rounded-xl hover:bg-blue-50/60 transition-all border border-transparent hover:border-blue-200/50"
                           >
                             <div className="min-w-0 pr-2">
                               <div className="flex items-center gap-1.5">
                                 <span 
-                                  className="text-[13.5px] font-bold text-[#1e293b] group-hover:text-[#ba470c] transition-colors truncate"
+                                  className="text-[13.5px] font-bold text-[#1e293b] group-hover:text-[#1d4ed8] transition-colors truncate"
                                   style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                                 >
                                   {item.name}
                                 </span>
                                 {item.badge && (
-                                  <span className="px-1.5 py-0.5 rounded bg-amber-100 text-[#953606] text-[9px] font-black uppercase shrink-0">
+                                  <span className="px-1.5 py-0.5 rounded bg-blue-100 text-[#1e40af] text-[9px] font-black uppercase shrink-0">
                                     {item.badge}
                                   </span>
                                 )}
@@ -1133,7 +1133,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                                 ) : null}
                               </div>
                             </div>
-                            <ChevronRight className="w-4 h-4 text-gray-300 group-hover:text-[#ba470c] group-hover:translate-x-0.5 transition-all shrink-0" />
+                            <ChevronRight className="w-4 h-4 text-gray-300 group-hover:text-[#1d4ed8] group-hover:translate-x-0.5 transition-all shrink-0" />
                           </Link>
                         ))}
                       </div>
@@ -1149,7 +1149,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                     <Link
                       href={activeCategoryData.viewAllHref}
                       onClick={() => setOpenMegaCategory(null)}
-                      className="inline-flex items-center gap-2 text-sm font-black text-[#ba470c] hover:text-[#953606] group"
+                      className="inline-flex items-center gap-2 text-sm font-black text-[#1d4ed8] hover:text-[#1e40af] group"
                       style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                     >
                       <span className="group-hover:underline">Explore All {activeCategoryData.categoryLabel}</span>
@@ -1172,7 +1172,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                     <Link
                       href={activeCategoryData.featuredProduct.href}
                       onClick={() => setOpenMegaCategory(null)}
-                      className="block h-full group bg-[#f8fafc] hover:bg-amber-50/40 border border-gray-200/80 hover:border-amber-300/80 rounded-2xl p-4 transition-all duration-200 shadow-xs hover:shadow-md flex flex-col justify-between"
+                      className="block h-full group bg-[#f8fafc] hover:bg-blue-50/40 border border-gray-200/80 hover:border-blue-300/80 rounded-2xl p-4 transition-all duration-200 shadow-xs hover:shadow-md flex flex-col justify-between"
                     >
                       <div>
                         {/* Image Container with Badge */}
@@ -1184,17 +1184,17 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                             sizes="(max-width: 1200px) 35vw, 400px"
                             className="object-cover group-hover:scale-105 transition-transform duration-300"
                           />
-                          <div className="absolute top-2.5 left-2.5 bg-[#242520]/90 backdrop-blur-xs text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-md shadow-xs">
+                          <div className="absolute top-2.5 left-2.5 bg-[#0f172a]/90 backdrop-blur-xs text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-md shadow-xs">
                             ★ {activeCategoryData.featuredProduct.badge || "Featured Model"}
                           </div>
                         </div>
 
                         {/* Card Details */}
-                        <div className="text-[10.5px] font-extrabold uppercase tracking-widest text-[#ba470c]">
+                        <div className="text-[10.5px] font-extrabold uppercase tracking-widest text-[#1d4ed8]">
                           {activeCategoryData.categoryLabel}
                         </div>
                         <div 
-                          className="text-base font-black text-[#242520] group-hover:text-[#ba470c] transition-colors truncate mt-0.5"
+                          className="text-base font-black text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors truncate mt-0.5"
                           style={{ fontFamily: "var(--font-manrope), sans-serif" }}
                         >
                           {activeCategoryData.featuredProduct.name}
@@ -1208,7 +1208,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                         {activeCategoryData.featuredProduct.startingPrice && activeCategoryData.featuredProduct.startingPrice > 0 ? (
                           <div>
                             <span className="text-[10px] text-gray-400 block uppercase font-bold">Starting Price</span>
-                            <span className="font-black text-[#242520] text-[13px]">
+                            <span className="font-black text-[#0f172a] text-[13px]">
                               ${new Intl.NumberFormat("en-US").format(activeCategoryData.featuredProduct.startingPrice)}
                             </span>
                           </div>
@@ -1216,7 +1216,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                           <div className="text-gray-500 font-bold">Custom Quote Available</div>
                         )}
 
-                        <span className="inline-flex items-center gap-1 font-black text-[#ba470c] group-hover:underline">
+                        <span className="inline-flex items-center gap-1 font-black text-[#1d4ed8] group-hover:underline">
                           <span>View Model</span>
                           <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
                         </span>
@@ -1232,7 +1232,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                       <Link
                         href={activeCategoryData.viewAllHref}
                         onClick={() => setOpenMegaCategory(null)}
-                        className="inline-block mt-3 text-xs font-black text-[#ba470c] hover:underline"
+                        className="inline-block mt-3 text-xs font-black text-[#1d4ed8] hover:underline"
                       >
                         Explore All {activeCategoryData.categoryLabel} →
                       </Link>
@@ -1253,7 +1253,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
         <div className="lg:hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex animate-in fade-in duration-200">
           <div className="w-[88%] max-w-sm bg-white h-full shadow-2xl flex flex-col p-5 overflow-y-auto animate-in slide-in-from-left duration-200">
             {/* Drawer Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-[#e3dfd5]">
+            <div className="flex items-center justify-between pb-4 border-b border-[#e2e8f0]">
               <Link
                 href="/"
                 prefetch={true}
@@ -1271,7 +1271,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
               </Link>
               <button
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-1.5 text-gray-500 hover:text-[#242520] rounded-lg hover:bg-gray-100 cursor-pointer"
+                className="p-1.5 text-gray-500 hover:text-[#0f172a] rounded-lg hover:bg-gray-100 cursor-pointer"
                 aria-label="Close Menu"
               >
                 <X className="w-5 h-5" />
@@ -1279,7 +1279,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
             </div>
 
             {/* Mobile Search */}
-            <div className="py-4 border-b border-[#e3dfd5]">
+            <div className="py-4 border-b border-[#e2e8f0]">
               <form onSubmit={handleSearchSubmit} className="relative w-full">
                 <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
@@ -1287,7 +1287,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search home designs..."
-                  className="w-full bg-[#f7f5ef] text-xs text-[#242520] pl-9 pr-3 py-2.5 rounded-xl border border-[#dfe2e7] focus:outline-none focus:border-[#ffab46]"
+                  className="w-full bg-[#f8fafc] text-xs text-[#0f172a] pl-9 pr-3 py-2.5 rounded-xl border border-[#dfe2e7] focus:outline-none focus:border-[#38bdf8]"
                 />
               </form>
             </div>
@@ -1303,12 +1303,12 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                       <Link
                         href={item.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-[#242520] hover:bg-[#f7f5ef] hover:text-[#ba470c]"
+                        className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-[#0f172a] hover:bg-[#f8fafc] hover:text-[#1d4ed8]"
                       >
                         <span className="flex items-center gap-1.5">
                           {item.label}
                           {item.badge && (
-                            <span className="px-1.5 py-0.5 rounded-md bg-[#ffab46] text-[#242520] text-[9px] font-black">
+                            <span className="px-1.5 py-0.5 rounded-md bg-[#38bdf8] text-[#0f172a] text-[9px] font-black">
                               {item.badge}
                             </span>
                           )}
@@ -1321,9 +1321,9 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
               </div>
 
               {/* Buyer Guides & Resources on Mobile */}
-              <div className="pt-2 border-t border-[#e3dfd5] space-y-3">
+              <div className="pt-2 border-t border-[#e2e8f0] space-y-3">
                 <div>
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#ba470c] mb-1.5 flex items-center gap-1.5">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#1d4ed8] mb-1.5 flex items-center gap-1.5">
                     <Truck className="w-3.5 h-3.5" />
                     <span>Buyer Guides & Logistics</span>
                   </div>
@@ -1333,10 +1333,10 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                         key={guide.label}
                         href={guide.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-[#242520] hover:bg-amber-50 hover:text-[#ba470c]"
+                        className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-[#0f172a] hover:bg-blue-50 hover:text-[#1d4ed8]"
                       >
                         <span className="flex items-center gap-2">
-                          <guide.icon className="w-3.5 h-3.5 text-[#ba470c]" />
+                          <guide.icon className="w-3.5 h-3.5 text-[#1d4ed8]" />
                           <span>{guide.label}</span>
                         </span>
                         <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
@@ -1356,7 +1356,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                         key={res.label}
                         href={res.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-[#242520] hover:bg-gray-100 hover:text-[#ba470c]"
+                        className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-[#0f172a] hover:bg-gray-100 hover:text-[#1d4ed8]"
                       >
                         <span className="flex items-center gap-2">
                           <res.icon className="w-3.5 h-3.5 text-gray-500" />
@@ -1371,8 +1371,8 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
 
               {/* Dynamic Pages on Mobile */}
               {publishedPages.length > 0 && (
-                <div className="pt-2 border-t border-[#e3dfd5]">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#ba470c] mb-2 flex items-center gap-1.5">
+                <div className="pt-2 border-t border-[#e2e8f0]">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#1d4ed8] mb-2 flex items-center gap-1.5">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     <span>Additional Resources</span>
                   </div>
@@ -1382,7 +1382,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                         key={page.id}
                         href={`/${page.slug}`}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-[#242520] hover:bg-amber-50 hover:text-[#ba470c]"
+                        className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-[#0f172a] hover:bg-blue-50 hover:text-[#1d4ed8]"
                       >
                         <span className="truncate">{page.title}</span>
                         <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
@@ -1393,16 +1393,16 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
               )}
 
               {/* Mobile Customer Portal Section */}
-              <div className="pt-2 border-t border-[#e3dfd5]">
+              <div className="pt-2 border-t border-[#e2e8f0]">
                 {isAuthenticated && customer ? (
                   <div className="space-y-3">
-                    <div className="p-3 bg-amber-50/80 border border-amber-200/70 rounded-2xl">
+                    <div className="p-3 bg-blue-50/80 border border-blue-200/70 rounded-2xl">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-[#ffab46] text-[#242520] flex items-center justify-center text-sm font-black shrink-0">
+                        <div className="w-10 h-10 rounded-full bg-[#38bdf8] text-[#0f172a] flex items-center justify-center text-sm font-black shrink-0">
                           {customer.name ? customer.name.charAt(0).toUpperCase() : "U"}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="text-xs font-black text-[#242520] truncate">
+                          <div className="text-xs font-black text-[#0f172a] truncate">
                             {customer.name || "Customer"}
                           </div>
                           <div className="text-[11px] text-gray-600 truncate">
@@ -1422,33 +1422,33 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                       <Link
                         href="/account"
                         onClick={() => setMobileMenuOpen(false)}
-                        className="p-2.5 rounded-xl bg-gray-50 hover:bg-gray-100 text-[#242520] hover:text-[#ba470c] flex items-center gap-2"
+                        className="p-2.5 rounded-xl bg-gray-50 hover:bg-gray-100 text-[#0f172a] hover:text-[#1d4ed8] flex items-center gap-2"
                       >
-                        <LayoutDashboard className="w-4 h-4 text-[#ba470c]" />
+                        <LayoutDashboard className="w-4 h-4 text-[#1d4ed8]" />
                         <span>Portal</span>
                       </Link>
                       <Link
                         href="/account?tab=downloads"
                         onClick={() => setMobileMenuOpen(false)}
-                        className="p-2.5 rounded-xl bg-gray-50 hover:bg-gray-100 text-[#242520] hover:text-[#ba470c] flex items-center gap-2"
+                        className="p-2.5 rounded-xl bg-gray-50 hover:bg-gray-100 text-[#0f172a] hover:text-[#1d4ed8] flex items-center gap-2"
                       >
-                        <Download className="w-4 h-4 text-[#ba470c]" />
+                        <Download className="w-4 h-4 text-[#1d4ed8]" />
                         <span>Downloads</span>
                       </Link>
                       <Link
                         href="/account?tab=orders"
                         onClick={() => setMobileMenuOpen(false)}
-                        className="p-2.5 rounded-xl bg-gray-50 hover:bg-gray-100 text-[#242520] hover:text-[#ba470c] flex items-center gap-2"
+                        className="p-2.5 rounded-xl bg-gray-50 hover:bg-gray-100 text-[#0f172a] hover:text-[#1d4ed8] flex items-center gap-2"
                       >
-                        <ShoppingBag className="w-4 h-4 text-[#ba470c]" />
+                        <ShoppingBag className="w-4 h-4 text-[#1d4ed8]" />
                         <span>Orders</span>
                       </Link>
                       <Link
                         href="/account?tab=profile"
                         onClick={() => setMobileMenuOpen(false)}
-                        className="p-2.5 rounded-xl bg-gray-50 hover:bg-gray-100 text-[#242520] hover:text-[#ba470c] flex items-center gap-2"
+                        className="p-2.5 rounded-xl bg-gray-50 hover:bg-gray-100 text-[#0f172a] hover:text-[#1d4ed8] flex items-center gap-2"
                       >
-                        <User className="w-4 h-4 text-[#ba470c]" />
+                        <User className="w-4 h-4 text-[#1d4ed8]" />
                         <span>Profile</span>
                       </Link>
                     </div>
@@ -1473,15 +1473,15 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                       <Link
                         href="/account/login"
                         onClick={() => setMobileMenuOpen(false)}
-                        className="py-2.5 px-3 bg-[#f7f5ef] hover:bg-gray-200 text-[#242520] text-xs font-bold rounded-xl flex items-center justify-center gap-1.5"
+                        className="py-2.5 px-3 bg-[#f8fafc] hover:bg-gray-200 text-[#0f172a] text-xs font-bold rounded-xl flex items-center justify-center gap-1.5"
                       >
-                        <User className="w-3.5 h-3.5 text-[#ffab46]" />
+                        <User className="w-3.5 h-3.5 text-[#38bdf8]" />
                         <span>Sign In</span>
                       </Link>
                       <Link
                         href="/account/signup"
                         onClick={() => setMobileMenuOpen(false)}
-                        className="py-2.5 px-3 bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black rounded-xl flex items-center justify-center gap-1"
+                        className="py-2.5 px-3 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black rounded-xl flex items-center justify-center gap-1"
                       >
                         <span>Register</span>
                       </Link>
@@ -1491,33 +1491,33 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
               </div>
 
               {/* Mobile Quick Links */}
-              <div className="pt-2 border-t border-[#e3dfd5]">
+              <div className="pt-2 border-t border-[#e2e8f0]">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-2">
                   Explore & Learn
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-xs font-bold text-[#374151]">
-                  <Link href="/floor-plans" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#ba470c] flex items-center gap-1.5">
-                    <Layers className="w-3.5 h-3.5 text-[#ba470c]" />
+                  <Link href="/floor-plans" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#1d4ed8] flex items-center gap-1.5">
+                    <Layers className="w-3.5 h-3.5 text-[#1d4ed8]" />
                     <span>Plans Store</span>
                   </Link>
-                  <Link href="/videos" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#ba470c] flex items-center gap-1.5">
-                    <Play className="w-3.5 h-3.5 text-[#ba470c]" />
+                  <Link href="/videos" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#1d4ed8] flex items-center gap-1.5">
+                    <Play className="w-3.5 h-3.5 text-[#1d4ed8]" />
                     <span>Videos</span>
                   </Link>
-                  <Link href="/blogs" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#ba470c] flex items-center gap-1.5">
-                    <BookOpen className="w-3.5 h-3.5 text-[#ba470c]" />
+                  <Link href="/blogs" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#1d4ed8] flex items-center gap-1.5">
+                    <BookOpen className="w-3.5 h-3.5 text-[#1d4ed8]" />
                     <span>Blog & Guides</span>
                   </Link>
-                  <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#ba470c] flex items-center gap-1.5">
-                    <Info className="w-3.5 h-3.5 text-[#ba470c]" />
+                  <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#1d4ed8] flex items-center gap-1.5">
+                    <Info className="w-3.5 h-3.5 text-[#1d4ed8]" />
                     <span>About Us</span>
                   </Link>
-                  <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#ba470c] flex items-center gap-1.5">
-                    <PhoneCall className="w-3.5 h-3.5 text-[#ba470c]" />
+                  <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#1d4ed8] flex items-center gap-1.5">
+                    <PhoneCall className="w-3.5 h-3.5 text-[#1d4ed8]" />
                     <span>Contact</span>
                   </Link>
-                  <Link href="/upload-floor-plan" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#ba470c] flex items-center gap-1.5">
-                    <FileText className="w-3.5 h-3.5 text-[#ba470c]" />
+                  <Link href="/upload-floor-plan" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#1d4ed8] flex items-center gap-1.5">
+                    <FileText className="w-3.5 h-3.5 text-[#1d4ed8]" />
                     <span>Custom Plans</span>
                   </Link>
                 </div>
@@ -1525,11 +1525,11 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
             </div>
 
             {/* Bottom Actions */}
-            <div className="pt-4 space-y-2.5 border-t border-[#e3dfd5] mt-4">
+            <div className="pt-4 space-y-2.5 border-t border-[#e2e8f0] mt-4">
               <Link
                 href="/contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-2.5 bg-[#242520] hover:bg-[#222] text-white text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-2.5 bg-[#0f172a] hover:bg-[#222] text-white text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition-colors"
               >
                 <span>Call {phone}</span>
               </Link>
@@ -1537,7 +1537,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
               <Link
                 href={ctaLink}
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-3 bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black rounded-xl flex items-center justify-center gap-2 transition-colors shadow-sm"
+                className="w-full py-3 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black rounded-xl flex items-center justify-center gap-2 transition-colors shadow-sm"
               >
                 <span>{ctaLabel}</span>
                 <ArrowRight className="w-4 h-4" />

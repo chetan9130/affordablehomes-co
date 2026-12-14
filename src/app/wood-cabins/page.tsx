@@ -99,10 +99,10 @@ const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 export default function WoodCabinsPage() {
   return (
-    <main className="bg-[#f7f5ef] min-h-screen">
-      <section className="bg-[#242520] text-white">
+    <main className="bg-[#f8fafc] min-h-screen">
+      <section className="bg-[#0f172a] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-          <div className="flex items-center gap-2 text-[#ffab46] text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="flex items-center gap-2 text-[#38bdf8] text-xs font-bold uppercase tracking-wider mb-3">
             <Trees className="w-4 h-4" />
             Rustic Series
           </div>
@@ -120,7 +120,7 @@ export default function WoodCabinsPage() {
           {CABINS.map((c) => (
             <article
               key={c.name}
-              className="bg-white rounded-2xl border border-[#e3dfd5] overflow-hidden flex flex-col"
+              className="bg-white rounded-2xl border border-[#e2e8f0] overflow-hidden flex flex-col"
             >
               <div className="relative aspect-[4/3] bg-gray-100">
                 <Image
@@ -132,8 +132,8 @@ export default function WoodCabinsPage() {
                 />
               </div>
               <div className="p-5 flex flex-col flex-1">
-                <h2 className="text-lg font-black text-[#242520]">{c.name}</h2>
-                <p className="mt-1 text-[#ba470c] font-black text-xl">
+                <h2 className="text-lg font-black text-[#0f172a]">{c.name}</h2>
+                <p className="mt-1 text-[#1d4ed8] font-black text-xl">
                   From {usd(c.priceFrom)}
                 </p>
                 <p className="text-xs text-gray-500">{c.priceNote}</p>
@@ -145,14 +145,14 @@ export default function WoodCabinsPage() {
                 <div className="mt-5 flex gap-2">
                   <Link
                     href="/quote"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#ffab46] text-[#242520] font-bold text-sm rounded-xl py-2.5 hover:bg-[#e5a806]"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#38bdf8] text-[#0f172a] font-bold text-sm rounded-xl py-2.5 hover:bg-[#e5a806]"
                   >
                     Get a Quote <ArrowRight className="w-4 h-4" />
                   </Link>
                   <a
                     href="tel:+18125954033"
                     aria-label="Call 812-595-4033"
-                    className="inline-flex items-center justify-center px-3 rounded-xl border border-[#dfe2e7] text-[#242520] hover:bg-[#f7f5ef]"
+                    className="inline-flex items-center justify-center px-3 rounded-xl border border-[#dfe2e7] text-[#0f172a] hover:bg-[#f8fafc]"
                   >
                     <Phone className="w-4 h-4" />
                   </a>

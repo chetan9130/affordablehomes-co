@@ -167,18 +167,18 @@ export default async function ContactPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="min-h-screen bg-[#fafbfc] pt-6 pb-20 text-[#242520]">
+      <div className="min-h-screen bg-[#fafbfc] pt-6 pb-20 text-[#0f172a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Top Hero Breadcrumb & Header */}
           <div className="mb-10 text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ffab46]/15 border border-[#ffab46]/30 text-xs font-black uppercase tracking-wider text-[#953606] mb-3">
-              <span className="w-2 h-2 rounded-full bg-[#ffab46] animate-pulse"></span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#38bdf8]/15 border border-[#38bdf8]/30 text-xs font-black uppercase tracking-wider text-[#1e40af] mb-3">
+              <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-pulse"></span>
               <span>Factory Direct & Architectural Support</span>
             </div>
             
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#242520] tracking-tight uppercase leading-[0.98]">
-              Connect With Our <span className="text-[#ba470c]">Engineering</span> & Estimations Desk
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0f172a] tracking-tight uppercase leading-[0.98]">
+              Connect With Our <span className="text-[#1d4ed8]">Engineering</span> & Estimations Desk
             </h1>
             
             <p className="mt-4 text-sm sm:text-base text-[#4b5563] max-w-3xl leading-relaxed">
@@ -190,32 +190,32 @@ export default async function ContactPage() {
               <div className="flex items-center gap-2.5 p-3 bg-white border border-[#e5e7eb] rounded-xl shadow-xs">
                 <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></div>
                 <div className="text-xs">
-                  <div className="font-bold text-[#242520]">Response SLA</div>
-                  <div className="text-[#676860] text-[11px]">&lt; 2 Hours (Mon–Fri)</div>
+                  <div className="font-bold text-[#0f172a]">Response SLA</div>
+                  <div className="text-[#475569] text-[11px]">&lt; 2 Hours (Mon–Fri)</div>
                 </div>
               </div>
 
               <div className="flex items-center gap-2.5 p-3 bg-white border border-[#e5e7eb] rounded-xl shadow-xs">
-                <FileCheck2 className="w-4 h-4 text-[#ba470c]" />
+                <FileCheck2 className="w-4 h-4 text-[#1d4ed8]" />
                 <div className="text-xs">
-                  <div className="font-bold text-[#242520]">Stamped Blueprints</div>
-                  <div className="text-[#676860] text-[11px]">All 50 US States</div>
+                  <div className="font-bold text-[#0f172a]">Stamped Blueprints</div>
+                  <div className="text-[#475569] text-[11px]">All 50 US States</div>
                 </div>
               </div>
 
               <div className="flex items-center gap-2.5 p-3 bg-white border border-[#e5e7eb] rounded-xl shadow-xs">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
                 <div className="text-xs">
-                  <div className="font-bold text-[#242520]">Factory Direct</div>
-                  <div className="text-[#676860] text-[11px]">50-Yr Warranty Backing</div>
+                  <div className="font-bold text-[#0f172a]">Factory Direct</div>
+                  <div className="text-[#475569] text-[11px]">50-Yr Warranty Backing</div>
                 </div>
               </div>
 
               <div className="flex items-center gap-2.5 p-3 bg-white border border-[#e5e7eb] rounded-xl shadow-xs">
-                <Truck className="w-4 h-4 text-[#242520]" />
+                <Truck className="w-4 h-4 text-[#0f172a]" />
                 <div className="text-xs">
-                  <div className="font-bold text-[#242520]">Nationwide Delivery</div>
-                  <div className="text-[#676860] text-[11px]">Dedicated Flatbed Fleet</div>
+                  <div className="font-bold text-[#0f172a]">Nationwide Delivery</div>
+                  <div className="text-[#475569] text-[11px]">Dedicated Flatbed Fleet</div>
                 </div>
               </div>
             </div>
@@ -228,19 +228,19 @@ export default async function ContactPage() {
             <div className="lg:col-span-5 space-y-5">
               
               {/* Primary Direct Phone Card */}
-              <div className="card p-5 bg-white border border-[#e5e7eb] rounded-2xl shadow-sm hover:border-[#ffab46] transition-all space-y-3">
+              <div className="card p-5 bg-white border border-[#e5e7eb] rounded-2xl shadow-sm hover:border-[#38bdf8] transition-all space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-[#ba470c] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-[#1d4ed8] flex items-center justify-center">
                       <Phone className="w-5 h-5" />
                     </div>
                     <div>
-                      <div className="text-[11px] font-bold uppercase text-[#676860] tracking-wider">
+                      <div className="text-[11px] font-bold uppercase text-[#475569] tracking-wider">
                         Toll-Free Phone Direct
                       </div>
                       <a
                         href={`tel:${phone.replace(/[^0-9+]/g, "")}`}
-                        className="text-lg font-black text-[#242520] hover:text-[#ba470c] transition-colors"
+                        className="text-lg font-black text-[#0f172a] hover:text-[#1d4ed8] transition-colors"
                       >
                         {phone}
                       </a>
@@ -250,33 +250,33 @@ export default async function ContactPage() {
                     Live
                   </span>
                 </div>
-                <div className="text-xs text-[#676860] pt-2 border-t border-[#f3f4f6] flex items-center justify-between">
+                <div className="text-xs text-[#475569] pt-2 border-t border-[#f3f4f6] flex items-center justify-between">
                   <span>Sales, Engineering & Logistics</span>
-                  <span className="font-bold text-[#242520]">Ext: #1 Quotes</span>
+                  <span className="font-bold text-[#0f172a]">Ext: #1 Quotes</span>
                 </div>
               </div>
 
               {/* Primary Direct Email Card */}
-              <div className="card p-5 bg-white border border-[#e5e7eb] rounded-2xl shadow-sm hover:border-[#ffab46] transition-all space-y-3">
+              <div className="card p-5 bg-white border border-[#e5e7eb] rounded-2xl shadow-sm hover:border-[#38bdf8] transition-all space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-[#ba470c] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-[#1d4ed8] flex items-center justify-center">
                       <Mail className="w-5 h-5" />
                     </div>
                     <div>
-                      <div className="text-[11px] font-bold uppercase text-[#676860] tracking-wider">
+                      <div className="text-[11px] font-bold uppercase text-[#475569] tracking-wider">
                         Engineering Inquiries & Plans
                       </div>
                       <a
                         href={`mailto:${email}`}
-                        className="text-base font-black text-[#242520] hover:text-[#ba470c] transition-colors break-all"
+                        className="text-base font-black text-[#0f172a] hover:text-[#1d4ed8] transition-colors break-all"
                       >
                         {email}
                       </a>
                     </div>
                   </div>
                 </div>
-                <div className="text-xs text-[#676860] pt-2 border-t border-[#f3f4f6]">
+                <div className="text-xs text-[#475569] pt-2 border-t border-[#f3f4f6]">
                   Submit blueprints, land plots, CAD files, or request factory specification packets.
                 </div>
               </div>
@@ -284,27 +284,27 @@ export default async function ContactPage() {
               {/* Operating Hours Card */}
               <div className="card p-5 bg-white border border-[#e5e7eb] rounded-2xl shadow-sm space-y-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-gray-100 text-[#242520] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-gray-100 text-[#0f172a] flex items-center justify-center">
                     <Clock className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-[11px] font-bold uppercase text-[#676860] tracking-wider">
+                    <div className="text-[11px] font-bold uppercase text-[#475569] tracking-wider">
                       Factory Consultation Hours
                     </div>
-                    <div className="text-sm font-black text-[#242520]">
+                    <div className="text-sm font-black text-[#0f172a]">
                       Monday – Friday: 7:00 AM – 6:00 PM EST
                     </div>
                   </div>
                 </div>
-                <div className="text-xs text-[#676860] pt-2 border-t border-[#f3f4f6] flex items-center justify-between">
+                <div className="text-xs text-[#475569] pt-2 border-t border-[#f3f4f6] flex items-center justify-between">
                   <span>Saturday (Appointments Only)</span>
-                  <span className="font-bold text-[#242520]">9:00 AM – 2:00 PM EST</span>
+                  <span className="font-bold text-[#0f172a]">9:00 AM – 2:00 PM EST</span>
                 </div>
               </div>
 
               {/* Fast-Track Quick Action Shortcuts */}
-              <div className="p-5 bg-[#242520] text-white rounded-2xl shadow-lg space-y-4">
-                <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#ffab46]">
+              <div className="p-5 bg-[#0f172a] text-white rounded-2xl shadow-lg space-y-4">
+                <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#38bdf8]">
                   <span>Instant Planning Tools</span>
                 </div>
 
@@ -314,10 +314,10 @@ export default async function ContactPage() {
                     className="flex items-center justify-between p-3 rounded-xl bg-white/10 hover:bg-white/15 transition-all text-xs font-bold text-white group"
                   >
                     <div className="flex items-center gap-2.5">
-                      <Calculator className="w-4 h-4 text-[#ffab46]" />
+                      <Calculator className="w-4 h-4 text-[#38bdf8]" />
                       <span>Interactive Quote Calculator</span>
                     </div>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#ffab46] group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#38bdf8] group-hover:translate-x-1 transition-transform" />
                   </Link>
 
                   <Link
@@ -325,10 +325,10 @@ export default async function ContactPage() {
                     className="flex items-center justify-between p-3 rounded-xl bg-white/10 hover:bg-white/15 transition-all text-xs font-bold text-white group"
                   >
                     <div className="flex items-center gap-2.5">
-                      <UploadCloud className="w-4 h-4 text-[#ffab46]" />
+                      <UploadCloud className="w-4 h-4 text-[#38bdf8]" />
                       <span>Upload Custom CAD / PDF Blueprint</span>
                     </div>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#ffab46] group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#38bdf8] group-hover:translate-x-1 transition-transform" />
                   </Link>
 
                   <Link
@@ -336,10 +336,10 @@ export default async function ContactPage() {
                     className="flex items-center justify-between p-3 rounded-xl bg-white/10 hover:bg-white/15 transition-all text-xs font-bold text-white group"
                   >
                     <div className="flex items-center gap-2.5">
-                      <Layers className="w-4 h-4 text-[#ffab46]" />
+                      <Layers className="w-4 h-4 text-[#38bdf8]" />
                       <span>Browse 50+ Prefab & Modular Models</span>
                     </div>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#ffab46] group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#38bdf8] group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
               </div>
@@ -356,14 +356,14 @@ export default async function ContactPage() {
           {/* Regional Logistics & Manufacturing Hubs Section */}
           <div className="mt-16 pt-12 border-t border-[#e5e7eb]">
             <div className="max-w-3xl mb-8">
-              <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-[#ba470c] mb-2">
-                <Truck className="w-4 h-4 text-[#ba470c]" />
+              <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-[#1d4ed8] mb-2">
+                <Truck className="w-4 h-4 text-[#1d4ed8]" />
                 <span>Nationwide Staging & Logistics</span>
               </div>
-              <h2 className="text-2xl sm:text-4xl font-black text-[#242520] tracking-tight">
+              <h2 className="text-2xl sm:text-4xl font-black text-[#0f172a] tracking-tight">
                 Factory Facilities & Regional Distribution Hubs
               </h2>
-              <p className="text-xs sm:text-sm text-[#676860] mt-2">
+              <p className="text-xs sm:text-sm text-[#475569] mt-2">
                 Our precision cold-formed steel manufacturing facilities and regional assembly depots enable rapid, flatbed logistics across all 50 states.
               </p>
             </div>
@@ -375,21 +375,21 @@ export default async function ContactPage() {
                   className="card p-5 bg-white border border-[#e5e7eb] rounded-2xl shadow-xs space-y-3 hover:shadow-md transition-shadow"
                 >
                   <div className="flex items-start justify-between">
-                    <div className="p-2 rounded-xl bg-amber-50 text-[#ba470c]">
+                    <div className="p-2 rounded-xl bg-amber-50 text-[#1d4ed8]">
                       <Building2 className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-black uppercase text-[#676860] bg-gray-100 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-black uppercase text-[#475569] bg-gray-100 px-2 py-0.5 rounded">
                       Hub #{idx + 1}
                     </span>
                   </div>
                   <div>
-                    <h3 className="text-sm font-black text-[#242520]">{hub.city}</h3>
-                    <div className="text-xs font-bold text-[#ba470c] mt-0.5">{hub.location}</div>
+                    <h3 className="text-sm font-black text-[#0f172a]">{hub.city}</h3>
+                    <div className="text-xs font-bold text-[#1d4ed8] mt-0.5">{hub.location}</div>
                   </div>
                   <div className="text-[11px] text-[#4b5563] leading-relaxed pt-2 border-t border-[#f3f4f6]">
                     <strong>Coverage:</strong> {hub.coverage}
                   </div>
-                  <div className="text-[11px] text-[#676860]">
+                  <div className="text-[11px] text-[#475569]">
                     {hub.type}
                   </div>
                 </div>
@@ -400,14 +400,14 @@ export default async function ContactPage() {
           {/* Interactive Frequently Asked Questions */}
           <div className="mt-16 pt-12 border-t border-[#e5e7eb]" id="faq">
             <div className="max-w-3xl mb-8">
-              <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-[#ba470c] mb-2">
-                <HelpCircle className="w-4 h-4 text-[#ba470c]" />
+              <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-[#1d4ed8] mb-2">
+                <HelpCircle className="w-4 h-4 text-[#1d4ed8]" />
                 <span>Expert Guidance</span>
               </div>
-              <h2 className="text-2xl sm:text-4xl font-black text-[#242520] tracking-tight">
+              <h2 className="text-2xl sm:text-4xl font-black text-[#0f172a] tracking-tight">
                 Frequently Asked Consultation Questions
               </h2>
-              <p className="text-xs sm:text-sm text-[#676860] mt-2">
+              <p className="text-xs sm:text-sm text-[#475569] mt-2">
                 Common questions about architectural customization, municipal permitting, delivery schedules, and foundation options.
               </p>
             </div>
@@ -416,13 +416,13 @@ export default async function ContactPage() {
               {FAQS.map((faq, idx) => (
                 <div
                   key={idx}
-                  className="card p-6 bg-white border border-[#e5e7eb] rounded-2xl space-y-2.5 shadow-xs hover:border-[#ffab46] transition-all"
+                  className="card p-6 bg-white border border-[#e5e7eb] rounded-2xl space-y-2.5 shadow-xs hover:border-[#38bdf8] transition-all"
                 >
-                  <h3 className="text-sm sm:text-base font-black text-[#242520] flex items-start gap-2">
-                    <span className="text-[#ba470c] font-mono text-xs mt-0.5">0{idx + 1}.</span>
+                  <h3 className="text-sm sm:text-base font-black text-[#0f172a] flex items-start gap-2">
+                    <span className="text-[#1d4ed8] font-mono text-xs mt-0.5">0{idx + 1}.</span>
                     <span>{faq.q}</span>
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#676860] leading-relaxed pl-6 m-0">
+                  <p className="text-xs sm:text-sm text-[#475569] leading-relaxed pl-6 m-0">
                     {faq.a}
                   </p>
                 </div>
@@ -431,9 +431,9 @@ export default async function ContactPage() {
           </div>
 
           {/* Bottom Call-To-Action Banner */}
-          <div className="mt-16 p-8 sm:p-12 bg-gradient-to-r from-[#242520] via-[#1a1c23] to-[#242520] text-white rounded-3xl shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="mt-16 p-8 sm:p-12 bg-gradient-to-r from-[#0f172a] via-[#1a1c23] to-[#0f172a] text-white rounded-3xl shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-2 text-center md:text-left max-w-xl">
-              <span className="text-xs font-black uppercase tracking-widest text-[#ffab46]">
+              <span className="text-xs font-black uppercase tracking-widest text-[#38bdf8]">
                 Ready to Start Your Build?
               </span>
               <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
@@ -447,7 +447,7 @@ export default async function ContactPage() {
             <div className="flex flex-col sm:flex-row gap-3 shrink-0">
               <Link
                 href="/quote"
-                className="px-6 py-3.5 bg-[#ffab46] hover:bg-[#e0a506] text-[#242520] text-xs font-black uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center justify-center gap-2"
+                className="px-6 py-3.5 bg-[#38bdf8] hover:bg-[#e0a506] text-[#0f172a] text-xs font-black uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center justify-center gap-2"
               >
                 <span>Launch Quote Wizard</span>
                 <ArrowRight className="w-4 h-4" />
@@ -456,7 +456,7 @@ export default async function ContactPage() {
                 href={`tel:${phone.replace(/[^0-9+]/g, "")}`}
                 className="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all border border-white/20 flex items-center justify-center gap-2"
               >
-                <Phone className="w-4 h-4 text-[#ffab46]" />
+                <Phone className="w-4 h-4 text-[#38bdf8]" />
                 <span>Call {phone}</span>
               </a>
             </div>

@@ -105,7 +105,7 @@ function CustomerLoginForm() {
             priority
           />
         </Link>
-        <h1 className="text-2xl sm:text-3xl font-black text-[#242520] tracking-tight pt-2">
+        <h1 className="text-2xl sm:text-3xl font-black text-[#0f172a] tracking-tight pt-2">
           Customer Sign In
         </h1>
         <p className="text-xs sm:text-sm text-gray-500">
@@ -131,7 +131,7 @@ function CustomerLoginForm() {
           </p>
           <Link
             href={`/verify-email?email=${encodeURIComponent(unverifiedEmail)}`}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-xs transition-all shadow-xs"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs transition-all shadow-xs"
           >
             <span>Verify or Resend Email</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -175,7 +175,7 @@ function CustomerLoginForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@example.com"
-              className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-xs sm:text-sm text-[#242520] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#ffab46] focus:ring-2 focus:ring-[#ffab46]/20 transition-all"
+              className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-xs sm:text-sm text-[#0f172a] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/20 transition-all"
             />
           </div>
         </div>
@@ -187,7 +187,7 @@ function CustomerLoginForm() {
             </label>
             <Link
               href="/account/forgot-password"
-              className="text-xs font-bold text-[#ba470c] hover:underline"
+              className="text-xs font-bold text-[#1d4ed8] hover:underline"
             >
               Forgot Password?
             </Link>
@@ -200,7 +200,7 @@ function CustomerLoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-10 py-3 text-xs sm:text-sm text-[#242520] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#ffab46] focus:ring-2 focus:ring-[#ffab46]/20 transition-all"
+              className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-10 py-3 text-xs sm:text-sm text-[#0f172a] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/20 transition-all"
             />
             <button
               type="button"
@@ -215,11 +215,11 @@ function CustomerLoginForm() {
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-sm py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2"
+          className="w-full bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-sm py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2"
         >
           {isLoading ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin text-[#242520]" />
+              <Loader2 className="w-4 h-4 animate-spin text-[#0f172a]" />
               <span>Authenticating...</span>
             </>
           ) : (
@@ -237,7 +237,7 @@ function CustomerLoginForm() {
           Don&apos;t have an account yet?{" "}
           <Link
             href={`/signup?redirect=${encodeURIComponent(redirectPath)}`}
-            className="text-[#ba470c] font-black hover:underline"
+            className="text-[#1d4ed8] font-black hover:underline"
           >
             Create Customer Account →
           </Link>

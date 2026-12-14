@@ -182,8 +182,8 @@ function VerifyEmailInner() {
       {/* STATE 1: Verifying in progress */}
       {status === "VERIFYING" && (
         <div className="py-8 space-y-4 animate-in fade-in">
-          <Loader2 className="w-12 h-12 animate-spin text-[#ffab46] mx-auto" />
-          <h2 className="text-2xl font-black text-[#242520]">Verifying Your Email...</h2>
+          <Loader2 className="w-12 h-12 animate-spin text-[#38bdf8] mx-auto" />
+          <h2 className="text-2xl font-black text-[#0f172a]">Verifying Your Email...</h2>
           <p className="text-xs sm:text-sm text-gray-500 max-w-xs mx-auto">
             Please wait while we confirm your security verification token.
           </p>
@@ -197,7 +197,7 @@ function VerifyEmailInner() {
             <CheckCircle2 className="w-12 h-12" />
           </div>
           <div>
-            <h2 className="text-2xl font-black text-[#242520]">Email Confirmed!</h2>
+            <h2 className="text-2xl font-black text-[#0f172a]">Email Confirmed!</h2>
             <p className="text-xs sm:text-sm text-gray-600 mt-1 max-w-sm mx-auto">{message}</p>
           </div>
           <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs font-bold text-amber-800 flex items-center justify-center gap-2">
@@ -206,7 +206,7 @@ function VerifyEmailInner() {
           </div>
           <Link
             href="/account?verified=true"
-            className="inline-flex items-center gap-2 bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-sm px-8 py-3.5 rounded-xl shadow-lg transition-all"
+            className="inline-flex items-center gap-2 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-sm px-8 py-3.5 rounded-xl shadow-lg transition-all"
           >
             <span>Enter Customer Portal</span>
             <ArrowRight className="w-4 h-4" />
@@ -218,19 +218,19 @@ function VerifyEmailInner() {
       {(status === "INITIAL" || status === "ERROR") && (
         <div className="space-y-6">
           {/* Header Icon */}
-          <div className="w-16 h-16 rounded-3xl bg-amber-50 border border-amber-200 text-[#ba470c] flex items-center justify-center mx-auto">
+          <div className="w-16 h-16 rounded-3xl bg-amber-50 border border-amber-200 text-[#1d4ed8] flex items-center justify-center mx-auto">
             <Mail className="w-8 h-8" />
           </div>
 
           <div>
-            <h2 className="text-2xl font-black text-[#242520]">
+            <h2 className="text-2xl font-black text-[#0f172a]">
               {registeredParam ? "Verify Your Email Address" : "Check Your Inbox"}
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 mt-1.5 max-w-sm mx-auto leading-relaxed">
               {targetEmail ? (
                 <>
                   We sent a verification link to{" "}
-                  <strong className="text-[#242520] font-bold">{targetEmail}</strong>. Click the link in the email to activate your customer account.
+                  <strong className="text-[#0f172a] font-bold">{targetEmail}</strong>. Click the link in the email to activate your customer account.
                 </>
               ) : (
                 "Please click the verification link sent to your email address to activate your customer account."
@@ -275,7 +275,7 @@ function VerifyEmailInner() {
               </p>
               <Link
                 href={devDirectUrl}
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-xs py-2.5 px-4 rounded-xl shadow-sm transition-all"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs py-2.5 px-4 rounded-xl shadow-sm transition-all"
               >
                 <span>Verify Account Now (Local Dev)</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -298,7 +298,7 @@ function VerifyEmailInner() {
                 placeholder="Enter your registered email"
                 value={targetEmail}
                 onChange={(e) => setTargetEmail(e.target.value)}
-                className="w-full bg-white border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs text-[#242520] focus:outline-none focus:border-[#ffab46]"
+                className="w-full bg-white border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#38bdf8]"
               />
             )}
 
@@ -306,11 +306,11 @@ function VerifyEmailInner() {
               type="button"
               onClick={() => handleResend()}
               disabled={isResending || cooldownSeconds > 0}
-              className="w-full bg-[#242520] hover:bg-[#20232a] text-white font-bold text-xs py-3 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
+              className="w-full bg-[#0f172a] hover:bg-[#20232a] text-white font-bold text-xs py-3 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
             >
               {isResending ? (
                 <>
-                  <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#ffab46]" />
+                  <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#38bdf8]" />
                   <span>Sending fresh link...</span>
                 </>
               ) : cooldownSeconds > 0 ? (
@@ -320,7 +320,7 @@ function VerifyEmailInner() {
                 </>
               ) : (
                 <>
-                  <Send className="w-3.5 h-3.5 text-[#ffab46]" />
+                  <Send className="w-3.5 h-3.5 text-[#38bdf8]" />
                   <span>Resend Verification Email</span>
                 </>
               )}
@@ -346,11 +346,11 @@ function VerifyEmailInner() {
                 value={manualToken}
                 onChange={(e) => setManualToken(e.target.value)}
                 placeholder="Paste token here..."
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-mono text-[#242520] focus:outline-none focus:border-[#ffab46]"
+                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-mono text-[#0f172a] focus:outline-none focus:border-[#38bdf8]"
               />
               <button
                 type="submit"
-                className="w-full bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-xs py-2.5 rounded-xl transition-all cursor-pointer"
+                className="w-full bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs py-2.5 rounded-xl transition-all cursor-pointer"
               >
                 Submit Token
               </button>
@@ -359,10 +359,10 @@ function VerifyEmailInner() {
 
           {/* Nav Links */}
           <div className="pt-2 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-            <Link href="/account/login" className="text-gray-500 hover:text-[#242520] font-medium">
+            <Link href="/account/login" className="text-gray-500 hover:text-[#0f172a] font-medium">
               ← Back to Sign In
             </Link>
-            <Link href="/signup" className="text-[#ba470c] font-bold hover:underline">
+            <Link href="/signup" className="text-[#1d4ed8] font-bold hover:underline">
               Create another account →
             </Link>
           </div>

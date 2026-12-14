@@ -58,14 +58,14 @@ export default function ForgotPasswordPage() {
             <div className="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h2 className="text-xl font-black text-[#242520]">Reset Link Sent</h2>
+            <h2 className="text-xl font-black text-[#0f172a]">Reset Link Sent</h2>
             <p className="text-xs text-gray-600 max-w-xs mx-auto">
-              If an account exists for <span className="font-bold text-[#242520]">{email}</span>, a password reset link has been dispatched to your inbox.
+              If an account exists for <span className="font-bold text-[#0f172a]">{email}</span>, a password reset link has been dispatched to your inbox.
             </p>
             <div className="pt-4 border-t border-gray-100">
               <Link
                 href="/account/login"
-                className="inline-flex items-center gap-2 bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-xs px-6 py-3 rounded-xl shadow-md transition-all"
+                className="inline-flex items-center gap-2 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs px-6 py-3 rounded-xl shadow-md transition-all"
               >
                 <span>Back to Sign In</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -75,7 +75,7 @@ export default function ForgotPasswordPage() {
         ) : (
           <>
             <div className="space-y-1">
-              <h1 className="text-2xl font-black text-[#242520] tracking-tight">
+              <h1 className="text-2xl font-black text-[#0f172a] tracking-tight">
                 Forgot Password
               </h1>
               <p className="text-xs text-gray-500">
@@ -103,7 +103,7 @@ export default function ForgotPasswordPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
-                    className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-xs text-[#242520] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#ffab46] focus:ring-1 focus:ring-[#ffab46] transition-all"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-xs text-[#0f172a] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#38bdf8] focus:ring-1 focus:ring-[#38bdf8] transition-all"
                   />
                 </div>
               </div>
@@ -111,7 +111,7 @@ export default function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-sm py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-sm py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {isLoading ? (
                   <>
@@ -128,7 +128,7 @@ export default function ForgotPasswordPage() {
             </form>
 
             <div className="pt-4 border-t border-gray-100 text-center">
-              <Link href="/account/login" className="text-xs font-bold text-gray-500 hover:text-[#242520]">
+              <Link href="/account/login" className="text-xs font-bold text-gray-500 hover:text-[#0f172a]">
                 ← Back to Customer Login
               </Link>
             </div>

@@ -112,13 +112,13 @@ export function ConfirmDialogProvider({ children }: { children: React.ReactNode 
     }
     if (type === "info" || options.icon === "help") {
       return (
-        <div className="w-10 h-10 rounded-2xl bg-amber-50 border border-amber-200/80 text-[#ba470c] flex items-center justify-center shrink-0 shadow-xs">
+        <div className="w-10 h-10 rounded-2xl bg-amber-50 border border-amber-200/80 text-[#1d4ed8] flex items-center justify-center shrink-0 shadow-xs">
           <HelpCircle className="w-5 h-5" />
         </div>
       );
     }
     return (
-      <div className="w-10 h-10 rounded-2xl bg-[#fef3c7] border border-[#fde68a] text-[#953606] flex items-center justify-center shrink-0 shadow-xs">
+      <div className="w-10 h-10 rounded-2xl bg-[#fef3c7] border border-[#fde68a] text-[#1e40af] flex items-center justify-center shrink-0 shadow-xs">
         <AlertTriangle className="w-5 h-5" />
       </div>
     );
@@ -131,7 +131,7 @@ export function ConfirmDialogProvider({ children }: { children: React.ReactNode 
     if (type === "success") {
       return "bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white shadow-sm hover:shadow-md";
     }
-    return "bg-[#ffab46] hover:bg-[#fb9430] active:bg-[#ba470c] text-[#242520] shadow-sm hover:shadow-md";
+    return "bg-[#38bdf8] hover:bg-[#0ea5e9] active:bg-[#1d4ed8] text-[#0f172a] shadow-sm hover:shadow-md";
   };
 
   return (
@@ -158,7 +158,7 @@ export function ConfirmDialogProvider({ children }: { children: React.ReactNode 
                   ? "bg-red-600"
                   : type === "success"
                   ? "bg-emerald-500"
-                  : "bg-[#ffab46]"
+                  : "bg-[#38bdf8]"
               }`}
             />
 
@@ -170,14 +170,14 @@ export function ConfirmDialogProvider({ children }: { children: React.ReactNode 
                   <div className="flex items-center justify-between gap-2">
                     <h3
                       id="confirm-dialog-title"
-                      className="text-base sm:text-lg font-black text-[#242520] tracking-tight leading-snug"
+                      className="text-base sm:text-lg font-black text-[#0f172a] tracking-tight leading-snug"
                     >
                       {title}
                     </h3>
                     <button
                       type="button"
                       onClick={handleCancel}
-                      className="text-gray-400 hover:text-[#242520] p-1 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer"
+                      className="text-gray-400 hover:text-[#0f172a] p-1 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer"
                       aria-label="Close"
                     >
                       <X className="w-4 h-4" />

@@ -191,40 +191,40 @@ export default async function ModularHomesUnder100kPage() {
         lockPoolToInitial={true}
       >
         {/* COMPREHENSIVE ARCHITECTURAL & BUYER GUIDE FOR HOMES UNDER $100K */}
-        <section className="mt-16 pt-12 border-t border-[#e3dfd5] space-y-16">
+        <section className="mt-16 pt-12 border-t border-[#e2e8f0] space-y-16">
           {/* Key Metric Highlights Bar */}
-          <div className="bg-[#f8f9fa] border border-[#e3dfd5] rounded-2xl p-6 sm:p-8">
+          <div className="bg-[#f8f9fa] border border-[#e2e8f0] rounded-2xl p-6 sm:p-8">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
               <div className="space-y-1">
-                <div className="text-xs uppercase tracking-wider text-[#676860] font-bold">Entry Price</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#242520] font-display">$20,900</div>
+                <div className="text-xs uppercase tracking-wider text-[#475569] font-bold">Entry Price</div>
+                <div className="text-2xl sm:text-3xl font-black text-[#0f172a] font-display">$20,900</div>
                 <div className="text-[11px] text-[#059669] font-medium">100% Under $100,000</div>
               </div>
               <div className="space-y-1">
-                <div className="text-xs uppercase tracking-wider text-[#676860] font-bold">Living Space</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#242520] font-display">150 – 900+</div>
-                <div className="text-[11px] text-[#676860]">Square Feet Usable</div>
+                <div className="text-xs uppercase tracking-wider text-[#475569] font-bold">Living Space</div>
+                <div className="text-2xl sm:text-3xl font-black text-[#0f172a] font-display">150 – 900+</div>
+                <div className="text-[11px] text-[#475569]">Square Feet Usable</div>
               </div>
               <div className="space-y-1">
-                <div className="text-xs uppercase tracking-wider text-[#676860] font-bold">Factory Build Time</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#242520] font-display">4 – 8 Wks</div>
-                <div className="text-[11px] text-[#676860]">Indoor Climate-Controlled</div>
+                <div className="text-xs uppercase tracking-wider text-[#475569] font-bold">Factory Build Time</div>
+                <div className="text-2xl sm:text-3xl font-black text-[#0f172a] font-display">4 – 8 Wks</div>
+                <div className="text-[11px] text-[#475569]">Indoor Climate-Controlled</div>
               </div>
               <div className="space-y-1">
-                <div className="text-xs uppercase tracking-wider text-[#676860] font-bold">Warranty</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#242520] font-display">10 – 50 Yrs</div>
-                <div className="text-[11px] text-[#ba470c] font-medium">Structural Protection</div>
+                <div className="text-xs uppercase tracking-wider text-[#475569] font-bold">Warranty</div>
+                <div className="text-2xl sm:text-3xl font-black text-[#0f172a] font-display">10 – 50 Yrs</div>
+                <div className="text-[11px] text-[#1d4ed8] font-medium">Structural Protection</div>
               </div>
             </div>
           </div>
 
           {/* Editorial Section 1: Overview */}
           <div className="space-y-4 max-w-4xl">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
-              <span className="w-2 h-2 rounded-full bg-[#ffab46]"></span>
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+              <span className="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
               <span>Architectural Insight</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-[#242520] font-display">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-[#0f172a] font-display">
               How Factory-Built Construction Delivers Real Homes Under $100,000
             </h2>
             <div className="prose prose-neutral max-w-none text-[#4b5563] text-sm sm:text-base leading-relaxed space-y-4">
@@ -240,14 +240,14 @@ export default async function ModularHomesUnder100kPage() {
           {/* Editorial Section 2: Three Distinct Price Tiers */}
           <div className="space-y-6">
             <div className="max-w-3xl space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
-                <span className="w-2 h-2 rounded-full bg-[#ffab46]"></span>
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+                <span className="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
                 <span>Budget Planning</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#242520] font-display">
+              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0f172a] font-display">
                 What Can You Buy Under $100k? Comparing the Three Price Tiers
               </h2>
-              <p className="text-sm text-[#676860]">
+              <p className="text-sm text-[#475569]">
                 Understand what layout, square footage, and amenities your budget unlocks across our sub-$100k catalog.
               </p>
             </div>
@@ -256,23 +256,23 @@ export default async function ModularHomesUnder100kPage() {
               {PRICE_TIERS.map((tier, idx) => (
                 <div
                   key={idx}
-                  className="bg-white border border-[#e3dfd5] rounded-2xl p-6 shadow-sm hover:border-[#ffab46] transition-all flex flex-col justify-between"
+                  className="bg-white border border-[#e2e8f0] rounded-2xl p-6 shadow-sm hover:border-[#38bdf8] transition-all flex flex-col justify-between"
                 >
                   <div className="space-y-4">
-                    <div className="pb-4 border-b border-[#e3dfd5]">
-                      <div className="text-xs uppercase font-bold text-[#ba470c] tracking-wider mb-1">
+                    <div className="pb-4 border-b border-[#e2e8f0]">
+                      <div className="text-xs uppercase font-bold text-[#1d4ed8] tracking-wider mb-1">
                         Tier {idx + 1}
                       </div>
-                      <div className="text-2xl font-black text-[#242520] font-display">{tier.range}</div>
-                      <div className="text-sm font-bold text-[#242520] mt-1">{tier.category}</div>
-                      <div className="text-xs text-[#676860] mt-0.5">{tier.sqft}</div>
+                      <div className="text-2xl font-black text-[#0f172a] font-display">{tier.range}</div>
+                      <div className="text-sm font-bold text-[#0f172a] mt-1">{tier.category}</div>
+                      <div className="text-xs text-[#475569] mt-0.5">{tier.sqft}</div>
                     </div>
                     <div>
-                      <div className="text-xs font-bold text-[#242520] mb-1">Best Suited For:</div>
+                      <div className="text-xs font-bold text-[#0f172a] mb-1">Best Suited For:</div>
                       <div className="text-xs text-[#4b5563] leading-relaxed">{tier.bestFor}</div>
                     </div>
                     <div className="space-y-2">
-                      <div className="text-xs font-bold text-[#242520]">Key Inclusions:</div>
+                      <div className="text-xs font-bold text-[#0f172a]">Key Inclusions:</div>
                       <ul className="space-y-1.5">
                         {tier.features.map((feat, fIdx) => (
                           <li key={fIdx} className="text-xs text-[#4b5563] flex items-start gap-1.5 leading-snug">
@@ -291,24 +291,24 @@ export default async function ModularHomesUnder100kPage() {
           {/* Editorial Section 3: Four Popular Architectural Archetypes */}
           <div className="space-y-6">
             <div className="max-w-3xl space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
-                <span className="w-2 h-2 rounded-full bg-[#ffab46]"></span>
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+                <span className="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
                 <span>Design Archetypes</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#242520] font-display">
+              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0f172a] font-display">
                 Four Proven Architectural Archetypes Under $100k
               </h2>
-              <p className="text-sm text-[#676860]">
+              <p className="text-sm text-[#475569]">
                 Explore how different modular engineering archetypes fulfill specific homeowner and investor goals.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="bg-[#f8f9fa] border border-[#e3dfd5] rounded-2xl p-6 space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-[#ffab46]/20 flex items-center justify-center text-[#ba470c]">
+              <div className="bg-[#f8f9fa] border border-[#e2e8f0] rounded-2xl p-6 space-y-3">
+                <div className="w-10 h-10 rounded-xl bg-[#38bdf8]/20 flex items-center justify-center text-[#1d4ed8]">
                   <Home className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-black text-[#242520] font-display">
+                <h3 className="text-lg font-black text-[#0f172a] font-display">
                   1. Handcrafted Amish & Modern Modular Cabins ($24,900 – $99,900)
                 </h3>
                 <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed">
@@ -316,11 +316,11 @@ export default async function ModularHomesUnder100kPage() {
                 </p>
               </div>
 
-              <div className="bg-[#f8f9fa] border border-[#e3dfd5] rounded-2xl p-6 space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-[#ffab46]/20 flex items-center justify-center text-[#ba470c]">
+              <div className="bg-[#f8f9fa] border border-[#e2e8f0] rounded-2xl p-6 space-y-3">
+                <div className="w-10 h-10 rounded-xl bg-[#38bdf8]/20 flex items-center justify-center text-[#1d4ed8]">
                   <Building2 className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-black text-[#242520] font-display">
+                <h3 className="text-lg font-black text-[#0f172a] font-display">
                   2. Studio & 1-Bedroom Backyard ADUs ($48,900 – $85,000)
                 </h3>
                 <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed">
@@ -328,11 +328,11 @@ export default async function ModularHomesUnder100kPage() {
                 </p>
               </div>
 
-              <div className="bg-[#f8f9fa] border border-[#e3dfd5] rounded-2xl p-6 space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-[#ffab46]/20 flex items-center justify-center text-[#ba470c]">
+              <div className="bg-[#f8f9fa] border border-[#e2e8f0] rounded-2xl p-6 space-y-3">
+                <div className="w-10 h-10 rounded-xl bg-[#38bdf8]/20 flex items-center justify-center text-[#1d4ed8]">
                   <Compass className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-black text-[#242520] font-display">
+                <h3 className="text-lg font-black text-[#0f172a] font-display">
                   3. Architectural Park Models & Tiny Living ($29,900 – $89,900)
                 </h3>
                 <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed">
@@ -340,11 +340,11 @@ export default async function ModularHomesUnder100kPage() {
                 </p>
               </div>
 
-              <div className="bg-[#f8f9fa] border border-[#e3dfd5] rounded-2xl p-6 space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-[#ffab46]/20 flex items-center justify-center text-[#ba470c]">
+              <div className="bg-[#f8f9fa] border border-[#e2e8f0] rounded-2xl p-6 space-y-3">
+                <div className="w-10 h-10 rounded-xl bg-[#38bdf8]/20 flex items-center justify-center text-[#1d4ed8]">
                   <FileCheck2 className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-black text-[#242520] font-display">
+                <h3 className="text-lg font-black text-[#0f172a] font-display">
                   4. Multi-Bedroom Affordable Prefab House Kits ($39,900 – $99,900)
                 </h3>
                 <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed">
@@ -355,57 +355,57 @@ export default async function ModularHomesUnder100kPage() {
           </div>
 
           {/* Editorial Section 4: Site Preparation Budget Checklist */}
-          <div className="bg-white border border-[#e3dfd5] rounded-2xl p-6 sm:p-8 space-y-6">
+          <div className="bg-white border border-[#e2e8f0] rounded-2xl p-6 sm:p-8 space-y-6">
             <div className="max-w-3xl space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
-                <span className="w-2 h-2 rounded-full bg-[#ffab46]"></span>
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+                <span className="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
                 <span>Real-World Budgeting</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#242520] font-display">
+              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0f172a] font-display">
                 Complete Site Preparation & Turnkey Installation Budget Checklist
               </h2>
-              <p className="text-xs sm:text-sm text-[#676860]">
+              <p className="text-xs sm:text-sm text-[#475569]">
                 To ensure zero financial surprises, always account for on-site infrastructure alongside your home's factory purchase price.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-4 bg-[#f8f9fa] border border-[#e3dfd5] rounded-xl space-y-1.5">
+              <div className="p-4 bg-[#f8f9fa] border border-[#e2e8f0] rounded-xl space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#242520]">1. Engineered Foundation</span>
-                  <span className="text-xs font-black text-[#ba470c]">$3,500 – $9,000</span>
+                  <span className="text-xs font-bold text-[#0f172a]">1. Engineered Foundation</span>
+                  <span className="text-xs font-black text-[#1d4ed8]">$3,500 – $9,000</span>
                 </div>
-                <p className="text-xs text-[#676860]">
+                <p className="text-xs text-[#475569]">
                   Options include poured concrete runner footers, sonotube concrete piers, or a full monolithic concrete slab engineered to your local soil bearing capacity and frost depth.
                 </p>
               </div>
 
-              <div className="p-4 bg-[#f8f9fa] border border-[#e3dfd5] rounded-xl space-y-1.5">
+              <div className="p-4 bg-[#f8f9fa] border border-[#e2e8f0] rounded-xl space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#242520]">2. Municipal Permits & Impact Fees</span>
-                  <span className="text-xs font-black text-[#ba470c]">$1,000 – $3,500</span>
+                  <span className="text-xs font-bold text-[#0f172a]">2. Municipal Permits & Impact Fees</span>
+                  <span className="text-xs font-black text-[#1d4ed8]">$1,000 – $3,500</span>
                 </div>
-                <p className="text-xs text-[#676860]">
+                <p className="text-xs text-[#475569]">
                   Local city or county building department permits, site plan review, zoning verification, and residential trade inspection sign-offs.
                 </p>
               </div>
 
-              <div className="p-4 bg-[#f8f9fa] border border-[#e3dfd5] rounded-xl space-y-1.5">
+              <div className="p-4 bg-[#f8f9fa] border border-[#e2e8f0] rounded-xl space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#242520]">3. Utility Trenching & Hookups</span>
-                  <span className="text-xs font-black text-[#ba470c]">$4,000 – $12,000</span>
+                  <span className="text-xs font-bold text-[#0f172a]">3. Utility Trenching & Hookups</span>
+                  <span className="text-xs font-black text-[#1d4ed8]">$4,000 – $12,000</span>
                 </div>
-                <p className="text-xs text-[#676860]">
+                <p className="text-xs text-[#475569]">
                   Electric meter pedestal and underground conduit, septic tank installation or municipal sewer lateral connection, and well pump or city water meter tie-in.
                 </p>
               </div>
 
-              <div className="p-4 bg-[#f8f9fa] border border-[#e3dfd5] rounded-xl space-y-1.5">
+              <div className="p-4 bg-[#f8f9fa] border border-[#e2e8f0] rounded-xl space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#242520]">4. Delivery Freight & Crane Set</span>
-                  <span className="text-xs font-black text-[#ba470c]">$3,000 – $7,500</span>
+                  <span className="text-xs font-bold text-[#0f172a]">4. Delivery Freight & Crane Set</span>
+                  <span className="text-xs font-black text-[#1d4ed8]">$3,000 – $7,500</span>
                 </div>
-                <p className="text-xs text-[#676860]">
+                <p className="text-xs text-[#475569]">
                   Specialized highway transport with pilot escort vehicles, jobsite crane staging, module setting onto the foundation, and structural anchor tie-downs.
                 </p>
               </div>
@@ -415,14 +415,14 @@ export default async function ModularHomesUnder100kPage() {
           {/* Editorial Section 5: Frequently Asked Questions */}
           <div className="space-y-6">
             <div className="max-w-3xl space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
                 <HelpCircle className="w-3.5 h-3.5" />
                 <span>Frequently Asked Questions</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#242520] font-display">
+              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0f172a] font-display">
                 Answers to Common Questions About Modular Homes Under $100k
               </h2>
-              <p className="text-xs sm:text-sm text-[#676860]">
+              <p className="text-xs sm:text-sm text-[#475569]">
                 Everything you need to know about pricing, financing, building codes, and nationwide delivery.
               </p>
             </div>
@@ -431,10 +431,10 @@ export default async function ModularHomesUnder100kPage() {
               {UNDER_100K_FAQS.map((faq, idx) => (
                 <div
                   key={idx}
-                  className="p-5 bg-white border border-[#e3dfd5] rounded-xl space-y-2 hover:border-[#ffab46] transition-colors"
+                  className="p-5 bg-white border border-[#e2e8f0] rounded-xl space-y-2 hover:border-[#38bdf8] transition-colors"
                 >
-                  <h3 className="text-sm font-bold text-[#242520] leading-snug flex items-start gap-2">
-                    <span className="text-[#ba470c] font-mono text-xs mt-0.5">Q{idx + 1}.</span>
+                  <h3 className="text-sm font-bold text-[#0f172a] leading-snug flex items-start gap-2">
+                    <span className="text-[#1d4ed8] font-mono text-xs mt-0.5">Q{idx + 1}.</span>
                     <span>{faq.q}</span>
                   </h3>
                   <p className="text-xs text-[#4b5563] leading-relaxed pl-6">{faq.a}</p>
@@ -444,8 +444,8 @@ export default async function ModularHomesUnder100kPage() {
           </div>
 
           {/* Final Call to Action Box */}
-          <div className="bg-gradient-to-r from-[#242520] to-[#1f2937] text-white rounded-2xl p-8 sm:p-12 text-center space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ffab46]/20 border border-[#ffab46]/40 text-[#ffab46] text-xs font-bold uppercase tracking-wider">
+          <div className="bg-gradient-to-r from-[#0f172a] to-[#1f2937] text-white rounded-2xl p-8 sm:p-12 text-center space-y-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#38bdf8]/20 border border-[#38bdf8]/40 text-[#38bdf8] text-xs font-bold uppercase tracking-wider">
               <span>Ready to Build Within Your Budget?</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-black tracking-tight font-display max-w-2xl mx-auto">
@@ -457,7 +457,7 @@ export default async function ModularHomesUnder100kPage() {
             <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
               <Link
                 href="/quote"
-                className="px-6 py-3 bg-[#ffab46] hover:bg-[#ba470c] text-[#242520] font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg flex items-center gap-2"
+                className="px-6 py-3 bg-[#38bdf8] hover:bg-[#1d4ed8] text-[#0f172a] font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg flex items-center gap-2"
               >
                 <span>Request Free Factory Quote</span>
                 <ArrowRight className="w-4 h-4" />

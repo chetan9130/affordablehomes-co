@@ -66,14 +66,14 @@ function DetailSkeleton() {
 
 export default function ProductRouteLoader({ title, kind }: ProductRouteLoaderProps) {
   return (
-    <main className="min-h-[75vh] bg-[#f7f5ef] font-sans" aria-busy="true" aria-live="polite">
+    <main className="min-h-[75vh] bg-[#f8fafc] font-sans" aria-busy="true" aria-live="polite">
       <div className="wrap py-10 sm:py-14">
         <div className="mb-8 border-b border-[#e1e5e9] pb-5">
-          <p className="mb-2 text-xs font-semibold text-[#676860]">{title}</p>
+          <p className="mb-2 text-xs font-semibold text-[#475569]">{title}</p>
           <h1 className="m-0 text-2xl font-bold tracking-tight text-[#17191d] sm:text-3xl">
             {kind === "catalog" ? "Explore our collection" : "Product details"}
           </h1>
-          <p className="mb-0 mt-2 text-sm text-[#676860]">Loading product information…</p>
+          <p className="mb-0 mt-2 text-sm text-[#475569]">Loading product information…</p>
         </div>
         {kind === "catalog" ? <CatalogSkeleton /> : <DetailSkeleton />}
       </div>

@@ -201,40 +201,40 @@ export default async function ModularCabinsPage() {
         categoryKey="modular-cabins"
       >
         {/* COMPREHENSIVE MODULAR CABIN BUYER & SPECIFICATION GUIDE */}
-        <section className="mt-16 pt-12 border-t border-[#e3dfd5] space-y-16">
+        <section className="mt-16 pt-12 border-t border-[#e2e8f0] space-y-16">
           {/* Key Metric Highlights Bar */}
-          <div className="bg-[#f8f9fa] border border-[#e3dfd5] rounded-2xl p-6 sm:p-8">
+          <div className="bg-[#f8f9fa] border border-[#e2e8f0] rounded-2xl p-6 sm:p-8">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
               <div className="space-y-1">
-                <div className="text-xs uppercase tracking-wider text-[#676860] font-bold">Footprint Sizes</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#242520] font-display">160 – 1,400+</div>
+                <div className="text-xs uppercase tracking-wider text-[#475569] font-bold">Footprint Sizes</div>
+                <div className="text-2xl sm:text-3xl font-black text-[#0f172a] font-display">160 – 1,400+</div>
                 <div className="text-[11px] text-[#059669] font-medium">Usable Square Feet</div>
               </div>
               <div className="space-y-1">
-                <div className="text-xs uppercase tracking-wider text-[#676860] font-bold">Climate Rating</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#242520] font-display">4-Season</div>
-                <div className="text-[11px] text-[#676860]">Arctic &amp; Alpine Certified</div>
+                <div className="text-xs uppercase tracking-wider text-[#475569] font-bold">Climate Rating</div>
+                <div className="text-2xl sm:text-3xl font-black text-[#0f172a] font-display">4-Season</div>
+                <div className="text-[11px] text-[#475569]">Arctic &amp; Alpine Certified</div>
               </div>
               <div className="space-y-1">
-                <div className="text-xs uppercase tracking-wider text-[#676860] font-bold">Off-Grid Ready</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#242520] font-display">100%</div>
-                <div className="text-[11px] text-[#676860]">Solar, Wood Stove &amp; Cistern</div>
+                <div className="text-xs uppercase tracking-wider text-[#475569] font-bold">Off-Grid Ready</div>
+                <div className="text-2xl sm:text-3xl font-black text-[#0f172a] font-display">100%</div>
+                <div className="text-[11px] text-[#475569]">Solar, Wood Stove &amp; Cistern</div>
               </div>
               <div className="space-y-1">
-                <div className="text-xs uppercase tracking-wider text-[#676860] font-bold">Snow Load Rating</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#242520] font-display">40 – 120 PSF</div>
-                <div className="text-[11px] text-[#ba470c] font-medium">Engineered Roof Trusses</div>
+                <div className="text-xs uppercase tracking-wider text-[#475569] font-bold">Snow Load Rating</div>
+                <div className="text-2xl sm:text-3xl font-black text-[#0f172a] font-display">40 – 120 PSF</div>
+                <div className="text-[11px] text-[#1d4ed8] font-medium">Engineered Roof Trusses</div>
               </div>
             </div>
           </div>
 
           {/* Editorial Section 1: Overview */}
           <div className="space-y-4 max-w-4xl">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
-              <span className="w-2 h-2 rounded-full bg-[#ffab46]"></span>
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+              <span className="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
               <span>Mountain Architecture</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-[#242520] font-display">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-[#0f172a] font-display">
               Built for Wilderness: Modern Precision Engineering Meets Rustic Character
             </h2>
             <div className="prose prose-neutral max-w-none text-[#4b5563] text-sm sm:text-base leading-relaxed space-y-4">
@@ -250,14 +250,14 @@ export default async function ModularCabinsPage() {
           {/* Editorial Section 2: Three Cabin Footprint Tiers */}
           <div className="space-y-6">
             <div className="max-w-3xl space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
-                <span className="w-2 h-2 rounded-full bg-[#ffab46]"></span>
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+                <span className="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
                 <span>Cabin Collections</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#242520] font-display">
+              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0f172a] font-display">
                 Cabin Categories: From Studio Outposts to Multi-Bedroom Lodges
               </h2>
-              <p className="text-sm text-[#676860]">
+              <p className="text-sm text-[#475569]">
                 Choose the exact footprint engineered for your land, lifestyle, and recreational requirements.
               </p>
             </div>
@@ -266,18 +266,18 @@ export default async function ModularCabinsPage() {
               {CABIN_TIERS.map((tier, idx) => (
                 <div
                   key={idx}
-                  className="bg-white border border-[#e3dfd5] rounded-2xl p-6 flex flex-col justify-between hover:border-[#ffab46] transition-all hover:shadow-md"
+                  className="bg-white border border-[#e2e8f0] rounded-2xl p-6 flex flex-col justify-between hover:border-[#38bdf8] transition-all hover:shadow-md"
                 >
                   <div className="space-y-4">
                     <div>
-                      <span className="text-[10px] font-black uppercase tracking-wider text-[#ba470c]">Model Class {idx + 1}</span>
-                      <h3 className="text-lg font-black text-[#242520] mt-0.5">{tier.tier}</h3>
-                      <div className="text-xl font-black text-[#242520] mt-1 font-display">{tier.range}</div>
-                      <div className="text-xs font-bold text-[#676860] mt-0.5">{tier.sqft}</div>
+                      <span className="text-[10px] font-black uppercase tracking-wider text-[#1d4ed8]">Model Class {idx + 1}</span>
+                      <h3 className="text-lg font-black text-[#0f172a] mt-0.5">{tier.tier}</h3>
+                      <div className="text-xl font-black text-[#0f172a] mt-1 font-display">{tier.range}</div>
+                      <div className="text-xs font-bold text-[#475569] mt-0.5">{tier.sqft}</div>
                     </div>
-                    <p className="text-xs text-[#676860] font-medium leading-relaxed">{tier.bestFor}</p>
+                    <p className="text-xs text-[#475569] font-medium leading-relaxed">{tier.bestFor}</p>
                     <div className="pt-2 border-t border-[#f0f2f5] space-y-2">
-                      <div className="text-[10px] uppercase font-bold text-[#676860] tracking-wider">Features Included</div>
+                      <div className="text-[10px] uppercase font-bold text-[#475569] tracking-wider">Features Included</div>
                       <ul className="space-y-1.5 text-xs text-[#4b5563]">
                         {tier.highlights.map((item, itemIdx) => (
                           <li key={itemIdx} className="flex items-start gap-1.5">
@@ -295,30 +295,30 @@ export default async function ModularCabinsPage() {
 
           {/* Editorial Section 3: Engineering Resilience */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#f8f9fa] border border-[#e3dfd5] rounded-2xl p-6 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-white border border-[#e3dfd5] flex items-center justify-center text-[#ba470c]">
+            <div className="bg-[#f8f9fa] border border-[#e2e8f0] rounded-2xl p-6 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-white border border-[#e2e8f0] flex items-center justify-center text-[#1d4ed8]">
                 <Flame className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-black text-[#242520]">Wildfire-Resistant Envelope</h3>
-              <p className="text-xs text-[#676860] leading-relaxed">
+              <h3 className="text-base font-black text-[#0f172a]">Wildfire-Resistant Envelope</h3>
+              <p className="text-xs text-[#475569] leading-relaxed">
                 Engineered with Class-A non-combustible metal roofing, fiber-cement exterior siding, and spark-arresting soffit venting compliant with strict WUI building zones.
               </p>
             </div>
-            <div className="bg-[#f8f9fa] border border-[#e3dfd5] rounded-2xl p-6 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-white border border-[#e3dfd5] flex items-center justify-center text-[#ba470c]">
+            <div className="bg-[#f8f9fa] border border-[#e2e8f0] rounded-2xl p-6 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-white border border-[#e2e8f0] flex items-center justify-center text-[#1d4ed8]">
                 <SunMedium className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-black text-[#242520]">Turnkey Off-Grid Solar</h3>
-              <p className="text-xs text-[#676860] leading-relaxed">
+              <h3 className="text-base font-black text-[#0f172a]">Turnkey Off-Grid Solar</h3>
+              <p className="text-xs text-[#475569] leading-relaxed">
                 Pre-engineered roof orientations accommodate high-efficiency monocrystalline solar panels with plug-and-play lithium battery inverter systems.
               </p>
             </div>
-            <div className="bg-[#f8f9fa] border border-[#e3dfd5] rounded-2xl p-6 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-white border border-[#e3dfd5] flex items-center justify-center text-[#ba470c]">
+            <div className="bg-[#f8f9fa] border border-[#e2e8f0] rounded-2xl p-6 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-white border border-[#e2e8f0] flex items-center justify-center text-[#1d4ed8]">
                 <Layers className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-black text-[#242520]">Pier &amp; Post Sloped Foundations</h3>
-              <p className="text-xs text-[#676860] leading-relaxed">
+              <h3 className="text-base font-black text-[#0f172a]">Pier &amp; Post Sloped Foundations</h3>
+              <p className="text-xs text-[#475569] leading-relaxed">
                 Save tens of thousands on excavation. Our steel and timber chassis systems mount securely to helical screw piers or concrete posts on steep terrain.
               </p>
             </div>
@@ -327,14 +327,14 @@ export default async function ModularCabinsPage() {
           {/* Editorial Section 4: Cabin FAQs */}
           <div className="space-y-6">
             <div className="max-w-3xl space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
                 <HelpCircle className="w-3.5 h-3.5" />
                 <span>Cabin Buyer FAQ</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#242520] font-display">
+              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0f172a] font-display">
                 Frequently Asked Questions About Modular Cabins
               </h2>
-              <p className="text-sm text-[#676860]">
+              <p className="text-sm text-[#475569]">
                 Everything you need to know about off-grid packages, foundation requirements, delivery logistics, and winterization.
               </p>
             </div>
@@ -343,9 +343,9 @@ export default async function ModularCabinsPage() {
               {CABIN_FAQS.map((faq, idx) => (
                 <div
                   key={idx}
-                  className="bg-white border border-[#e3dfd5] rounded-xl p-5 hover:border-[#ffab46] transition-colors"
+                  className="bg-white border border-[#e2e8f0] rounded-xl p-5 hover:border-[#38bdf8] transition-colors"
                 >
-                  <h3 className="text-sm font-bold text-[#242520] mb-2">
+                  <h3 className="text-sm font-bold text-[#0f172a] mb-2">
                     {faq.q}
                   </h3>
                   <p className="text-xs text-[#4b5563] leading-relaxed">
@@ -357,9 +357,9 @@ export default async function ModularCabinsPage() {
           </div>
 
           {/* Editorial Section 5: Internal Linking Hub */}
-          <div className="bg-[#242520] text-white rounded-2xl p-8 sm:p-10 space-y-6">
+          <div className="bg-[#0f172a] text-white rounded-2xl p-8 sm:p-10 space-y-6">
             <div className="max-w-2xl space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ffab46]">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#38bdf8]">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Plan Your Mountain Escape</span>
               </div>
@@ -376,43 +376,43 @@ export default async function ModularCabinsPage() {
                 href="/modular-homes"
                 className="bg-white/10 hover:bg-white/20 transition-colors p-3.5 rounded-xl text-center group"
               >
-                <div className="text-xs font-bold text-white group-hover:text-[#ffab46]">Modular Homes</div>
+                <div className="text-xs font-bold text-white group-hover:text-[#38bdf8]">Modular Homes</div>
                 <div className="text-[10px] text-gray-400 mt-0.5">Primary Residences</div>
               </Link>
               <Link
                 href="/modular-homes-under-100k"
                 className="bg-white/10 hover:bg-white/20 transition-colors p-3.5 rounded-xl text-center group"
               >
-                <div className="text-xs font-bold text-white group-hover:text-[#ffab46]">Under $100k</div>
+                <div className="text-xs font-bold text-white group-hover:text-[#38bdf8]">Under $100k</div>
                 <div className="text-[10px] text-gray-400 mt-0.5">Budget Cabins</div>
               </Link>
               <Link
                 href="/floor-plans"
                 className="bg-white/10 hover:bg-white/20 transition-colors p-3.5 rounded-xl text-center group"
               >
-                <div className="text-xs font-bold text-white group-hover:text-[#ffab46]">Floor Plans</div>
+                <div className="text-xs font-bold text-white group-hover:text-[#38bdf8]">Floor Plans</div>
                 <div className="text-[10px] text-gray-400 mt-0.5">Cabins &amp; Cottages</div>
               </Link>
               <Link
                 href="/pricing"
                 className="bg-white/10 hover:bg-white/20 transition-colors p-3.5 rounded-xl text-center group"
               >
-                <div className="text-xs font-bold text-white group-hover:text-[#ffab46]">Pricing Guide</div>
+                <div className="text-xs font-bold text-white group-hover:text-[#38bdf8]">Pricing Guide</div>
                 <div className="text-[10px] text-gray-400 mt-0.5">Transparent Costs</div>
               </Link>
               <Link
                 href="/financing"
                 className="bg-white/10 hover:bg-white/20 transition-colors p-3.5 rounded-xl text-center group"
               >
-                <div className="text-xs font-bold text-white group-hover:text-[#ffab46]">Financing</div>
+                <div className="text-xs font-bold text-white group-hover:text-[#38bdf8]">Financing</div>
                 <div className="text-[10px] text-gray-400 mt-0.5">Land &amp; Cabin Loans</div>
               </Link>
               <Link
                 href="/quote"
-                className="bg-[#ffab46] hover:bg-[#e5a806] text-[#242520] transition-colors p-3.5 rounded-xl text-center font-bold"
+                className="bg-[#38bdf8] hover:bg-[#e5a806] text-[#0f172a] transition-colors p-3.5 rounded-xl text-center font-bold"
               >
                 <div className="text-xs font-bold">Request Quote</div>
-                <div className="text-[10px] text-[#242520]/80 mt-0.5">Itemized Pricing</div>
+                <div className="text-[10px] text-[#0f172a]/80 mt-0.5">Itemized Pricing</div>
               </Link>
             </div>
           </div>

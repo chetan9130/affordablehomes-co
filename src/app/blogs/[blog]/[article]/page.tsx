@@ -234,7 +234,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
   };
 
   return (
-    <div className="min-h-screen bg-[#fafbfc] text-[#242520]">
+    <div className="min-h-screen bg-[#fafbfc] text-[#0f172a]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(blogJsonLd) }}
@@ -272,7 +272,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
               Blogs
             </Link>
             <span>&gt;</span>
-            <Link href={`/blogs/${canonicalCategory}`} className="hover:text-[#ffab46] transition-colors shrink-0 text-[#d1d5db]">
+            <Link href={`/blogs/${canonicalCategory}`} className="hover:text-[#38bdf8] transition-colors shrink-0 text-[#d1d5db]">
               {formattedBlogName}
             </Link>
             <span>&gt;</span>
@@ -285,7 +285,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
           <div className="max-w-3xl space-y-4 sm:space-y-5">
             {/* Gold Category Pill */}
             <div>
-              <span className="inline-block bg-[#ffab46] text-[#242520] text-[11px] font-black uppercase tracking-wider px-3.5 py-1 rounded-[4px] shadow-md">
+              <span className="inline-block bg-[#38bdf8] text-[#0f172a] text-[11px] font-black uppercase tracking-wider px-3.5 py-1 rounded-[4px] shadow-md">
                 {formattedBlogName}
               </span>
             </div>
@@ -305,7 +305,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
             {/* Meta Bar with 4 Icons */}
             <div className="pt-3 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 border-t border-white/20 text-xs text-[#d1d5db] max-w-xl">
               <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-[#ffab46] shrink-0" />
+                <Calendar className="w-4 h-4 text-[#38bdf8] shrink-0" />
                 <div>
                   <div className="text-[11px] font-bold text-white">{article.date}</div>
                   <div className="text-[10px] text-[#9ca3af]">Updated</div>
@@ -313,7 +313,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
               </div>
 
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#ffab46] shrink-0" />
+                <Clock className="w-4 h-4 text-[#38bdf8] shrink-0" />
                 <div>
                   <div className="text-[11px] font-bold text-white">{article.readTime || "8 min read"}</div>
                   <div className="text-[10px] text-[#9ca3af]">Reading Time</div>
@@ -321,7 +321,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
               </div>
 
               <div className="flex items-center gap-2">
-                <Tag className="w-4 h-4 text-[#ffab46] shrink-0" />
+                <Tag className="w-4 h-4 text-[#38bdf8] shrink-0" />
                 <div>
                   <div className="text-[11px] font-bold text-white">{formattedBlogName}</div>
                   <div className="text-[10px] text-[#9ca3af]">Category</div>
@@ -329,7 +329,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
               </div>
 
               <div className="flex items-center gap-2">
-                <MessageSquare className="w-4 h-4 text-[#ffab46] shrink-0" />
+                <MessageSquare className="w-4 h-4 text-[#38bdf8] shrink-0" />
                 <div>
                   <div className="text-[11px] font-bold text-white">0</div>
                   <div className="text-[10px] text-[#9ca3af]">Comments</div>
@@ -344,64 +344,64 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
       {/* 2. HORIZONTAL QUICK SPEC RIBBON BAR (Only for explicit model showcases)   */}
       {/* ========================================================================= */}
       {hasExplicitModelSpecs && (
-        <section className="bg-white border-b border-[#e3dfd5] py-3.5 shadow-xs sticky top-0 z-30">
+        <section className="bg-white border-b border-[#e2e8f0] py-3.5 shadow-xs sticky top-0 z-30">
           <div className="wrap">
             <div className="flex flex-wrap items-center justify-between gap-4">
               {/* Quick Specs Icons */}
               <div className="flex flex-wrap items-center gap-5 sm:gap-8 text-xs text-[#374151]">
                 {specs.sqft && (
                   <div className="flex items-center gap-2">
-                    <Home className="w-4 h-4 text-[#ba470c]" />
+                    <Home className="w-4 h-4 text-[#1d4ed8]" />
                     <div>
-                      <span className="font-extrabold text-[#242520]">{specs.sqft}</span>
-                      <span className="text-[11px] text-[#676860] ml-1">Sq Ft</span>
+                      <span className="font-extrabold text-[#0f172a]">{specs.sqft}</span>
+                      <span className="text-[11px] text-[#475569] ml-1">Sq Ft</span>
                     </div>
                   </div>
                 )}
 
                 {specs.bedrooms && (
                   <div className="flex items-center gap-2">
-                    <Bed className="w-4 h-4 text-[#ba470c]" />
+                    <Bed className="w-4 h-4 text-[#1d4ed8]" />
                     <div>
-                      <span className="font-extrabold text-[#242520]">{specs.bedrooms.replace(/bed/i, "").trim()}</span>
-                      <span className="text-[11px] text-[#676860] ml-1">Bedrooms</span>
+                      <span className="font-extrabold text-[#0f172a]">{specs.bedrooms.replace(/bed/i, "").trim()}</span>
+                      <span className="text-[11px] text-[#475569] ml-1">Bedrooms</span>
                     </div>
                   </div>
                 )}
 
                 {specs.bathrooms && (
                   <div className="flex items-center gap-2">
-                    <Bath className="w-4 h-4 text-[#ba470c]" />
+                    <Bath className="w-4 h-4 text-[#1d4ed8]" />
                     <div>
-                      <span className="font-extrabold text-[#242520]">{specs.bathrooms.replace(/bath/i, "").trim()}</span>
-                      <span className="text-[11px] text-[#676860] ml-1">Bathrooms</span>
+                      <span className="font-extrabold text-[#0f172a]">{specs.bathrooms.replace(/bath/i, "").trim()}</span>
+                      <span className="text-[11px] text-[#475569] ml-1">Bathrooms</span>
                     </div>
                   </div>
                 )}
 
                 {specs.hasLoft && (
                   <div className="flex items-center gap-2 hidden md:flex">
-                    <Layers className="w-4 h-4 text-[#ba470c]" />
+                    <Layers className="w-4 h-4 text-[#1d4ed8]" />
                     <div>
-                      <span className="font-extrabold text-[#242520]">Loft</span>
-                      <span className="text-[11px] text-[#676860] ml-1">Included</span>
+                      <span className="font-extrabold text-[#0f172a]">Loft</span>
+                      <span className="text-[11px] text-[#475569] ml-1">Included</span>
                     </div>
                   </div>
                 )}
 
                 <div className="flex items-center gap-2 hidden lg:flex">
-                  <Wrench className="w-4 h-4 text-[#ba470c]" />
+                  <Wrench className="w-4 h-4 text-[#1d4ed8]" />
                   <div>
-                    <span className="font-extrabold text-[#242520]">{specs.qualityBadge}</span>
-                    <span className="text-[11px] text-[#676860] ml-1">Quality</span>
+                    <span className="font-extrabold text-[#0f172a]">{specs.qualityBadge}</span>
+                    <span className="text-[11px] text-[#475569] ml-1">Quality</span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2 hidden xl:flex">
-                  <Truck className="w-4 h-4 text-[#ba470c]" />
+                  <Truck className="w-4 h-4 text-[#1d4ed8]" />
                   <div>
-                    <span className="font-extrabold text-[#242520]">{specs.buildType}</span>
-                    <span className="text-[11px] text-[#676860] ml-1">Built</span>
+                    <span className="font-extrabold text-[#0f172a]">{specs.buildType}</span>
+                    <span className="text-[11px] text-[#475569] ml-1">Built</span>
                   </div>
                 </div>
               </div>
@@ -409,7 +409,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
               {/* Right Quote CTA Button */}
               <Link
                 href="/quote"
-                className="bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-xs uppercase tracking-wider px-6 py-2.5 rounded-[10px] transition-all flex items-center gap-1.5 shadow-xs ml-auto shrink-0"
+                className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs uppercase tracking-wider px-6 py-2.5 rounded-[10px] transition-all flex items-center gap-1.5 shadow-xs ml-auto shrink-0"
               >
                 <span>Request a Quote</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -436,8 +436,8 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
             {/* Optional Introduction Section */}
             {article.introduction && article.introduction.trim() ? (
               <section id="introduction" className="space-y-4">
-                <div className="border-l-4 border-[#ffab46] pl-3">
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#242520] tracking-tight">
+                <div className="border-l-4 border-[#38bdf8] pl-3">
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#0f172a] tracking-tight">
                     Introduction
                   </h2>
                 </div>
@@ -459,8 +459,8 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
               </section>
             ) : hasExplicitModelSpecs ? (
               <section id="introduction" className="space-y-4">
-                <div className="border-l-4 border-[#ffab46] pl-3">
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#242520] tracking-tight">
+                <div className="border-l-4 border-[#38bdf8] pl-3">
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#0f172a] tracking-tight">
                     Introduction
                   </h2>
                 </div>
@@ -469,7 +469,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
                 </p>
                 {specs.price && (
                   <p className="text-sm sm:text-base text-[#374151] leading-relaxed">
-                    Built with high-quality materials and precision factory tolerances, the {displayTitle} offers dependable craftsmanship with package pricing starting at <strong className="text-[#242520]">{specs.price}</strong>.
+                    Built with high-quality materials and precision factory tolerances, the {displayTitle} offers dependable craftsmanship with package pricing starting at <strong className="text-[#0f172a]">{specs.price}</strong>.
                   </p>
                 )}
               </section>
@@ -477,7 +477,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
 
             {/* Section: Video Walkthrough */}
             {videoEmbed && !videoEmbed.includes("dQw4w9WgXcQ") && (
-              <section id="video-tour" className="relative aspect-video w-full rounded-[18px] overflow-hidden bg-black shadow-lg border border-[#e3dfd5] my-6">
+              <section id="video-tour" className="relative aspect-video w-full rounded-[18px] overflow-hidden bg-black shadow-lg border border-[#e2e8f0] my-6">
                 <iframe
                   src={videoEmbed}
                   title={displayTitle}
@@ -491,11 +491,11 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
             {/* Editorial Pull Quote Box (Only when genuine pullQuote is authored) */}
             {pullQuoteText && pullQuoteText.trim() && (
               <div className="p-6 bg-[#fdfbf7] rounded-[18px] border border-[#fef3c7] relative overflow-hidden my-6">
-                <Quote className="w-10 h-10 text-[#ffab46]/20 absolute -right-1 -bottom-1 pointer-events-none" />
-                <p className="text-sm sm:text-base font-bold text-[#242520] italic leading-relaxed">
+                <Quote className="w-10 h-10 text-[#38bdf8]/20 absolute -right-1 -bottom-1 pointer-events-none" />
+                <p className="text-sm sm:text-base font-bold text-[#0f172a] italic leading-relaxed">
                   &ldquo;{pullQuoteText}&rdquo;
                 </p>
-                <div className="text-xs font-bold text-[#ba470c] mt-2">
+                <div className="text-xs font-bold text-[#1d4ed8] mt-2">
                   — {pullQuoteAttribution}
                 </div>
               </div>
@@ -504,8 +504,8 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
             {/* Section 2: Key Features Grid (Only when authentic custom features exist) */}
             {hasCustomFeatures && keyFeaturesList.length > 0 && (
               <section id="key-features" className="space-y-4 pt-2">
-                <div className="border-l-4 border-[#ffab46] pl-3">
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#242520] tracking-tight">
+                <div className="border-l-4 border-[#38bdf8] pl-3">
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#0f172a] tracking-tight">
                     Key Features
                   </h2>
                 </div>
@@ -516,16 +516,16 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
                     return (
                       <div
                         key={idx}
-                        className="p-4 bg-white rounded-[14px] border border-[#e3dfd5] shadow-2xs flex items-start gap-3.5 hover:border-[#ffab46] transition-all"
+                        className="p-4 bg-white rounded-[14px] border border-[#e2e8f0] shadow-2xs flex items-start gap-3.5 hover:border-[#38bdf8] transition-all"
                       >
-                        <div className="w-10 h-10 rounded-xl bg-[#fef3c7] text-[#ba470c] flex items-center justify-center shrink-0 shadow-2xs">
+                        <div className="w-10 h-10 rounded-xl bg-[#fef3c7] text-[#1d4ed8] flex items-center justify-center shrink-0 shadow-2xs">
                           <Icon className="w-5 h-5" />
                         </div>
                         <div className="space-y-0.5">
-                          <h3 className="text-xs sm:text-sm font-black text-[#242520]">
+                          <h3 className="text-xs sm:text-sm font-black text-[#0f172a]">
                             {feature.title}
                           </h3>
-                          <p className="text-[11px] sm:text-xs text-[#676860] leading-snug">
+                          <p className="text-[11px] sm:text-xs text-[#475569] leading-snug">
                             {feature.desc}
                           </p>
                         </div>
@@ -542,8 +542,8 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
             </section>
 
             {/* In-Article Blueprint & Estimate Card */}
-            <section id="pricing-customization" className="p-6 sm:p-8 bg-gradient-to-br from-[#242520] to-[#1c1f26] text-white rounded-[20px] shadow-xl space-y-4 border border-[#ffab46]/30">
-              <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#ffab46]">
+            <section id="pricing-customization" className="p-6 sm:p-8 bg-gradient-to-br from-[#0f172a] to-[#1c1f26] text-white rounded-[20px] shadow-xl space-y-4 border border-[#38bdf8]/30">
+              <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#38bdf8]">
                 <ShieldCheck className="w-4 h-4" />
                 <span>Precision Factory Engineering &amp; Nationwide Delivery</span>
               </div>
@@ -556,7 +556,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
               <div className="pt-2 flex flex-wrap gap-3">
                 <Link
                   href="/quote"
-                  className="bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-xs uppercase tracking-wider py-3 px-5 rounded-[10px] transition-all flex items-center gap-2 shadow-sm"
+                  className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs uppercase tracking-wider py-3 px-5 rounded-[10px] transition-all flex items-center gap-2 shadow-sm"
                 >
                   <span>Request Custom Build Quote</span>
                   <ArrowRight className="w-4 h-4" />
@@ -572,15 +572,15 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
 
             {/* Article Tags */}
             {article.tags && article.tags.length > 0 && (
-              <div className="pt-4 border-t border-[#e3dfd5] flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold text-[#676860] flex items-center gap-1 mr-2">
-                  <Tag className="w-3.5 h-3.5 text-[#ba470c]" />
+              <div className="pt-4 border-t border-[#e2e8f0] flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold text-[#475569] flex items-center gap-1 mr-2">
+                  <Tag className="w-3.5 h-3.5 text-[#1d4ed8]" />
                   <span>Tags:</span>
                 </span>
                 {article.tags.map((tag: string, idx: number) => (
                   <span
                     key={idx}
-                    className="px-3 py-1 bg-white hover:bg-[#e3dfd5] border border-[#e3dfd5] text-[#242520] text-xs font-semibold rounded-full transition-colors"
+                    className="px-3 py-1 bg-white hover:bg-[#e2e8f0] border border-[#e2e8f0] text-[#0f172a] text-xs font-semibold rounded-full transition-colors"
                   >
                     #{tag}
                   </span>
@@ -595,36 +595,36 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-20">
             
             {/* Card 1: Get a Personalized Quote */}
-            <div className="bg-white border border-[#e3dfd5] rounded-[20px] p-6 shadow-xs space-y-4">
+            <div className="bg-white border border-[#e2e8f0] rounded-[20px] p-6 shadow-xs space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#fef3c7] text-[#ba470c] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#fef3c7] text-[#1d4ed8] flex items-center justify-center shrink-0">
                   <FileText className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm sm:text-base font-black text-[#242520] leading-tight">
+                  <h3 className="text-sm sm:text-base font-black text-[#0f172a] leading-tight">
                     Get a Personalized Quote
                   </h3>
-                  <p className="text-[11px] text-[#676860] mt-0.5">
+                  <p className="text-[11px] text-[#475569] mt-0.5">
                     Fast turnkey estimates
                   </p>
                 </div>
               </div>
-              <p className="text-xs text-[#676860] leading-relaxed">
+              <p className="text-xs text-[#475569] leading-relaxed">
                 Interested in the {displayTitle} or a custom design? Our team can help you plan and price your build.
               </p>
               <div className="space-y-2 pt-1">
                 <Link
                   href="/quote"
-                  className="w-full py-3 bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider rounded-[10px] transition-all flex items-center justify-center gap-1.5 shadow-xs"
+                  className="w-full py-3 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black uppercase tracking-wider rounded-[10px] transition-all flex items-center justify-center gap-1.5 shadow-xs"
                 >
                   <span>Request a Quote</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
                   href="/floor-plans"
-                  className="w-full py-2.5 bg-white hover:bg-gray-50 text-[#242520] border border-[#e3dfd5] text-xs font-bold rounded-[10px] transition-all flex items-center justify-center gap-1.5"
+                  className="w-full py-2.5 bg-white hover:bg-gray-50 text-[#0f172a] border border-[#e2e8f0] text-xs font-bold rounded-[10px] transition-all flex items-center justify-center gap-1.5"
                 >
-                  <Download className="w-3.5 h-3.5 text-[#676860]" />
+                  <Download className="w-3.5 h-3.5 text-[#475569]" />
                   <span>Download Brochure</span>
                 </Link>
               </div>
@@ -632,49 +632,49 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
 
             {/* Card 2: Key Specs Table (Only for explicit model showcases) */}
             {hasExplicitModelSpecs && (
-              <div className="bg-white border border-[#e3dfd5] rounded-[20px] p-6 shadow-xs space-y-3">
-                <h3 className="text-sm font-black text-[#242520] uppercase tracking-wider border-b border-[#f1f3f7] pb-2.5">
+              <div className="bg-white border border-[#e2e8f0] rounded-[20px] p-6 shadow-xs space-y-3">
+                <h3 className="text-sm font-black text-[#0f172a] uppercase tracking-wider border-b border-[#f1f3f7] pb-2.5">
                   Key Specs
                 </h3>
                 <div className="divide-y divide-[#f1f3f7] text-xs">
                   {specs.sqft && (
                     <div className="py-2 flex items-center justify-between">
-                      <span className="text-[#676860]">Square Footage</span>
-                      <span className="font-bold text-[#242520]">{specs.sqft}</span>
+                      <span className="text-[#475569]">Square Footage</span>
+                      <span className="font-bold text-[#0f172a]">{specs.sqft}</span>
                     </div>
                   )}
                   {specs.bedrooms && (
                     <div className="py-2 flex items-center justify-between">
-                      <span className="text-[#676860]">Bedrooms</span>
-                      <span className="font-bold text-[#242520]">{specs.bedrooms.replace(/bed/i, "").trim()}</span>
+                      <span className="text-[#475569]">Bedrooms</span>
+                      <span className="font-bold text-[#0f172a]">{specs.bedrooms.replace(/bed/i, "").trim()}</span>
                     </div>
                   )}
                   {specs.bathrooms && (
                     <div className="py-2 flex items-center justify-between">
-                      <span className="text-[#676860]">Bathrooms</span>
-                      <span className="font-bold text-[#242520]">{specs.bathrooms.replace(/bath/i, "").trim()}</span>
+                      <span className="text-[#475569]">Bathrooms</span>
+                      <span className="font-bold text-[#0f172a]">{specs.bathrooms.replace(/bath/i, "").trim()}</span>
                     </div>
                   )}
                   {specs.hasLoft && (
                     <div className="py-2 flex items-center justify-between">
-                      <span className="text-[#676860]">Stories</span>
-                      <span className="font-bold text-[#242520]">{specs.hasLoft ? "1 + Loft" : "1 Story"}</span>
+                      <span className="text-[#475569]">Stories</span>
+                      <span className="font-bold text-[#0f172a]">{specs.hasLoft ? "1 + Loft" : "1 Story"}</span>
                     </div>
                   )}
                   {specs.buildingType && (
                     <div className="py-2 flex items-center justify-between">
-                      <span className="text-[#676860]">Style</span>
-                      <span className="font-bold text-[#242520]">{specs.buildingType}</span>
+                      <span className="text-[#475569]">Style</span>
+                      <span className="font-bold text-[#0f172a]">{specs.buildingType}</span>
                     </div>
                   )}
                   <div className="py-2 flex items-center justify-between">
-                    <span className="text-[#676860]">Build Type</span>
-                    <span className="font-bold text-[#242520]">{specs.buildType}</span>
+                    <span className="text-[#475569]">Build Type</span>
+                    <span className="font-bold text-[#0f172a]">{specs.buildType}</span>
                   </div>
                   {specs.price && (
                     <div className="py-2.5 flex items-center justify-between font-black text-sm">
-                      <span className="text-[#242520]">Starting Price</span>
-                      <span className="text-[#ba470c] text-base">{specs.price}</span>
+                      <span className="text-[#0f172a]">Starting Price</span>
+                      <span className="text-[#1d4ed8] text-base">{specs.price}</span>
                     </div>
                   )}
                 </div>
@@ -683,12 +683,12 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
 
             {/* Card 3: Related Articles */}
             {relatedArticles.length > 0 && (
-              <div className="bg-white border border-[#e3dfd5] rounded-[20px] p-6 shadow-xs space-y-3.5">
+              <div className="bg-white border border-[#e2e8f0] rounded-[20px] p-6 shadow-xs space-y-3.5">
                 <div className="flex items-center justify-between border-b border-[#f1f3f7] pb-2.5">
-                  <h3 className="text-sm font-black text-[#242520] uppercase tracking-wider">
+                  <h3 className="text-sm font-black text-[#0f172a] uppercase tracking-wider">
                     Related Articles
                   </h3>
-                  <Link href="/blogs" className="text-[11px] font-bold text-[#ba470c] hover:underline">
+                  <Link href="/blogs" className="text-[11px] font-bold text-[#1d4ed8] hover:underline">
                     View All →
                   </Link>
                 </div>
@@ -707,7 +707,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
                         href={`/blogs/${relCat}/${rel.slug}`}
                         className="flex items-center gap-3 p-2 rounded-xl hover:bg-[#f8f9fa] transition-all group"
                       >
-                        <div className="relative w-16 h-14 rounded-lg overflow-hidden bg-gray-100 shrink-0 border border-[#e3dfd5]">
+                        <div className="relative w-16 h-14 rounded-lg overflow-hidden bg-gray-100 shrink-0 border border-[#e2e8f0]">
                           <Image
                             src={rel.image || "/modularcabins-logo.png"}
                             alt={relTitle}
@@ -717,14 +717,14 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
                           />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <h4 className="text-xs font-black text-[#242520] group-hover:text-[#ba470c] transition-colors leading-snug line-clamp-2">
+                          <h4 className="text-xs font-black text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors leading-snug line-clamp-2">
                             {relTitle}
                           </h4>
-                          <div className="text-[10px] text-[#676860] mt-0.5">
+                          <div className="text-[10px] text-[#475569] mt-0.5">
                             {rel.date} • {rel.readTime || "5 min read"}
                           </div>
                         </div>
-                        <ChevronRight className="w-4 h-4 text-[#9ca3af] group-hover:text-[#ba470c] group-hover:translate-x-0.5 transition-all shrink-0" />
+                        <ChevronRight className="w-4 h-4 text-[#9ca3af] group-hover:text-[#1d4ed8] group-hover:translate-x-0.5 transition-all shrink-0" />
                       </Link>
                     );
                   })}
@@ -733,8 +733,8 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
             )}
 
             {/* Card 4: Planning Your Dream Cabin? */}
-            <div className="bg-[#242520] text-white p-6 sm:p-7 rounded-[22px] shadow-xl space-y-4 border border-white/10 relative overflow-hidden">
-              <div className="w-10 h-10 rounded-xl bg-[#ffab46]/20 text-[#ffab46] flex items-center justify-center">
+            <div className="bg-[#0f172a] text-white p-6 sm:p-7 rounded-[22px] shadow-xl space-y-4 border border-white/10 relative overflow-hidden">
+              <div className="w-10 h-10 rounded-xl bg-[#38bdf8]/20 text-[#38bdf8] flex items-center justify-center">
                 <Home className="w-5 h-5" />
               </div>
               <div>
@@ -747,7 +747,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
               </div>
               <Link
                 href="/contact"
-                className="w-full py-3 bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider rounded-[10px] transition-all flex items-center justify-center gap-1.5 shadow-xs"
+                className="w-full py-3 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black uppercase tracking-wider rounded-[10px] transition-all flex items-center justify-center gap-1.5 shadow-xs"
               >
                 <span>Speak with Our Experts</span>
                 <ArrowRight className="w-3.5 h-3.5" />

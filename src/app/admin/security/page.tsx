@@ -173,12 +173,12 @@ export default function AdminSecurityPage() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300 pb-12 max-w-4xl">
       {/* Header */}
-      <div className="border-b border-[#e3dfd5] pb-5">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#242520] font-serif flex items-center gap-2.5">
-          <KeyRound className="w-7 h-7 text-[#ffab46]" />
+      <div className="border-b border-[#e2e8f0] pb-5">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0f172a] font-serif flex items-center gap-2.5">
+          <KeyRound className="w-7 h-7 text-[#38bdf8]" />
           <span>Security & Two-Factor Authentication</span>
         </h1>
-        <p className="text-xs sm:text-sm text-[#676860] mt-1 font-medium">
+        <p className="text-xs sm:text-sm text-[#475569] mt-1 font-medium">
           Protect your administrative credentials with standard RFC 6238 TOTP authenticator app verification and session controls.
         </p>
       </div>
@@ -197,8 +197,8 @@ export default function AdminSecurityPage() {
       )}
 
       {/* 2FA Status Card */}
-      <div className="bg-white rounded-[22px] border border-[#e3dfd5] p-6 sm:p-8 shadow-xs space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#e3dfd5]">
+      <div className="bg-white rounded-[22px] border border-[#e2e8f0] p-6 sm:p-8 shadow-xs space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#e2e8f0]">
           <div className="flex items-center gap-4">
             <div
               className={`w-12 h-12 rounded-2xl flex items-center justify-center ${
@@ -208,10 +208,10 @@ export default function AdminSecurityPage() {
               {currentUser?.twoFactorEnabled ? <ShieldCheck className="w-6 h-6" /> : <ShieldAlert className="w-6 h-6" />}
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-[#242520]">
+              <h2 className="text-base sm:text-lg font-bold text-[#0f172a]">
                 Authenticator App (TOTP)
               </h2>
-              <p className="text-xs text-[#676860] mt-0.5">
+              <p className="text-xs text-[#475569] mt-0.5">
                 {currentUser?.twoFactorEnabled
                   ? "2FA is active. Verification code required at every login."
                   : "2FA is not yet enabled. Enable to prevent unauthorized account access."}
@@ -235,13 +235,13 @@ export default function AdminSecurityPage() {
           <div>
             {setupStep === "idle" && (
               <div className="space-y-4">
-                <p className="text-xs text-[#676860] leading-relaxed">
+                <p className="text-xs text-[#475569] leading-relaxed">
                   Use an authenticator application such as Google Authenticator, Microsoft Authenticator, 1Password, or Apple Keychain to generate time-based one-time codes.
                 </p>
                 <button
                   onClick={handleStart2FASetup}
                   disabled={isProcessing}
-                  className="px-6 py-3 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider shadow-sm transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="px-6 py-3 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black uppercase tracking-wider shadow-sm transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {isProcessing ? <Loader2 className="w-4 h-4 animate-spin" /> : <KeyRound className="w-4 h-4" />}
                   <span>Set Up Two-Factor Authentication</span>
@@ -251,15 +251,15 @@ export default function AdminSecurityPage() {
 
             {setupStep === "setup" && totpData && (
               <div className="space-y-6 pt-2 animate-in fade-in">
-                <div className="p-5 rounded-2xl bg-[#f8f9fa] border border-[#e3dfd5] space-y-4">
-                  <h3 className="text-xs font-black uppercase tracking-wider text-[#242520]">
+                <div className="p-5 rounded-2xl bg-[#f8f9fa] border border-[#e2e8f0] space-y-4">
+                  <h3 className="text-xs font-black uppercase tracking-wider text-[#0f172a]">
                     Step 1: Add Account to Authenticator App
                   </h3>
-                  <p className="text-xs text-[#676860]">
+                  <p className="text-xs text-[#475569]">
                     Enter the following Base32 secret key manually in your authenticator app:
                   </p>
 
-                  <div className="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#e3dfd5] font-mono text-sm font-bold text-[#242520]">
+                  <div className="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#e2e8f0] font-mono text-sm font-bold text-[#0f172a]">
                     <span className="tracking-widest">{totpData.secret}</span>
                     <button
                       onClick={() => {
@@ -267,7 +267,7 @@ export default function AdminSecurityPage() {
                         setCopiedSecret(true);
                         setTimeout(() => setCopiedSecret(false), 2500);
                       }}
-                      className="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-[#ffab46] hover:text-[#242520] text-xs font-bold flex items-center gap-1 transition-colors"
+                      className="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-[#38bdf8] hover:text-[#0f172a] text-xs font-bold flex items-center gap-1 transition-colors"
                     >
                       {copiedSecret ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                       <span>{copiedSecret ? "Copied" : "Copy Secret"}</span>
@@ -287,7 +287,7 @@ export default function AdminSecurityPage() {
                         setCopiedCodes(true);
                         setTimeout(() => setCopiedCodes(false), 2500);
                       }}
-                      className="text-xs font-bold text-[#953606] hover:underline flex items-center gap-1"
+                      className="text-xs font-bold text-[#1e40af] hover:underline flex items-center gap-1"
                     >
                       {copiedCodes ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                       <span>{copiedCodes ? "Codes Copied" : "Copy All Codes"}</span>
@@ -296,7 +296,7 @@ export default function AdminSecurityPage() {
                   <p className="text-xs text-[#713f12]">
                     If you lose access to your authenticator app, each single-use recovery code will grant login access.
                   </p>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 font-mono text-xs font-bold text-[#242520]">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 font-mono text-xs font-bold text-[#0f172a]">
                     {totpData.recoveryCodes.map((code, idx) => (
                       <div key={idx} className="p-2 bg-white rounded-lg border border-[#fde047] text-center">
                         {code}
@@ -308,7 +308,7 @@ export default function AdminSecurityPage() {
                 {/* Verification Form */}
                 <form onSubmit={handleVerify2FA} className="space-y-4 pt-2">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#242520] mb-1">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#0f172a] mb-1">
                       Step 3: Enter 6-Digit Code from App
                     </label>
                     <input
@@ -318,7 +318,7 @@ export default function AdminSecurityPage() {
                       placeholder="e.g. 482910"
                       value={verifyCode}
                       onChange={(e) => setVerifyCode(e.target.value.replace(/\D/g, ""))}
-                      className="w-full sm:w-64 px-4 py-3 text-lg font-mono font-black text-center tracking-[0.3em] rounded-xl border border-[#e3dfd5] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ffab46]"
+                      className="w-full sm:w-64 px-4 py-3 text-lg font-mono font-black text-center tracking-[0.3em] rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#38bdf8]"
                     />
                   </div>
 
@@ -326,14 +326,14 @@ export default function AdminSecurityPage() {
                     <button
                       type="button"
                       onClick={() => setSetupStep("idle")}
-                      className="px-4 py-2.5 rounded-xl border border-[#e3dfd5] text-xs font-bold text-[#676860] hover:bg-gray-100"
+                      className="px-4 py-2.5 rounded-xl border border-[#e2e8f0] text-xs font-bold text-[#475569] hover:bg-gray-100"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       disabled={isProcessing || verifyCode.length !== 6}
-                      className="px-6 py-2.5 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center gap-2 cursor-pointer"
+                      className="px-6 py-2.5 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center gap-2 cursor-pointer"
                     >
                       {isProcessing && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                       <span>Verify & Activate 2FA</span>
@@ -345,10 +345,10 @@ export default function AdminSecurityPage() {
           </div>
         ) : (
           <div className="space-y-4 pt-2">
-            <h3 className="text-xs font-black uppercase tracking-wider text-[#242520]">
+            <h3 className="text-xs font-black uppercase tracking-wider text-[#0f172a]">
               Disable Two-Factor Authentication
             </h3>
-            <p className="text-xs text-[#676860]">
+            <p className="text-xs text-[#475569]">
               To turn off 2FA, enter your current account password to confirm your identity.
             </p>
 
@@ -359,7 +359,7 @@ export default function AdminSecurityPage() {
                 placeholder="Enter current password"
                 value={disablePassword}
                 onChange={(e) => setDisablePassword(e.target.value)}
-                className="w-full sm:w-72 px-3.5 py-2.5 text-xs rounded-xl border border-[#e3dfd5] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-red-500 font-medium"
+                className="w-full sm:w-72 px-3.5 py-2.5 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-red-500 font-medium"
               />
               <button
                 type="submit"
@@ -375,12 +375,12 @@ export default function AdminSecurityPage() {
       </div>
 
       {/* Session Security Card */}
-      <div className="bg-white rounded-[22px] border border-[#e3dfd5] p-6 sm:p-8 shadow-xs space-y-4">
-        <h2 className="text-base sm:text-lg font-bold text-[#242520] flex items-center gap-2">
-          <Lock className="w-5 h-5 text-[#ba470c]" />
+      <div className="bg-white rounded-[22px] border border-[#e2e8f0] p-6 sm:p-8 shadow-xs space-y-4">
+        <h2 className="text-base sm:text-lg font-bold text-[#0f172a] flex items-center gap-2">
+          <Lock className="w-5 h-5 text-[#1d4ed8]" />
           <span>Active Sessions & Device Management</span>
         </h2>
-        <p className="text-xs text-[#676860] leading-relaxed">
+        <p className="text-xs text-[#475569] leading-relaxed">
           Admin sessions automatically expire after 1 hour of inactivity. If you suspect unauthorized access from another device or location, you can instantly terminate all active sessions.
         </p>
 

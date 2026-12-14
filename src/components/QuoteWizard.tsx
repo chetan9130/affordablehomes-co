@@ -241,7 +241,7 @@ export default function QuoteWizard() {
           particleCount: 80,
           spread: 70,
           origin: { y: 0.6 },
-          colors: ["#ffab46", "#0f1218", "#16a34a", "#dc2626"],
+          colors: ["#38bdf8", "#0f1218", "#16a34a", "#dc2626"],
         });
       } catch {}
     } catch (errCause: unknown) {
@@ -278,39 +278,39 @@ export default function QuoteWizard() {
           Quote Request Received
         </span>
 
-        <h2 className="text-2xl sm:text-3xl font-black text-[#242520] tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-black text-[#0f172a] tracking-tight">
           Thank You, {formData.name || "Valued Client"}!
         </h2>
 
         <p className="text-sm sm:text-base text-gray-600 mt-2 max-w-lg mx-auto leading-relaxed">
           Your itemized quotation request for{" "}
-          <strong className="text-[#242520] font-bold">{selectedModel.name}</strong>{" "}
+          <strong className="text-[#0f172a] font-bold">{selectedModel.name}</strong>{" "}
           has been delivered directly to our manufacturing & engineering desk.
         </p>
 
         {quoteReferenceId && (
           <div className="my-6 inline-flex items-center gap-2 bg-gray-50 border border-gray-200 px-4 py-2 rounded-lg text-xs font-mono font-bold text-gray-800">
             <span>Reference ID:</span>
-            <span className="text-[#ba470c] font-black">{quoteReferenceId}</span>
+            <span className="text-[#1d4ed8] font-black">{quoteReferenceId}</span>
           </div>
         )}
 
-        <div className="bg-[#f7f5ef] border border-[#e3dfd5] rounded-xl p-5 my-6 text-left space-y-2 text-xs sm:text-sm">
+        <div className="bg-[#f8fafc] border border-[#e2e8f0] rounded-xl p-5 my-6 text-left space-y-2 text-xs sm:text-sm">
           <div className="flex justify-between pb-2 border-b border-gray-200 font-semibold">
             <span className="text-gray-500">Selected Model:</span>
-            <span className="text-[#242520] font-bold">{selectedModel.name}</span>
+            <span className="text-[#0f172a] font-bold">{selectedModel.name}</span>
           </div>
           <div className="flex justify-between pb-2 border-b border-gray-200">
             <span className="text-gray-500">Estimated Turnkey Amount:</span>
-            <span className="text-[#ba470c] font-black text-base">{formatPrice(totalEstimate)}</span>
+            <span className="text-[#1d4ed8] font-black text-base">{formatPrice(totalEstimate)}</span>
           </div>
           <div className="flex justify-between pb-2 border-b border-gray-200">
             <span className="text-gray-500">Project Timeline:</span>
-            <span className="text-[#242520]">{formData.timeline}</span>
+            <span className="text-[#0f172a]">{formData.timeline}</span>
           </div>
           <div className="flex justify-between">
             <span className="text-gray-500">Contact Email:</span>
-            <span className="text-[#242520] font-medium">{formData.email}</span>
+            <span className="text-[#0f172a] font-medium">{formData.email}</span>
           </div>
         </div>
 
@@ -326,7 +326,7 @@ export default function QuoteWizard() {
               setIsSubmitted(false);
               setSelectedOptions([]);
             }}
-            className="w-full sm:w-auto px-6 py-3 rounded-[9px] bg-gray-100 hover:bg-gray-200 text-[#242520] text-xs font-black uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full sm:w-auto px-6 py-3 rounded-[9px] bg-gray-100 hover:bg-gray-200 text-[#0f172a] text-xs font-black uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Configure Another Quote</span>
@@ -334,7 +334,7 @@ export default function QuoteWizard() {
 
           <Link
             href="/buildings"
-            className="w-full sm:w-auto px-6 py-3 rounded-[9px] bg-[#0f1218] hover:bg-[#ffab46] text-white hover:text-[#242520] text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-6 py-3 rounded-[9px] bg-[#0f1218] hover:bg-[#38bdf8] text-white hover:text-[#0f172a] text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2"
           >
             <span>Browse All Models</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -363,10 +363,10 @@ export default function QuoteWizard() {
           <div className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
             <div className="p-4 sm:p-5 border-b border-gray-100 flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#ba470c] block">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#1d4ed8] block">
                   Selected Model
                 </span>
-                <h2 className="text-base sm:text-lg font-black text-[#242520] mt-0.5 line-clamp-1">
+                <h2 className="text-base sm:text-lg font-black text-[#0f172a] mt-0.5 line-clamp-1">
                   {selectedModel.name}
                 </h2>
               </div>
@@ -376,7 +376,7 @@ export default function QuoteWizard() {
                 <button
                   type="button"
                   onClick={() => setModelDropdownOpen(!modelDropdownOpen)}
-                  className="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-[#242520] text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-[#0f172a] text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   <span>Switch</span>
                   <ChevronDown className={`w-3.5 h-3.5 transition-transform ${modelDropdownOpen ? "rotate-180" : ""}`} />
@@ -395,15 +395,15 @@ export default function QuoteWizard() {
                         onClick={() => handleModelChange(m)}
                         className={`w-full text-left p-2.5 rounded-lg text-xs transition-colors flex items-center justify-between ${
                           selectedModel.id === m.id
-                            ? "bg-amber-50 text-[#ba470c] font-black"
+                            ? "bg-amber-50 text-[#1d4ed8] font-black"
                             : "hover:bg-gray-50 text-gray-800 font-medium"
                         }`}
                       >
                         <div className="line-clamp-1 pr-2">
-                          <div className="font-bold text-[#242520]">{m.name}</div>
+                          <div className="font-bold text-[#0f172a]">{m.name}</div>
                           <div className="text-[10px] text-gray-400">{m.category} • {m.sqft > 0 ? `${m.sqft} sqft` : m.dimensions}</div>
                         </div>
-                        <span className="text-[11px] font-black shrink-0 text-[#ba470c]">
+                        <span className="text-[11px] font-black shrink-0 text-[#1d4ed8]">
                           {formatPrice(m.startingPrice || (typeof m.price === "number" ? m.price : 75000))}
                         </span>
                       </button>
@@ -437,19 +437,19 @@ export default function QuoteWizard() {
               <div className="grid grid-cols-3 gap-2 text-center text-xs">
                 <div className="bg-white border border-gray-200/80 rounded-lg p-2">
                   <span className="text-[10px] text-gray-400 uppercase font-bold block">Area</span>
-                  <span className="font-black text-[#242520]">
+                  <span className="font-black text-[#0f172a]">
                     {selectedModel.sqft > 0 ? `${selectedModel.sqft} sq ft` : selectedModel.dimensions || "Engineered"}
                   </span>
                 </div>
                 <div className="bg-white border border-gray-200/80 rounded-lg p-2">
                   <span className="text-[10px] text-gray-400 uppercase font-bold block">Layout</span>
-                  <span className="font-black text-[#242520]">
+                  <span className="font-black text-[#0f172a]">
                     {selectedModel.bedrooms > 0 ? `${selectedModel.bedrooms} Bed` : "Open Module"}
                   </span>
                 </div>
                 <div className="bg-white border border-gray-200/80 rounded-lg p-2">
                   <span className="text-[10px] text-gray-400 uppercase font-bold block">Baths</span>
-                  <span className="font-black text-[#242520]">
+                  <span className="font-black text-[#0f172a]">
                     {selectedModel.bathrooms > 0 ? `${selectedModel.bathrooms} Bath` : "1 Module"}
                   </span>
                 </div>
@@ -467,8 +467,8 @@ export default function QuoteWizard() {
           <div className="bg-white border border-gray-200 rounded-2xl shadow-sm p-5 space-y-3">
             <div className="flex items-center justify-between pb-2 border-b border-gray-100">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#ba470c]" />
-                <h3 className="text-sm font-black text-[#242520] uppercase tracking-wider">
+                <Sparkles className="w-4 h-4 text-[#1d4ed8]" />
+                <h3 className="text-sm font-black text-[#0f172a] uppercase tracking-wider">
                   Optional Upgrades
                 </h3>
               </div>
@@ -484,21 +484,21 @@ export default function QuoteWizard() {
                     onClick={() => toggleOption(opt.id)}
                     className={`flex items-start gap-3 p-3 rounded-xl border text-xs cursor-pointer transition-all ${
                       checked
-                        ? "bg-amber-50/70 border-[#ffab46] ring-1 ring-[#ffab46]"
+                        ? "bg-amber-50/70 border-[#38bdf8] ring-1 ring-[#38bdf8]"
                         : "bg-white border-gray-200 hover:border-gray-300"
                     }`}
                   >
                     <div
                       className={`w-4 h-4 rounded mt-0.5 flex items-center justify-center shrink-0 transition-colors ${
-                        checked ? "bg-[#ba470c] text-white" : "border border-gray-300 bg-white"
+                        checked ? "bg-[#1d4ed8] text-white" : "border border-gray-300 bg-white"
                       }`}
                     >
                       {checked && <Check className="w-3 h-3 stroke-[3]" />}
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-[#242520]">{opt.name}</span>
-                        <span className="font-black text-[#ba470c] ml-2">+{formatPrice(opt.price)}</span>
+                        <span className="font-bold text-[#0f172a]">{opt.name}</span>
+                        <span className="font-black text-[#1d4ed8] ml-2">+{formatPrice(opt.price)}</span>
                       </div>
                       <p className="text-[11px] text-gray-500 mt-0.5">{opt.desc}</p>
                     </div>
@@ -510,7 +510,7 @@ export default function QuoteWizard() {
 
           {/* Price Summary Breakdown */}
           <div className="bg-[#0f1218] text-white rounded-2xl p-6 shadow-md space-y-4">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#ffab46] block">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-[#38bdf8] block">
               Estimated Investment
             </span>
 
@@ -520,14 +520,14 @@ export default function QuoteWizard() {
                 <span className="font-bold text-white">{formatPrice(basePrice)}</span>
               </div>
               {optionsTotal > 0 && (
-                <div className="flex justify-between text-[#ffab46]">
+                <div className="flex justify-between text-[#38bdf8]">
                   <span>Selected Upgrades ({selectedOptions.length}):</span>
                   <span className="font-bold">+{formatPrice(optionsTotal)}</span>
                 </div>
               )}
               <div className="pt-3 border-t border-white/10 flex justify-between items-baseline">
                 <span className="text-sm font-bold">Estimated Total:</span>
-                <span className="text-2xl sm:text-3xl font-black text-[#ffab46]">
+                <span className="text-2xl sm:text-3xl font-black text-[#38bdf8]">
                   {formatPrice(totalEstimate)}
                 </span>
               </div>
@@ -547,7 +547,7 @@ export default function QuoteWizard() {
               <span className="text-xs font-bold text-[#dc2626] uppercase tracking-wider block mb-1">
                 Direct Engineering Review
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#242520] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#0f172a] tracking-tight">
                 Request Your Custom Quote
               </h2>
               <p className="text-xs sm:text-sm text-gray-500 mt-1 leading-relaxed">
@@ -569,7 +569,7 @@ export default function QuoteWizard() {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="e.g. John Miller"
-                      className="w-full text-xs sm:text-sm pl-10 pr-3.5 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#ffab46] focus:ring-2 focus:ring-[#ffab46]/20 transition-all font-medium text-[#242520]"
+                      className="w-full text-xs sm:text-sm pl-10 pr-3.5 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/20 transition-all font-medium text-[#0f172a]"
                     />
                     <User className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   </div>
@@ -586,7 +586,7 @@ export default function QuoteWizard() {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="e.g. john@example.com"
-                      className="w-full text-xs sm:text-sm pl-10 pr-3.5 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#ffab46] focus:ring-2 focus:ring-[#ffab46]/20 transition-all font-medium text-[#242520]"
+                      className="w-full text-xs sm:text-sm pl-10 pr-3.5 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/20 transition-all font-medium text-[#0f172a]"
                     />
                     <Mail className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   </div>
@@ -606,7 +606,7 @@ export default function QuoteWizard() {
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       placeholder="e.g. (555) 123-4567"
-                      className="w-full text-xs sm:text-sm pl-10 pr-3.5 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#ffab46] focus:ring-2 focus:ring-[#ffab46]/20 transition-all font-medium text-[#242520]"
+                      className="w-full text-xs sm:text-sm pl-10 pr-3.5 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/20 transition-all font-medium text-[#0f172a]"
                     />
                     <Phone className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   </div>
@@ -623,7 +623,7 @@ export default function QuoteWizard() {
                       value={formData.zip}
                       onChange={(e) => setFormData({ ...formData, zip: e.target.value })}
                       placeholder="e.g. 78701 or Austin, TX"
-                      className="w-full text-xs sm:text-sm pl-10 pr-3.5 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#ffab46] focus:ring-2 focus:ring-[#ffab46]/20 transition-all font-medium text-[#242520]"
+                      className="w-full text-xs sm:text-sm pl-10 pr-3.5 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/20 transition-all font-medium text-[#0f172a]"
                     />
                     <MapPin className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   </div>
@@ -648,7 +648,7 @@ export default function QuoteWizard() {
                       onClick={() => setFormData({ ...formData, timeline: t })}
                       className={`p-2.5 rounded-xl border text-xs font-bold text-center transition-all cursor-pointer ${
                         formData.timeline === t
-                          ? "bg-[#0f1218] text-[#ffab46] border-[#0f1218] shadow-sm"
+                          ? "bg-[#0f1218] text-[#38bdf8] border-[#0f1218] shadow-sm"
                           : "bg-white text-gray-700 border-gray-200 hover:border-gray-300"
                       }`}
                     >
@@ -676,7 +676,7 @@ export default function QuoteWizard() {
                       onClick={() => setFormData({ ...formData, propertyStatus: p })}
                       className={`p-2.5 rounded-xl border text-xs font-bold text-center transition-all cursor-pointer ${
                         formData.propertyStatus === p
-                          ? "bg-[#0f1218] text-[#ffab46] border-[#0f1218] shadow-sm"
+                          ? "bg-[#0f1218] text-[#38bdf8] border-[#0f1218] shadow-sm"
                           : "bg-white text-gray-700 border-gray-200 hover:border-gray-300"
                       }`}
                     >
@@ -696,7 +696,7 @@ export default function QuoteWizard() {
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                   placeholder="Tell us about your property, foundation preference (slab, crawlspace, subterranean), off-grid requirements, or custom floor plan adjustments..."
-                  className="w-full text-xs sm:text-sm p-3.5 rounded-xl border border-gray-300 focus:outline-none focus:border-[#ffab46] focus:ring-2 focus:ring-[#ffab46]/20 transition-all font-medium text-[#242520]"
+                  className="w-full text-xs sm:text-sm p-3.5 rounded-xl border border-gray-300 focus:outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/20 transition-all font-medium text-[#0f172a]"
                 />
               </div>
 
@@ -728,7 +728,7 @@ export default function QuoteWizard() {
                   <span>256-Bit SSL Encrypted • Zero Spam Guarantee</span>
                 </span>
                 <span className="flex items-center gap-1">
-                  <Award className="w-3.5 h-3.5 text-[#ba470c]" />
+                  <Award className="w-3.5 h-3.5 text-[#1d4ed8]" />
                   <span>Licensed Structural Engineering Network</span>
                 </span>
               </div>

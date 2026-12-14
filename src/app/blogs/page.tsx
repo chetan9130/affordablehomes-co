@@ -72,7 +72,7 @@ export default async function BlogsIndexPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white pt-4 pb-20 text-[#242520]">
+    <div className="min-h-screen bg-white pt-4 pb-20 text-[#0f172a]">
       {/* Schema.org CollectionPage Injection */}
       <script
         type="application/ld+json"
@@ -81,15 +81,15 @@ export default async function BlogsIndexPage() {
 
       <div className="wrap">
         {/* Header */}
-        <div className="py-6 border-b border-[#e3dfd5] mb-8">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c] mb-2">
-            <BookOpen className="w-4 h-4 text-[#ffab46]" />
+        <div className="py-6 border-b border-[#e2e8f0] mb-8">
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8] mb-2">
+            <BookOpen className="w-4 h-4 text-[#38bdf8]" />
             <span>ModularCabins.com Knowledge Hub</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#242520]">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#0f172a]">
             All Blogs &amp; Construction Guides
           </h1>
-          <p className="text-sm sm:text-base text-[#676860] max-w-2xl mt-2 leading-relaxed">
+          <p className="text-sm sm:text-base text-[#475569] max-w-2xl mt-2 leading-relaxed">
             Browse all {articles.length} comprehensive guides, cost breakdowns, factory tours, and permitting advice to help you build your dream home.
           </p>
         </div>

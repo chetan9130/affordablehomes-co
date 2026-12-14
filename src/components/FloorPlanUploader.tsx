@@ -116,7 +116,7 @@ export default function FloorPlanUploader() {
   };
 
   return (
-    <div className="card p-6 sm:p-8 text-[#242520] bg-white">
+    <div className="card p-6 sm:p-8 text-[#0f172a] bg-white">
       {!isSubmitted ? (
         <form onSubmit={handleSubmit} className="space-y-6">
           {submitError && (
@@ -126,7 +126,7 @@ export default function FloorPlanUploader() {
           )}
           {/* Drag and Drop Zone */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c] mb-2.5">
+            <label className="block text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8] mb-2.5">
               1. Floor Plan Document (PDF, PNG, JPG or CAD)
             </label>
 
@@ -138,10 +138,10 @@ export default function FloorPlanUploader() {
               onClick={() => inputRef.current?.click()}
               className={`cursor-pointer relative border-2 border-dashed rounded-[14px] p-8 text-center transition-all duration-300 ${
                 dragActive
-                  ? "border-[#ffab46] bg-[#fdfaf2]"
+                  ? "border-[#38bdf8] bg-[#fdfaf2]"
                   : file
-                  ? "border-[#ffab46] bg-[#fdfaf2]"
-                  : "border-[#dfe2e7] bg-[#f7f5ef]/60 hover:border-[#ffab46] hover:bg-white"
+                  ? "border-[#38bdf8] bg-[#fdfaf2]"
+                  : "border-[#dfe2e7] bg-[#f8fafc]/60 hover:border-[#38bdf8] hover:bg-white"
               }`}
             >
               <input
@@ -154,12 +154,12 @@ export default function FloorPlanUploader() {
 
               {file ? (
                 <div className="flex flex-col items-center justify-center space-y-2">
-                  <div className="w-12 h-12 rounded-full bg-[#ffab46]/15 text-[#ba470c] flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-full bg-[#38bdf8]/15 text-[#1d4ed8] flex items-center justify-center">
                     <FileCheck2 className="w-6 h-6" />
                   </div>
                   <div>
-                    <div className="text-sm font-bold text-[#242520]">{file.name}</div>
-                    <div className="text-xs text-[#676860]">
+                    <div className="text-sm font-bold text-[#0f172a]">{file.name}</div>
+                    <div className="text-xs text-[#475569]">
                       {(file.size / (1024 * 1024)).toFixed(2)} MB • Ready for evaluation
                     </div>
                   </div>
@@ -169,21 +169,21 @@ export default function FloorPlanUploader() {
                       e.stopPropagation();
                       setFile(null);
                     }}
-                    className="text-xs text-[#ba470c] hover:underline font-bold pt-1"
+                    className="text-xs text-[#1d4ed8] hover:underline font-bold pt-1"
                   >
                     Change File
                   </button>
                 </div>
               ) : (
                 <div className="flex flex-col items-center justify-center space-y-2">
-                  <div className="w-12 h-12 rounded-full bg-[#ffab46]/15 text-[#ba470c] flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-full bg-[#38bdf8]/15 text-[#1d4ed8] flex items-center justify-center">
                     <UploadCloud className="w-6 h-6" />
                   </div>
                   <div>
-                    <div className="text-sm font-black text-[#242520]">
+                    <div className="text-sm font-black text-[#0f172a]">
                       Click to upload or drag & drop blueprint
                     </div>
-                    <div className="text-xs text-[#676860] mt-0.5">
+                    <div className="text-xs text-[#475569] mt-0.5">
                       PDF, PNG, JPG, DWG, DXF up to 50MB
                     </div>
                   </div>
@@ -194,14 +194,14 @@ export default function FloorPlanUploader() {
 
           {/* Contact & Project Specifics */}
           <div className="space-y-4">
-            <label className="block text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
+            <label className="block text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
               2. Project & Contact Information
             </label>
 
             {isAuthenticated && customer && (
-              <div className="p-2.5 bg-amber-50/80 border border-amber-200 rounded-xl flex items-center justify-between text-xs text-[#242520]">
+              <div className="p-2.5 bg-amber-50/80 border border-amber-200 rounded-xl flex items-center justify-between text-xs text-[#0f172a]">
                 <div className="flex items-center gap-2 truncate">
-                  <span className="w-5 h-5 rounded-full bg-[#ffab46] text-[#242520] flex items-center justify-center text-[10px] font-black shrink-0">
+                  <span className="w-5 h-5 rounded-full bg-[#38bdf8] text-[#0f172a] flex items-center justify-center text-[10px] font-black shrink-0">
                     {customer.name ? customer.name.charAt(0).toUpperCase() : "U"}
                   </span>
                   <span className="truncate">
@@ -216,7 +216,7 @@ export default function FloorPlanUploader() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-[#242520] mb-1">
+                <label className="block text-xs font-bold text-[#0f172a] mb-1">
                   Full Name *
                 </label>
                 <input
@@ -225,12 +225,12 @@ export default function FloorPlanUploader() {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="John Doe"
-                  className="w-full bg-[#f7f5ef] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#242520] focus:outline-none focus:border-[#ffab46] rounded-[9px]"
+                  className="w-full bg-[#f8fafc] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#38bdf8] rounded-[9px]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#242520] mb-1">
+                <label className="block text-xs font-bold text-[#0f172a] mb-1">
                   Email Address *
                 </label>
                 <input
@@ -239,12 +239,12 @@ export default function FloorPlanUploader() {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="amishbuiltbuildings@gmail.com"
-                  className="w-full bg-[#f7f5ef] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#242520] focus:outline-none focus:border-[#ffab46] rounded-[9px]"
+                  className="w-full bg-[#f8fafc] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#38bdf8] rounded-[9px]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#242520] mb-1">
+                <label className="block text-xs font-bold text-[#0f172a] mb-1">
                   Phone Number *
                 </label>
                 <input
@@ -253,12 +253,12 @@ export default function FloorPlanUploader() {
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   placeholder="+1-812-595-4033"
-                  className="w-full bg-[#f7f5ef] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#242520] focus:outline-none focus:border-[#ffab46] rounded-[9px]"
+                  className="w-full bg-[#f8fafc] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#38bdf8] rounded-[9px]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#242520] mb-1">
+                <label className="block text-xs font-bold text-[#0f172a] mb-1">
                   Build Site ZIP Code *
                 </label>
                 <input
@@ -267,13 +267,13 @@ export default function FloorPlanUploader() {
                   value={form.zip}
                   onChange={(e) => setForm({ ...form, zip: e.target.value })}
                   placeholder="e.g. 78701"
-                  className="w-full bg-[#f7f5ef] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#242520] focus:outline-none focus:border-[#ffab46] rounded-[9px]"
+                  className="w-full bg-[#f8fafc] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#38bdf8] rounded-[9px]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#242520] mb-1">
+              <label className="block text-xs font-bold text-[#0f172a] mb-1">
                 Approximate Target Square Footage
               </label>
               <input
@@ -281,12 +281,12 @@ export default function FloorPlanUploader() {
                 value={form.approximateSqFt}
                 onChange={(e) => setForm({ ...form, approximateSqFt: e.target.value })}
                 placeholder="e.g. 1,600 sq ft"
-                className="w-full bg-[#f7f5ef] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#242520] focus:outline-none focus:border-[#ffab46] rounded-[9px]"
+                className="w-full bg-[#f8fafc] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#38bdf8] rounded-[9px]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#242520] mb-1">
+              <label className="block text-xs font-bold text-[#0f172a] mb-1">
                 Special Architectural Requirements or Notes
               </label>
               <textarea
@@ -294,7 +294,7 @@ export default function FloorPlanUploader() {
                 value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
                 placeholder="Detail any desired ceiling heights, porch overhangs, exterior finish materials, or timeline goals..."
-                className="w-full bg-[#f7f5ef] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#242520] focus:outline-none focus:border-[#ffab46] rounded-[9px]"
+                className="w-full bg-[#f8fafc] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#38bdf8] rounded-[9px]"
               />
             </div>
           </div>
@@ -316,22 +316,22 @@ export default function FloorPlanUploader() {
             </button>
           </div>
 
-          <div className="flex items-center justify-center gap-2 text-xs text-[#676860]">
-            <Shield className="w-3.5 h-3.5 text-[#ffab46]" />
+          <div className="flex items-center justify-center gap-2 text-xs text-[#475569]">
+            <Shield className="w-3.5 h-3.5 text-[#38bdf8]" />
             <span>Your architectural documents and contact details are 100% confidential.</span>
           </div>
         </form>
       ) : (
         /* Success Screen */
         <div className="text-center py-10 space-y-4 animate-in zoom-in-95 duration-200">
-          <div className="w-16 h-16 rounded-full bg-[#ffab46]/15 text-[#ba470c] flex items-center justify-center mx-auto">
+          <div className="w-16 h-16 rounded-full bg-[#38bdf8]/15 text-[#1d4ed8] flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-8 h-8 text-emerald-600" />
           </div>
-          <h3 className="text-2xl font-black uppercase text-[#242520]">
+          <h3 className="text-2xl font-black uppercase text-[#0f172a]">
             Blueprint Dispatched Successfully
           </h3>
-          <p className="text-xs sm:text-sm text-[#676860] max-w-md mx-auto leading-relaxed">
-            Thank you, <span className="text-[#242520] font-bold">{form.name}</span>. Your floor plan has been assigned to our engineering department. An estimator will review your load lines and provide an itemized proposal within 24–48 hours.
+          <p className="text-xs sm:text-sm text-[#475569] max-w-md mx-auto leading-relaxed">
+            Thank you, <span className="text-[#0f172a] font-bold">{form.name}</span>. Your floor plan has been assigned to our engineering department. An estimator will review your load lines and provide an itemized proposal within 24–48 hours.
           </p>
           <div className="pt-2">
             <button

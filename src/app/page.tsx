@@ -200,20 +200,20 @@ export default async function HomePage() {
       <NearMeSection />
 
       {/* 8. TRENDING HOMES (5-Column Product Grid) */}
-      <section className="py-12 sm:py-16 bg-[#f7f5ef]">
+      <section className="py-12 sm:py-16 bg-[#f8fafc]">
         <div className="wrap">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
             <div>
-              <h2 className="text-2xl sm:text-4xl font-black tracking-[-1.3px] text-[#242520] m-0">
+              <h2 className="text-2xl sm:text-4xl font-black tracking-[-1.3px] text-[#0f172a] m-0">
                 Trending Homes
               </h2>
-              <p className="text-sm sm:text-base text-[#676860] mt-1.5 mb-0">
+              <p className="text-sm sm:text-base text-[#475569] mt-1.5 mb-0">
                 Popular modular homes customers are exploring now.
               </p>
             </div>
             <Link
               href="/buildings"
-              className="text-[#ba470c] hover:text-[#953606] font-extrabold text-sm sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto"
+              className="text-[#1d4ed8] hover:text-[#1e40af] font-extrabold text-sm sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto"
             >
               View Trending Homes →
             </Link>
@@ -227,8 +227,8 @@ export default async function HomePage() {
               ))}
             </div>
           ) : (
-            <div className="text-center py-10 px-4 bg-white rounded-[14px] border border-[#e3dfd5] text-[#676860]">
-              <p className="text-sm font-semibold text-[#242520]">No trending models available at this moment.</p>
+            <div className="text-center py-10 px-4 bg-white rounded-[14px] border border-[#e2e8f0] text-[#475569]">
+              <p className="text-sm font-semibold text-[#0f172a]">No trending models available at this moment.</p>
               <p className="text-xs mt-1">Explore our custom blueprint and modular options.</p>
             </div>
           )}

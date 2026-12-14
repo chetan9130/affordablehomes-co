@@ -163,32 +163,32 @@ export default async function PricingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#242520]">
+    <div className="min-h-screen bg-white text-[#0f172a]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       {/* Breadcrumbs */}
-      <div className="border-b border-[#e3dfd5] bg-[#fbfbfc]">
-        <div className="wrap py-3 text-xs text-[#676860] flex items-center gap-2">
-          <Link href="/" className="hover:text-[#242520] transition-colors">Home</Link>
+      <div className="border-b border-[#e2e8f0] bg-[#fbfbfc]">
+        <div className="wrap py-3 text-xs text-[#475569] flex items-center gap-2">
+          <Link href="/" className="hover:text-[#0f172a] transition-colors">Home</Link>
           <span>/</span>
-          <span className="text-[#ba470c] font-bold">Pricing & Packages</span>
+          <span className="text-[#1d4ed8] font-bold">Pricing & Packages</span>
         </div>
       </div>
 
       {/* Hero Section with Accurate Modular Home Picture */}
-      <section className="py-12 sm:py-16 bg-gradient-to-b from-[#f8f9fa] to-white border-b border-[#e3dfd5]">
+      <section className="py-12 sm:py-16 bg-gradient-to-b from-[#f8f9fa] to-white border-b border-[#e2e8f0]">
         <div className="wrap">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c] bg-[#fef3c7] px-3.5 py-1.5 rounded-full">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8] bg-[#fef3c7] px-3.5 py-1.5 rounded-full">
                 <span>Direct-From-Factory Pricing</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-[-1.5px] text-[#242520] leading-[1.05] font-display">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-[-1.5px] text-[#0f172a] leading-[1.05] font-display">
                 Transparent Modular Home Pricing &amp; Packages
               </h1>
 
@@ -198,31 +198,31 @@ export default async function PricingPage() {
 
               {/* Value Highlights */}
               <div className="grid grid-cols-3 gap-3 pt-2">
-                <div className="p-3.5 rounded-xl bg-white border border-[#e3dfd5] shadow-2xs">
-                  <div className="text-xl sm:text-2xl font-black text-[#242520] font-display">15%–25%</div>
-                  <div className="text-[11px] font-semibold text-[#676860]">Average Savings</div>
+                <div className="p-3.5 rounded-xl bg-white border border-[#e2e8f0] shadow-2xs">
+                  <div className="text-xl sm:text-2xl font-black text-[#0f172a] font-display">15%–25%</div>
+                  <div className="text-[11px] font-semibold text-[#475569]">Average Savings</div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-white border border-[#e3dfd5] shadow-2xs">
+                <div className="p-3.5 rounded-xl bg-white border border-[#e2e8f0] shadow-2xs">
                   <div className="text-xl sm:text-2xl font-black text-emerald-700 font-display">8–16 Wks</div>
-                  <div className="text-[11px] font-semibold text-[#676860]">Move-In Speed</div>
+                  <div className="text-[11px] font-semibold text-[#475569]">Move-In Speed</div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-white border border-[#e3dfd5] shadow-2xs">
-                  <div className="text-xl sm:text-2xl font-black text-[#ba470c] font-display">100%</div>
-                  <div className="text-[11px] font-semibold text-[#676860]">Price Certainty</div>
+                <div className="p-3.5 rounded-xl bg-white border border-[#e2e8f0] shadow-2xs">
+                  <div className="text-xl sm:text-2xl font-black text-[#1d4ed8] font-display">100%</div>
+                  <div className="text-[11px] font-semibold text-[#475569]">Price Certainty</div>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href="/quote"
-                  className="px-6 py-3.5 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-xs uppercase tracking-wider transition-all shadow-md inline-flex items-center gap-2"
+                  className="px-6 py-3.5 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs uppercase tracking-wider transition-all shadow-md inline-flex items-center gap-2"
                 >
                   <span>Get Instant Turnkey Quote</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/floor-plans"
-                  className="px-6 py-3.5 rounded-xl bg-white hover:bg-stone-50 border border-[#d5d9e0] text-[#242520] font-bold text-xs uppercase tracking-wider transition-all"
+                  className="px-6 py-3.5 rounded-xl bg-white hover:bg-stone-50 border border-[#d5d9e0] text-[#0f172a] font-bold text-xs uppercase tracking-wider transition-all"
                 >
                   <span>Browse Floor Plans</span>
                 </Link>
@@ -231,7 +231,7 @@ export default async function PricingPage() {
 
             {/* Right: Accurate Modular Home Hero Picture */}
             <div className="lg:col-span-5 relative">
-              <div className="relative aspect-[4/3] rounded-[22px] overflow-hidden border border-[#e3dfd5] shadow-2xl group">
+              <div className="relative aspect-[4/3] rounded-[22px] overflow-hidden border border-[#e2e8f0] shadow-2xl group">
                 <Image
                   src={ACCURATE_MODULAR_HERO_IMAGE}
                   alt="The Modern Craftsman Modular Residence — Precision Factory-Built Modular Home by ModularCabins.com"
@@ -247,7 +247,7 @@ export default async function PricingPage() {
                   </span>
                 </div>
                 <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-black/75 backdrop-blur-md text-white border border-white/15">
-                  <div className="text-xs uppercase font-extrabold tracking-wider text-[#ffab46]">
+                  <div className="text-xs uppercase font-extrabold tracking-wider text-[#38bdf8]">
                     The Modern Craftsman Modular Residence
                   </div>
                   <div className="text-sm font-bold mt-0.5 text-white/95">
@@ -267,13 +267,13 @@ export default async function PricingPage() {
       <section className="py-16 bg-white">
         <div className="wrap">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
               Package Architecture &amp; Specifications
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#242520] tracking-tight font-display mt-1">
+            <h2 className="text-3xl sm:text-4xl font-black text-[#0f172a] tracking-tight font-display mt-1">
               Choose Your Architectural Package Tier
             </h2>
-            <p className="text-xs sm:text-sm text-[#676860] mt-2">
+            <p className="text-xs sm:text-sm text-[#475569] mt-2">
               Every package is precision-engineered to meet or exceed your local state residential building codes (IRC) and climate requirements.
             </p>
           </div>
@@ -284,12 +284,12 @@ export default async function PricingPage() {
                 key={tier.name}
                 className={`relative flex flex-col justify-between rounded-[22px] overflow-hidden transition-all ${
                   tier.popular
-                    ? "bg-[#242520] text-white shadow-2xl ring-2 ring-[#ffab46] scale-[1.02]"
-                    : "bg-[#f8f9fa] text-[#242520] border border-[#e3dfd5] hover:shadow-lg"
+                    ? "bg-[#0f172a] text-white shadow-2xl ring-2 ring-[#38bdf8] scale-[1.02]"
+                    : "bg-[#f8f9fa] text-[#0f172a] border border-[#e2e8f0] hover:shadow-lg"
                 }`}
               >
                 {tier.popular && (
-                  <div className="absolute top-3 right-3 z-20 bg-[#ffab46] text-[#242520] text-[10px] font-black uppercase tracking-widest px-3.5 py-1 rounded-full shadow-md">
+                  <div className="absolute top-3 right-3 z-20 bg-[#38bdf8] text-[#0f172a] text-[10px] font-black uppercase tracking-widest px-3.5 py-1 rounded-full shadow-md">
                     Most Popular
                   </div>
                 )}
@@ -311,19 +311,19 @@ export default async function PricingPage() {
 
                 <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#ba470c] mb-1">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#1d4ed8] mb-1">
                       {tier.tagline}
                     </div>
-                    <h3 className={`text-xl sm:text-2xl font-black tracking-tight ${tier.popular ? "text-white" : "text-[#242520]"}`}>
+                    <h3 className={`text-xl sm:text-2xl font-black tracking-tight ${tier.popular ? "text-white" : "text-[#0f172a]"}`}>
                       {tier.name}
                     </h3>
-                    <p className={`text-xs mt-2 leading-relaxed ${tier.popular ? "text-gray-300" : "text-[#676860]"}`}>
+                    <p className={`text-xs mt-2 leading-relaxed ${tier.popular ? "text-gray-300" : "text-[#475569]"}`}>
                       {tier.description}
                     </p>
 
-                    <div className="mt-5 mb-5 pb-5 border-b border-[#e3dfd5]/30 flex items-baseline gap-1.5">
+                    <div className="mt-5 mb-5 pb-5 border-b border-[#e2e8f0]/30 flex items-baseline gap-1.5">
                       <span className="text-3xl sm:text-4xl font-black tracking-tight">{tier.basePrice}</span>
-                      <span className={`text-xs font-semibold ${tier.popular ? "text-gray-400" : "text-[#676860]"}`}>{tier.unit}</span>
+                      <span className={`text-xs font-semibold ${tier.popular ? "text-gray-400" : "text-[#475569]"}`}>{tier.unit}</span>
                     </div>
 
                     <div className="space-y-3 mb-6">
@@ -332,7 +332,7 @@ export default async function PricingPage() {
                       </div>
                       {tier.features.map((f, idx) => (
                         <div key={idx} className="flex items-start gap-2.5 text-xs">
-                          <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${tier.popular ? "text-[#ffab46]" : "text-[#ba470c]"}`} />
+                          <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${tier.popular ? "text-[#38bdf8]" : "text-[#1d4ed8]"}`} />
                           <span className={tier.popular ? "text-gray-200" : "text-[#4b5563]"}>{f}</span>
                         </div>
                       ))}
@@ -343,8 +343,8 @@ export default async function PricingPage() {
                     href={tier.ctaHref}
                     className={`w-full text-center py-3.5 px-4 rounded-[12px] font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
                       tier.popular
-                        ? "bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] shadow-md"
-                        : "bg-[#242520] hover:bg-[#262830] text-white"
+                        ? "bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] shadow-md"
+                        : "bg-[#0f172a] hover:bg-[#262830] text-white"
                     }`}
                   >
                     <span>{tier.ctaText}</span>
@@ -358,30 +358,30 @@ export default async function PricingPage() {
       </section>
 
       {/* Cost Breakdown & Transparency Matrix */}
-      <section className="py-16 bg-[#f8f9fa] border-y border-[#e3dfd5]">
+      <section className="py-16 bg-[#f8f9fa] border-y border-[#e2e8f0]">
         <div className="wrap max-w-5xl">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
               Turnkey Cost Architecture
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-[#242520] tracking-tight font-display mt-1">
+            <h2 className="text-2xl sm:text-4xl font-black text-[#0f172a] tracking-tight font-display mt-1">
               Where Does Your Investment Go?
             </h2>
-            <p className="text-xs sm:text-sm text-[#676860] mt-2">
+            <p className="text-xs sm:text-sm text-[#475569] mt-2">
               A comprehensive turnkey breakdown of a modular home project from factory floor to finished occupancy.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             {COST_BREAKDOWN.map((item, idx) => (
-              <div key={idx} className="bg-white p-6 rounded-[18px] border border-[#e3dfd5] shadow-sm hover:shadow-md transition-shadow">
+              <div key={idx} className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] shadow-sm hover:shadow-md transition-shadow">
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <h3 className="font-bold text-sm text-[#242520]">{item.phase}</h3>
-                  <span className="text-xs font-black bg-[#fef3c7] text-[#ba470c] px-3 py-1 rounded-full">
+                  <h3 className="font-bold text-sm text-[#0f172a]">{item.phase}</h3>
+                  <span className="text-xs font-black bg-[#fef3c7] text-[#1d4ed8] px-3 py-1 rounded-full">
                     {item.percentage}
                   </span>
                 </div>
-                <p className="text-xs text-[#676860] leading-relaxed">
+                <p className="text-xs text-[#475569] leading-relaxed">
                   {item.details}
                 </p>
               </div>
@@ -394,51 +394,51 @@ export default async function PricingPage() {
       <section className="py-16 bg-white">
         <div className="wrap max-w-5xl">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
               Head-To-Head Comparison
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-[#242520] tracking-tight font-display mt-1">
+            <h2 className="text-2xl sm:text-4xl font-black text-[#0f172a] tracking-tight font-display mt-1">
               Modular vs. Traditional Site Construction
             </h2>
-            <p className="text-xs sm:text-sm text-[#676860] mt-2">
+            <p className="text-xs sm:text-sm text-[#475569] mt-2">
               See why hundreds of American families are switching to factory precision housing.
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-[18px] border border-[#e3dfd5] shadow-sm">
+          <div className="overflow-x-auto rounded-[18px] border border-[#e2e8f0] shadow-sm">
             <table className="w-full text-left text-xs sm:text-sm border-collapse">
               <thead>
-                <tr className="bg-[#242520] text-white">
+                <tr className="bg-[#0f172a] text-white">
                   <th className="p-4.5 font-bold text-xs uppercase tracking-wider">Factor</th>
-                  <th className="p-4.5 font-bold text-xs uppercase tracking-wider text-[#ffab46]">ModularCabins.com</th>
+                  <th className="p-4.5 font-bold text-xs uppercase tracking-wider text-[#38bdf8]">ModularCabins.com</th>
                   <th className="p-4.5 font-bold text-xs uppercase tracking-wider text-gray-400">Traditional Site-Built</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e3dfd5] text-xs">
+              <tbody className="divide-y divide-[#e2e8f0] text-xs">
                 <tr className="hover:bg-gray-50">
-                  <td className="p-4 font-bold text-[#242520]">Average Timeline</td>
+                  <td className="p-4 font-bold text-[#0f172a]">Average Timeline</td>
                   <td className="p-4 font-bold text-emerald-700 bg-emerald-50/50">8 – 16 Weeks Total (30–50% Faster)</td>
-                  <td className="p-4 text-[#676860]">9 – 18 Months</td>
+                  <td className="p-4 text-[#475569]">9 – 18 Months</td>
                 </tr>
                 <tr className="hover:bg-gray-50">
-                  <td className="p-4 font-bold text-[#242520]">Weather Delay Risk</td>
+                  <td className="p-4 font-bold text-[#0f172a]">Weather Delay Risk</td>
                   <td className="p-4 font-bold text-emerald-700 bg-emerald-50/50">0% (Built indoors in climate control)</td>
-                  <td className="p-4 text-[#676860]">High (Rain, snow, mold vulnerability)</td>
+                  <td className="p-4 text-[#475569]">High (Rain, snow, mold vulnerability)</td>
                 </tr>
                 <tr className="hover:bg-gray-50">
-                  <td className="p-4 font-bold text-[#242520]">Price Certainty</td>
+                  <td className="p-4 font-bold text-[#0f172a]">Price Certainty</td>
                   <td className="p-4 font-bold text-emerald-700 bg-emerald-50/50">Fixed Factory Contract Price</td>
-                  <td className="p-4 text-[#676860]">Frequent 15–30% Cost Overruns</td>
+                  <td className="p-4 text-[#475569]">Frequent 15–30% Cost Overruns</td>
                 </tr>
                 <tr className="hover:bg-gray-50">
-                  <td className="p-4 font-bold text-[#242520]">Energy Efficiency</td>
+                  <td className="p-4 font-bold text-[#0f172a]">Energy Efficiency</td>
                   <td className="p-4 font-bold text-emerald-700 bg-emerald-50/50">Up to 30% lower heating/cooling bills</td>
-                  <td className="p-4 text-[#676860]">Standard baseline code minimums</td>
+                  <td className="p-4 text-[#475569]">Standard baseline code minimums</td>
                 </tr>
                 <tr className="hover:bg-gray-50">
-                  <td className="p-4 font-bold text-[#242520]">Material Waste</td>
+                  <td className="p-4 font-bold text-[#0f172a]">Material Waste</td>
                   <td className="p-4 font-bold text-emerald-700 bg-emerald-50/50">&lt; 2% Waste (Recycled at factory)</td>
-                  <td className="p-4 text-[#676860]">15%–20% Dumpster landfill waste</td>
+                  <td className="p-4 text-[#475569]">15%–20% Dumpster landfill waste</td>
                 </tr>
               </tbody>
             </table>
@@ -447,9 +447,9 @@ export default async function PricingPage() {
       </section>
 
       {/* CTA Box */}
-      <section className="py-16 bg-[#242520] text-white">
+      <section className="py-16 bg-[#0f172a] text-white">
         <div className="wrap max-w-4xl text-center space-y-5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#ffab46] text-xs font-black uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#38bdf8] text-xs font-black uppercase tracking-widest">
             <span>Guaranteed Price Certainty</span>
           </div>
 
@@ -464,7 +464,7 @@ export default async function PricingPage() {
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link
               href="/quote"
-              className="bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-xs uppercase tracking-wider py-4 px-7 rounded-[12px] transition-all flex items-center gap-2 shadow-lg hover:scale-105"
+              className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs uppercase tracking-wider py-4 px-7 rounded-[12px] transition-all flex items-center gap-2 shadow-lg hover:scale-105"
             >
               <span>Request Free Custom Quote</span>
               <ArrowRight className="w-4 h-4" />
@@ -479,7 +479,7 @@ export default async function PricingPage() {
               href="tel:8125954033"
               className="bg-transparent hover:bg-white/5 text-stone-300 hover:text-white font-bold text-xs uppercase tracking-wider py-4 px-7 rounded-[12px] transition-all inline-flex items-center gap-2 border border-white/10"
             >
-              <PhoneCall className="w-4 h-4 text-[#ffab46]" />
+              <PhoneCall className="w-4 h-4 text-[#38bdf8]" />
               <span>Call 812-595-4033</span>
             </a>
           </div>

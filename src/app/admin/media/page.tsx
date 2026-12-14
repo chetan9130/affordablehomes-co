@@ -148,19 +148,19 @@ export default function AdminMediaPage() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300 pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e3dfd5] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e2e8f0] pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#242520] font-serif">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0f172a] font-serif">
             Centralized Media Library
           </h1>
-          <p className="text-xs sm:text-sm text-[#676860] mt-1 font-medium">
+          <p className="text-xs sm:text-sm text-[#475569] mt-1 font-medium">
             Manage high-resolution architectural photography, floor plan blueprints, and website assets in one central repository.
           </p>
         </div>
 
         <button
           onClick={() => setUploadModalOpen(true)}
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Upload Asset</span>
@@ -168,17 +168,17 @@ export default function AdminMediaPage() {
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="flex flex-col md:flex-row items-center justify-between gap-4 bg-white p-4 rounded-[18px] border border-[#e3dfd5] shadow-xs">
+      <div className="flex flex-col md:flex-row items-center justify-between gap-4 bg-white p-4 rounded-[18px] border border-[#e2e8f0] shadow-xs">
         {/* Search */}
         <div className="relative w-full md:w-80">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#676860]" />
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#475569]" />
           <input
             type="text"
             placeholder="Search filenames, alt text..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && fetchAssets()}
-            className="w-full pl-10 pr-4 py-2 text-xs rounded-xl border border-[#e3dfd5] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ffab46] font-medium"
+            className="w-full pl-10 pr-4 py-2 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#38bdf8] font-medium"
           />
         </div>
 
@@ -196,7 +196,7 @@ export default function AdminMediaPage() {
               className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
                 selectedFilter === tab.id
                   ? "bg-[#0f1218] text-white"
-                  : "bg-gray-100 text-[#676860] hover:bg-gray-200"
+                  : "bg-gray-100 text-[#475569] hover:bg-gray-200"
               }`}
             >
               {tab.label}
@@ -207,14 +207,14 @@ export default function AdminMediaPage() {
 
       {/* Media Grid */}
       {isLoading ? (
-        <div className="py-24 text-center text-[#676860] text-xs flex flex-col items-center gap-2 font-medium">
-          <Loader2 className="w-8 h-8 animate-spin text-[#ffab46]" />
+        <div className="py-24 text-center text-[#475569] text-xs flex flex-col items-center gap-2 font-medium">
+          <Loader2 className="w-8 h-8 animate-spin text-[#38bdf8]" />
           <span>Loading media assets...</span>
         </div>
       ) : assets.length === 0 ? (
-        <div className="bg-white rounded-[20px] p-16 text-center text-[#676860] text-xs border border-[#e3dfd5] font-medium shadow-[0_12px_35px_rgba(16,24,40,0.04)]">
-          <ImageIcon className="w-12 h-12 text-[#676860]/40 mx-auto mb-3" />
-          <p className="font-bold text-sm text-[#242520]">No media assets found</p>
+        <div className="bg-white rounded-[20px] p-16 text-center text-[#475569] text-xs border border-[#e2e8f0] font-medium shadow-[0_12px_35px_rgba(16,24,40,0.04)]">
+          <ImageIcon className="w-12 h-12 text-[#475569]/40 mx-auto mb-3" />
+          <p className="font-bold text-sm text-[#0f172a]">No media assets found</p>
           <p className="mt-1">Click &quot;Upload Asset&quot; to add your first photo, CAD package, or PDF blueprint.</p>
         </div>
       ) : (
@@ -226,7 +226,7 @@ export default function AdminMediaPage() {
             return (
               <div
                 key={asset.id}
-                className="group relative bg-white rounded-[16px] border border-[#e3dfd5] overflow-hidden shadow-xs hover:shadow-md hover:border-[#ffab46] transition-all flex flex-col justify-between"
+                className="group relative bg-white rounded-[16px] border border-[#e2e8f0] overflow-hidden shadow-xs hover:shadow-md hover:border-[#38bdf8] transition-all flex flex-col justify-between"
               >
                 {/* Thumbnail Container */}
                 <div
@@ -242,8 +242,8 @@ export default function AdminMediaPage() {
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   ) : (
-                    <div className="flex flex-col items-center text-[#676860] p-4 text-center">
-                      <FileText className="w-10 h-10 text-[#ba470c] mb-1" />
+                    <div className="flex flex-col items-center text-[#475569] p-4 text-center">
+                      <FileText className="w-10 h-10 text-[#1d4ed8] mb-1" />
                       <span className="text-[10px] font-mono font-bold uppercase truncate max-w-full">
                         {asset.filename.split(".").pop()}
                       </span>
@@ -257,7 +257,7 @@ export default function AdminMediaPage() {
                         e.stopPropagation();
                         handleCopy(asset.public_url, asset.id);
                       }}
-                      className="p-2 rounded-lg bg-white/90 hover:bg-white text-[#242520] shadow-sm transition-all hover:scale-110"
+                      className="p-2 rounded-lg bg-white/90 hover:bg-white text-[#0f172a] shadow-sm transition-all hover:scale-110"
                       title="Copy Public URL"
                     >
                       {isCopied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
@@ -276,11 +276,11 @@ export default function AdminMediaPage() {
                 </div>
 
                 {/* Info Bar */}
-                <div className="p-3 border-t border-[#e3dfd5] bg-white">
-                  <p className="text-xs font-bold text-[#242520] truncate" title={asset.filename}>
+                <div className="p-3 border-t border-[#e2e8f0] bg-white">
+                  <p className="text-xs font-bold text-[#0f172a] truncate" title={asset.filename}>
                     {asset.filename}
                   </p>
-                  <div className="flex items-center justify-between text-[10px] text-[#676860] font-mono mt-1">
+                  <div className="flex items-center justify-between text-[10px] text-[#475569] font-mono mt-1">
                     <span>{formatFileSize(asset.file_size)}</span>
                     {isCopied && <span className="text-emerald-600 font-bold">Copied!</span>}
                   </div>
@@ -294,15 +294,15 @@ export default function AdminMediaPage() {
       {/* Upload Asset Modal */}
       {uploadModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-[22px] max-w-lg w-full p-6 space-y-5 border border-[#e3dfd5] shadow-2xl animate-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between border-b border-[#e3dfd5] pb-4">
-              <h3 className="text-lg font-bold text-[#242520] font-serif flex items-center gap-2">
-                <Upload className="w-5 h-5 text-[#ba470c]" />
+          <div className="bg-white rounded-[22px] max-w-lg w-full p-6 space-y-5 border border-[#e2e8f0] shadow-2xl animate-in zoom-in-95 duration-200">
+            <div className="flex items-center justify-between border-b border-[#e2e8f0] pb-4">
+              <h3 className="text-lg font-bold text-[#0f172a] font-serif flex items-center gap-2">
+                <Upload className="w-5 h-5 text-[#1d4ed8]" />
                 <span>Upload & Register Media</span>
               </h3>
               <button
                 onClick={() => setUploadModalOpen(false)}
-                className="p-1.5 rounded-lg text-[#676860] hover:bg-gray-100"
+                className="p-1.5 rounded-lg text-[#475569] hover:bg-gray-100"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -310,7 +310,7 @@ export default function AdminMediaPage() {
 
             <form onSubmit={handleRegisterAsset} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#242520] mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#0f172a] mb-2">
                   Upload via Image Dropper / Cloud File
                 </label>
                 <ImageUpload
@@ -326,7 +326,7 @@ export default function AdminMediaPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#242520] mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#0f172a] mb-1">
                   Public URL
                 </label>
                 <input
@@ -335,12 +335,12 @@ export default function AdminMediaPage() {
                   placeholder="https://... or /media/image.jpg"
                   value={customUrl}
                   onChange={(e) => setCustomUrl(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e3dfd5] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ffab46] font-mono"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#38bdf8] font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#242520] mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#0f172a] mb-1">
                   Filename / Label
                 </label>
                 <input
@@ -348,12 +348,12 @@ export default function AdminMediaPage() {
                   placeholder="e.g. aspen-modular-elevation.jpg"
                   value={customFilename}
                   onChange={(e) => setCustomFilename(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e3dfd5] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ffab46] font-medium"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#38bdf8] font-medium"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#242520] mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#0f172a] mb-1">
                   Alt Text & SEO Description
                 </label>
                 <input
@@ -361,22 +361,22 @@ export default function AdminMediaPage() {
                   placeholder="Architectural steel frame structure..."
                   value={customAltText}
                   onChange={(e) => setCustomAltText(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e3dfd5] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ffab46] font-medium"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#38bdf8] font-medium"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#e3dfd5]">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#e2e8f0]">
                 <button
                   type="button"
                   onClick={() => setUploadModalOpen(false)}
-                  className="px-4 py-2.5 rounded-xl border border-[#e3dfd5] text-xs font-bold text-[#676860] hover:bg-gray-100"
+                  className="px-4 py-2.5 rounded-xl border border-[#e2e8f0] text-xs font-bold text-[#475569] hover:bg-gray-100"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isRegistering || !customUrl}
-                  className="px-5 py-2.5 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center gap-2"
                 >
                   {isRegistering && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Save to Library</span>
@@ -390,7 +390,7 @@ export default function AdminMediaPage() {
       {/* Asset Detail Preview Modal */}
       {selectedAsset && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-[22px] max-w-2xl w-full overflow-hidden border border-[#e3dfd5] shadow-2xl animate-in zoom-in-95 duration-200 flex flex-col max-h-[90vh]">
+          <div className="bg-white rounded-[22px] max-w-2xl w-full overflow-hidden border border-[#e2e8f0] shadow-2xl animate-in zoom-in-95 duration-200 flex flex-col max-h-[90vh]">
             <div className="h-72 sm:h-96 relative bg-[#0b0d11] flex items-center justify-center">
               {selectedAsset.mime_type?.startsWith("image") || selectedAsset.public_url.match(/\.(jpg|jpeg|png|webp|avif)$/i) ? (
                 <Image
@@ -401,7 +401,7 @@ export default function AdminMediaPage() {
                 />
               ) : (
                 <div className="text-center text-white p-6">
-                  <FileText className="w-16 h-16 text-[#ffab46] mx-auto mb-2" />
+                  <FileText className="w-16 h-16 text-[#38bdf8] mx-auto mb-2" />
                   <p className="font-bold text-base">{selectedAsset.filename}</p>
                 </div>
               )}
@@ -416,30 +416,30 @@ export default function AdminMediaPage() {
             <div className="p-6 space-y-4 overflow-y-auto">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <h3 className="font-bold text-lg text-[#242520] font-serif">{selectedAsset.filename}</h3>
-                  <p className="text-xs text-[#676860] mt-0.5">{selectedAsset.alt_text || "No alt text assigned"}</p>
+                  <h3 className="font-bold text-lg text-[#0f172a] font-serif">{selectedAsset.filename}</h3>
+                  <p className="text-xs text-[#475569] mt-0.5">{selectedAsset.alt_text || "No alt text assigned"}</p>
                 </div>
                 <button
                   onClick={() => handleCopy(selectedAsset.public_url, selectedAsset.id)}
-                  className="px-4 py-2 rounded-xl bg-[#0f1218] hover:bg-[#ffab46] text-white hover:text-[#242520] text-xs font-bold flex items-center gap-1.5 transition-colors shrink-0"
+                  className="px-4 py-2 rounded-xl bg-[#0f1218] hover:bg-[#38bdf8] text-white hover:text-[#0f172a] text-xs font-bold flex items-center gap-1.5 transition-colors shrink-0"
                 >
                   {copiedId === selectedAsset.id ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedId === selectedAsset.id ? "Copied!" : "Copy URL"}</span>
                 </button>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#f8f9fa] border border-[#e3dfd5] space-y-2 text-xs font-mono">
-                <div className="flex justify-between text-[#676860]">
+              <div className="p-3.5 rounded-xl bg-[#f8f9fa] border border-[#e2e8f0] space-y-2 text-xs font-mono">
+                <div className="flex justify-between text-[#475569]">
                   <span>MIME Type:</span>
-                  <span className="text-[#242520] font-bold">{selectedAsset.mime_type}</span>
+                  <span className="text-[#0f172a] font-bold">{selectedAsset.mime_type}</span>
                 </div>
-                <div className="flex justify-between text-[#676860]">
+                <div className="flex justify-between text-[#475569]">
                   <span>File Size:</span>
-                  <span className="text-[#242520] font-bold">{formatFileSize(selectedAsset.file_size)}</span>
+                  <span className="text-[#0f172a] font-bold">{formatFileSize(selectedAsset.file_size)}</span>
                 </div>
-                <div className="flex justify-between text-[#676860] truncate">
+                <div className="flex justify-between text-[#475569] truncate">
                   <span>URL:</span>
-                  <a href={selectedAsset.public_url} target="_blank" rel="noreferrer" className="text-[#ba470c] hover:underline flex items-center gap-1">
+                  <a href={selectedAsset.public_url} target="_blank" rel="noreferrer" className="text-[#1d4ed8] hover:underline flex items-center gap-1">
                     <span>{selectedAsset.public_url.slice(0, 35)}...</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>

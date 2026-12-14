@@ -53,7 +53,7 @@ export default async function CollectionsIndexPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white pt-4 pb-20 text-[#242520]">
+    <div className="min-h-screen bg-white pt-4 pb-20 text-[#0f172a]">
       {/* Schema.org Injection */}
       <script
         type="application/ld+json"
@@ -62,15 +62,15 @@ export default async function CollectionsIndexPage() {
 
       <div className="wrap">
         {/* Header */}
-        <div className="py-4 border-b border-[#e3dfd5] mb-8">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c] mb-2">
-            <Layers className="w-4 h-4 text-[#ffab46]" />
+        <div className="py-4 border-b border-[#e2e8f0] mb-8">
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8] mb-2">
+            <Layers className="w-4 h-4 text-[#38bdf8]" />
             <span>Curated Architectural Series</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#242520]">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#0f172a]">
             Home Collections ({collections.length})
           </h1>
-          <p className="text-sm sm:text-base text-[#676860] max-w-2xl mt-2 leading-relaxed">
+          <p className="text-sm sm:text-base text-[#475569] max-w-2xl mt-2 leading-relaxed">
             Browse our pre-engineered collections designed for every lifestyle, lot requirement, and architectural preference. Filter by style, bedroom count, or state builders.
           </p>
         </div>

@@ -60,7 +60,7 @@ export default function AdminHeaderSettingsPage() {
   if (isLoading) {
     return (
       <div className="py-20 text-center text-gray-500 text-xs flex flex-col items-center gap-2">
-        <Loader2 className="w-6 h-6 animate-spin text-[#ffab46]" />
+        <Loader2 className="w-6 h-6 animate-spin text-[#38bdf8]" />
         <span>Loading Header configuration...</span>
       </div>
     );
@@ -68,19 +68,19 @@ export default function AdminHeaderSettingsPage() {
 
   return (
     <form onSubmit={handleSave} className="space-y-6 animate-in fade-in pb-12">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e3dfd5] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e2e8f0] pb-5">
         <div className="flex items-center gap-3">
           <Link
             href="/admin/settings"
-            className="p-2.5 rounded-xl border border-[#d5d9e0] bg-white text-[#242520] hover:bg-[#f7f5ef] transition-all shadow-2xs cursor-pointer"
+            className="p-2.5 rounded-xl border border-[#d5d9e0] bg-white text-[#0f172a] hover:bg-[#f8fafc] transition-all shadow-2xs cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div>
-            <h1 className="text-2xl font-serif font-bold text-[#242520] tracking-tight">
+            <h1 className="text-2xl font-serif font-bold text-[#0f172a] tracking-tight">
               Header & Top Bar Settings
             </h1>
-            <p className="text-xs text-[#676860] mt-0.5 font-medium">
+            <p className="text-xs text-[#475569] mt-0.5 font-medium">
               Configure brand logo, header CTA button, announcement banner, and contact triggers.
             </p>
           </div>
@@ -91,15 +91,15 @@ export default function AdminHeaderSettingsPage() {
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#d5d9e0] bg-white text-[#242520] hover:bg-[#f7f5ef] text-xs font-bold transition-all shadow-2xs"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#d5d9e0] bg-white text-[#0f172a] hover:bg-[#f8fafc] text-xs font-bold transition-all shadow-2xs"
           >
-            <ExternalLink className="w-4 h-4 text-[#ba470c]" />
+            <ExternalLink className="w-4 h-4 text-[#1d4ed8]" />
             <span>View Public Site</span>
           </a>
           <button
             type="submit"
             disabled={isSaving}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
           >
             {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             <span>Save Header</span>
@@ -125,17 +125,17 @@ export default function AdminHeaderSettingsPage() {
       )}
 
       {/* Tabs bar */}
-      <div className="flex items-center gap-2 border-b border-[#e3dfd5] pb-3 text-xs font-bold font-mono">
-        <Link href="/admin/settings" className="px-3 py-1.5 rounded-lg text-[#676860] hover:text-[#242520]">All Settings</Link>
-        <Link href="/admin/settings/header" className="px-3 py-1.5 rounded-lg bg-[#242520] text-white">Header</Link>
-        <Link href="/admin/settings/navigation" className="px-3 py-1.5 rounded-lg text-[#676860] hover:text-[#242520]">Navigation</Link>
-        <Link href="/admin/settings/footer" className="px-3 py-1.5 rounded-lg text-[#676860] hover:text-[#242520]">Footer</Link>
+      <div className="flex items-center gap-2 border-b border-[#e2e8f0] pb-3 text-xs font-bold font-mono">
+        <Link href="/admin/settings" className="px-3 py-1.5 rounded-lg text-[#475569] hover:text-[#0f172a]">All Settings</Link>
+        <Link href="/admin/settings/header" className="px-3 py-1.5 rounded-lg bg-[#0f172a] text-white">Header</Link>
+        <Link href="/admin/settings/navigation" className="px-3 py-1.5 rounded-lg text-[#475569] hover:text-[#0f172a]">Navigation</Link>
+        <Link href="/admin/settings/footer" className="px-3 py-1.5 rounded-lg text-[#475569] hover:text-[#0f172a]">Footer</Link>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
         {/* Logo & Branding */}
-        <div className="bg-white p-6 rounded-[18px] border border-[#e3dfd5] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
-          <h2 className="text-sm font-serif font-bold text-[#242520] border-b border-[#e3dfd5] pb-3">
+        <div className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
+          <h2 className="text-sm font-serif font-bold text-[#0f172a] border-b border-[#e2e8f0] pb-3">
             Branding & Logo
           </h2>
 
@@ -149,20 +149,20 @@ export default function AdminHeaderSettingsPage() {
           />
 
           <div>
-            <label className="block text-xs font-bold text-[#242520] mb-1.5">Company Display Name</label>
+            <label className="block text-xs font-bold text-[#0f172a] mb-1.5">Company Display Name</label>
             <input
               type="text"
               value={settings?.companyName || ""}
               onChange={(e) => setSettings({ ...settings, companyName: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#242520] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
             />
           </div>
         </div>
 
         {/* Top Announcement Bar */}
-        <div className="bg-white p-6 rounded-[18px] border border-[#e3dfd5] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
-          <div className="flex items-center justify-between border-b border-[#e3dfd5] pb-3">
-            <h2 className="text-sm font-serif font-bold text-[#242520]">
+        <div className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
+          <div className="flex items-center justify-between border-b border-[#e2e8f0] pb-3">
+            <h2 className="text-sm font-serif font-bold text-[#0f172a]">
               Announcement Bar
             </h2>
             <div className="flex items-center gap-2">
@@ -171,85 +171,85 @@ export default function AdminHeaderSettingsPage() {
                 id="annEnabled"
                 checked={settings?.announcementEnabled !== false}
                 onChange={(e) => setSettings({ ...settings, announcementEnabled: e.target.checked })}
-                className="rounded text-[#ffab46] focus:ring-[#ffab46] cursor-pointer"
+                className="rounded text-[#38bdf8] focus:ring-[#38bdf8] cursor-pointer"
               />
-              <label htmlFor="annEnabled" className="text-xs font-bold text-[#242520] cursor-pointer">
+              <label htmlFor="annEnabled" className="text-xs font-bold text-[#0f172a] cursor-pointer">
                 Enabled
               </label>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#242520] mb-1.5">Banner Announcement Text</label>
+            <label className="block text-xs font-bold text-[#0f172a] mb-1.5">Banner Announcement Text</label>
             <input
               type="text"
               value={settings?.announcementText || ""}
               onChange={(e) => setSettings({ ...settings, announcementText: e.target.value })}
               placeholder="e.g. Factory-Direct Precision Modular Homes • 2026 Models Available"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#242520] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#242520] mb-1.5">Banner Target URL / Action</label>
+            <label className="block text-xs font-bold text-[#0f172a] mb-1.5">Banner Target URL / Action</label>
             <input
               type="text"
               value={settings?.announcementLink || ""}
               onChange={(e) => setSettings({ ...settings, announcementLink: e.target.value })}
               placeholder="e.g. /buildings"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#242520] font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
             />
           </div>
         </div>
 
         {/* Header CTA & Contact Info */}
-        <div className="bg-white p-6 rounded-[18px] border border-[#e3dfd5] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4 lg:col-span-2">
-          <h2 className="text-sm font-serif font-bold text-[#242520] border-b border-[#e3dfd5] pb-3">
+        <div className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4 lg:col-span-2">
+          <h2 className="text-sm font-serif font-bold text-[#0f172a] border-b border-[#e2e8f0] pb-3">
             Header Actions & Quick Contact
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-[#242520] mb-1.5">Header CTA Button Label</label>
+              <label className="block text-xs font-bold text-[#0f172a] mb-1.5">Header CTA Button Label</label>
               <input
                 type="text"
                 value={settings?.ctaLabel || ""}
                 onChange={(e) => setSettings({ ...settings, ctaLabel: e.target.value })}
                 placeholder="e.g. Get a Free Quote"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#242520] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#242520] mb-1.5">Header CTA Button URL</label>
+              <label className="block text-xs font-bold text-[#0f172a] mb-1.5">Header CTA Button URL</label>
               <input
                 type="text"
                 value={settings?.ctaLink || ""}
                 onChange={(e) => setSettings({ ...settings, ctaLink: e.target.value })}
                 placeholder="e.g. /quote"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#242520] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#242520] mb-1.5">Direct Phone Hotline</label>
+              <label className="block text-xs font-bold text-[#0f172a] mb-1.5">Direct Phone Hotline</label>
               <input
                 type="text"
                 value={settings?.phone || ""}
                 onChange={(e) => setSettings({ ...settings, phone: e.target.value })}
                 placeholder="+1 (812) 595-4033"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#242520] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#242520] mb-1.5">Support Email</label>
+              <label className="block text-xs font-bold text-[#0f172a] mb-1.5">Support Email</label>
               <input
                 type="email"
                 value={settings?.email || ""}
                 onChange={(e) => setSettings({ ...settings, email: e.target.value })}
                 placeholder="amishbuiltbuildings@gmail.com"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#242520] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
               />
             </div>
           </div>

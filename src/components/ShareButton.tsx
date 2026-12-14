@@ -192,23 +192,23 @@ function ShareModal({ item, shareUrl, modalTitle, modalSubtitle, onClose }: Shar
 
       {/* Dialog — clicks DO NOT propagate to backdrop */}
       <div
-        className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-[#e3dfd5] p-6 sm:p-7 z-10 overflow-hidden text-[#242520]"
+        className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-[#e2e8f0] p-6 sm:p-7 z-10 overflow-hidden text-[#0f172a]"
         onClick={stopBubble}
       >
         {/* ── Header ── */}
         <div className="flex items-center justify-between pb-4 border-b border-[#f1f3f7]">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-[#ffab46]/20 flex items-center justify-center text-[#ba470c]">
+            <div className="w-8 h-8 rounded-full bg-[#38bdf8]/20 flex items-center justify-center text-[#1d4ed8]">
               <Share2 className="w-4 h-4" />
             </div>
             <div>
               <h3
                 id="share-modal-title"
-                className="text-base sm:text-lg font-black tracking-tight text-[#242520]"
+                className="text-base sm:text-lg font-black tracking-tight text-[#0f172a]"
               >
                 {modalTitle || "Share This Model"}
               </h3>
-              <p className="text-[11px] text-[#676860] font-medium">
+              <p className="text-[11px] text-[#475569] font-medium">
                 {modalSubtitle || "Send to a friend, contractor, or save for later"}
               </p>
             </div>
@@ -224,7 +224,7 @@ function ShareModal({ item, shareUrl, modalTitle, modalSubtitle, onClose }: Shar
         </div>
 
         {/* ── Mini preview ── */}
-        <div className="my-4 p-3 rounded-2xl bg-[#f7f5ef] border border-[#e3dfd5] flex items-center gap-3.5">
+        <div className="my-4 p-3 rounded-2xl bg-[#f8fafc] border border-[#e2e8f0] flex items-center gap-3.5">
           {item.image && (
             <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-stone-200 shrink-0 border border-white">
               <Image
@@ -239,15 +239,15 @@ function ShareModal({ item, shareUrl, modalTitle, modalSubtitle, onClose }: Shar
           )}
           <div className="flex-1 min-w-0">
             {item.category && (
-              <span className="text-[9px] uppercase tracking-wider font-extrabold text-[#ba470c] block truncate">
+              <span className="text-[9px] uppercase tracking-wider font-extrabold text-[#1d4ed8] block truncate">
                 {item.category}
               </span>
             )}
-            <h4 className="text-xs sm:text-sm font-black text-[#242520] truncate">
+            <h4 className="text-xs sm:text-sm font-black text-[#0f172a] truncate">
               {item.title}
             </h4>
             {item.price && (
-              <span className="text-xs font-black text-[#ba470c] block mt-0.5">
+              <span className="text-xs font-black text-[#1d4ed8] block mt-0.5">
                 {typeof item.price === "number"
                   ? `$${item.price.toLocaleString()}`
                   : item.price}
@@ -258,10 +258,10 @@ function ShareModal({ item, shareUrl, modalTitle, modalSubtitle, onClose }: Shar
 
         {/* ── Copy link ── */}
         <div className="space-y-1.5 mb-5">
-          <label className="text-[11px] font-bold uppercase tracking-wider text-[#676860]">
+          <label className="text-[11px] font-bold uppercase tracking-wider text-[#475569]">
             Copy Direct Link
           </label>
-          <div className="flex items-center gap-2 p-1.5 pl-3 rounded-xl bg-stone-50 border border-[#e3dfd5] focus-within:border-[#ffab46] focus-within:ring-2 focus-within:ring-[#ffab46]/20 transition-all">
+          <div className="flex items-center gap-2 p-1.5 pl-3 rounded-xl bg-stone-50 border border-[#e2e8f0] focus-within:border-[#38bdf8] focus-within:ring-2 focus-within:ring-[#38bdf8]/20 transition-all">
             <input
               type="text"
               readOnly
@@ -275,7 +275,7 @@ function ShareModal({ item, shareUrl, modalTitle, modalSubtitle, onClose }: Shar
               className={`px-3 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 ${
                 copied
                   ? "bg-emerald-600 text-white"
-                  : "bg-[#0f1218] hover:bg-[#ffab46] text-white hover:text-[#242520]"
+                  : "bg-[#0f1218] hover:bg-[#38bdf8] text-white hover:text-[#0f172a]"
               }`}
             >
               {copied ? (
@@ -300,7 +300,7 @@ function ShareModal({ item, shareUrl, modalTitle, modalSubtitle, onClose }: Shar
 
         {/* ── Social grid ── */}
         <div className="space-y-2">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#676860] block">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#475569] block">
             Share via Social &amp; Apps
           </span>
           <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
@@ -336,7 +336,7 @@ function ShareModal({ item, shareUrl, modalTitle, modalSubtitle, onClose }: Shar
               onClick={handleNativeShare}
               className="w-full py-2.5 px-4 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
-              <Smartphone className="w-4 h-4 text-[#ba470c]" />
+              <Smartphone className="w-4 h-4 text-[#1d4ed8]" />
               <span>Open System Share Menu</span>
             </button>
           </div>
@@ -399,7 +399,7 @@ export default function ShareButton({
         onClick={handleOpen}
         title={buttonTitle}
         aria-label={buttonTitle}
-        className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/90 hover:bg-[#ffab46] text-[#242520] backdrop-blur-md border border-white/70 hover:border-[#ffab46] shadow-sm hover:shadow-md gap-0 ${triggerBase} group ${className}`}
+        className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/90 hover:bg-[#38bdf8] text-[#0f172a] backdrop-blur-md border border-white/70 hover:border-[#38bdf8] shadow-sm hover:shadow-md gap-0 ${triggerBase} group ${className}`}
       >
         <Share2
           className={`${iconClassName} group-hover:scale-110 transition-transform duration-200`}
@@ -424,9 +424,9 @@ export default function ShareButton({
         onClick={handleOpen}
         title={buttonTitle}
         aria-label={buttonTitle}
-        className={`btn-outline py-2.5 px-3.5 text-xs font-bold rounded-[9px] gap-1.5 hover:border-[#ffab46] hover:text-[#ba470c] ${triggerBase} ${className}`}
+        className={`btn-outline py-2.5 px-3.5 text-xs font-bold rounded-[9px] gap-1.5 hover:border-[#38bdf8] hover:text-[#1d4ed8] ${triggerBase} ${className}`}
       >
-        <Share2 className={`${iconClassName} text-[#ba470c]`} />
+        <Share2 className={`${iconClassName} text-[#1d4ed8]`} />
         <span>{label}</span>
       </button>
     ),
@@ -436,7 +436,7 @@ export default function ShareButton({
         onClick={handleOpen}
         title={buttonTitle}
         aria-label={buttonTitle}
-        className={`gap-2 px-3.5 py-1.5 rounded-lg bg-white/90 hover:bg-[#ffab46] text-[#242520] border border-[#e3dfd5] hover:border-[#ffab46] text-xs font-black uppercase tracking-wider backdrop-blur-md shadow-sm ${triggerBase} ${className}`}
+        className={`gap-2 px-3.5 py-1.5 rounded-lg bg-white/90 hover:bg-[#38bdf8] text-[#0f172a] border border-[#e2e8f0] hover:border-[#38bdf8] text-xs font-black uppercase tracking-wider backdrop-blur-md shadow-sm ${triggerBase} ${className}`}
       >
         <Share2 className={iconClassName} />
         <span>{label}</span>
@@ -448,7 +448,7 @@ export default function ShareButton({
         onClick={handleOpen}
         title={buttonTitle}
         aria-label={buttonTitle}
-        className={`p-2 text-stone-700 bg-stone-100 hover:bg-stone-200 hover:text-[#ba470c] rounded-xl ${triggerBase} ${className}`}
+        className={`p-2 text-stone-700 bg-stone-100 hover:bg-stone-200 hover:text-[#1d4ed8] rounded-xl ${triggerBase} ${className}`}
       >
         <Share2 className={iconClassName} />
       </button>
@@ -459,7 +459,7 @@ export default function ShareButton({
         onClick={handleOpen}
         title={buttonTitle}
         aria-label={buttonTitle}
-        className={`gap-1.5 px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-[#ffab46] text-[#242520] text-xs font-bold shadow-sm ${triggerBase} ${className}`}
+        className={`gap-1.5 px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-[#38bdf8] text-[#0f172a] text-xs font-bold shadow-sm ${triggerBase} ${className}`}
       >
         <Share2 className={iconClassName} />
         <span>{label}</span>

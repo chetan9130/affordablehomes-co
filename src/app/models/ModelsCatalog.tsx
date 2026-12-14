@@ -48,7 +48,7 @@ const PRODUCTS_PER_PAGE = 18;
 // Loading Skeleton Card
 function BuildingCardSkeleton() {
   return (
-    <div className="card overflow-hidden bg-white border border-[#e3dfd5] animate-pulse rounded-[14px]">
+    <div className="card overflow-hidden bg-white border border-[#e2e8f0] animate-pulse rounded-[14px]">
       <div className="aspect-[16/10] w-full bg-gray-200" />
       <div className="p-4 space-y-3">
         <div className="h-5 bg-gray-200 rounded w-3/4" />
@@ -320,36 +320,36 @@ export default function ModelsCatalog() {
     locationFilter !== "";
 
   return (
-    <div className="min-h-screen bg-white pt-4 pb-20 text-[#242520]">
+    <div className="min-h-screen bg-white pt-4 pb-20 text-[#0f172a]">
       <div className="wrap">
         {/* Page Header */}
-        <div className="py-4 border-b border-[#e3dfd5]">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c] mb-2">
-            <span className="w-2 h-2 rounded-full bg-[#ffab46]"></span>
+        <div className="py-4 border-b border-[#e2e8f0]">
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8] mb-2">
+            <span className="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
             <span>Floor Plans & Architectural Catalog</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#242520]">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#0f172a]">
             Explore Floor Plans & Homes
           </h1>
         </div>
 
         {/* Search & Advanced Filters Bar */}
-        <div className="py-5 border border-[#e3dfd5] bg-[#f7f5ef] px-4 sm:px-6 rounded-[14px] shadow-xs mt-6 space-y-4">
+        <div className="py-5 border border-[#e2e8f0] bg-[#f8fafc] px-4 sm:px-6 rounded-[14px] shadow-xs mt-6 space-y-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             {/* Search Input */}
             <div className="relative flex-1 max-w-md">
-              <Search className="w-4 h-4 text-[#676860] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#475569] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search floor plans by name, style, or type..."
-                className="w-full bg-white border border-[#dfe2e7] pl-10 pr-4 py-2.5 text-xs text-[#242520] placeholder-[#9ca3af] focus:outline-none focus:border-[#ffab46] rounded-[9px]"
+                className="w-full bg-white border border-[#dfe2e7] pl-10 pr-4 py-2.5 text-xs text-[#0f172a] placeholder-[#9ca3af] focus:outline-none focus:border-[#38bdf8] rounded-[9px]"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#676860] hover:text-[#242520]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#475569] hover:text-[#0f172a]"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -362,21 +362,21 @@ export default function ModelsCatalog() {
                 onClick={handleResetFilters}
                 className="btn-outline py-2 px-3 text-xs font-bold rounded-[9px] flex items-center gap-1.5 self-start md:self-auto cursor-pointer"
               >
-                <RotateCcw className="w-3.5 h-3.5 text-[#ba470c]" />
+                <RotateCcw className="w-3.5 h-3.5 text-[#1d4ed8]" />
                 <span>Reset All Filters</span>
               </button>
             )}
           </div>
 
           {/* Grid of Filter Dropdowns */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2.5 pt-2 border-t border-[#e3dfd5]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2.5 pt-2 border-t border-[#e2e8f0]">
             {/* Category / Home Type */}
             <div className="flex flex-col bg-white border border-[#dfe2e7] px-3 py-2 rounded-[9px]">
-              <span className="text-[10px] text-[#676860] uppercase font-bold">Category</span>
+              <span className="text-[10px] text-[#475569] uppercase font-bold">Category</span>
               <select
                 value={selectedCategory}
                 onChange={(e) => handleCategoryChange(e.target.value)}
-                className="bg-transparent text-xs text-[#242520] focus:outline-none font-bold cursor-pointer pt-0.5 truncate"
+                className="bg-transparent text-xs text-[#0f172a] focus:outline-none font-bold cursor-pointer pt-0.5 truncate"
               >
                 <option value="All">All Categories</option>
                 {categories
@@ -391,11 +391,11 @@ export default function ModelsCatalog() {
 
             {/* Architectural Style */}
             <div className="flex flex-col bg-white border border-[#dfe2e7] px-3 py-2 rounded-[9px]">
-              <span className="text-[10px] text-[#676860] uppercase font-bold">Style</span>
+              <span className="text-[10px] text-[#475569] uppercase font-bold">Style</span>
               <select
                 value={selectedStyle}
                 onChange={(e) => setSelectedStyle(e.target.value)}
-                className="bg-transparent text-xs text-[#242520] focus:outline-none font-bold cursor-pointer pt-0.5"
+                className="bg-transparent text-xs text-[#0f172a] focus:outline-none font-bold cursor-pointer pt-0.5"
               >
                 <option value="All">All Styles</option>
                 <option value="Modern">Modern</option>
@@ -408,11 +408,11 @@ export default function ModelsCatalog() {
 
             {/* Bedrooms Dropdown */}
             <div className="flex flex-col bg-white border border-[#dfe2e7] px-3 py-2 rounded-[9px]">
-              <span className="text-[10px] text-[#676860] uppercase font-bold">Bedrooms</span>
+              <span className="text-[10px] text-[#475569] uppercase font-bold">Bedrooms</span>
               <select
                 value={bedroomFilter}
                 onChange={(e) => setBedroomFilter(e.target.value)}
-                className="bg-transparent text-xs text-[#242520] focus:outline-none font-bold cursor-pointer pt-0.5"
+                className="bg-transparent text-xs text-[#0f172a] focus:outline-none font-bold cursor-pointer pt-0.5"
               >
                 <option value="all">Any Beds</option>
                 <option value="1">1 Bedroom</option>
@@ -424,11 +424,11 @@ export default function ModelsCatalog() {
 
             {/* Bathrooms Dropdown */}
             <div className="flex flex-col bg-white border border-[#dfe2e7] px-3 py-2 rounded-[9px]">
-              <span className="text-[10px] text-[#676860] uppercase font-bold">Bathrooms</span>
+              <span className="text-[10px] text-[#475569] uppercase font-bold">Bathrooms</span>
               <select
                 value={bathroomFilter}
                 onChange={(e) => setBathroomFilter(e.target.value)}
-                className="bg-transparent text-xs text-[#242520] focus:outline-none font-bold cursor-pointer pt-0.5"
+                className="bg-transparent text-xs text-[#0f172a] focus:outline-none font-bold cursor-pointer pt-0.5"
               >
                 <option value="all">Any Baths</option>
                 <option value="1">1 Bath</option>
@@ -439,11 +439,11 @@ export default function ModelsCatalog() {
 
             {/* Floors / Stories */}
             <div className="flex flex-col bg-white border border-[#dfe2e7] px-3 py-2 rounded-[9px]">
-              <span className="text-[10px] text-[#676860] uppercase font-bold">Stories</span>
+              <span className="text-[10px] text-[#475569] uppercase font-bold">Stories</span>
               <select
                 value={storiesFilter}
                 onChange={(e) => setStoriesFilter(e.target.value)}
-                className="bg-transparent text-xs text-[#242520] focus:outline-none font-bold cursor-pointer pt-0.5"
+                className="bg-transparent text-xs text-[#0f172a] focus:outline-none font-bold cursor-pointer pt-0.5"
               >
                 <option value="all">Any Levels</option>
                 <option value="1">1 Story</option>
@@ -453,11 +453,11 @@ export default function ModelsCatalog() {
 
             {/* Min SQ FT Dropdown */}
             <div className="flex flex-col bg-white border border-[#dfe2e7] px-3 py-2 rounded-[9px]">
-              <span className="text-[10px] text-[#676860] uppercase font-bold">Min Sq Ft</span>
+              <span className="text-[10px] text-[#475569] uppercase font-bold">Min Sq Ft</span>
               <select
                 value={minSqft}
                 onChange={(e) => setMinSqft(Number(e.target.value))}
-                className="bg-transparent text-xs text-[#242520] focus:outline-none font-bold cursor-pointer pt-0.5"
+                className="bg-transparent text-xs text-[#0f172a] focus:outline-none font-bold cursor-pointer pt-0.5"
               >
                 <option value={0}>Any Size</option>
                 <option value={500}>500+ sq ft</option>
@@ -469,11 +469,11 @@ export default function ModelsCatalog() {
 
             {/* Budget Tier / Max Budget Filter */}
             <div className="flex flex-col bg-white border border-[#dfe2e7] px-3 py-2 rounded-[9px]">
-              <span className="text-[10px] text-[#676860] uppercase font-bold">Budget</span>
+              <span className="text-[10px] text-[#475569] uppercase font-bold">Budget</span>
               <select
                 value={budgetFilter}
                 onChange={(e) => setBudgetFilter(e.target.value)}
-                className="bg-transparent text-xs text-[#242520] focus:outline-none font-bold cursor-pointer pt-0.5"
+                className="bg-transparent text-xs text-[#0f172a] focus:outline-none font-bold cursor-pointer pt-0.5"
               >
                 <option value="all">All Budgets</option>
                 <option value="under-50k">Under $50K</option>
@@ -490,23 +490,23 @@ export default function ModelsCatalog() {
         </div>
 
         {/* Results Counter & Active Criteria */}
-        <div ref={catalogRef} className="py-4 flex items-center justify-between text-xs text-[#676860] scroll-mt-24">
+        <div ref={catalogRef} className="py-4 flex items-center justify-between text-xs text-[#475569] scroll-mt-24">
           {loading ? (
-            <div className="flex items-center gap-2 text-[#ba470c] font-bold">
+            <div className="flex items-center gap-2 text-[#1d4ed8] font-bold">
               <Loader2 className="w-4 h-4 animate-spin" />
               <span>Fetching live architectural models &amp; floor plans...</span>
             </div>
           ) : (
             <div>
               Showing{" "}
-              <span className="text-[#242520] font-bold">
+              <span className="text-[#0f172a] font-bold">
                 {filteredModels.length === 0
                   ? 0
                   : `${(safePage - 1) * PRODUCTS_PER_PAGE + 1} – ${Math.min(safePage * PRODUCTS_PER_PAGE, filteredModels.length)}`}
               </span>{" "}
-              of <span className="text-[#242520] font-bold">{filteredModels.length}</span> models
+              of <span className="text-[#0f172a] font-bold">{filteredModels.length}</span> models
               {selectedCategory !== "All" && (
-                <span className="ml-1 text-[#ba470c] font-bold">
+                <span className="ml-1 text-[#1d4ed8] font-bold">
                   in {selectedCategory}
                 </span>
               )}
@@ -515,12 +515,12 @@ export default function ModelsCatalog() {
 
           <div className="flex items-center gap-3">
             {totalPages > 1 && !loading && (
-              <span className="text-[#676860] font-medium hidden sm:inline">
-                Page <strong className="text-[#242520]">{safePage}</strong> of {totalPages}
+              <span className="text-[#475569] font-medium hidden sm:inline">
+                Page <strong className="text-[#0f172a]">{safePage}</strong> of {totalPages}
               </span>
             )}
             {isFiltered && !loading && (
-              <span className="text-[#ba470c] font-bold">
+              <span className="text-[#1d4ed8] font-bold">
                 Filtered results active
               </span>
             )}
@@ -552,7 +552,7 @@ export default function ModelsCatalog() {
                   type="button"
                   onClick={() => handlePageChange(safePage - 1)}
                   disabled={safePage <= 1}
-                  className="flex items-center gap-1 px-3.5 py-2 text-xs font-bold rounded-xl border border-gray-200 bg-white text-[#242520] hover:bg-gray-50 hover:border-gray-300 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-2xs"
+                  className="flex items-center gap-1 px-3.5 py-2 text-xs font-bold rounded-xl border border-gray-200 bg-white text-[#0f172a] hover:bg-gray-50 hover:border-gray-300 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-2xs"
                   aria-label="Previous page"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -579,8 +579,8 @@ export default function ModelsCatalog() {
                       aria-current={isActive ? "page" : undefined}
                       className={`min-w-9 h-9 px-3 text-xs font-black rounded-xl transition-all ${
                         isActive
-                          ? "bg-[#242520] text-[#ffab46] shadow-sm"
-                          : "bg-white border border-gray-200 text-[#242520] hover:bg-gray-50 hover:border-gray-300 shadow-2xs"
+                          ? "bg-[#0f172a] text-[#38bdf8] shadow-sm"
+                          : "bg-white border border-gray-200 text-[#0f172a] hover:bg-gray-50 hover:border-gray-300 shadow-2xs"
                       }`}
                     >
                       {page}
@@ -592,7 +592,7 @@ export default function ModelsCatalog() {
                   type="button"
                   onClick={() => handlePageChange(safePage + 1)}
                   disabled={safePage >= totalPages}
-                  className="flex items-center gap-1 px-3.5 py-2 text-xs font-bold rounded-xl border border-gray-200 bg-white text-[#242520] hover:bg-gray-50 hover:border-gray-300 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-2xs"
+                  className="flex items-center gap-1 px-3.5 py-2 text-xs font-bold rounded-xl border border-gray-200 bg-white text-[#0f172a] hover:bg-gray-50 hover:border-gray-300 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-2xs"
                   aria-label="Next page"
                 >
                   <span className="hidden sm:inline">Next</span>
@@ -603,12 +603,12 @@ export default function ModelsCatalog() {
           </>
         ) : (
           /* Empty State */
-          <div className="text-center py-16 bg-[#f7f5ef] border border-[#e3dfd5] rounded-[18px] p-8 space-y-3 shadow-sm">
-            <Building2 className="w-12 h-12 text-[#676860] mx-auto" />
-            <h3 className="text-lg font-black uppercase text-[#242520]">
+          <div className="text-center py-16 bg-[#f8fafc] border border-[#e2e8f0] rounded-[18px] p-8 space-y-3 shadow-sm">
+            <Building2 className="w-12 h-12 text-[#475569] mx-auto" />
+            <h3 className="text-lg font-black uppercase text-[#0f172a]">
               No Architectural Models Match Your Criteria
             </h3>
-            <p className="text-xs sm:text-sm text-[#676860] max-w-md mx-auto">
+            <p className="text-xs sm:text-sm text-[#475569] max-w-md mx-auto">
               Try adjusting your maximum price, bedroom count, or category tabs to view our full collection of engineered plans.
             </p>
             <div className="pt-2">

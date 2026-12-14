@@ -118,7 +118,7 @@ export default async function RootLayout({
         <link rel="preconnect" href="https://code.tidio.co" />
         <link rel="dns-prefetch" href="https://code.tidio.co" />
       </head>
-      <body className={`min-h-screen flex flex-col bg-white text-[#242520] antialiased selection:bg-[#ffab46] selection:text-[#242520] ${manrope.className}`}>
+      <body className={`min-h-screen flex flex-col bg-white text-[#0f172a] antialiased selection:bg-[#38bdf8] selection:text-[#0f172a] ${manrope.className}`}>
         <CustomerAuthProvider>
           <CartProvider>
             <ConfirmDialogProvider>

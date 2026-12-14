@@ -46,7 +46,7 @@ export default function HomeProductCard({ product }: HomeProductCardProps) {
     <div className="card overflow-hidden group hover:-translate-y-1 transition-all flex flex-col justify-between relative bg-white border border-gray-100">
       {/* Optional Badge */}
       {product.badge && (
-        <span className="absolute top-3 left-3 z-10 bg-[#ffab46] text-[#242520] px-2.5 py-1 rounded-md text-[11px] font-black shadow-sm tracking-tight">
+        <span className="absolute top-3 left-3 z-10 bg-[#38bdf8] text-[#0f172a] px-2.5 py-1 rounded-md text-[11px] font-black shadow-sm tracking-tight">
           {product.badge}
         </span>
       )}
@@ -90,14 +90,14 @@ export default function HomeProductCard({ product }: HomeProductCardProps) {
       {/* Card Body */}
       <div className="p-3.5 flex-1 flex flex-col justify-between font-sans">
         <div>
-          <h3 className="font-sans text-base sm:text-[17px] font-black text-[#242520] mb-1 group-hover:text-[#ba470c] transition-colors line-clamp-2 min-h-[44px] sm:min-h-[50px] leading-snug">
+          <h3 className="font-sans text-base sm:text-[17px] font-black text-[#0f172a] mb-1 group-hover:text-[#1d4ed8] transition-colors line-clamp-2 min-h-[44px] sm:min-h-[50px] leading-snug">
             {product.name}
           </h3>
-          <div className="font-sans text-[13px] text-[#676860] font-medium">
+          <div className="font-sans text-[13px] text-[#475569] font-medium">
             {metaString}
           </div>
-          <div className="font-sans text-[20px] sm:text-[22px] text-[#242520] font-black my-2.5 flex items-baseline gap-1">
-            <span className="text-[#ba470c]">{formattedPrice}</span>
+          <div className="font-sans text-[20px] sm:text-[22px] text-[#0f172a] font-black my-2.5 flex items-baseline gap-1">
+            <span className="text-[#1d4ed8]">{formattedPrice}</span>
           </div>
         </div>
 
@@ -119,7 +119,7 @@ export default function HomeProductCard({ product }: HomeProductCardProps) {
             href="tel:8125954033"
             title="Call 812-595-4033"
             aria-label="Call 812-595-4033"
-            className="w-8.5 h-8.5 shrink-0 rounded-md bg-[#0f1218] hover:bg-[#1a202c] text-[#ffab46] transition-all duration-200 shadow-xs flex items-center justify-center"
+            className="w-8.5 h-8.5 shrink-0 rounded-md bg-[#0f1218] hover:bg-[#1a202c] text-[#38bdf8] transition-all duration-200 shadow-xs flex items-center justify-center"
           >
             <Phone className="w-3.5 h-3.5" />
           </a>

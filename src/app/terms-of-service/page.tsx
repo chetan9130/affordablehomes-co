@@ -44,27 +44,27 @@ export default async function TermsOfServicePage() {
   const lastUpdated = "October 2026";
 
   return (
-    <div className="min-h-screen bg-white text-[#242520]">
+    <div className="min-h-screen bg-white text-[#0f172a]">
       {/* Breadcrumb */}
-      <div className="border-b border-[#e3dfd5] bg-[#fbfbfc]">
-        <div className="wrap py-3 text-xs text-[#676860] flex items-center gap-2">
-          <Link href="/" className="hover:text-[#242520] transition-colors">Home</Link>
+      <div className="border-b border-[#e2e8f0] bg-[#fbfbfc]">
+        <div className="wrap py-3 text-xs text-[#475569] flex items-center gap-2">
+          <Link href="/" className="hover:text-[#0f172a] transition-colors">Home</Link>
           <span>/</span>
-          <span className="text-[#ba470c] font-bold">Terms of Service</span>
+          <span className="text-[#1d4ed8] font-bold">Terms of Service</span>
         </div>
       </div>
 
       {/* Hero Header */}
-      <section className="py-10 sm:py-14 bg-gradient-to-b from-[#f8f9fa] to-white border-b border-[#e3dfd5]">
+      <section className="py-10 sm:py-14 bg-gradient-to-b from-[#f8f9fa] to-white border-b border-[#e2e8f0]">
         <div className="wrap max-w-4xl">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c] mb-3 bg-[#fef3c7] px-3 py-1 rounded-full">
-            <FileText className="w-3.5 h-3.5 text-[#ba470c]" />
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8] mb-3 bg-[#fef3c7] px-3 py-1 rounded-full">
+            <FileText className="w-3.5 h-3.5 text-[#1d4ed8]" />
             <span>Legal Agreement & User Terms</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-[-1.5px] text-[#242520]">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-[-1.5px] text-[#0f172a]">
             Terms of Service
           </h1>
-          <p className="mt-2 text-xs sm:text-sm text-[#676860]">
+          <p className="mt-2 text-xs sm:text-sm text-[#475569]">
             Last Updated: {lastUpdated} • ModularCabins.com
           </p>
         </div>
@@ -73,14 +73,14 @@ export default async function TermsOfServicePage() {
       {/* Terms Content */}
       <section className="py-12 bg-white">
         <div className="wrap max-w-4xl space-y-8 text-xs sm:text-sm text-[#374151] leading-relaxed">
-          <div className="p-4 sm:p-5 rounded-[14px] bg-[#f8f9fa] border border-[#e3dfd5]">
-            <p className="font-medium text-[#242520]">
+          <div className="p-4 sm:p-5 rounded-[14px] bg-[#f8f9fa] border border-[#e2e8f0]">
+            <p className="font-medium text-[#0f172a]">
               Welcome to ModularCabins.com. By accessing or using our website, requesting pricing quotes, downloading or uploading floor plan assets, or placing an order, you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, please discontinue use of this website.
             </p>
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-base sm:text-lg font-black text-[#242520] tracking-tight">
+            <h2 className="text-base sm:text-lg font-black text-[#0f172a] tracking-tight">
               1. Acceptance of Terms & Eligibility
             </h2>
             <p>
@@ -89,7 +89,7 @@ export default async function TermsOfServicePage() {
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-base sm:text-lg font-black text-[#242520] tracking-tight">
+            <h2 className="text-base sm:text-lg font-black text-[#0f172a] tracking-tight">
               2. Floor Plans, Pricing & Quotations
             </h2>
             <p>
@@ -102,7 +102,7 @@ export default async function TermsOfServicePage() {
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-base sm:text-lg font-black text-[#242520] tracking-tight">
+            <h2 className="text-base sm:text-lg font-black text-[#0f172a] tracking-tight">
               3. Intellectual Property Rights
             </h2>
             <p>
@@ -111,7 +111,7 @@ export default async function TermsOfServicePage() {
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-base sm:text-lg font-black text-[#242520] tracking-tight">
+            <h2 className="text-base sm:text-lg font-black text-[#0f172a] tracking-tight">
               4. Custom Floor Plan Uploads & User Submissions
             </h2>
             <p>
@@ -120,7 +120,7 @@ export default async function TermsOfServicePage() {
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-base sm:text-lg font-black text-[#242520] tracking-tight">
+            <h2 className="text-base sm:text-lg font-black text-[#0f172a] tracking-tight">
               5. Local Permitting, Site Prep & Foundation Responsibilities
             </h2>
             <p>
@@ -135,7 +135,7 @@ export default async function TermsOfServicePage() {
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-base sm:text-lg font-black text-[#242520] tracking-tight">
+            <h2 className="text-base sm:text-lg font-black text-[#0f172a] tracking-tight">
               6. Limitation of Liability & Disclaimers
             </h2>
             <p>
@@ -144,7 +144,7 @@ export default async function TermsOfServicePage() {
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-base sm:text-lg font-black text-[#242520] tracking-tight">
+            <h2 className="text-base sm:text-lg font-black text-[#0f172a] tracking-tight">
               7. Governing Law & Dispute Resolution
             </h2>
             <p>
@@ -153,12 +153,12 @@ export default async function TermsOfServicePage() {
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-base sm:text-lg font-black text-[#242520] tracking-tight">
+            <h2 className="text-base sm:text-lg font-black text-[#0f172a] tracking-tight">
               8. Contact Information
             </h2>
-            <div className="p-4 bg-[#f8f9fa] rounded-[12px] border border-[#e3dfd5] space-y-1 text-xs">
-              <div className="font-bold text-[#242520]">ModularCabins.com Legal Department</div>
-              <div>Email: <a href="mailto:amishbuiltbuildings@gmail.com" className="text-[#ba470c]">amishbuiltbuildings@gmail.com</a></div>
+            <div className="p-4 bg-[#f8f9fa] rounded-[12px] border border-[#e2e8f0] space-y-1 text-xs">
+              <div className="font-bold text-[#0f172a]">ModularCabins.com Legal Department</div>
+              <div>Email: <a href="mailto:amishbuiltbuildings@gmail.com" className="text-[#1d4ed8]">amishbuiltbuildings@gmail.com</a></div>
               <div>Headquarters Phone: +1 (812) 595-4033</div>
             </div>
           </div>

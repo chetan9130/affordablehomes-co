@@ -126,7 +126,7 @@ export default function CollectionsCatalogClient({
   return (
     <div className="space-y-8">
       {/* Search Bar & Quick Filters */}
-      <div className="bg-[#f8f9fa] border border-[#e3dfd5] rounded-[20px] p-4 sm:p-6 space-y-4 shadow-xs">
+      <div className="bg-[#f8f9fa] border border-[#e2e8f0] rounded-[20px] p-4 sm:p-6 space-y-4 shadow-xs">
         <div className="flex flex-col md:flex-row gap-3">
           {/* Search Input */}
           <div className="relative flex-1">
@@ -139,7 +139,7 @@ export default function CollectionsCatalogClient({
                 setVisibleCount(36);
               }}
               placeholder="Search by collection name, style (e.g. Amish Cabins, 2 Bedroom, Texas, Barndo Kits)..."
-              className="w-full pl-10 pr-10 py-3 bg-white border border-[#e3dfd5] rounded-xl text-sm text-[#242520] placeholder-[#9ca3af] focus:outline-hidden focus:border-[#ffab46] focus:ring-2 focus:ring-[#ffab46]/20 transition-all"
+              className="w-full pl-10 pr-10 py-3 bg-white border border-[#e2e8f0] rounded-xl text-sm text-[#0f172a] placeholder-[#9ca3af] focus:outline-hidden focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/20 transition-all"
             />
             {searchQuery && (
               <button
@@ -160,7 +160,7 @@ export default function CollectionsCatalogClient({
                   setSelectedState(e.target.value);
                   setVisibleCount(36);
                 }}
-                className="w-full py-3 px-4 bg-white border border-[#e3dfd5] rounded-xl text-sm font-semibold text-[#242520] focus:outline-hidden focus:border-[#ffab46]"
+                className="w-full py-3 px-4 bg-white border border-[#e2e8f0] rounded-xl text-sm font-semibold text-[#0f172a] focus:outline-hidden focus:border-[#38bdf8]"
               >
                 <option value="">All States ({availableStates.length})</option>
                 {availableStates.map((st) => (
@@ -186,8 +186,8 @@ export default function CollectionsCatalogClient({
                 }}
                 className={`whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold transition-all ${
                   isActive
-                    ? "bg-[#242520] text-[#ffab46] shadow-sm scale-[1.02]"
-                    : "bg-white text-[#676860] border border-[#e3dfd5] hover:border-gray-400 hover:text-[#242520]"
+                    ? "bg-[#0f172a] text-[#38bdf8] shadow-sm scale-[1.02]"
+                    : "bg-white text-[#475569] border border-[#e2e8f0] hover:border-gray-400 hover:text-[#0f172a]"
                 }`}
               >
                 {tab}
@@ -198,17 +198,17 @@ export default function CollectionsCatalogClient({
       </div>
 
       {/* Results Header */}
-      <div className="flex items-center justify-between text-xs text-[#676860] px-1">
+      <div className="flex items-center justify-between text-xs text-[#475569] px-1">
         <div>
-          Showing <span className="font-bold text-[#242520]">{visibleCollections.length}</span> of{" "}
-          <span className="font-bold text-[#242520]">{filteredCollections.length}</span> collections
+          Showing <span className="font-bold text-[#0f172a]">{visibleCollections.length}</span> of{" "}
+          <span className="font-bold text-[#0f172a]">{filteredCollections.length}</span> collections
           {searchQuery && <span> matching &ldquo;{searchQuery}&rdquo;</span>}
           {selectedState && <span> in {selectedState}</span>}
         </div>
         {(searchQuery || selectedState || activeTab !== "All Collections") && (
           <button
             onClick={handleReset}
-            className="text-[#ba470c] font-bold hover:underline flex items-center gap-1"
+            className="text-[#1d4ed8] font-bold hover:underline flex items-center gap-1"
           >
             <span>Reset Filters</span>
             <X className="w-3.5 h-3.5" />
@@ -223,7 +223,7 @@ export default function CollectionsCatalogClient({
           {activeTab === "All Collections" && !searchQuery && (
             <Link
               href="/collections/all"
-              className="group card overflow-hidden flex flex-col justify-between bg-white rounded-[18px] border-2 border-[#ffab46] hover:-translate-y-1 transition-all shadow-sm"
+              className="group card overflow-hidden flex flex-col justify-between bg-white rounded-[18px] border-2 border-[#38bdf8] hover:-translate-y-1 transition-all shadow-sm"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-100">
                 <Image
@@ -234,18 +234,18 @@ export default function CollectionsCatalogClient({
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute top-3 left-3 bg-[#ffab46] text-[#242520] text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full shadow-xs">
+                <div className="absolute top-3 left-3 bg-[#38bdf8] text-[#0f172a] text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full shadow-xs">
                   Full Portfolio
                 </div>
               </div>
               <div className="p-5 space-y-2">
-                <h2 className="text-lg font-black text-[#242520] group-hover:text-[#ba470c] transition-colors">
+                <h2 className="text-lg font-black text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors">
                   All Modular Home Models
                 </h2>
-                <p className="text-xs text-[#676860] leading-relaxed line-clamp-2">
+                <p className="text-xs text-[#475569] leading-relaxed line-clamp-2">
                   Browse our entire portfolio of precision steel modular homes, turnkey prefab models, and custom house kits.
                 </p>
-                <div className="pt-2 text-xs font-bold text-[#ba470c] inline-flex items-center gap-1 group-hover:underline">
+                <div className="pt-2 text-xs font-bold text-[#1d4ed8] inline-flex items-center gap-1 group-hover:underline">
                   <span>Explore All 38+ Models</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </div>
@@ -261,7 +261,7 @@ export default function CollectionsCatalogClient({
               <Link
                 key={col.id || col.slug}
                 href={`/collections/${col.slug}`}
-                className="group card overflow-hidden flex flex-col justify-between bg-white rounded-[18px] border border-[#e3dfd5] hover:border-gray-400 hover:-translate-y-1 transition-all hover:shadow-md"
+                className="group card overflow-hidden flex flex-col justify-between bg-white rounded-[18px] border border-[#e2e8f0] hover:border-gray-400 hover:-translate-y-1 transition-all hover:shadow-md"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-100">
                   <Image
@@ -272,11 +272,11 @@ export default function CollectionsCatalogClient({
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-3 left-3 flex items-center gap-1.5">
-                    <span className="bg-[#242520]/90 backdrop-blur-xs text-[#ffab46] text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full shadow-xs">
+                    <span className="bg-[#0f172a]/90 backdrop-blur-xs text-[#38bdf8] text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full shadow-xs">
                       {col.productCount || 0} Models
                     </span>
                     {isState && (
-                      <span className="bg-[#ffab46] text-[#242520] text-[10px] font-black uppercase px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
+                      <span className="bg-[#38bdf8] text-[#0f172a] text-[10px] font-black uppercase px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
                         <MapPin className="w-2.5 h-2.5" />
                         <span>State Series</span>
                       </span>
@@ -286,15 +286,15 @@ export default function CollectionsCatalogClient({
 
                 <div className="p-5 space-y-2 flex-1 flex flex-col justify-between">
                   <div>
-                    <h2 className="text-base sm:text-lg font-black text-[#242520] group-hover:text-[#ba470c] transition-colors leading-snug line-clamp-2">
+                    <h2 className="text-base sm:text-lg font-black text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors leading-snug line-clamp-2">
                       {col.name}
                     </h2>
-                    <p className="text-xs text-[#676860] leading-relaxed line-clamp-2 mt-1.5">
+                    <p className="text-xs text-[#475569] leading-relaxed line-clamp-2 mt-1.5">
                       {col.tagline || col.description?.replace(/<[^>]*>?/gm, "").slice(0, 110) || `Precision modular & prefab architecture series.`}
                     </p>
                   </div>
 
-                  <div className="pt-3 text-xs font-bold text-[#ba470c] inline-flex items-center gap-1 group-hover:underline border-t border-gray-100 mt-3">
+                  <div className="pt-3 text-xs font-bold text-[#1d4ed8] inline-flex items-center gap-1 group-hover:underline border-t border-gray-100 mt-3">
                     <span>View Architectural Series</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </div>
@@ -304,15 +304,15 @@ export default function CollectionsCatalogClient({
           })}
         </div>
       ) : (
-        <div className="py-20 text-center space-y-4 bg-gray-50 border border-[#e3dfd5] rounded-2xl p-8">
+        <div className="py-20 text-center space-y-4 bg-gray-50 border border-[#e2e8f0] rounded-2xl p-8">
           <Layers className="w-10 h-10 text-gray-400 mx-auto" />
-          <h3 className="text-lg font-bold text-[#242520]">No collections matched your filters</h3>
+          <h3 className="text-lg font-bold text-[#0f172a]">No collections matched your filters</h3>
           <p className="text-xs text-gray-500 max-w-md mx-auto">
             Try adjusting your search terms or reset the filters to see all available architectural series.
           </p>
           <button
             onClick={handleReset}
-            className="px-5 py-2.5 bg-[#242520] text-[#ffab46] font-bold text-xs rounded-xl shadow-xs"
+            className="px-5 py-2.5 bg-[#0f172a] text-[#38bdf8] font-bold text-xs rounded-xl shadow-xs"
           >
             Clear Search & Reset Filters
           </button>
@@ -324,7 +324,7 @@ export default function CollectionsCatalogClient({
         <div className="text-center pt-8">
           <button
             onClick={() => setVisibleCount((prev) => prev + 36)}
-            className="px-8 py-3.5 bg-white hover:bg-gray-50 text-[#242520] font-black text-sm rounded-xl border border-[#e3dfd5] shadow-sm hover:shadow-md transition-all inline-flex items-center gap-2"
+            className="px-8 py-3.5 bg-white hover:bg-gray-50 text-[#0f172a] font-black text-sm rounded-xl border border-[#e2e8f0] shadow-sm hover:shadow-md transition-all inline-flex items-center gap-2"
           >
             <span>Load More Collections ({filteredCollections.length - visibleCollections.length} remaining)</span>
             <ArrowRight className="w-4 h-4" />

@@ -127,7 +127,7 @@ function SignupFormInner() {
             priority
           />
         </Link>
-        <h1 className="text-2xl sm:text-3xl font-black text-[#242520] tracking-tight pt-2">
+        <h1 className="text-2xl sm:text-3xl font-black text-[#0f172a] tracking-tight pt-2">
           Create Customer Account
         </h1>
         <p className="text-xs sm:text-sm text-gray-500 max-w-sm mx-auto">
@@ -175,7 +175,7 @@ function SignupFormInner() {
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
                 placeholder="Jane"
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-3 py-3 text-xs sm:text-sm text-[#242520] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#ffab46] focus:ring-2 focus:ring-[#ffab46]/20 transition-all"
+                className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-3 py-3 text-xs sm:text-sm text-[#0f172a] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/20 transition-all"
               />
             </div>
           </div>
@@ -191,7 +191,7 @@ function SignupFormInner() {
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
                 placeholder="Doe"
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-3 py-3 text-xs sm:text-sm text-[#242520] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#ffab46] focus:ring-2 focus:ring-[#ffab46]/20 transition-all"
+                className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-3 py-3 text-xs sm:text-sm text-[#0f172a] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/20 transition-all"
               />
             </div>
           </div>
@@ -210,7 +210,7 @@ function SignupFormInner() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="jane.doe@example.com"
-              className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-xs sm:text-sm text-[#242520] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#ffab46] focus:ring-2 focus:ring-[#ffab46]/20 transition-all"
+              className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-xs sm:text-sm text-[#0f172a] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/20 transition-all"
             />
           </div>
         </div>
@@ -227,7 +227,7 @@ function SignupFormInner() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+1 (812) 595-4033"
-              className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-xs sm:text-sm text-[#242520] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#ffab46] focus:ring-2 focus:ring-[#ffab46]/20 transition-all"
+              className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-xs sm:text-sm text-[#0f172a] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/20 transition-all"
             />
           </div>
         </div>
@@ -246,7 +246,7 @@ function SignupFormInner() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Min. 8 characters"
-              className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-10 py-3 text-xs sm:text-sm text-[#242520] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#ffab46] focus:ring-2 focus:ring-[#ffab46]/20 transition-all"
+              className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-10 py-3 text-xs sm:text-sm text-[#0f172a] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/20 transition-all"
             />
             <button
               type="button"
@@ -286,12 +286,12 @@ function SignupFormInner() {
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Re-enter your password"
-              className={`w-full bg-gray-50 border rounded-xl pl-10 pr-10 py-3 text-xs sm:text-sm text-[#242520] placeholder-gray-400 focus:bg-white focus:outline-none transition-all ${
+              className={`w-full bg-gray-50 border rounded-xl pl-10 pr-10 py-3 text-xs sm:text-sm text-[#0f172a] placeholder-gray-400 focus:bg-white focus:outline-none transition-all ${
                 confirmPassword && !passwordsMatch
                   ? "border-red-300 focus:border-red-500 focus:ring-2 focus:ring-red-200"
                   : confirmPassword && passwordsMatch
                   ? "border-emerald-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
-                  : "border-gray-200 focus:border-[#ffab46] focus:ring-2 focus:ring-[#ffab46]/20"
+                  : "border-gray-200 focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/20"
               }`}
             />
             {confirmPassword && passwordsMatch && (
@@ -308,15 +308,15 @@ function SignupFormInner() {
             required
             checked={agreeTerms}
             onChange={(e) => setAgreeTerms(e.target.checked)}
-            className="mt-1 h-4 w-4 rounded border-gray-300 text-[#ffab46] focus:ring-[#ffab46] cursor-pointer"
+            className="mt-1 h-4 w-4 rounded border-gray-300 text-[#38bdf8] focus:ring-[#38bdf8] cursor-pointer"
           />
           <label htmlFor="terms-signup" className="text-xs text-gray-600 leading-relaxed cursor-pointer select-none">
             I agree to the{" "}
-            <Link href="/terms-of-service" target="_blank" className="text-[#ba470c] font-bold hover:underline">
+            <Link href="/terms-of-service" target="_blank" className="text-[#1d4ed8] font-bold hover:underline">
               Terms of Service
             </Link>{" "}
             and{" "}
-            <Link href="/privacy-policy" target="_blank" className="text-[#ba470c] font-bold hover:underline">
+            <Link href="/privacy-policy" target="_blank" className="text-[#1d4ed8] font-bold hover:underline">
               Privacy Policy
             </Link>
             . I understand that architectural blueprints are sold under single-build license agreements.
@@ -327,11 +327,11 @@ function SignupFormInner() {
         <button
           type="submit"
           disabled={isLoading || !agreeTerms}
-          className="w-full bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-sm py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed mt-3"
+          className="w-full bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-sm py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed mt-3"
         >
           {isLoading ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin text-[#242520]" />
+              <Loader2 className="w-4 h-4 animate-spin text-[#0f172a]" />
               <span>Creating Account...</span>
             </>
           ) : (
@@ -349,7 +349,7 @@ function SignupFormInner() {
           Already have an account?{" "}
           <Link
             href={`/login?redirect=${encodeURIComponent(redirectParam)}`}
-            className="text-[#ba470c] font-black hover:underline"
+            className="text-[#1d4ed8] font-black hover:underline"
           >
             Sign in here →
           </Link>

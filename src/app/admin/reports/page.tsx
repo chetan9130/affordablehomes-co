@@ -64,11 +64,11 @@ export default function AdminReportsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ffab46]">
+          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#38bdf8]">
             <FileSpreadsheet className="w-4 h-4" />
             <span>Audit &amp; Management Reports</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-[#242520] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-black text-[#0f172a] tracking-tight">
             Reports &amp; Data Export Hub
           </h1>
           <p className="text-xs text-gray-500 mt-1">
@@ -79,7 +79,7 @@ export default function AdminReportsPage() {
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 bg-white hover:bg-gray-50 text-[#242520] border border-gray-300 font-bold text-xs px-3.5 py-2.5 rounded-xl shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 bg-white hover:bg-gray-50 text-[#0f172a] border border-gray-300 font-bold text-xs px-3.5 py-2.5 rounded-xl shadow-xs transition-colors cursor-pointer"
           >
             <Printer className="w-4 h-4 text-gray-600" />
             <span>Print Report</span>
@@ -95,9 +95,9 @@ export default function AdminReportsPage() {
                 : "/api/admin/reports/export?type=orders"
             }
             download
-            className="inline-flex items-center gap-1.5 bg-[#242520] hover:bg-black text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-md transition-colors"
+            className="inline-flex items-center gap-1.5 bg-[#0f172a] hover:bg-black text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-md transition-colors"
           >
-            <Download className="w-4 h-4 text-[#ffab46]" />
+            <Download className="w-4 h-4 text-[#38bdf8]" />
             <span>Export Active Tab (CSV)</span>
           </a>
         </div>
@@ -109,8 +109,8 @@ export default function AdminReportsPage() {
           onClick={() => setActiveTab("sales")}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
             activeTab === "sales"
-              ? "bg-[#ffab46] text-[#242520] shadow-xs"
-              : "text-gray-600 hover:text-[#242520] hover:bg-gray-100"
+              ? "bg-[#38bdf8] text-[#0f172a] shadow-xs"
+              : "text-gray-600 hover:text-[#0f172a] hover:bg-gray-100"
           }`}
         >
           Sales &amp; Revenue Report
@@ -119,8 +119,8 @@ export default function AdminReportsPage() {
           onClick={() => setActiveTab("orders")}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
             activeTab === "orders"
-              ? "bg-[#ffab46] text-[#242520] shadow-xs"
-              : "text-gray-600 hover:text-[#242520] hover:bg-gray-100"
+              ? "bg-[#38bdf8] text-[#0f172a] shadow-xs"
+              : "text-gray-600 hover:text-[#0f172a] hover:bg-gray-100"
           }`}
         >
           Orders Register ({orders.length})
@@ -129,8 +129,8 @@ export default function AdminReportsPage() {
           onClick={() => setActiveTab("customers")}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
             activeTab === "customers"
-              ? "bg-[#ffab46] text-[#242520] shadow-xs"
-              : "text-gray-600 hover:text-[#242520] hover:bg-gray-100"
+              ? "bg-[#38bdf8] text-[#0f172a] shadow-xs"
+              : "text-gray-600 hover:text-[#0f172a] hover:bg-gray-100"
           }`}
         >
           Customer Directory ({customers.length})
@@ -139,7 +139,7 @@ export default function AdminReportsPage() {
 
       {isLoading ? (
         <div className="py-20 flex flex-col items-center justify-center text-gray-500 space-y-2">
-          <Loader2 className="w-6 h-6 animate-spin text-[#ffab46]" />
+          <Loader2 className="w-6 h-6 animate-spin text-[#38bdf8]" />
           <span className="text-xs font-mono font-bold">Generating Report Data...</span>
         </div>
       ) : (
@@ -150,7 +150,7 @@ export default function AdminReportsPage() {
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
                 <div className="bg-white p-5 rounded-2xl border border-gray-200 space-y-1">
                   <div className="text-[11px] font-bold text-gray-400 uppercase">Gross Paid Sales</div>
-                  <div className="text-2xl font-black text-[#242520]">
+                  <div className="text-2xl font-black text-[#0f172a]">
                     ${Number(salesData.grossRevenue || 0).toLocaleString()} USD
                   </div>
                 </div>
@@ -168,7 +168,7 @@ export default function AdminReportsPage() {
                 </div>
                 <div className="bg-white p-5 rounded-2xl border border-gray-200 space-y-1">
                   <div className="text-[11px] font-bold text-gray-400 uppercase">Average Order Value</div>
-                  <div className="text-2xl font-black text-[#ba470c]">
+                  <div className="text-2xl font-black text-[#1d4ed8]">
                     ${Math.round(salesData.aov || 0).toLocaleString()} USD
                   </div>
                 </div>
@@ -176,7 +176,7 @@ export default function AdminReportsPage() {
 
               {/* Daily Sales Breakdown Table */}
               <div className="bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-xs">
-                <div className="px-6 py-4 border-b border-gray-200 font-bold text-sm text-[#242520]">
+                <div className="px-6 py-4 border-b border-gray-200 font-bold text-sm text-[#0f172a]">
                   Daily Sales Breakdown
                 </div>
                 <table className="w-full text-left text-xs">
@@ -197,9 +197,9 @@ export default function AdminReportsPage() {
                     ) : (
                       salesData.dailyBreakdown.map((row: any) => (
                         <tr key={row.date} className="hover:bg-gray-50">
-                          <td className="px-6 py-3.5 font-mono font-bold text-[#242520]">{row.date}</td>
+                          <td className="px-6 py-3.5 font-mono font-bold text-[#0f172a]">{row.date}</td>
                           <td className="px-6 py-3.5 text-gray-700">{row.count}</td>
-                          <td className="px-6 py-3.5 text-right font-black text-[#242520]">
+                          <td className="px-6 py-3.5 text-right font-black text-[#0f172a]">
                             ${row.amount.toLocaleString()} USD
                           </td>
                         </tr>
@@ -230,19 +230,19 @@ export default function AdminReportsPage() {
                   <tbody className="divide-y divide-gray-100">
                     {orders.map((ord) => (
                       <tr key={ord.id} className="hover:bg-gray-50/80">
-                        <td className="px-5 py-4 font-mono font-bold text-[#242520]">{ord.order_number}</td>
+                        <td className="px-5 py-4 font-mono font-bold text-[#0f172a]">{ord.order_number}</td>
                         <td className="px-5 py-4 text-gray-500">
                           {new Date(ord.created_at).toLocaleDateString()}
                         </td>
                         <td className="px-5 py-4">
-                          <div className="font-bold text-[#242520]">{ord.customer_name}</div>
+                          <div className="font-bold text-[#0f172a]">{ord.customer_name}</div>
                           <div className="text-[11px] text-gray-500">{ord.customer_email}</div>
                         </td>
                         <td className="px-5 py-4 text-gray-700">
                           {ord.order_items?.[0]?.title || "Blueprint Package"}
                           {ord.order_items?.length > 1 ? ` (+${ord.order_items.length - 1})` : ""}
                         </td>
-                        <td className="px-5 py-4 font-black text-[#242520]">
+                        <td className="px-5 py-4 font-black text-[#0f172a]">
                           ${Number(ord.total_amount).toLocaleString()} USD
                         </td>
                         <td className="px-5 py-4">
@@ -264,7 +264,7 @@ export default function AdminReportsPage() {
                           <Link
                             href={`/account/invoices/${ord.id}`}
                             target="_blank"
-                            className="inline-flex items-center gap-1 text-[#ba470c] font-bold hover:underline"
+                            className="inline-flex items-center gap-1 text-[#1d4ed8] font-bold hover:underline"
                           >
                             <FileText className="w-3.5 h-3.5" />
                             <span>View</span>
@@ -297,7 +297,7 @@ export default function AdminReportsPage() {
                   <tbody className="divide-y divide-gray-100">
                     {customers.map((c) => (
                       <tr key={c.id} className="hover:bg-gray-50/80">
-                        <td className="px-5 py-4 font-black text-[#242520]">{c.name}</td>
+                        <td className="px-5 py-4 font-black text-[#0f172a]">{c.name}</td>
                         <td className="px-5 py-4 text-gray-600">{c.email}</td>
                         <td className="px-5 py-4">
                           {c.email_verified ? (
@@ -309,7 +309,7 @@ export default function AdminReportsPage() {
                           )}
                         </td>
                         <td className="px-5 py-4 text-gray-700 font-bold">{c.orderCount || 0}</td>
-                        <td className="px-5 py-4 font-black text-[#ba470c]">
+                        <td className="px-5 py-4 font-black text-[#1d4ed8]">
                           ${Number(c.ltv || 0).toLocaleString()} USD
                         </td>
                         <td className="px-5 py-4 text-gray-500">
@@ -318,7 +318,7 @@ export default function AdminReportsPage() {
                         <td className="px-5 py-4 text-right">
                           <Link
                             href={`/admin/customers/${c.id}`}
-                            className="font-bold text-[#ba470c] hover:underline"
+                            className="font-bold text-[#1d4ed8] hover:underline"
                           >
                             Manage →
                           </Link>

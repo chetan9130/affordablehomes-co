@@ -175,8 +175,8 @@ function CustomerDashboardContent() {
   if (isLoading) {
     return (
       <div className="py-24 flex flex-col items-center justify-center text-gray-500 space-y-3">
-        <Loader2 className="w-8 h-8 animate-spin text-[#ffab46]" />
-        <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#242520]">
+        <Loader2 className="w-8 h-8 animate-spin text-[#38bdf8]" />
+        <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#0f172a]">
           Loading Client Portal...
         </span>
       </div>
@@ -228,11 +228,11 @@ function CustomerDashboardContent() {
       )}
 
       {/* Luxury Hero Banner */}
-      <div className="bg-gradient-to-br from-[#242520] via-[#16181f] to-[#0b0d11] text-white rounded-3xl p-6 sm:p-10 relative overflow-hidden shadow-2xl border border-white/10">
+      <div className="bg-gradient-to-br from-[#0f172a] via-[#16181f] to-[#0b0d11] text-white rounded-3xl p-6 sm:p-10 relative overflow-hidden shadow-2xl border border-white/10">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ffab46]/15 text-[#ffab46] text-[11px] font-mono font-bold tracking-wider uppercase border border-[#ffab46]/30">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#38bdf8]/15 text-[#38bdf8] text-[11px] font-mono font-bold tracking-wider uppercase border border-[#38bdf8]/30">
                 Customer Account
               </span>
               {profile?.email_verified ? (
@@ -249,7 +249,7 @@ function CustomerDashboardContent() {
             </div>
 
             <h1 className="text-2xl sm:text-4xl font-black font-serif tracking-tight leading-tight">
-              Welcome back, <span className="text-[#ffab46]">{profile?.name || "Customer"}</span>
+              Welcome back, <span className="text-[#38bdf8]">{profile?.name || "Customer"}</span>
             </h1>
 
             <p className="text-xs sm:text-sm text-gray-300 leading-relaxed font-sans">
@@ -261,7 +261,7 @@ function CustomerDashboardContent() {
           <div className="flex flex-wrap lg:flex-col sm:flex-row items-stretch gap-2.5 shrink-0">
             <Link
               href="/floor-plans"
-              className="bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-xs px-5 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 text-center"
+              className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs px-5 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 text-center"
             >
               <ShoppingBag className="w-4 h-4" />
               <span>Browse Floor Plans</span>
@@ -277,7 +277,7 @@ function CustomerDashboardContent() {
         </div>
 
         {/* Shimmer glow */}
-        <div className="absolute -right-20 -top-20 w-96 h-96 bg-[#ffab46]/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -right-20 -top-20 w-96 h-96 bg-[#38bdf8]/15 rounded-full blur-3xl pointer-events-none" />
       </div>
 
       {/* Unverified Email Alert Box */}
@@ -344,11 +344,11 @@ function CustomerDashboardContent() {
           onClick={() => setActiveTab("overview")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
             activeTab === "overview"
-              ? "bg-[#242520] text-white shadow-md"
-              : "text-stone-700 hover:text-[#242520] hover:bg-white/60"
+              ? "bg-[#0f172a] text-white shadow-md"
+              : "text-stone-700 hover:text-[#0f172a] hover:bg-white/60"
           }`}
         >
-          <LayoutDashboard className="w-3.5 h-3.5 text-[#ffab46]" />
+          <LayoutDashboard className="w-3.5 h-3.5 text-[#38bdf8]" />
           <span>Dashboard Overview</span>
         </button>
 
@@ -356,11 +356,11 @@ function CustomerDashboardContent() {
           onClick={() => setActiveTab("downloads")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
             activeTab === "downloads"
-              ? "bg-[#242520] text-white shadow-md"
-              : "text-stone-700 hover:text-[#242520] hover:bg-white/60"
+              ? "bg-[#0f172a] text-white shadow-md"
+              : "text-stone-700 hover:text-[#0f172a] hover:bg-white/60"
           }`}
         >
-          <Download className="w-3.5 h-3.5 text-[#ffab46]" />
+          <Download className="w-3.5 h-3.5 text-[#38bdf8]" />
           <span>Purchased Blueprints ({downloads.length})</span>
         </button>
 
@@ -368,11 +368,11 @@ function CustomerDashboardContent() {
           onClick={() => setActiveTab("orders")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
             activeTab === "orders"
-              ? "bg-[#242520] text-white shadow-md"
-              : "text-stone-700 hover:text-[#242520] hover:bg-white/60"
+              ? "bg-[#0f172a] text-white shadow-md"
+              : "text-stone-700 hover:text-[#0f172a] hover:bg-white/60"
           }`}
         >
-          <ShoppingBag className="w-3.5 h-3.5 text-[#ffab46]" />
+          <ShoppingBag className="w-3.5 h-3.5 text-[#38bdf8]" />
           <span>Orders &amp; Invoices ({orders.length})</span>
         </button>
 
@@ -380,11 +380,11 @@ function CustomerDashboardContent() {
           onClick={() => setActiveTab("profile")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
             activeTab === "profile"
-              ? "bg-[#242520] text-white shadow-md"
-              : "text-stone-700 hover:text-[#242520] hover:bg-white/60"
+              ? "bg-[#0f172a] text-white shadow-md"
+              : "text-stone-700 hover:text-[#0f172a] hover:bg-white/60"
           }`}
         >
-          <User className="w-3.5 h-3.5 text-[#ffab46]" />
+          <User className="w-3.5 h-3.5 text-[#38bdf8]" />
           <span>Profile Settings</span>
         </button>
       </div>
@@ -397,7 +397,7 @@ function CustomerDashboardContent() {
             <div className="bg-white rounded-3xl p-6 border border-stone-200 shadow-sm space-y-2">
               <div className="flex items-center justify-between text-stone-400">
                 <span className="text-[11px] font-bold uppercase tracking-wider font-mono">Licensed Blueprints</span>
-                <div className="p-2 rounded-xl bg-amber-50 text-[#ba470c]">
+                <div className="p-2 rounded-xl bg-amber-50 text-[#1d4ed8]">
                   <Download className="w-4 h-4" />
                 </div>
               </div>
@@ -438,7 +438,7 @@ function CustomerDashboardContent() {
               {downloads.length > 0 && (
                 <button
                   onClick={() => setActiveTab("downloads")}
-                  className="text-xs font-bold text-[#ba470c] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-bold text-[#1d4ed8] hover:underline inline-flex items-center gap-1 cursor-pointer"
                 >
                   <span>View all ({downloads.length})</span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -448,7 +448,7 @@ function CustomerDashboardContent() {
 
             {downloads.length === 0 ? (
               <div className="bg-white rounded-3xl p-10 border border-stone-200 text-center space-y-4 shadow-sm">
-                <div className="w-14 h-14 rounded-2xl bg-amber-50 text-[#ba470c] flex items-center justify-center mx-auto">
+                <div className="w-14 h-14 rounded-2xl bg-amber-50 text-[#1d4ed8] flex items-center justify-center mx-auto">
                   <Layers className="w-7 h-7" />
                 </div>
                 <div className="max-w-md mx-auto space-y-1">
@@ -459,7 +459,7 @@ function CustomerDashboardContent() {
                 </div>
                 <Link
                   href="/floor-plans"
-                  className="inline-flex items-center gap-2 bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-xs px-6 py-3 rounded-xl shadow-md transition-all"
+                  className="inline-flex items-center gap-2 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs px-6 py-3 rounded-xl shadow-md transition-all"
                 >
                   <ShoppingBag className="w-4 h-4" />
                   <span>Browse Available Plans</span>
@@ -474,14 +474,14 @@ function CustomerDashboardContent() {
                   return (
                     <div
                       key={dl.id}
-                      className="bg-white rounded-3xl p-6 border border-stone-200 shadow-sm flex flex-col justify-between space-y-4 hover:border-[#ffab46] transition-all group"
+                      className="bg-white rounded-3xl p-6 border border-stone-200 shadow-sm flex flex-col justify-between space-y-4 hover:border-[#38bdf8] transition-all group"
                     >
                       <div className="space-y-2">
                         <div className="flex items-start justify-between gap-2">
-                          <h4 className="text-sm font-black text-stone-900 group-hover:text-[#ba470c] transition-colors">
+                          <h4 className="text-sm font-black text-stone-900 group-hover:text-[#1d4ed8] transition-colors">
                             {title}
                           </h4>
-                          <span className="bg-amber-50 text-[#953606] text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border border-amber-200 shrink-0">
+                          <span className="bg-amber-50 text-[#1e40af] text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border border-amber-200 shrink-0">
                             {dl.orderNumber}
                           </span>
                         </div>
@@ -500,9 +500,9 @@ function CustomerDashboardContent() {
                           href={`/api/downloads/${dl.download_token}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 bg-[#242520] hover:bg-black text-white text-xs font-bold px-4 py-2 rounded-xl transition-all shadow-sm"
+                          className="inline-flex items-center gap-1.5 bg-[#0f172a] hover:bg-black text-white text-xs font-bold px-4 py-2 rounded-xl transition-all shadow-sm"
                         >
-                          <Download className="w-3.5 h-3.5 text-[#ffab46]" />
+                          <Download className="w-3.5 h-3.5 text-[#38bdf8]" />
                           <span>Download ZIP</span>
                         </a>
                       </div>
@@ -516,7 +516,7 @@ function CustomerDashboardContent() {
           {/* Housing Advisor Support Box */}
           <div className="p-6 rounded-3xl bg-stone-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-stone-800">
             <div className="space-y-1">
-              <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#ffab46]">Need Builder Assistance?</div>
+              <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#38bdf8]">Need Builder Assistance?</div>
               <h3 className="text-base font-bold font-serif">Have questions about local permitting or turn-key fabrication?</h3>
               <p className="text-xs text-stone-300">Our engineering and construction specialists can help coordinate site work, foundation engineering, and modular delivery.</p>
             </div>
@@ -547,7 +547,7 @@ function CustomerDashboardContent() {
               </p>
               <Link
                 href="/floor-plans"
-                className="inline-block bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-bold text-xs px-6 py-3 rounded-xl shadow-md transition-all"
+                className="inline-block bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-bold text-xs px-6 py-3 rounded-xl shadow-md transition-all"
               >
                 Explore Floor Plans Catalog →
               </Link>
@@ -561,12 +561,12 @@ function CustomerDashboardContent() {
                 return (
                   <div
                     key={dl.id}
-                    className="bg-white rounded-3xl p-6 sm:p-7 border border-stone-200 shadow-sm flex flex-col justify-between space-y-5 hover:border-[#ffab46] transition-all"
+                    className="bg-white rounded-3xl p-6 sm:p-7 border border-stone-200 shadow-sm flex flex-col justify-between space-y-5 hover:border-[#38bdf8] transition-all"
                   >
                     <div className="space-y-3">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#ba470c]">
+                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#1d4ed8]">
                             Single-Build Licensed Plan
                           </span>
                           <h3 className="text-base font-black text-stone-900 leading-snug mt-0.5">
@@ -600,7 +600,7 @@ function CustomerDashboardContent() {
                     <div className="pt-3 border-t border-stone-100 flex items-center justify-between gap-3">
                       <Link
                         href={`/account/orders/${dl.orderId}`}
-                        className="text-xs font-bold text-stone-600 hover:text-[#ba470c]"
+                        className="text-xs font-bold text-stone-600 hover:text-[#1d4ed8]"
                       >
                         View Order Details
                       </Link>
@@ -612,7 +612,7 @@ function CustomerDashboardContent() {
                         className={`inline-flex items-center gap-2 font-bold text-xs px-5 py-2.5 rounded-xl shadow-md transition-all ${
                           isExpired
                             ? "bg-stone-100 text-stone-400 pointer-events-none"
-                            : "bg-[#ffab46] hover:bg-[#fb9430] text-[#242520]"
+                            : "bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a]"
                         }`}
                       >
                         <Download className="w-4 h-4" />
@@ -691,7 +691,7 @@ function CustomerDashboardContent() {
                         <td className="px-6 py-4 text-right space-x-3 whitespace-nowrap">
                           <Link
                             href={`/account/orders/${ord.id}`}
-                            className="inline-flex items-center gap-1 font-bold text-[#ba470c] hover:underline text-xs"
+                            className="inline-flex items-center gap-1 font-bold text-[#1d4ed8] hover:underline text-xs"
                           >
                             Details →
                           </Link>
@@ -744,7 +744,7 @@ function CustomerDashboardContent() {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:bg-white focus:outline-none focus:border-[#ffab46] focus:ring-1 focus:ring-[#ffab46]"
+                    className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:bg-white focus:outline-none focus:border-[#38bdf8] focus:ring-1 focus:ring-[#38bdf8]"
                   />
                 </div>
 
@@ -757,7 +757,7 @@ function CustomerDashboardContent() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+1 (555) 000-0000"
-                    className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:bg-white focus:outline-none focus:border-[#ffab46] focus:ring-1 focus:ring-[#ffab46]"
+                    className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:bg-white focus:outline-none focus:border-[#38bdf8] focus:ring-1 focus:ring-[#38bdf8]"
                   />
                 </div>
               </div>
@@ -789,7 +789,7 @@ function CustomerDashboardContent() {
                 <button
                   type="submit"
                   disabled={isUpdatingProfile}
-                  className="bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-xs px-6 py-3 rounded-xl shadow-md transition-all cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
+                  className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs px-6 py-3 rounded-xl shadow-md transition-all cursor-pointer disabled:opacity-50 flex items-center gap-1.5"
                 >
                   {isUpdatingProfile ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
                   <span>Save Profile Changes</span>
@@ -808,8 +808,8 @@ export default function CustomerDashboardPage() {
     <Suspense
       fallback={
         <div className="py-24 flex flex-col items-center justify-center text-gray-500 space-y-3">
-          <Loader2 className="w-8 h-8 animate-spin text-[#ffab46]" />
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#242520]">
+          <Loader2 className="w-8 h-8 animate-spin text-[#38bdf8]" />
+          <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#0f172a]">
             Loading Client Portal...
           </span>
         </div>

@@ -41,33 +41,33 @@ export default async function QuotePage() {
   const heroDesc = page?.content || "Configure your home type, fine-tune square footage, and select energy packages. Transparent pricing in under 2 minutes.";
 
   return (
-    <div className="min-h-screen bg-white pt-6 pb-20 text-[#242520]">
+    <div className="min-h-screen bg-white pt-6 pb-20 text-[#0f172a]">
       <div className="wrap">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c] mb-2">
-            <span className="w-2 h-2 rounded-full bg-[#ffab46]"></span>
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8] mb-2">
+            <span className="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
             <span>{heroBadge}</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#242520]">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#0f172a]">
             {heroTitle}
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-[#676860] leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
             {heroDesc}
           </p>
 
           {/* Quick trust bar */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs text-[#242520]">
-            <span className="flex items-center gap-1.5 bg-[#f7f5ef] border border-[#e3dfd5] px-3.5 py-1.5 rounded-full font-bold">
-              <Clock className="w-3.5 h-3.5 text-[#ba470c]" />
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs text-[#0f172a]">
+            <span className="flex items-center gap-1.5 bg-[#f8fafc] border border-[#e2e8f0] px-3.5 py-1.5 rounded-full font-bold">
+              <Clock className="w-3.5 h-3.5 text-[#1d4ed8]" />
               Takes 2 Minutes
             </span>
-            <span className="flex items-center gap-1.5 bg-[#f7f5ef] border border-[#e3dfd5] px-3.5 py-1.5 rounded-full font-bold">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#ba470c]" />
+            <span className="flex items-center gap-1.5 bg-[#f8fafc] border border-[#e2e8f0] px-3.5 py-1.5 rounded-full font-bold">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#1d4ed8]" />
               No Obligation Estimate
             </span>
-            <span className="flex items-center gap-1.5 bg-[#f7f5ef] border border-[#e3dfd5] px-3.5 py-1.5 rounded-full font-bold">
-              <Award className="w-3.5 h-3.5 text-[#ba470c]" />
+            <span className="flex items-center gap-1.5 bg-[#f8fafc] border border-[#e2e8f0] px-3.5 py-1.5 rounded-full font-bold">
+              <Award className="w-3.5 h-3.5 text-[#1d4ed8]" />
               Direct Factory Pricing
             </span>
           </div>
@@ -79,9 +79,9 @@ export default async function QuotePage() {
         </div>
 
         {/* Assistive footer callout */}
-        <div className="mt-14 text-center text-xs text-[#676860]">
+        <div className="mt-14 text-center text-xs text-[#475569]">
           Prefer to speak directly with an estimator? Call us at{" "}
-          <a href={`tel:${phone.replace(/[^0-9+]/g, "")}`} className="text-[#ba470c] font-bold hover:underline">
+          <a href={`tel:${phone.replace(/[^0-9+]/g, "")}`} className="text-[#1d4ed8] font-bold hover:underline">
             {phone}
           </a>{" "}
           (Monday–Friday 7am–6pm EST).

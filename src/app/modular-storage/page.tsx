@@ -188,40 +188,40 @@ export default async function ModularStoragePage() {
         lockPoolToInitial={true}
       >
         {/* COMPREHENSIVE COMMERCIAL & UTILITY STORAGE ENGINEERING GUIDE */}
-        <section className="mt-16 pt-12 border-t border-[#e3dfd5] space-y-16">
+        <section className="mt-16 pt-12 border-t border-[#e2e8f0] space-y-16">
           {/* Key Metric Highlights Bar */}
-          <div className="bg-[#f8f9fa] border border-[#e3dfd5] rounded-2xl p-6 sm:p-8">
+          <div className="bg-[#f8f9fa] border border-[#e2e8f0] rounded-2xl p-6 sm:p-8">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
               <div className="space-y-1">
-                <div className="text-xs uppercase tracking-wider text-[#676860] font-bold">Structural Gauge</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#242520] font-display">12 & 14 GA</div>
+                <div className="text-xs uppercase tracking-wider text-[#475569] font-bold">Structural Gauge</div>
+                <div className="text-2xl sm:text-3xl font-black text-[#0f172a] font-display">12 & 14 GA</div>
                 <div className="text-[11px] text-[#059669] font-medium">Galvanized Cold-Formed Steel</div>
               </div>
               <div className="space-y-1">
-                <div className="text-xs uppercase tracking-wider text-[#676860] font-bold">Clear-Span Width</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#242520] font-display">Up to 60&apos;+</div>
-                <div className="text-[11px] text-[#676860]">100% Column-Free Interior</div>
+                <div className="text-xs uppercase tracking-wider text-[#475569] font-bold">Clear-Span Width</div>
+                <div className="text-2xl sm:text-3xl font-black text-[#0f172a] font-display">Up to 60&apos;+</div>
+                <div className="text-[11px] text-[#475569]">100% Column-Free Interior</div>
               </div>
               <div className="space-y-1">
-                <div className="text-xs uppercase tracking-wider text-[#676860] font-bold">Wind Certification</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#242520] font-display">140+ MPH</div>
-                <div className="text-[11px] text-[#676860]">Hurricane & High-Wind Rated</div>
+                <div className="text-xs uppercase tracking-wider text-[#475569] font-bold">Wind Certification</div>
+                <div className="text-2xl sm:text-3xl font-black text-[#0f172a] font-display">140+ MPH</div>
+                <div className="text-[11px] text-[#475569]">Hurricane & High-Wind Rated</div>
               </div>
               <div className="space-y-1">
-                <div className="text-xs uppercase tracking-wider text-[#676860] font-bold">Rust Warranty</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#242520] font-display">Up to 50 Yrs</div>
-                <div className="text-[11px] text-[#ba470c] font-medium">Industrial Protective Finish</div>
+                <div className="text-xs uppercase tracking-wider text-[#475569] font-bold">Rust Warranty</div>
+                <div className="text-2xl sm:text-3xl font-black text-[#0f172a] font-display">Up to 50 Yrs</div>
+                <div className="text-[11px] text-[#1d4ed8] font-medium">Industrial Protective Finish</div>
               </div>
             </div>
           </div>
 
           {/* Editorial Section 1: Overview */}
           <div className="space-y-4 max-w-4xl">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
-              <span className="w-2 h-2 rounded-full bg-[#ffab46]"></span>
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+              <span className="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
               <span>Commercial Engineering</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-[#242520] font-display">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-[#0f172a] font-display">
               Why Cold-Formed Steel Outperforms Traditional Wood Pole Barns
             </h2>
             <div className="prose prose-neutral max-w-none text-[#4b5563] text-sm sm:text-base leading-relaxed space-y-4">
@@ -237,24 +237,24 @@ export default async function ModularStoragePage() {
           {/* Editorial Section 2: Four Core Storage Building Archetypes */}
           <div className="space-y-6">
             <div className="max-w-3xl space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
-                <span className="w-2 h-2 rounded-full bg-[#ffab46]"></span>
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+                <span className="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
                 <span>Applications & Use Cases</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#242520] font-display">
+              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0f172a] font-display">
                 Engineered Storage Building Types for Agriculture, Industry & Residential Utility
               </h2>
-              <p className="text-sm text-[#676860]">
+              <p className="text-sm text-[#475569]">
                 Tailor-made structural configurations engineered for specific equipment, security, and clearance requirements.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="bg-[#f8f9fa] border border-[#e3dfd5] rounded-2xl p-6 space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-[#ffab46]/20 flex items-center justify-center text-[#ba470c]">
+              <div className="bg-[#f8f9fa] border border-[#e2e8f0] rounded-2xl p-6 space-y-3">
+                <div className="w-10 h-10 rounded-xl bg-[#38bdf8]/20 flex items-center justify-center text-[#1d4ed8]">
                   <Tractor className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-black text-[#242520] font-display">
+                <h3 className="text-lg font-black text-[#0f172a] font-display">
                   1. Agricultural Steel Pole Barns & Equipment Shelters ($20,900 – $99,900)
                 </h3>
                 <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed">
@@ -262,11 +262,11 @@ export default async function ModularStoragePage() {
                 </p>
               </div>
 
-              <div className="bg-[#f8f9fa] border border-[#e3dfd5] rounded-2xl p-6 space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-[#ffab46]/20 flex items-center justify-center text-[#ba470c]">
+              <div className="bg-[#f8f9fa] border border-[#e2e8f0] rounded-2xl p-6 space-y-3">
+                <div className="w-10 h-10 rounded-xl bg-[#38bdf8]/20 flex items-center justify-center text-[#1d4ed8]">
                   <Wrench className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-black text-[#242520] font-display">
+                <h3 className="text-lg font-black text-[#0f172a] font-display">
                   2. Workshop Barndominiums & Commercial Garages ($59,900 – $272,550)
                 </h3>
                 <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed">
@@ -274,11 +274,11 @@ export default async function ModularStoragePage() {
                 </p>
               </div>
 
-              <div className="bg-[#f8f9fa] border border-[#e3dfd5] rounded-2xl p-6 space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-[#ffab46]/20 flex items-center justify-center text-[#ba470c]">
+              <div className="bg-[#f8f9fa] border border-[#e2e8f0] rounded-2xl p-6 space-y-3">
+                <div className="w-10 h-10 rounded-xl bg-[#38bdf8]/20 flex items-center justify-center text-[#1d4ed8]">
                   <Warehouse className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-black text-[#242520] font-display">
+                <h3 className="text-lg font-black text-[#0f172a] font-display">
                   3. Clear-Span Commercial Warehouses & Inventory Storage
                 </h3>
                 <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed">
@@ -286,11 +286,11 @@ export default async function ModularStoragePage() {
                 </p>
               </div>
 
-              <div className="bg-[#f8f9fa] border border-[#e3dfd5] rounded-2xl p-6 space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-[#ffab46]/20 flex items-center justify-center text-[#ba470c]">
+              <div className="bg-[#f8f9fa] border border-[#e2e8f0] rounded-2xl p-6 space-y-3">
+                <div className="w-10 h-10 rounded-xl bg-[#38bdf8]/20 flex items-center justify-center text-[#1d4ed8]">
                   <Boxes className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-black text-[#242520] font-display">
+                <h3 className="text-lg font-black text-[#0f172a] font-display">
                   4. Secure Utility Sheds & Carport Haven Structures ($49,900 – $79,900)
                 </h3>
                 <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed">
@@ -303,34 +303,34 @@ export default async function ModularStoragePage() {
           {/* Editorial Section 3: Technical Specifications Comparison Table */}
           <div className="space-y-6">
             <div className="max-w-3xl space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
-                <span className="w-2 h-2 rounded-full bg-[#ffab46]"></span>
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+                <span className="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
                 <span>Engineering Standards</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#242520] font-display">
+              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0f172a] font-display">
                 Standard Utility vs. Commercial Heavy-Industrial Steel Specifications
               </h2>
-              <p className="text-sm text-[#676860]">
+              <p className="text-sm text-[#475569]">
                 Compare structural framing gauges, sheeting profiles, and environmental load certifications.
               </p>
             </div>
 
-            <div className="overflow-x-auto border border-[#e3dfd5] rounded-2xl bg-white shadow-sm">
+            <div className="overflow-x-auto border border-[#e2e8f0] rounded-2xl bg-white shadow-sm">
               <table className="w-full text-left text-xs sm:text-sm">
-                <thead className="bg-[#f8f9fa] border-b border-[#e3dfd5] text-[#242520] font-bold">
+                <thead className="bg-[#f8f9fa] border-b border-[#e2e8f0] text-[#0f172a] font-bold">
                   <tr>
                     <th className="p-4 font-bold">Structural Parameter</th>
                     <th className="p-4 font-bold">Standard Utility Package</th>
-                    <th className="p-4 font-bold text-[#ba470c]">Commercial Heavy-Gauge</th>
+                    <th className="p-4 font-bold text-[#1d4ed8]">Commercial Heavy-Gauge</th>
                     <th className="p-4 font-bold">Engineering Benefit</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#e3dfd5] text-[#4b5563]">
+                <tbody className="divide-y divide-[#e2e8f0] text-[#4b5563]">
                   {STORAGE_SPECS.map((spec, sIdx) => (
                     <tr key={sIdx} className="hover:bg-[#f8f9fa]/50 transition-colors">
-                      <td className="p-4 font-bold text-[#242520]">{spec.feature}</td>
+                      <td className="p-4 font-bold text-[#0f172a]">{spec.feature}</td>
                       <td className="p-4">{spec.standard}</td>
-                      <td className="p-4 font-semibold text-[#242520] bg-[#ffab46]/5">{spec.commercial}</td>
+                      <td className="p-4 font-semibold text-[#0f172a] bg-[#38bdf8]/5">{spec.commercial}</td>
                       <td className="p-4 text-xs text-[#059669] font-medium">{spec.advantage}</td>
                     </tr>
                   ))}
@@ -340,40 +340,40 @@ export default async function ModularStoragePage() {
           </div>
 
           {/* Editorial Section 4: Foundation & Anchoring Guidelines */}
-          <div className="bg-white border border-[#e3dfd5] rounded-2xl p-6 sm:p-8 space-y-6">
+          <div className="bg-white border border-[#e2e8f0] rounded-2xl p-6 sm:p-8 space-y-6">
             <div className="max-w-3xl space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
-                <span className="w-2 h-2 rounded-full bg-[#ffab46]"></span>
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+                <span className="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
                 <span>Site Engineering</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#242520] font-display">
+              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0f172a] font-display">
                 Foundation Engineering: Choosing the Right Slab & Anchoring Method
               </h2>
-              <p className="text-xs sm:text-sm text-[#676860]">
+              <p className="text-xs sm:text-sm text-[#475569]">
                 A steel building is only as strong as its foundation connection. Select the optimal base for your machinery load.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="p-5 bg-[#f8f9fa] border border-[#e3dfd5] rounded-xl space-y-2">
-                <div className="text-xs font-bold uppercase text-[#ba470c] tracking-wider">Level 1: Ground / Gravel</div>
-                <h3 className="text-base font-bold text-[#242520]">Earth Auger Mobile Anchors</h3>
+              <div className="p-5 bg-[#f8f9fa] border border-[#e2e8f0] rounded-xl space-y-2">
+                <div className="text-xs font-bold uppercase text-[#1d4ed8] tracking-wider">Level 1: Ground / Gravel</div>
+                <h3 className="text-base font-bold text-[#0f172a]">Earth Auger Mobile Anchors</h3>
                 <p className="text-xs text-[#4b5563] leading-relaxed">
                   Best for open-air agricultural loafing sheds and equipment carports on rural land. 30-inch helical auger anchors drive deep into compacted clay or gravel, providing certified resistance against lateral wind shear without the cost of poured concrete.
                 </p>
               </div>
 
-              <div className="p-5 bg-[#f8f9fa] border border-[#e3dfd5] rounded-xl space-y-2">
-                <div className="text-xs font-bold uppercase text-[#ba470c] tracking-wider">Level 2: Standard Concrete</div>
-                <h3 className="text-base font-bold text-[#242520]">4&quot; Monolithic Slab (3,500 PSI)</h3>
+              <div className="p-5 bg-[#f8f9fa] border border-[#e2e8f0] rounded-xl space-y-2">
+                <div className="text-xs font-bold uppercase text-[#1d4ed8] tracking-wider">Level 2: Standard Concrete</div>
+                <h3 className="text-base font-bold text-[#0f172a]">4&quot; Monolithic Slab (3,500 PSI)</h3>
                 <p className="text-xs text-[#4b5563] leading-relaxed">
                   The standard choice for personal hobby workshops, classic car storage, and dry inventory. Poured over a 4-inch compacted gravel base with welded wire mesh reinforcement and a 12-inch perimeter thickened footer for base rail anchor bolts.
                 </p>
               </div>
 
-              <div className="p-5 bg-[#f8f9fa] border border-[#e3dfd5] rounded-xl space-y-2">
-                <div className="text-xs font-bold uppercase text-[#ba470c] tracking-wider">Level 3: Heavy Industrial</div>
-                <h3 className="text-base font-bold text-[#242520]">6&quot; Rebar-Reinforced Slab (4,000 PSI)</h3>
+              <div className="p-5 bg-[#f8f9fa] border border-[#e2e8f0] rounded-xl space-y-2">
+                <div className="text-xs font-bold uppercase text-[#1d4ed8] tracking-wider">Level 3: Heavy Industrial</div>
+                <h3 className="text-base font-bold text-[#0f172a]">6&quot; Rebar-Reinforced Slab (4,000 PSI)</h3>
                 <p className="text-xs text-[#4b5563] leading-relaxed">
                   Required for commercial automotive repair bays, semi-truck parking, combine harvesters, and multi-ton forklift operations. Reinforced with #4 steel rebar on 18-inch grids and heavy 5/8-inch Hilti concrete wedge anchors.
                 </p>
@@ -384,14 +384,14 @@ export default async function ModularStoragePage() {
           {/* Editorial Section 5: Frequently Asked Questions */}
           <div className="space-y-6">
             <div className="max-w-3xl space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
                 <HelpCircle className="w-3.5 h-3.5" />
                 <span>Storage & Pole Barn FAQs</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#242520] font-display">
+              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0f172a] font-display">
                 Answers to Common Questions About Modular Storage Buildings
               </h2>
-              <p className="text-xs sm:text-sm text-[#676860]">
+              <p className="text-xs sm:text-sm text-[#475569]">
                 Everything you need to know about engineering, clearances, insulation, agricultural exemptions, and installation.
               </p>
             </div>
@@ -400,10 +400,10 @@ export default async function ModularStoragePage() {
               {STORAGE_FAQS.map((faq, idx) => (
                 <div
                   key={idx}
-                  className="p-5 bg-white border border-[#e3dfd5] rounded-xl space-y-2 hover:border-[#ffab46] transition-colors"
+                  className="p-5 bg-white border border-[#e2e8f0] rounded-xl space-y-2 hover:border-[#38bdf8] transition-colors"
                 >
-                  <h3 className="text-sm font-bold text-[#242520] leading-snug flex items-start gap-2">
-                    <span className="text-[#ba470c] font-mono text-xs mt-0.5">Q{idx + 1}.</span>
+                  <h3 className="text-sm font-bold text-[#0f172a] leading-snug flex items-start gap-2">
+                    <span className="text-[#1d4ed8] font-mono text-xs mt-0.5">Q{idx + 1}.</span>
                     <span>{faq.q}</span>
                   </h3>
                   <p className="text-xs text-[#4b5563] leading-relaxed pl-6">{faq.a}</p>
@@ -413,8 +413,8 @@ export default async function ModularStoragePage() {
           </div>
 
           {/* Final Call to Action Box */}
-          <div className="bg-gradient-to-r from-[#242520] to-[#1f2937] text-white rounded-2xl p-8 sm:p-12 text-center space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ffab46]/20 border border-[#ffab46]/40 text-[#ffab46] text-xs font-bold uppercase tracking-wider">
+          <div className="bg-gradient-to-r from-[#0f172a] to-[#1f2937] text-white rounded-2xl p-8 sm:p-12 text-center space-y-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#38bdf8]/20 border border-[#38bdf8]/40 text-[#38bdf8] text-xs font-bold uppercase tracking-wider">
               <span>Protect Your Equipment & Assets</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-black tracking-tight font-display max-w-2xl mx-auto">
@@ -426,7 +426,7 @@ export default async function ModularStoragePage() {
             <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
               <Link
                 href="/quote"
-                className="px-6 py-3 bg-[#ffab46] hover:bg-[#ba470c] text-[#242520] font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg flex items-center gap-2"
+                className="px-6 py-3 bg-[#38bdf8] hover:bg-[#1d4ed8] text-[#0f172a] font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg flex items-center gap-2"
               >
                 <span>Request Custom Storage Quote</span>
                 <ArrowRight className="w-4 h-4" />

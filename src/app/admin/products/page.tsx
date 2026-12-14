@@ -165,12 +165,12 @@ export default function AdminProductsPage() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300 pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e3dfd5] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e2e8f0] pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#242520] font-serif">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0f172a] font-serif">
             Home Models & Catalog CMS
           </h1>
-          <p className="text-xs sm:text-sm text-[#676860] mt-1 font-medium">
+          <p className="text-xs sm:text-sm text-[#475569] mt-1 font-medium">
             Manage your catalog of precision steel modular homes, specifications, gallery renderings, and architectural series.
           </p>
         </div>
@@ -179,16 +179,16 @@ export default function AdminProductsPage() {
           <button
             onClick={handleSyncCatalog}
             disabled={isSyncing}
-            className="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-[#d5d9e0] bg-white hover:bg-[#f8f9fa] text-[#242520] text-xs font-black uppercase tracking-wider shadow-xs transition-all cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-[#d5d9e0] bg-white hover:bg-[#f8f9fa] text-[#0f172a] text-xs font-black uppercase tracking-wider shadow-xs transition-all cursor-pointer disabled:opacity-50"
             title="Synchronize all storefront models and catalog records"
           >
-            <RefreshCw className={`w-4 h-4 ${isSyncing ? "animate-spin text-[#ffab46]" : "text-[#676860]"}`} />
+            <RefreshCw className={`w-4 h-4 ${isSyncing ? "animate-spin text-[#38bdf8]" : "text-[#475569]"}`} />
             <span>{isSyncing ? "Syncing..." : "Sync Storefront"}</span>
           </button>
 
           <Link
             href="/admin/products/new"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider shadow-xs transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black uppercase tracking-wider shadow-xs transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Add New Model</span>
@@ -205,25 +205,25 @@ export default function AdminProductsPage() {
       )}
 
       {/* Filter and Search Bar */}
-      <div className="bg-white p-4 sm:p-5 rounded-[20px] border border-[#e3dfd5] shadow-[0_12px_35px_rgba(16,24,40,0.04)] flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+      <div className="bg-white p-4 sm:p-5 rounded-[20px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
         <div className="relative w-full lg:w-96">
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by model name, slug, or category..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#242520] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
           />
-          <Search className="w-4 h-4 text-[#676860] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#475569] absolute left-3.5 top-1/2 -translate-y-1/2" />
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
-            <span className="text-xs text-[#242520] font-bold uppercase tracking-wider font-mono">Category:</span>
+            <span className="text-xs text-[#0f172a] font-bold uppercase tracking-wider font-mono">Category:</span>
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="px-3.5 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#242520] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
+              className="px-3.5 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
             >
               <option value="ALL">All Categories</option>
               {categories.map((c) => (
@@ -235,11 +235,11 @@ export default function AdminProductsPage() {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs text-[#242520] font-bold uppercase tracking-wider font-mono">Status:</span>
+            <span className="text-xs text-[#0f172a] font-bold uppercase tracking-wider font-mono">Status:</span>
             <select
               value={publishFilter}
               onChange={(e) => setPublishFilter(e.target.value)}
-              className="px-3.5 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#242520] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
+              className="px-3.5 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
             >
               <option value="ALL">All Statuses</option>
               <option value="PUBLISHED">Published Only</option>
@@ -249,7 +249,7 @@ export default function AdminProductsPage() {
 
           <button
             onClick={fetchProducts}
-            className="p-2.5 bg-white border border-[#d5d9e0] rounded-xl text-[#676860] hover:text-[#242520] hover:bg-[#f8f9fa] transition-colors"
+            className="p-2.5 bg-white border border-[#d5d9e0] rounded-xl text-[#475569] hover:text-[#0f172a] hover:bg-[#f8f9fa] transition-colors"
             title="Refresh models"
           >
             <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
@@ -258,9 +258,9 @@ export default function AdminProductsPage() {
       </div>
 
       {/* Count overview banner */}
-      <div className="flex items-center justify-between text-xs text-[#676860] px-1 font-medium">
+      <div className="flex items-center justify-between text-xs text-[#475569] px-1 font-medium">
         <span>
-          Showing <strong className="text-[#242520]">{products.length}</strong> home models
+          Showing <strong className="text-[#0f172a]">{products.length}</strong> home models
         </span>
         {(search || categoryFilter !== "ALL" || publishFilter !== "ALL") && (
           <button
@@ -283,21 +283,21 @@ export default function AdminProductsPage() {
       )}
 
       {/* Products Table */}
-      <div className="bg-white rounded-[20px] border border-[#e3dfd5] shadow-[0_12px_35px_rgba(16,24,40,0.04)] overflow-hidden">
+      <div className="bg-white rounded-[20px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] overflow-hidden">
         {isLoading ? (
-          <div className="py-20 text-center text-[#676860] text-xs flex flex-col items-center gap-2 font-medium">
-            <Loader2 className="w-6 h-6 animate-spin text-[#ffab46]" />
+          <div className="py-20 text-center text-[#475569] text-xs flex flex-col items-center gap-2 font-medium">
+            <Loader2 className="w-6 h-6 animate-spin text-[#38bdf8]" />
             <span>Loading product catalog...</span>
           </div>
         ) : products.length === 0 ? (
-          <div className="py-20 text-center text-[#676860] text-xs font-medium">
+          <div className="py-20 text-center text-[#475569] text-xs font-medium">
             No home models found matching your search.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs min-w-[800px]">
               <thead>
-                <tr className="bg-[#f8f9fa] border-b border-[#e3dfd5] text-[#676860] font-bold uppercase tracking-wider text-[10px] font-mono">
+                <tr className="bg-[#f8f9fa] border-b border-[#e2e8f0] text-[#475569] font-bold uppercase tracking-wider text-[10px] font-mono">
                   <th className="py-4 px-5">Model / Preview</th>
                   <th className="py-4 px-5">Category</th>
                   <th className="py-4 px-5">Starting Price</th>
@@ -305,14 +305,14 @@ export default function AdminProductsPage() {
                   <th className="py-4 px-5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e3dfd5]">
+              <tbody className="divide-y divide-[#e2e8f0]">
                 {products.map((prod) => {
                   const prodId = prod._id || prod.id;
                   return (
                     <tr key={prodId} className="hover:bg-[#f8f9fa]/70 transition-colors">
                       <td className="py-4 px-5">
                         <div className="flex items-center gap-3.5">
-                          <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-[#f8f9fa] shrink-0 border border-[#e3dfd5]">
+                          <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-[#f8f9fa] shrink-0 border border-[#e2e8f0]">
                             <Image
                               src={prod.primaryImage || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80"}
                               alt={prod.name || prod.title}
@@ -321,17 +321,17 @@ export default function AdminProductsPage() {
                             />
                           </div>
                           <div>
-                            <div className="font-bold text-[#242520] text-sm font-sans line-clamp-1">{prod.name || prod.title}</div>
-                            <div className="text-[11px] font-mono text-[#676860]">{getProductUrl(prod)}</div>
+                            <div className="font-bold text-[#0f172a] text-sm font-sans line-clamp-1">{prod.name || prod.title}</div>
+                            <div className="text-[11px] font-mono text-[#475569]">{getProductUrl(prod)}</div>
                           </div>
                         </div>
                       </td>
                       <td className="py-4 px-5">
-                        <span className="px-2.5 py-1 rounded-lg bg-[#f8f9fa] text-[#242520] border border-[#d5d9e0] font-bold text-[11px]">
+                        <span className="px-2.5 py-1 rounded-lg bg-[#f8f9fa] text-[#0f172a] border border-[#d5d9e0] font-bold text-[11px]">
                           {normalizeToCanonicalCategory(prod.category || prod.product_type)}
                         </span>
                       </td>
-                      <td className="py-4 px-5 font-bold text-[#242520] text-sm font-serif">
+                      <td className="py-4 px-5 font-bold text-[#0f172a] text-sm font-serif">
                         ${(prod.startingPrice || 89000).toLocaleString()}
                       </td>
                       <td className="py-4 px-5">
@@ -350,14 +350,14 @@ export default function AdminProductsPage() {
                       <td className="py-4 px-5 text-right space-x-2">
                         <Link
                           href={`/admin/products/${prodId}`}
-                          className="p-2 rounded-xl text-[#242520] hover:bg-white hover:border-[#d5d9e0] border border-transparent inline-block transition-all shadow-2xs"
+                          className="p-2 rounded-xl text-[#0f172a] hover:bg-white hover:border-[#d5d9e0] border border-transparent inline-block transition-all shadow-2xs"
                           title="Edit Model"
                         >
                           <Edit2 className="w-4 h-4" />
                         </Link>
                         <button
                           onClick={() => handleDelete(prodId, prod.name || prod.title)}
-                          className="p-2 rounded-xl text-[#676860] hover:text-[#ba470c] hover:bg-red-50 border border-transparent hover:border-red-200 inline-block transition-all cursor-pointer"
+                          className="p-2 rounded-xl text-[#475569] hover:text-[#1d4ed8] hover:bg-red-50 border border-transparent hover:border-red-200 inline-block transition-all cursor-pointer"
                           title="Delete Model"
                         >
                           <Trash2 className="w-4 h-4" />

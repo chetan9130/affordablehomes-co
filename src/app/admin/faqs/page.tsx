@@ -149,19 +149,19 @@ export default function AdminFaqsPage() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300 pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e3dfd5] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e2e8f0] pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#242520] font-serif">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0f172a] font-serif">
             Frequently Asked Questions (FAQ)
           </h1>
-          <p className="text-xs sm:text-sm text-[#676860] mt-1 font-medium">
+          <p className="text-xs sm:text-sm text-[#475569] mt-1 font-medium">
             Manage educational buyer questions, construction engineering FAQs, and pricing queries dynamically across the platform.
           </p>
         </div>
 
         <button
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>New FAQ</span>
@@ -177,7 +177,7 @@ export default function AdminFaqsPage() {
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
               selectedCategory === cat
                 ? "bg-[#0f1218] text-white shadow-xs"
-                : "bg-white border border-[#e3dfd5] text-[#676860] hover:border-[#ffab46] hover:text-[#242520]"
+                : "bg-white border border-[#e2e8f0] text-[#475569] hover:border-[#38bdf8] hover:text-[#0f172a]"
             }`}
           >
             {cat === "ALL" ? "All Categories" : cat}
@@ -187,12 +187,12 @@ export default function AdminFaqsPage() {
 
       {/* FAQ List */}
       {isLoading ? (
-        <div className="py-24 text-center text-[#676860] text-xs flex flex-col items-center gap-2 font-medium">
-          <Loader2 className="w-8 h-8 animate-spin text-[#ffab46]" />
+        <div className="py-24 text-center text-[#475569] text-xs flex flex-col items-center gap-2 font-medium">
+          <Loader2 className="w-8 h-8 animate-spin text-[#38bdf8]" />
           <span>Loading FAQs...</span>
         </div>
       ) : faqs.length === 0 ? (
-        <div className="bg-white rounded-[20px] p-16 text-center text-[#676860] text-xs border border-[#e3dfd5] font-medium shadow-xs">
+        <div className="bg-white rounded-[20px] p-16 text-center text-[#475569] text-xs border border-[#e2e8f0] font-medium shadow-xs">
           No FAQs found for this category. Click &quot;New FAQ&quot; to add one.
         </div>
       ) : (
@@ -200,7 +200,7 @@ export default function AdminFaqsPage() {
           {faqs.map((faq) => (
             <div
               key={faq.id}
-              className="bg-white rounded-[16px] border border-[#e3dfd5] p-5 shadow-xs hover:border-[#ffab46] transition-all flex flex-col sm:flex-row sm:items-start justify-between gap-4 group"
+              className="bg-white rounded-[16px] border border-[#e2e8f0] p-5 shadow-xs hover:border-[#38bdf8] transition-all flex flex-col sm:flex-row sm:items-start justify-between gap-4 group"
             >
               <div className="space-y-2 flex-1">
                 <div className="flex items-center gap-2">
@@ -217,8 +217,8 @@ export default function AdminFaqsPage() {
                     {faq.status}
                   </span>
                 </div>
-                <h3 className="font-bold text-sm text-[#242520]">{faq.question}</h3>
-                <p className="text-xs text-[#676860] leading-relaxed line-clamp-2 font-medium">
+                <h3 className="font-bold text-sm text-[#0f172a]">{faq.question}</h3>
+                <p className="text-xs text-[#475569] leading-relaxed line-clamp-2 font-medium">
                   {faq.answer}
                 </p>
               </div>
@@ -226,13 +226,13 @@ export default function AdminFaqsPage() {
               <div className="flex items-center gap-1.5 self-end sm:self-center shrink-0">
                 <button
                   onClick={() => openEditModal(faq)}
-                  className="p-2 rounded-xl text-[#676860] hover:text-[#953606] hover:bg-amber-50 transition-colors"
+                  className="p-2 rounded-xl text-[#475569] hover:text-[#1e40af] hover:bg-amber-50 transition-colors"
                 >
                   <Edit2 className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => handleDelete(faq.id, faq.question)}
-                  className="p-2 rounded-xl text-[#676860] hover:text-[#ba470c] hover:bg-red-50 transition-colors"
+                  className="p-2 rounded-xl text-[#475569] hover:text-[#1d4ed8] hover:bg-red-50 transition-colors"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -245,14 +245,14 @@ export default function AdminFaqsPage() {
       {/* Create / Edit Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-[22px] max-w-lg w-full p-6 space-y-5 border border-[#e3dfd5] shadow-2xl animate-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between border-b border-[#e3dfd5] pb-4">
-              <h3 className="text-lg font-bold text-[#242520] font-serif">
+          <div className="bg-white rounded-[22px] max-w-lg w-full p-6 space-y-5 border border-[#e2e8f0] shadow-2xl animate-in zoom-in-95 duration-200">
+            <div className="flex items-center justify-between border-b border-[#e2e8f0] pb-4">
+              <h3 className="text-lg font-bold text-[#0f172a] font-serif">
                 {editingFaq ? "Edit FAQ" : "Create New FAQ"}
               </h3>
               <button
                 onClick={() => setModalOpen(false)}
-                className="p-1.5 rounded-lg text-[#676860] hover:bg-gray-100"
+                className="p-1.5 rounded-lg text-[#475569] hover:bg-gray-100"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -260,7 +260,7 @@ export default function AdminFaqsPage() {
 
             <form onSubmit={handleSave} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#242520] mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#0f172a] mb-1">
                   Question *
                 </label>
                 <input
@@ -269,12 +269,12 @@ export default function AdminFaqsPage() {
                   placeholder="e.g. How long does factory construction take?"
                   value={form.question}
                   onChange={(e) => setForm({ ...form, question: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e3dfd5] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ffab46] font-medium"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#38bdf8] font-medium"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#242520] mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#0f172a] mb-1">
                   Answer *
                 </label>
                 <textarea
@@ -283,19 +283,19 @@ export default function AdminFaqsPage() {
                   placeholder="Provide the comprehensive answer..."
                   value={form.answer}
                   onChange={(e) => setForm({ ...form, answer: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e3dfd5] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ffab46] font-medium resize-none"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#38bdf8] font-medium resize-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#242520] mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#0f172a] mb-1">
                     Category
                   </label>
                   <select
                     value={form.category}
                     onChange={(e) => setForm({ ...form, category: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e3dfd5] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ffab46] font-bold"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#38bdf8] font-bold"
                   >
                     <option value="General">General</option>
                     <option value="Delivery & Timeline">Delivery & Timeline</option>
@@ -305,13 +305,13 @@ export default function AdminFaqsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#242520] mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#0f172a] mb-1">
                     Status
                   </label>
                   <select
                     value={form.status}
                     onChange={(e) => setForm({ ...form, status: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e3dfd5] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#ffab46] font-bold"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#38bdf8] font-bold"
                   >
                     <option value="PUBLISHED">Published</option>
                     <option value="DRAFT">Draft</option>
@@ -319,18 +319,18 @@ export default function AdminFaqsPage() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#e3dfd5]">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#e2e8f0]">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2.5 rounded-xl border border-[#e3dfd5] text-xs font-bold text-[#676860] hover:bg-gray-100"
+                  className="px-4 py-2.5 rounded-xl border border-[#e2e8f0] text-xs font-bold text-[#475569] hover:bg-gray-100"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-5 py-2.5 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center gap-2"
                 >
                   {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Save FAQ</span>

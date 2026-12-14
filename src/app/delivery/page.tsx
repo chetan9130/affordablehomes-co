@@ -170,33 +170,33 @@ export default async function DeliveryPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#242520]">
+    <div className="min-h-screen bg-white text-[#0f172a]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       {/* Breadcrumb */}
-      <div className="border-b border-[#e3dfd5] bg-[#fbfbfc]">
-        <div className="wrap py-3 text-xs text-[#676860] flex items-center gap-2">
-          <Link href="/" className="hover:text-[#242520] transition-colors">Home</Link>
+      <div className="border-b border-[#e2e8f0] bg-[#fbfbfc]">
+        <div className="wrap py-3 text-xs text-[#475569] flex items-center gap-2">
+          <Link href="/" className="hover:text-[#0f172a] transition-colors">Home</Link>
           <span>/</span>
-          <span className="text-[#ba470c] font-bold">Delivery & Crane Installation</span>
+          <span className="text-[#1d4ed8] font-bold">Delivery & Crane Installation</span>
         </div>
       </div>
 
       {/* Hero Section */}
-      <section className="py-12 sm:py-16 bg-gradient-to-b from-[#f8f9fa] via-white to-white border-b border-[#e3dfd5]">
+      <section className="py-12 sm:py-16 bg-gradient-to-b from-[#f8f9fa] via-white to-white border-b border-[#e2e8f0]">
         <div className="wrap">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
             {/* Left Column: Messaging */}
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c] bg-[#fef3c7] px-3.5 py-1.5 rounded-full">
-                <Truck className="w-3.5 h-3.5 text-[#ba470c]" />
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8] bg-[#fef3c7] px-3.5 py-1.5 rounded-full">
+                <Truck className="w-3.5 h-3.5 text-[#1d4ed8]" />
                 <span>Nationwide Freight & Crane Logistics</span>
               </div>
-              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-[-1.5px] text-[#242520] leading-[1.05]">
+              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-[-1.5px] text-[#0f172a] leading-[1.05]">
                 Precision Factory Delivery & Crane Setting
               </h1>
               <p className="text-base sm:text-lg text-[#4b5563] leading-relaxed">
@@ -205,21 +205,21 @@ export default async function DeliveryPage() {
 
               {/* Core Badges */}
               <div className="grid grid-cols-2 sm:grid-cols-2 gap-3 pt-2">
-                <div className="flex items-center gap-2.5 bg-[#f8f9fa] p-3 rounded-xl border border-[#e3dfd5]">
+                <div className="flex items-center gap-2.5 bg-[#f8f9fa] p-3 rounded-xl border border-[#e2e8f0]">
                   <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
-                  <span className="text-xs font-bold text-[#242520]">48 Contiguous States Transit</span>
+                  <span className="text-xs font-bold text-[#0f172a]">48 Contiguous States Transit</span>
                 </div>
-                <div className="flex items-center gap-2.5 bg-[#f8f9fa] p-3 rounded-xl border border-[#e3dfd5]">
-                  <Clock className="w-5 h-5 text-[#ba470c] shrink-0" />
-                  <span className="text-xs font-bold text-[#242520]">24–48 Hour Complete Dry-In</span>
+                <div className="flex items-center gap-2.5 bg-[#f8f9fa] p-3 rounded-xl border border-[#e2e8f0]">
+                  <Clock className="w-5 h-5 text-[#1d4ed8] shrink-0" />
+                  <span className="text-xs font-bold text-[#0f172a]">24–48 Hour Complete Dry-In</span>
                 </div>
-                <div className="flex items-center gap-2.5 bg-[#f8f9fa] p-3 rounded-xl border border-[#e3dfd5]">
+                <div className="flex items-center gap-2.5 bg-[#f8f9fa] p-3 rounded-xl border border-[#e2e8f0]">
                   <Building className="w-5 h-5 text-blue-600 shrink-0" />
-                  <span className="text-xs font-bold text-[#242520]">Hydraulic Crane Setting</span>
+                  <span className="text-xs font-bold text-[#0f172a]">Hydraulic Crane Setting</span>
                 </div>
-                <div className="flex items-center gap-2.5 bg-[#f8f9fa] p-3 rounded-xl border border-[#e3dfd5]">
+                <div className="flex items-center gap-2.5 bg-[#f8f9fa] p-3 rounded-xl border border-[#e2e8f0]">
                   <Shield className="w-5 h-5 text-purple-600 shrink-0" />
-                  <span className="text-xs font-bold text-[#242520]">DOT Escorts & Permits Handled</span>
+                  <span className="text-xs font-bold text-[#0f172a]">DOT Escorts & Permits Handled</span>
                 </div>
               </div>
 
@@ -227,14 +227,14 @@ export default async function DeliveryPage() {
               <div className="pt-3 flex flex-wrap gap-3">
                 <Link
                   href="/quote"
-                  className="bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-xl transition-all shadow-md flex items-center gap-2"
+                  className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-xl transition-all shadow-md flex items-center gap-2"
                 >
                   <span>Get Freight & Crane Quote</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="bg-white hover:bg-gray-50 border border-gray-300 text-[#242520] font-bold text-xs uppercase tracking-wider py-3.5 px-6 rounded-xl transition-all"
+                  className="bg-white hover:bg-gray-50 border border-gray-300 text-[#0f172a] font-bold text-xs uppercase tracking-wider py-3.5 px-6 rounded-xl transition-all"
                 >
                   Speak with Logistics Advisor
                 </Link>
@@ -257,19 +257,19 @@ export default async function DeliveryPage() {
                 </div>
                 
                 {/* Floating Badge */}
-                <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full shadow-lg border border-white/50 text-[11px] font-black text-[#242520] flex items-center gap-1.5">
+                <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full shadow-lg border border-white/50 text-[11px] font-black text-[#0f172a] flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   <span>100% Permanent Foundation Installation</span>
                 </div>
 
                 {/* Bottom Caption Card */}
                 <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-3.5 rounded-xl shadow-lg border border-white/60">
-                  <div className="text-xs font-black text-[#242520]">
+                  <div className="text-xs font-black text-[#0f172a]">
                     The Modern Craftsman Modular Residence
                   </div>
                   <div className="text-[11px] text-gray-600 mt-0.5 flex items-center justify-between">
                     <span>Delivered & Crane-Set on Crawlspace Foundation</span>
-                    <span className="font-bold text-[#ba470c]">Turnkey Dry-In</span>
+                    <span className="font-bold text-[#1d4ed8]">Turnkey Dry-In</span>
                   </div>
                 </div>
               </div>
@@ -283,13 +283,13 @@ export default async function DeliveryPage() {
       <section className="py-16 bg-white">
         <div className="wrap">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#ba470c] mb-2">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1d4ed8] mb-2">
               <span>Step-by-Step Logistics</span>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-black text-[#242520] tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-black text-[#0f172a] tracking-tight">
               Our Turnkey Transport & Setting Process
             </h2>
-            <p className="text-xs sm:text-sm text-[#676860] mt-2 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#475569] mt-2 leading-relaxed">
               Every detail is engineered to ensure a safe, on-schedule delivery day with zero weather contamination.
             </p>
           </div>
@@ -300,18 +300,18 @@ export default async function DeliveryPage() {
               return (
                 <div 
                   key={idx} 
-                  className="bg-[#f8f9fa] border border-[#e3dfd5] p-6 sm:p-8 rounded-[20px] hover:shadow-lg hover:border-[#ffab46]/60 transition-all flex flex-col justify-between"
+                  className="bg-[#f8f9fa] border border-[#e2e8f0] p-6 sm:p-8 rounded-[20px] hover:shadow-lg hover:border-[#38bdf8]/60 transition-all flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 rounded-xl bg-[#ffab46]/20 text-[#ba470c] flex items-center justify-center">
+                      <div className="w-12 h-12 rounded-xl bg-[#38bdf8]/20 text-[#1d4ed8] flex items-center justify-center">
                         <Icon className="w-6 h-6" />
                       </div>
-                      <span className="text-xs font-black uppercase tracking-wider text-[#8c94a0] bg-white px-2.5 py-1 rounded-md border border-[#e3dfd5]">
+                      <span className="text-xs font-black uppercase tracking-wider text-[#8c94a0] bg-white px-2.5 py-1 rounded-md border border-[#e2e8f0]">
                         {pillar.step}
                       </span>
                     </div>
-                    <h3 className="text-lg sm:text-xl font-black text-[#242520] mb-2">{pillar.title}</h3>
+                    <h3 className="text-lg sm:text-xl font-black text-[#0f172a] mb-2">{pillar.title}</h3>
                     <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed">{pillar.desc}</p>
                   </div>
                 </div>
@@ -322,10 +322,10 @@ export default async function DeliveryPage() {
       </section>
 
       {/* Set Day Hour-by-Hour Timeline */}
-      <section className="py-16 bg-[#242520] text-white">
+      <section className="py-16 bg-[#0f172a] text-white">
         <div className="wrap max-w-5xl">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#ffab46] mb-2">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#38bdf8] mb-2">
               <Clock className="w-3.5 h-3.5" />
               <span>The Big Day</span>
             </div>
@@ -341,9 +341,9 @@ export default async function DeliveryPage() {
             {SET_DAY_TIMELINE.map((item, idx) => (
               <div 
                 key={idx}
-                className="bg-white/5 border border-white/10 hover:border-[#ffab46]/50 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6"
+                className="bg-white/5 border border-white/10 hover:border-[#38bdf8]/50 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6"
               >
-                <div className="px-3.5 py-1.5 rounded-lg bg-[#ffab46] text-[#242520] text-xs font-black shrink-0 tracking-wider">
+                <div className="px-3.5 py-1.5 rounded-lg bg-[#38bdf8] text-[#0f172a] text-xs font-black shrink-0 tracking-wider">
                   {item.time}
                 </div>
                 <div className="flex-1">
@@ -357,17 +357,17 @@ export default async function DeliveryPage() {
       </section>
 
       {/* Site Readiness Checklist */}
-      <section className="py-16 bg-[#f8f9fa] border-b border-[#e3dfd5]">
+      <section className="py-16 bg-[#f8f9fa] border-b border-[#e2e8f0]">
         <div className="wrap max-w-5xl">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#ba470c] mb-2">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1d4ed8] mb-2">
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Property Readiness</span>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-black text-[#242520] tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-black text-[#0f172a] tracking-tight">
               Site & Foundation Readiness Checklist
             </h2>
-            <p className="text-xs sm:text-sm text-[#676860] mt-2">
+            <p className="text-xs sm:text-sm text-[#475569] mt-2">
               Verify your parcel is prepped for delivery transports, crane outriggers, and utility tie-ins.
             </p>
           </div>
@@ -376,14 +376,14 @@ export default async function DeliveryPage() {
             {SITE_CHECKLIST.map((item, idx) => (
               <div 
                 key={idx} 
-                className="bg-white p-6 rounded-2xl border border-[#e3dfd5] shadow-sm hover:border-[#ffab46] transition-all flex flex-col justify-between"
+                className="bg-white p-6 rounded-2xl border border-[#e2e8f0] shadow-sm hover:border-[#38bdf8] transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center font-black text-xs mb-3">
                     ✓
                   </div>
-                  <h3 className="font-bold text-sm text-[#242520] mb-2">{item.title}</h3>
-                  <p className="text-xs text-[#676860] leading-relaxed">{item.details}</p>
+                  <h3 className="font-bold text-sm text-[#0f172a] mb-2">{item.title}</h3>
+                  <p className="text-xs text-[#475569] leading-relaxed">{item.details}</p>
                 </div>
               </div>
             ))}
@@ -395,31 +395,31 @@ export default async function DeliveryPage() {
       <section className="py-16 bg-white">
         <div className="wrap max-w-4xl">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <h2 className="text-2xl sm:text-3xl font-black text-[#242520] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0f172a] tracking-tight">
               Transparent Freight & Installation Pricing
             </h2>
-            <p className="text-xs sm:text-sm text-[#676860] mt-2">
+            <p className="text-xs sm:text-sm text-[#475569] mt-2">
               No hidden broker markups. We provide exact line-item logistics calculations on your proposal.
             </p>
           </div>
 
-          <div className="bg-[#f8f9fa] border border-[#e3dfd5] rounded-2xl overflow-hidden shadow-sm">
-            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#e3dfd5]">
+          <div className="bg-[#f8f9fa] border border-[#e2e8f0] rounded-2xl overflow-hidden shadow-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#e2e8f0]">
               <div className="p-6 text-center space-y-2">
                 <div className="text-xs font-black uppercase tracking-wider text-gray-500">Highway Freight</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#242520]">$8 – $14</div>
+                <div className="text-2xl sm:text-3xl font-black text-[#0f172a]">$8 – $14</div>
                 <div className="text-xs text-gray-500">per highway mile per carrier</div>
                 <p className="text-[11px] text-gray-400 mt-2">Includes air-ride tractor, protective shrink wrap, and cargo insurance.</p>
               </div>
               <div className="p-6 text-center space-y-2">
                 <div className="text-xs font-black uppercase tracking-wider text-gray-500">Crane Setting Day</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#242520]">$2,500 – $6,500</div>
+                <div className="text-2xl sm:text-3xl font-black text-[#0f172a]">$2,500 – $6,500</div>
                 <div className="text-xs text-gray-500">per setting day (turnkey)</div>
                 <p className="text-[11px] text-gray-400 mt-2">Certified crane operator, mobile rig, rigging spreader bar, and insurance.</p>
               </div>
               <div className="p-6 text-center space-y-2">
                 <div className="text-xs font-black uppercase tracking-wider text-gray-500">DOT Oversize Permits</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#242520]">$600 – $1,200</div>
+                <div className="text-2xl sm:text-3xl font-black text-[#0f172a]">$600 – $1,200</div>
                 <div className="text-xs text-gray-500">per state route clearance</div>
                 <p className="text-[11px] text-gray-400 mt-2">State highway permits, lead escort cars, and bridge authority fees.</p>
               </div>
@@ -429,21 +429,21 @@ export default async function DeliveryPage() {
       </section>
 
       {/* Delivery FAQs */}
-      <section className="py-14 bg-[#f8f9fa] border-t border-[#e3dfd5]">
+      <section className="py-14 bg-[#f8f9fa] border-t border-[#e2e8f0]">
         <div className="wrap max-w-3xl">
           <div className="text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl font-black text-[#242520] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0f172a] tracking-tight">
               Delivery Logistics FAQs
             </h2>
-            <p className="text-xs sm:text-sm text-[#676860] mt-1">
+            <p className="text-xs sm:text-sm text-[#475569] mt-1">
               Common questions answered by our nationwide freight dispatch team.
             </p>
           </div>
 
           <div className="space-y-4">
             {DELIVERY_FAQS.map((faq, idx) => (
-              <div key={idx} className="bg-white p-5 sm:p-6 rounded-2xl border border-[#e3dfd5] shadow-sm">
-                <h3 className="text-sm sm:text-base font-bold text-[#242520] mb-2">{faq.q}</h3>
+              <div key={idx} className="bg-white p-5 sm:p-6 rounded-2xl border border-[#e2e8f0] shadow-sm">
+                <h3 className="text-sm sm:text-base font-bold text-[#0f172a] mb-2">{faq.q}</h3>
                 <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed">{faq.a}</p>
               </div>
             ))}
@@ -452,9 +452,9 @@ export default async function DeliveryPage() {
       </section>
 
       {/* Final High-Converting CTA Box */}
-      <section className="py-14 bg-[#242520] text-white">
+      <section className="py-14 bg-[#0f172a] text-white">
         <div className="wrap max-w-4xl text-center space-y-5">
-          <div className="w-12 h-12 rounded-full bg-[#ffab46] text-[#242520] flex items-center justify-center mx-auto font-black shadow-md">
+          <div className="w-12 h-12 rounded-full bg-[#38bdf8] text-[#0f172a] flex items-center justify-center mx-auto font-black shadow-md">
             <Truck className="w-5 h-5" />
           </div>
           <h2 className="text-2xl sm:text-4xl font-black tracking-tight">
@@ -466,7 +466,7 @@ export default async function DeliveryPage() {
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link
               href="/quote"
-              className="bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-xs uppercase tracking-wider py-3.5 px-7 rounded-xl transition-all shadow-md flex items-center gap-2"
+              className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs uppercase tracking-wider py-3.5 px-7 rounded-xl transition-all shadow-md flex items-center gap-2"
             >
               <span>Get Delivery & Model Estimate</span>
               <ArrowRight className="w-4 h-4" />

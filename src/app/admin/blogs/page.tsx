@@ -146,19 +146,19 @@ export default function AdminBlogsPage() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300 pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e3dfd5] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e2e8f0] pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#242520] font-serif">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0f172a] font-serif">
             Blogs &amp; Articles Editorial CMS
           </h1>
-          <p className="text-xs sm:text-sm text-[#676860] mt-1 font-medium">
+          <p className="text-xs sm:text-sm text-[#475569] mt-1 font-medium">
             Publish educational articles, housing guides, comparison breakdowns, and construction resources.
           </p>
         </div>
 
         <Link
           href="/admin/blogs/new"
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Write New Article</span>
@@ -166,25 +166,25 @@ export default function AdminBlogsPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white p-4 sm:p-5 rounded-[20px] border border-[#e3dfd5] shadow-[0_12px_35px_rgba(16,24,40,0.04)] flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+      <div className="bg-white p-4 sm:p-5 rounded-[20px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         <form onSubmit={handleSearchSubmit} className="relative w-full md:w-80">
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by title, category, or keyword..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#242520] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ffab46]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
           />
-          <Search className="w-4 h-4 text-[#676860] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#475569] absolute left-3.5 top-1/2 -translate-y-1/2" />
         </form>
 
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
-            <span className="text-xs text-[#242520] font-bold uppercase tracking-wider font-mono">Sort:</span>
+            <span className="text-xs text-[#0f172a] font-bold uppercase tracking-wider font-mono">Sort:</span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="px-3.5 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#242520] font-bold focus:bg-white focus:outline-none cursor-pointer"
+              className="px-3.5 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-bold focus:bg-white focus:outline-none cursor-pointer"
             >
               <option value="latest">Latest Date First (Newest)</option>
               <option value="oldest">Oldest Date First</option>
@@ -194,11 +194,11 @@ export default function AdminBlogsPage() {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs text-[#242520] font-bold uppercase tracking-wider font-mono">Status:</span>
+            <span className="text-xs text-[#0f172a] font-bold uppercase tracking-wider font-mono">Status:</span>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-3.5 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#242520] font-bold focus:bg-white focus:outline-none cursor-pointer"
+              className="px-3.5 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-bold focus:bg-white focus:outline-none cursor-pointer"
             >
               <option value="ALL">All Articles ({blogs.length})</option>
               <option value="PUBLISHED">Published</option>
@@ -210,20 +210,20 @@ export default function AdminBlogsPage() {
       </div>
 
       {/* Blogs Table */}
-      <div className="bg-white rounded-[20px] border border-[#e3dfd5] shadow-[0_12px_35px_rgba(16,24,40,0.04)] overflow-hidden">
+      <div className="bg-white rounded-[20px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] overflow-hidden">
         {isLoading ? (
-          <div className="py-20 text-center text-[#676860] text-xs flex flex-col items-center gap-2 font-medium">
-            <Loader2 className="w-6 h-6 animate-spin text-[#ffab46]" />
+          <div className="py-20 text-center text-[#475569] text-xs flex flex-col items-center gap-2 font-medium">
+            <Loader2 className="w-6 h-6 animate-spin text-[#38bdf8]" />
             <span>Loading articles...</span>
           </div>
         ) : filteredAndSortedBlogs.length === 0 ? (
-          <div className="py-20 text-center text-[#676860] text-xs font-medium space-y-2">
+          <div className="py-20 text-center text-[#475569] text-xs font-medium space-y-2">
             <div>No articles match your search or filter criteria.</div>
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch("")}
-                className="text-xs text-[#ba470c] font-bold underline cursor-pointer"
+                className="text-xs text-[#1d4ed8] font-bold underline cursor-pointer"
               >
                 Clear Search Query
               </button>
@@ -231,26 +231,26 @@ export default function AdminBlogsPage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <div className="px-5 py-3 bg-[#fbfbfc] border-b border-[#e3dfd5] text-xs text-[#676860] font-medium flex items-center justify-between">
+            <div className="px-5 py-3 bg-[#fbfbfc] border-b border-[#e2e8f0] text-xs text-[#475569] font-medium flex items-center justify-between">
               <span>Showing <strong>{filteredAndSortedBlogs.length}</strong> of {blogs.length} articles</span>
               <span className="text-[11px] text-[#9ca3af]">
-                Sorted: <strong className="text-[#242520]">{sortBy === "latest" ? "Latest Date First" : sortBy === "oldest" ? "Oldest Date First" : sortBy === "title-asc" ? "Title A-Z" : "Title Z-A"}</strong>
+                Sorted: <strong className="text-[#0f172a]">{sortBy === "latest" ? "Latest Date First" : sortBy === "oldest" ? "Oldest Date First" : sortBy === "title-asc" ? "Title A-Z" : "Title Z-A"}</strong>
               </span>
             </div>
             <table className="w-full text-left border-collapse text-xs min-w-[750px]">
               <thead>
-                <tr className="bg-[#f8f9fa] border-b border-[#e3dfd5] text-[#676860] font-bold uppercase tracking-wider text-[10px] font-mono">
+                <tr className="bg-[#f8f9fa] border-b border-[#e2e8f0] text-[#475569] font-bold uppercase tracking-wider text-[10px] font-mono">
                   <th 
                     onClick={() => setSortBy(sortBy === "title-asc" ? "title-desc" : "title-asc")}
-                    className="py-4 px-5 cursor-pointer hover:text-[#242520] transition-colors select-none"
+                    className="py-4 px-5 cursor-pointer hover:text-[#0f172a] transition-colors select-none"
                     title="Click to sort by Title"
                   >
                     <div className="flex items-center gap-1.5">
                       <span>Article Details</span>
                       {sortBy === "title-asc" ? (
-                        <ArrowUp className="w-3.5 h-3.5 text-[#ba470c]" />
+                        <ArrowUp className="w-3.5 h-3.5 text-[#1d4ed8]" />
                       ) : sortBy === "title-desc" ? (
-                        <ArrowDown className="w-3.5 h-3.5 text-[#ba470c]" />
+                        <ArrowDown className="w-3.5 h-3.5 text-[#1d4ed8]" />
                       ) : (
                         <ArrowUpDown className="w-3.5 h-3.5 text-[#9ca3af] opacity-60" />
                       )}
@@ -259,15 +259,15 @@ export default function AdminBlogsPage() {
                   <th className="py-4 px-5">Author</th>
                   <th 
                     onClick={() => setSortBy(sortBy === "latest" ? "oldest" : "latest")}
-                    className="py-4 px-5 cursor-pointer hover:text-[#242520] transition-colors select-none"
+                    className="py-4 px-5 cursor-pointer hover:text-[#0f172a] transition-colors select-none"
                     title="Click to sort by Published Date"
                   >
                     <div className="flex items-center gap-1.5">
                       <span>Published Date</span>
                       {sortBy === "latest" ? (
-                        <ArrowDown className="w-3.5 h-3.5 text-[#ba470c]" />
+                        <ArrowDown className="w-3.5 h-3.5 text-[#1d4ed8]" />
                       ) : sortBy === "oldest" ? (
-                        <ArrowUp className="w-3.5 h-3.5 text-[#ba470c]" />
+                        <ArrowUp className="w-3.5 h-3.5 text-[#1d4ed8]" />
                       ) : (
                         <ArrowUpDown className="w-3.5 h-3.5 text-[#9ca3af] opacity-60" />
                       )}
@@ -277,7 +277,7 @@ export default function AdminBlogsPage() {
                   <th className="py-4 px-5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e3dfd5]">
+              <tbody className="divide-y divide-[#e2e8f0]">
                 {filteredAndSortedBlogs.map((blog) => {
                   const targetSlug = blog.slug || (blog.id ? String(blog.id).replace(/[^a-zA-Z0-9_-]/g, "-") : "article");
                   const editUrl = `/admin/blogs/${encodeURIComponent(targetSlug)}`;
@@ -288,7 +288,7 @@ export default function AdminBlogsPage() {
                     <tr key={blog.id || blog.slug} className="hover:bg-[#f8f9fa]/70 transition-colors">
                       <td className="py-4 px-5">
                         <div className="flex items-center gap-3.5">
-                          <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-[#f8f9fa] shrink-0 border border-[#e3dfd5]">
+                          <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-[#f8f9fa] shrink-0 border border-[#e2e8f0]">
                             {blog.featuredImage ? (
                               <Image
                                 src={blog.featuredImage}
@@ -297,21 +297,21 @@ export default function AdminBlogsPage() {
                                 className="object-cover"
                               />
                             ) : (
-                              <div className="w-full h-full flex items-center justify-center text-[#676860]">
+                              <div className="w-full h-full flex items-center justify-center text-[#475569]">
                                 <BookOpen className="w-5 h-5 opacity-40" />
                               </div>
                             )}
                           </div>
                           <div className="min-w-0 max-w-md">
-                            <div className="font-bold text-[#242520] line-clamp-1 font-sans text-sm">{blog.title}</div>
-                            <div className="text-[11px] font-mono text-[#676860] mt-0.5">/{blog.slug}</div>
+                            <div className="font-bold text-[#0f172a] line-clamp-1 font-sans text-sm">{blog.title}</div>
+                            <div className="text-[11px] font-mono text-[#475569] mt-0.5">/{blog.slug}</div>
                           </div>
                         </div>
                       </td>
-                      <td className="py-4 px-5 text-[#242520] font-medium">
+                      <td className="py-4 px-5 text-[#0f172a] font-medium">
                         {blog.author}
                       </td>
-                      <td className="py-4 px-5 text-[#676860] text-[11px] whitespace-nowrap">
+                      <td className="py-4 px-5 text-[#475569] text-[11px] whitespace-nowrap">
                         {(() => {
                           if (!blog.publishedAt) return "Draft";
                           const d = new Date(blog.publishedAt);
@@ -330,10 +330,10 @@ export default function AdminBlogsPage() {
                           className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase transition-colors cursor-pointer ${
                             blog.status === "PUBLISHED"
                               ? "bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100"
-                              : "bg-[#f8f9fa] text-[#676860] border border-[#d5d9e0] hover:bg-[#e3dfd5]"
+                              : "bg-[#f8f9fa] text-[#475569] border border-[#d5d9e0] hover:bg-[#e2e8f0]"
                           }`}
                         >
-                          {blog.status === "PUBLISHED" ? <Eye className="w-3.5 h-3.5 text-emerald-600" /> : <EyeOff className="w-3.5 h-3.5 text-[#676860]" />}
+                          {blog.status === "PUBLISHED" ? <Eye className="w-3.5 h-3.5 text-emerald-600" /> : <EyeOff className="w-3.5 h-3.5 text-[#475569]" />}
                           <span>{blog.status}</span>
                         </button>
                       </td>
@@ -341,21 +341,21 @@ export default function AdminBlogsPage() {
                         <Link
                           href={previewUrl}
                           target="_blank"
-                          className="p-2 rounded-xl text-[#676860] hover:text-[#ba470c] hover:bg-white hover:border-[#d5d9e0] border border-transparent inline-block transition-all shadow-2xs cursor-pointer"
+                          className="p-2 rounded-xl text-[#475569] hover:text-[#1d4ed8] hover:bg-white hover:border-[#d5d9e0] border border-transparent inline-block transition-all shadow-2xs cursor-pointer"
                           title="View Live Article"
                         >
                           <Eye className="w-4 h-4" />
                         </Link>
                         <Link
                           href={editUrl}
-                          className="p-2 rounded-xl text-[#242520] hover:bg-white hover:border-[#d5d9e0] border border-transparent inline-block transition-all shadow-2xs cursor-pointer"
+                          className="p-2 rounded-xl text-[#0f172a] hover:bg-white hover:border-[#d5d9e0] border border-transparent inline-block transition-all shadow-2xs cursor-pointer"
                           title="Edit Article"
                         >
                           <Edit2 className="w-4 h-4" />
                         </Link>
                         <button
                           onClick={() => handleDelete(bId, blog.title)}
-                          className="p-2 rounded-xl text-[#676860] hover:text-[#ba470c] hover:bg-red-50 border border-transparent hover:border-red-200 inline-block transition-colors cursor-pointer"
+                          className="p-2 rounded-xl text-[#475569] hover:text-[#1d4ed8] hover:bg-red-50 border border-transparent hover:border-red-200 inline-block transition-colors cursor-pointer"
                           title="Delete Article"
                         >
                           <Trash2 className="w-4 h-4" />

@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Modern. Affordable. Built Right. Browse affordable modular homes, tiny homes, park models, ADUs, compact cabins, and DIY house kits delivered nationwide.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f7f5ef",
-    theme_color: "#ba470c",
+    background_color: "#f8fafc",
+    theme_color: "#1d4ed8",
     icons: [
       {
         src: "/icon-192.png",

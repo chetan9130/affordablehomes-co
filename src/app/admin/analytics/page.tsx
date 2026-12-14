@@ -56,8 +56,8 @@ export default function AdminAnalyticsPage() {
   if (isLoading) {
     return (
       <div className="py-24 flex flex-col items-center justify-center text-gray-500 space-y-3">
-        <Loader2 className="w-8 h-8 animate-spin text-[#ffab46]" />
-        <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#242520]">
+        <Loader2 className="w-8 h-8 animate-spin text-[#38bdf8]" />
+        <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#0f172a]">
           Aggregating Ecommerce Analytics...
         </span>
       </div>
@@ -86,11 +86,11 @@ export default function AdminAnalyticsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ffab46]">
+          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#38bdf8]">
             <TrendingUp className="w-4 h-4" />
             <span>Financial &amp; Funnel Performance</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-[#242520] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-black text-[#0f172a] tracking-tight">
             Ecommerce Analytics
           </h1>
           <p className="text-xs text-gray-500 mt-1">
@@ -104,7 +104,7 @@ export default function AdminAnalyticsPage() {
             <button
               onClick={() => setRange("today")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                range === "today" ? "bg-[#242520] text-[#ffab46]" : "text-gray-600 hover:text-[#242520]"
+                range === "today" ? "bg-[#0f172a] text-[#38bdf8]" : "text-gray-600 hover:text-[#0f172a]"
               }`}
             >
               Today
@@ -112,7 +112,7 @@ export default function AdminAnalyticsPage() {
             <button
               onClick={() => setRange("7d")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                range === "7d" ? "bg-[#242520] text-[#ffab46]" : "text-gray-600 hover:text-[#242520]"
+                range === "7d" ? "bg-[#0f172a] text-[#38bdf8]" : "text-gray-600 hover:text-[#0f172a]"
               }`}
             >
               7 Days
@@ -120,7 +120,7 @@ export default function AdminAnalyticsPage() {
             <button
               onClick={() => setRange("30d")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                range === "30d" ? "bg-[#242520] text-[#ffab46]" : "text-gray-600 hover:text-[#242520]"
+                range === "30d" ? "bg-[#0f172a] text-[#38bdf8]" : "text-gray-600 hover:text-[#0f172a]"
               }`}
             >
               30 Days
@@ -128,7 +128,7 @@ export default function AdminAnalyticsPage() {
             <button
               onClick={() => setRange("all")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                range === "all" ? "bg-[#242520] text-[#ffab46]" : "text-gray-600 hover:text-[#242520]"
+                range === "all" ? "bg-[#0f172a] text-[#38bdf8]" : "text-gray-600 hover:text-[#0f172a]"
               }`}
             >
               All Time
@@ -150,15 +150,15 @@ export default function AdminAnalyticsPage() {
         {/* Gross Paid Revenue */}
         <Link
           href="/admin/orders"
-          className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs hover:border-[#ffab46] transition-all group block space-y-2"
+          className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs hover:border-[#38bdf8] transition-all group block space-y-2"
         >
           <div className="flex items-center justify-between text-gray-500">
             <span className="text-xs font-bold uppercase tracking-wider">Gross Revenue</span>
-            <div className="w-8 h-8 rounded-xl bg-amber-50 text-[#ba470c] flex items-center justify-center group-hover:scale-110 transition-transform">
+            <div className="w-8 h-8 rounded-xl bg-amber-50 text-[#1d4ed8] flex items-center justify-center group-hover:scale-110 transition-transform">
               <DollarSign className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-3xl font-black text-[#242520]">
+          <div className="text-3xl font-black text-[#0f172a]">
             ${d.grossRevenue.toLocaleString()} <span className="text-xs font-normal text-gray-400">USD</span>
           </div>
           <div className="text-[11px] text-gray-500 flex items-center justify-between pt-1">
@@ -170,7 +170,7 @@ export default function AdminAnalyticsPage() {
         {/* Paid Orders */}
         <Link
           href="/admin/orders"
-          className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs hover:border-[#ffab46] transition-all group block space-y-2"
+          className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs hover:border-[#38bdf8] transition-all group block space-y-2"
         >
           <div className="flex items-center justify-between text-gray-500">
             <span className="text-xs font-bold uppercase tracking-wider">Paid Orders</span>
@@ -178,7 +178,7 @@ export default function AdminAnalyticsPage() {
               <ShoppingBag className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-3xl font-black text-[#242520]">{d.totalPaidOrders}</div>
+          <div className="text-3xl font-black text-[#0f172a]">{d.totalPaidOrders}</div>
           <div className="text-[11px] text-gray-500 flex items-center justify-between pt-1">
             <span>Total Placed: {d.totalOrders}</span>
             <span className="text-emerald-600 font-bold">
@@ -195,7 +195,7 @@ export default function AdminAnalyticsPage() {
               <Percent className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-3xl font-black text-[#242520]">
+          <div className="text-3xl font-black text-[#0f172a]">
             ${Math.round(d.aov).toLocaleString()} <span className="text-xs font-normal text-gray-400">USD</span>
           </div>
           <div className="text-[11px] text-gray-500 pt-1">
@@ -206,7 +206,7 @@ export default function AdminAnalyticsPage() {
         {/* Registered Customers */}
         <Link
           href="/admin/customers"
-          className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs hover:border-[#ffab46] transition-all group block space-y-2"
+          className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs hover:border-[#38bdf8] transition-all group block space-y-2"
         >
           <div className="flex items-center justify-between text-gray-500">
             <span className="text-xs font-bold uppercase tracking-wider">Customers</span>
@@ -214,10 +214,10 @@ export default function AdminAnalyticsPage() {
               <Users className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-3xl font-black text-[#242520]">{d.registeredCustomers}</div>
+          <div className="text-3xl font-black text-[#0f172a]">{d.registeredCustomers}</div>
           <div className="text-[11px] text-gray-500 flex items-center justify-between pt-1">
             <span>Verified: {d.verifiedCustomers}</span>
-            <span className="text-[#ba470c] font-bold">Manage Accounts →</span>
+            <span className="text-[#1d4ed8] font-bold">Manage Accounts →</span>
           </div>
         </Link>
       </div>
@@ -227,7 +227,7 @@ export default function AdminAnalyticsPage() {
         {/* Conversion Funnel (1 Col) */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-xs space-y-6">
           <div className="space-y-1">
-            <h3 className="text-base font-black text-[#242520] tracking-tight">
+            <h3 className="text-base font-black text-[#0f172a] tracking-tight">
               Ecommerce Conversion Funnel
             </h3>
             <p className="text-xs text-gray-500">
@@ -239,7 +239,7 @@ export default function AdminAnalyticsPage() {
             <div className="p-3.5 bg-gray-50 rounded-2xl border border-gray-100 space-y-1">
               <div className="flex justify-between text-xs">
                 <span className="font-bold text-gray-600">1. Blueprint Catalog Views</span>
-                <span className="font-mono font-bold text-[#242520]">{d.funnel.catalogViews}</span>
+                <span className="font-mono font-bold text-[#0f172a]">{d.funnel.catalogViews}</span>
               </div>
               <div className="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
                 <div className="bg-gray-700 h-full w-full" />
@@ -249,7 +249,7 @@ export default function AdminAnalyticsPage() {
             <div className="p-3.5 bg-gray-50 rounded-2xl border border-gray-100 space-y-1">
               <div className="flex justify-between text-xs">
                 <span className="font-bold text-gray-600">2. Added to Cart</span>
-                <span className="font-mono font-bold text-[#242520]">{d.funnel.cartAdds}</span>
+                <span className="font-mono font-bold text-[#0f172a]">{d.funnel.cartAdds}</span>
               </div>
               <div className="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
                 <div
@@ -264,7 +264,7 @@ export default function AdminAnalyticsPage() {
             <div className="p-3.5 bg-gray-50 rounded-2xl border border-gray-100 space-y-1">
               <div className="flex justify-between text-xs">
                 <span className="font-bold text-gray-600">3. Checkout Initiated</span>
-                <span className="font-mono font-bold text-[#242520]">{d.funnel.checkoutsStarted}</span>
+                <span className="font-mono font-bold text-[#0f172a]">{d.funnel.checkoutsStarted}</span>
               </div>
               <div className="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
                 <div
@@ -294,7 +294,7 @@ export default function AdminAnalyticsPage() {
 
           <div className="p-4 bg-amber-50 rounded-2xl border border-amber-200 flex items-center justify-between">
             <span className="text-xs font-bold text-amber-900">Funnel Conversion Rate</span>
-            <span className="text-lg font-black text-[#ba470c]">{d.conversionRate.toFixed(1)}%</span>
+            <span className="text-lg font-black text-[#1d4ed8]">{d.conversionRate.toFixed(1)}%</span>
           </div>
         </div>
 
@@ -304,7 +304,7 @@ export default function AdminAnalyticsPage() {
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
               <div className="space-y-1">
-                <h3 className="text-base font-black text-[#242520] tracking-tight">
+                <h3 className="text-base font-black text-[#0f172a] tracking-tight">
                   Top-Selling Architectural Blueprints
                 </h3>
                 <p className="text-xs text-gray-500">
@@ -313,7 +313,7 @@ export default function AdminAnalyticsPage() {
               </div>
               <Link
                 href="/admin/floor-plans"
-                className="text-xs font-bold text-[#ba470c] hover:underline"
+                className="text-xs font-bold text-[#1d4ed8] hover:underline"
               >
                 Manage Plans →
               </Link>
@@ -332,12 +332,12 @@ export default function AdminAnalyticsPage() {
                         {idx + 1}
                       </span>
                       <div>
-                        <div className="font-black text-xs text-[#242520]">{plan.title}</div>
+                        <div className="font-black text-xs text-[#0f172a]">{plan.title}</div>
                         <div className="text-[11px] text-gray-500">{plan.units} licenses purchased</div>
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="text-xs font-black text-[#242520]">
+                      <div className="text-xs font-black text-[#0f172a]">
                         ${plan.revenue.toLocaleString()} USD
                       </div>
                     </div>
@@ -349,7 +349,7 @@ export default function AdminAnalyticsPage() {
 
           {/* Acquisition Attribution */}
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-xs space-y-4">
-            <h3 className="text-base font-black text-[#242520] tracking-tight">
+            <h3 className="text-base font-black text-[#0f172a] tracking-tight">
               Traffic &amp; Acquisition Attribution
             </h3>
             {d.attribution.length === 0 ? (
@@ -363,8 +363,8 @@ export default function AdminAnalyticsPage() {
                     <div className="text-xs font-bold text-gray-500 uppercase tracking-wider">
                       {attr.source.replace(/_/g, " ")}
                     </div>
-                    <div className="text-lg font-black text-[#242520]">{attr.count} orders</div>
-                    <div className="text-[11px] text-[#ba470c] font-bold">
+                    <div className="text-lg font-black text-[#0f172a]">{attr.count} orders</div>
+                    <div className="text-[11px] text-[#1d4ed8] font-bold">
                       ${attr.revenue.toLocaleString()} USD
                     </div>
                   </div>

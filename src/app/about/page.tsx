@@ -134,7 +134,7 @@ export default async function AboutPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white pt-0 pb-20 text-[#242520]">
+    <div className="min-h-screen bg-white pt-0 pb-20 text-[#0f172a]">
       {/* Inject SEO Schema */}
       <script
         type="application/ld+json"
@@ -142,20 +142,20 @@ export default async function AboutPage() {
       />
 
       {/* ── 1. HERO SECTION ── */}
-      <section className="relative py-12 sm:py-20 overflow-hidden bg-gradient-to-b from-[#f7f5ef] via-white to-white border-b border-[#e3dfd5]">
+      <section className="relative py-12 sm:py-20 overflow-hidden bg-gradient-to-b from-[#f8fafc] via-white to-white border-b border-[#e2e8f0]">
         <div className="wrap">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-[#953606] text-xs font-black uppercase tracking-wider">
-                <span className="w-2 h-2 rounded-full bg-[#ffab46] animate-pulse"></span>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-[#1e40af] text-xs font-black uppercase tracking-wider">
+                <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-pulse"></span>
                 <span>{heroBadge}</span>
               </div>
 
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-[-2px] text-[#242520] leading-[0.95] font-display">
+              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-[-2px] text-[#0f172a] leading-[0.95] font-display">
                 {heroTitle}
               </h1>
 
-              <p className="text-lg sm:text-xl text-[#242520] font-semibold leading-relaxed">
+              <p className="text-lg sm:text-xl text-[#0f172a] font-semibold leading-relaxed">
                 {heroSubtitle}
               </p>
 
@@ -166,7 +166,7 @@ export default async function AboutPage() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href="/buildings"
-                  className="px-6 py-3.5 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-xs uppercase tracking-wider transition-all shadow-md inline-flex items-center gap-2 hover:scale-[1.02]"
+                  className="px-6 py-3.5 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs uppercase tracking-wider transition-all shadow-md inline-flex items-center gap-2 hover:scale-[1.02]"
                 >
                   <span>Explore Modular Homes</span>
                   <ArrowRight className="w-4 h-4" />
@@ -174,14 +174,14 @@ export default async function AboutPage() {
 
                 <Link
                   href="/how-it-works"
-                  className="px-6 py-3.5 rounded-xl bg-[#242520] hover:bg-black text-white font-black text-xs uppercase tracking-wider transition-all shadow-sm inline-flex items-center gap-2"
+                  className="px-6 py-3.5 rounded-xl bg-[#0f172a] hover:bg-black text-white font-black text-xs uppercase tracking-wider transition-all shadow-sm inline-flex items-center gap-2"
                 >
                   <span>How Modular Works</span>
                 </Link>
 
                 <Link
                   href="/quote"
-                  className="px-6 py-3.5 rounded-xl bg-white hover:bg-stone-50 border border-[#d5d9e0] text-[#242520] font-bold text-xs uppercase tracking-wider transition-all"
+                  className="px-6 py-3.5 rounded-xl bg-white hover:bg-stone-50 border border-[#d5d9e0] text-[#0f172a] font-bold text-xs uppercase tracking-wider transition-all"
                 >
                   <span>Get Instant Quote</span>
                 </Link>
@@ -189,7 +189,7 @@ export default async function AboutPage() {
             </div>
 
             <div className="lg:col-span-5 relative">
-              <div className="relative aspect-[4/3] rounded-[24px] overflow-hidden border border-[#e3dfd5] shadow-2xl">
+              <div className="relative aspect-[4/3] rounded-[24px] overflow-hidden border border-[#e2e8f0] shadow-2xl">
                 <Image
                   src={heroImage}
                   alt="Precision Engineered Modular Home by ModularCabins.com"
@@ -200,7 +200,7 @@ export default async function AboutPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5 p-4 rounded-xl bg-black/60 backdrop-blur-md text-white border border-white/20">
-                  <div className="text-xs uppercase font-extrabold tracking-widest text-[#ffab46]">
+                  <div className="text-xs uppercase font-extrabold tracking-widest text-[#38bdf8]">
                     Factory Built Precision
                   </div>
                   <div className="text-sm font-bold mt-0.5">
@@ -220,23 +220,23 @@ export default async function AboutPage() {
       <section className="py-20 bg-white">
         <div className="wrap">
           <div className="max-w-3xl mx-auto text-center space-y-3 mb-14">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
               The Modular Housing Revolution
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#242520] font-display">
+            <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#0f172a] font-display">
               What Exactly Is A Modular Home?
             </h2>
-            <p className="text-sm sm:text-base text-[#676860] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
               Understanding the science, engineering, and permanent building standards that make modular homes the superior choice for 21st-century homeowners.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="p-7 rounded-[22px] bg-[#f8f9fa] border border-[#e3dfd5] space-y-4 hover:shadow-lg transition-all">
-              <div className="w-12 h-12 rounded-2xl bg-amber-100 text-[#953606] flex items-center justify-center font-black">
+            <div className="p-7 rounded-[22px] bg-[#f8f9fa] border border-[#e2e8f0] space-y-4 hover:shadow-lg transition-all">
+              <div className="w-12 h-12 rounded-2xl bg-amber-100 text-[#1e40af] flex items-center justify-center font-black">
                 <Building className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-black uppercase tracking-tight text-[#242520]">
+              <h3 className="text-lg font-black uppercase tracking-tight text-[#0f172a]">
                 Constructed In Volumetric Sections
               </h3>
               <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed">
@@ -244,11 +244,11 @@ export default async function AboutPage() {
               </p>
             </div>
 
-            <div className="p-7 rounded-[22px] bg-[#f8f9fa] border border-[#e3dfd5] space-y-4 hover:shadow-lg transition-all">
+            <div className="p-7 rounded-[22px] bg-[#f8f9fa] border border-[#e2e8f0] space-y-4 hover:shadow-lg transition-all">
               <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-black">
                 <ShieldCheck className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-black uppercase tracking-tight text-[#242520]">
+              <h3 className="text-lg font-black uppercase tracking-tight text-[#0f172a]">
                 Built To State &amp; Local Building Codes
               </h3>
               <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed">
@@ -256,11 +256,11 @@ export default async function AboutPage() {
               </p>
             </div>
 
-            <div className="p-7 rounded-[22px] bg-[#f8f9fa] border border-[#e3dfd5] space-y-4 hover:shadow-lg transition-all">
+            <div className="p-7 rounded-[22px] bg-[#f8f9fa] border border-[#e2e8f0] space-y-4 hover:shadow-lg transition-all">
               <div className="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center font-black">
                 <Home className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-black uppercase tracking-tight text-[#242520]">
+              <h3 className="text-lg font-black uppercase tracking-tight text-[#0f172a]">
                 Installed On Permanent Foundations
               </h3>
               <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed">
@@ -268,11 +268,11 @@ export default async function AboutPage() {
               </p>
             </div>
 
-            <div className="p-7 rounded-[22px] bg-[#f8f9fa] border border-[#e3dfd5] space-y-4 hover:shadow-lg transition-all">
+            <div className="p-7 rounded-[22px] bg-[#f8f9fa] border border-[#e2e8f0] space-y-4 hover:shadow-lg transition-all">
               <div className="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center font-black">
                 <DollarSign className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-black uppercase tracking-tight text-[#242520]">
+              <h3 className="text-lg font-black uppercase tracking-tight text-[#0f172a]">
                 Appreciates Like Traditional Real Estate
               </h3>
               <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed">
@@ -280,11 +280,11 @@ export default async function AboutPage() {
               </p>
             </div>
 
-            <div className="p-7 rounded-[22px] bg-[#f8f9fa] border border-[#e3dfd5] space-y-4 hover:shadow-lg transition-all">
+            <div className="p-7 rounded-[22px] bg-[#f8f9fa] border border-[#e2e8f0] space-y-4 hover:shadow-lg transition-all">
               <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center font-black">
                 <Award className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-black uppercase tracking-tight text-[#242520]">
+              <h3 className="text-lg font-black uppercase tracking-tight text-[#0f172a]">
                 Standard Mortgage &amp; Loan Eligibility
               </h3>
               <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed">
@@ -292,11 +292,11 @@ export default async function AboutPage() {
               </p>
             </div>
 
-            <div className="p-7 rounded-[22px] bg-[#f8f9fa] border border-[#e3dfd5] space-y-4 hover:shadow-lg transition-all">
+            <div className="p-7 rounded-[22px] bg-[#f8f9fa] border border-[#e2e8f0] space-y-4 hover:shadow-lg transition-all">
               <div className="w-12 h-12 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center font-black">
                 <Compass className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-black uppercase tracking-tight text-[#242520]">
+              <h3 className="text-lg font-black uppercase tracking-tight text-[#0f172a]">
                 Indistinguishable From Architect Builds
               </h3>
               <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed">
@@ -308,43 +308,43 @@ export default async function AboutPage() {
       </section>
 
       {/* ── 4. COMPARISON MATRIX: MODULAR VS MANUFACTURED VS TRADITIONAL ── */}
-      <section className="py-20 bg-[#f8f9fa] border-y border-[#e3dfd5]">
+      <section className="py-20 bg-[#f8f9fa] border-y border-[#e2e8f0]">
         <div className="wrap">
           <div className="max-w-3xl mx-auto text-center space-y-3 mb-14">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
               Clear Distinction &amp; Building Standards
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#242520] font-display">
+            <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#0f172a] font-display">
               Modular vs. Manufactured vs. Traditional
             </h2>
-            <p className="text-sm sm:text-base text-[#676860] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
               See how modular construction compares directly against HUD manufactured housing and conventional on-site stick building.
             </p>
           </div>
 
           <div className="overflow-x-auto">
-            <div className="min-w-[760px] bg-white rounded-3xl border border-[#e3dfd5] shadow-sm overflow-hidden">
+            <div className="min-w-[760px] bg-white rounded-3xl border border-[#e2e8f0] shadow-sm overflow-hidden">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#e3dfd5] bg-[#f1f3f7]">
-                    <th className="py-4.5 px-6 text-xs font-black uppercase tracking-wider text-[#242520] w-1/4">
+                  <tr className="border-b border-[#e2e8f0] bg-[#f1f3f7]">
+                    <th className="py-4.5 px-6 text-xs font-black uppercase tracking-wider text-[#0f172a] w-1/4">
                       Feature / Standard
                     </th>
-                    <th className="py-4.5 px-6 text-xs font-black uppercase tracking-wider text-[#953606] bg-amber-50/70 border-x border-amber-200 w-1/3">
+                    <th className="py-4.5 px-6 text-xs font-black uppercase tracking-wider text-[#1e40af] bg-amber-50/70 border-x border-amber-200 w-1/3">
                       ⭐ Modular Homes (ModularCabins.com)
                     </th>
-                    <th className="py-4.5 px-6 text-xs font-bold uppercase tracking-wider text-[#676860] w-1/5">
+                    <th className="py-4.5 px-6 text-xs font-bold uppercase tracking-wider text-[#475569] w-1/5">
                       Manufactured (HUD / Mobile)
                     </th>
-                    <th className="py-4.5 px-6 text-xs font-bold uppercase tracking-wider text-[#676860] w-1/5">
+                    <th className="py-4.5 px-6 text-xs font-bold uppercase tracking-wider text-[#475569] w-1/5">
                       Traditional Site-Built
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#e3dfd5] text-xs sm:text-sm">
+                <tbody className="divide-y divide-[#e2e8f0] text-xs sm:text-sm">
                   <tr>
-                    <td className="py-4 px-6 font-bold text-[#242520]">Governing Building Code</td>
-                    <td className="py-4 px-6 bg-amber-50/30 border-x border-amber-200 font-bold text-[#242520]">
+                    <td className="py-4 px-6 font-bold text-[#0f172a]">Governing Building Code</td>
+                    <td className="py-4 px-6 bg-amber-50/30 border-x border-amber-200 font-bold text-[#0f172a]">
                       State &amp; Local Residential Codes (IRC)
                     </td>
                     <td className="py-4 px-6 text-[#4b5563]">Federal HUD Code (Uniform standard)</td>
@@ -352,8 +352,8 @@ export default async function AboutPage() {
                   </tr>
 
                   <tr>
-                    <td className="py-4 px-6 font-bold text-[#242520]">Foundation Requirements</td>
-                    <td className="py-4 px-6 bg-amber-50/30 border-x border-amber-200 font-bold text-[#242520]">
+                    <td className="py-4 px-6 font-bold text-[#0f172a]">Foundation Requirements</td>
+                    <td className="py-4 px-6 bg-amber-50/30 border-x border-amber-200 font-bold text-[#0f172a]">
                       Permanent Concrete Foundation (Basement, Crawl, Slab)
                     </td>
                     <td className="py-4 px-6 text-[#4b5563]">Often on steel chassis / piers; relocatable</td>
@@ -361,7 +361,7 @@ export default async function AboutPage() {
                   </tr>
 
                   <tr>
-                    <td className="py-4 px-6 font-bold text-[#242520]">Construction Environment</td>
+                    <td className="py-4 px-6 font-bold text-[#0f172a]">Construction Environment</td>
                     <td className="py-4 px-6 bg-amber-50/30 border-x border-amber-200 font-bold text-emerald-700">
                       100% Climate-Controlled Indoor Factory
                     </td>
@@ -370,8 +370,8 @@ export default async function AboutPage() {
                   </tr>
 
                   <tr>
-                    <td className="py-4 px-6 font-bold text-[#242520]">Average Build Timeline</td>
-                    <td className="py-4 px-6 bg-amber-50/30 border-x border-amber-200 font-bold text-[#242520]">
+                    <td className="py-4 px-6 font-bold text-[#0f172a]">Average Build Timeline</td>
+                    <td className="py-4 px-6 bg-amber-50/30 border-x border-amber-200 font-bold text-[#0f172a]">
                       8 to 14 Weeks Total (30–50% Faster)
                     </td>
                     <td className="py-4 px-6 text-[#4b5563]">6 to 12 Weeks</td>
@@ -379,8 +379,8 @@ export default async function AboutPage() {
                   </tr>
 
                   <tr>
-                    <td className="py-4 px-6 font-bold text-[#242520]">Real Estate Appreciation</td>
-                    <td className="py-4 px-6 bg-amber-50/30 border-x border-amber-200 font-bold text-[#242520]">
+                    <td className="py-4 px-6 font-bold text-[#0f172a]">Real Estate Appreciation</td>
+                    <td className="py-4 px-6 bg-amber-50/30 border-x border-amber-200 font-bold text-[#0f172a]">
                       Appreciates at standard market rates
                     </td>
                     <td className="py-4 px-6 text-rose-600">Often depreciates (unless permanently converted)</td>
@@ -388,8 +388,8 @@ export default async function AboutPage() {
                   </tr>
 
                   <tr>
-                    <td className="py-4 px-6 font-bold text-[#242520]">Mortgage &amp; Financing</td>
-                    <td className="py-4 px-6 bg-amber-50/30 border-x border-amber-200 font-bold text-[#242520]">
+                    <td className="py-4 px-6 font-bold text-[#0f172a]">Mortgage &amp; Financing</td>
+                    <td className="py-4 px-6 bg-amber-50/30 border-x border-amber-200 font-bold text-[#0f172a]">
                       Conventional, FHA, VA, Construction-to-Perm
                     </td>
                     <td className="py-4 px-6 text-[#4b5563]">Chattel loans or specialized personal property financing</td>
@@ -397,8 +397,8 @@ export default async function AboutPage() {
                   </tr>
 
                   <tr>
-                    <td className="py-4 px-6 font-bold text-[#242520]">Framing &amp; Structural Strength</td>
-                    <td className="py-4 px-6 bg-amber-50/30 border-x border-amber-200 font-bold text-[#242520]">
+                    <td className="py-4 px-6 font-bold text-[#0f172a]">Framing &amp; Structural Strength</td>
+                    <td className="py-4 px-6 bg-amber-50/30 border-x border-amber-200 font-bold text-[#0f172a]">
                       20–30% More Lumber &amp; Strapping (To withstand transit)
                     </td>
                     <td className="py-4 px-6 text-[#4b5563]">Built to lightweight transport standards</td>
@@ -406,8 +406,8 @@ export default async function AboutPage() {
                   </tr>
 
                   <tr>
-                    <td className="py-4 px-6 font-bold text-[#242520]">Zoning &amp; HOA Acceptance</td>
-                    <td className="py-4 px-6 bg-amber-50/30 border-x border-amber-200 font-bold text-[#242520]">
+                    <td className="py-4 px-6 font-bold text-[#0f172a]">Zoning &amp; HOA Acceptance</td>
+                    <td className="py-4 px-6 bg-amber-50/30 border-x border-amber-200 font-bold text-[#0f172a]">
                       Treated as regular residential housing everywhere
                     </td>
                     <td className="py-4 px-6 text-rose-600">Frequently restricted by local zoning ordinances</td>
@@ -424,13 +424,13 @@ export default async function AboutPage() {
       <section className="py-20 bg-white">
         <div className="wrap">
           <div className="max-w-3xl mx-auto text-center space-y-3 mb-16">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
               End-To-End Precision Journey
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#242520] font-display">
+            <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#0f172a] font-display">
               How Modular Construction Works
             </h2>
-            <p className="text-sm sm:text-base text-[#676860] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
               Our streamlined 5-phase engineering methodology delivers unmatched quality control and timeline certainty.
             </p>
           </div>
@@ -470,17 +470,17 @@ export default async function AboutPage() {
             ].map((s, idx) => (
               <div
                 key={idx}
-                className="p-6 rounded-[20px] bg-[#f8f9fa] border border-[#e3dfd5] flex flex-col justify-between space-y-4 hover:border-[#ffab46] transition-all group"
+                className="p-6 rounded-[20px] bg-[#f8f9fa] border border-[#e2e8f0] flex flex-col justify-between space-y-4 hover:border-[#38bdf8] transition-all group"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-2xl font-black text-[#ffab46] font-mono">{s.step}</span>
-                    <s.icon className="w-5 h-5 text-[#676860] group-hover:text-[#ffab46] transition-colors" />
+                    <span className="text-2xl font-black text-[#38bdf8] font-mono">{s.step}</span>
+                    <s.icon className="w-5 h-5 text-[#475569] group-hover:text-[#38bdf8] transition-colors" />
                   </div>
-                  <h3 className="text-sm font-black uppercase tracking-tight text-[#242520]">{s.title}</h3>
+                  <h3 className="text-sm font-black uppercase tracking-tight text-[#0f172a]">{s.title}</h3>
                   <p className="text-xs text-[#4b5563] leading-relaxed">{s.desc}</p>
                 </div>
-                <div className="pt-2 text-[10px] font-bold uppercase tracking-wider text-[#953606]">
+                <div className="pt-2 text-[10px] font-bold uppercase tracking-wider text-[#1e40af]">
                   Phase {idx + 1}
                 </div>
               </div>
@@ -490,7 +490,7 @@ export default async function AboutPage() {
           <div className="mt-12 text-center">
             <Link
               href="/how-it-works"
-              className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#242520] hover:text-[#ba470c] transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#0f172a] hover:text-[#1d4ed8] transition-colors"
             >
               <span>Read Full Step-By-Step Engineering Guide</span>
               <ArrowRight className="w-4 h-4" />
@@ -500,10 +500,10 @@ export default async function AboutPage() {
       </section>
 
       {/* ── 6. THE 6 CORE ADVANTAGES OF CHOOSING MODULAR ── */}
-      <section className="py-20 bg-[#242520] text-white">
+      <section className="py-20 bg-[#0f172a] text-white">
         <div className="wrap">
           <div className="max-w-3xl mx-auto text-center space-y-3 mb-16">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#ffab46]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#38bdf8]">
               Uncompromising Quality &amp; Efficiency
             </span>
             <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-white font-display">
@@ -516,7 +516,7 @@ export default async function AboutPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <div className="p-8 rounded-[24px] bg-[#1a1e26] border border-white/10 space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#ffab46]/20 text-[#ffab46] flex items-center justify-center">
+              <div className="w-12 h-12 rounded-xl bg-[#38bdf8]/20 text-[#38bdf8] flex items-center justify-center">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-black uppercase tracking-tight text-white">
@@ -528,7 +528,7 @@ export default async function AboutPage() {
             </div>
 
             <div className="p-8 rounded-[24px] bg-[#1a1e26] border border-white/10 space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#ffab46]/20 text-[#ffab46] flex items-center justify-center">
+              <div className="w-12 h-12 rounded-xl bg-[#38bdf8]/20 text-[#38bdf8] flex items-center justify-center">
                 <Clock className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-black uppercase tracking-tight text-white">
@@ -540,7 +540,7 @@ export default async function AboutPage() {
             </div>
 
             <div className="p-8 rounded-[24px] bg-[#1a1e26] border border-white/10 space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#ffab46]/20 text-[#ffab46] flex items-center justify-center">
+              <div className="w-12 h-12 rounded-xl bg-[#38bdf8]/20 text-[#38bdf8] flex items-center justify-center">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-black uppercase tracking-tight text-white">
@@ -552,7 +552,7 @@ export default async function AboutPage() {
             </div>
 
             <div className="p-8 rounded-[24px] bg-[#1a1e26] border border-white/10 space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#ffab46]/20 text-[#ffab46] flex items-center justify-center">
+              <div className="w-12 h-12 rounded-xl bg-[#38bdf8]/20 text-[#38bdf8] flex items-center justify-center">
                 <Leaf className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-black uppercase tracking-tight text-white">
@@ -564,7 +564,7 @@ export default async function AboutPage() {
             </div>
 
             <div className="p-8 rounded-[24px] bg-[#1a1e26] border border-white/10 space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#ffab46]/20 text-[#ffab46] flex items-center justify-center">
+              <div className="w-12 h-12 rounded-xl bg-[#38bdf8]/20 text-[#38bdf8] flex items-center justify-center">
                 <DollarSign className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-black uppercase tracking-tight text-white">
@@ -576,7 +576,7 @@ export default async function AboutPage() {
             </div>
 
             <div className="p-8 rounded-[24px] bg-[#1a1e26] border border-white/10 space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#ffab46]/20 text-[#ffab46] flex items-center justify-center">
+              <div className="w-12 h-12 rounded-xl bg-[#38bdf8]/20 text-[#38bdf8] flex items-center justify-center">
                 <Zap className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-black uppercase tracking-tight text-white">
@@ -594,13 +594,13 @@ export default async function AboutPage() {
       <section className="py-20 bg-white">
         <div className="wrap">
           <div className="max-w-3xl mx-auto text-center space-y-3 mb-14">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
               Modular Solutions For Every Lifestyle
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#242520] font-display">
+            <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#0f172a] font-display">
               Explore Our Modular Portfolio
             </h2>
-            <p className="text-sm sm:text-base text-[#676860] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
               From compact recreational cabins and modern accessory dwellings to multi-story luxury family estates and steel barndominiums.
             </p>
           </div>
@@ -659,20 +659,20 @@ export default async function AboutPage() {
               <Link
                 key={idx}
                 href={cat.href}
-                className="p-6 rounded-[20px] bg-[#f8f9fa] border border-[#e3dfd5] hover:border-[#ffab46] hover:shadow-lg transition-all flex flex-col justify-between group"
+                className="p-6 rounded-[20px] bg-[#f8f9fa] border border-[#e2e8f0] hover:border-[#38bdf8] hover:shadow-lg transition-all flex flex-col justify-between group"
               >
                 <div className="space-y-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#ba470c] block">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#1d4ed8] block">
                     {cat.tag}
                   </span>
-                  <h3 className="text-base font-black text-[#242520] group-hover:text-[#ba470c] transition-colors">
+                  <h3 className="text-base font-black text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors">
                     {cat.title}
                   </h3>
-                  <p className="text-xs text-[#676860] leading-relaxed">
+                  <p className="text-xs text-[#475569] leading-relaxed">
                     {cat.desc}
                   </p>
                 </div>
-                <div className="pt-4 flex items-center gap-1.5 text-xs font-bold text-[#242520] group-hover:text-[#ffab46] transition-colors">
+                <div className="pt-4 flex items-center gap-1.5 text-xs font-bold text-[#0f172a] group-hover:text-[#38bdf8] transition-colors">
                   <span>Browse Models</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -683,16 +683,16 @@ export default async function AboutPage() {
       </section>
 
       {/* ── 8. FREQUENTLY ASKED QUESTIONS (ACCORDION) ── */}
-      <section className="py-20 bg-[#f8f9fa] border-t border-[#e3dfd5]">
+      <section className="py-20 bg-[#f8f9fa] border-t border-[#e2e8f0]">
         <div className="wrap max-w-4xl">
           <div className="text-center space-y-3 mb-14">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#ba470c]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
               Buyer Knowledge &amp; Clarity
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#242520] font-display">
+            <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#0f172a] font-display">
               Frequently Asked Questions About Modular Homes
             </h2>
-            <p className="text-sm sm:text-base text-[#676860] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
               Clear answers to the most common questions about building, financing, and living in a modular home.
             </p>
           </div>
@@ -701,16 +701,16 @@ export default async function AboutPage() {
             {faqs.map((faq, idx) => (
               <details
                 key={idx}
-                className="group bg-white rounded-2xl border border-[#e3dfd5] p-5 sm:p-6 transition-all shadow-2xs open:border-[#ffab46] open:shadow-md"
+                className="group bg-white rounded-2xl border border-[#e2e8f0] p-5 sm:p-6 transition-all shadow-2xs open:border-[#38bdf8] open:shadow-md"
               >
-                <summary className="flex items-center justify-between font-black text-sm sm:text-base text-[#242520] cursor-pointer list-none select-none">
+                <summary className="flex items-center justify-between font-black text-sm sm:text-base text-[#0f172a] cursor-pointer list-none select-none">
                   <span className="flex items-center gap-3">
-                    <span className="w-7 h-7 rounded-full bg-amber-50 text-[#953606] font-black text-xs flex items-center justify-center shrink-0">
+                    <span className="w-7 h-7 rounded-full bg-amber-50 text-[#1e40af] font-black text-xs flex items-center justify-center shrink-0">
                       ?
                     </span>
                     <span>{faq.q}</span>
                   </span>
-                  <ChevronDown className="w-4 h-4 text-[#676860] transition-transform duration-200 group-open:rotate-180 shrink-0 ml-2" />
+                  <ChevronDown className="w-4 h-4 text-[#475569] transition-transform duration-200 group-open:rotate-180 shrink-0 ml-2" />
                 </summary>
                 <p className="mt-4 pt-4 border-t border-[#f1f3f7] text-xs sm:text-sm text-[#4b5563] leading-relaxed pl-10 font-body">
                   {faq.a}
@@ -722,9 +722,9 @@ export default async function AboutPage() {
       </section>
 
       {/* ── 9. CALL TO ACTION BANNER ── */}
-      <section className="py-16 sm:py-24 bg-[#242520] text-white">
+      <section className="py-16 sm:py-24 bg-[#0f172a] text-white">
         <div className="wrap text-center max-w-3xl space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#ffab46] text-xs font-black uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#38bdf8] text-xs font-black uppercase tracking-widest">
             <span>Ready To Start Your Modular Project?</span>
           </div>
 
@@ -739,7 +739,7 @@ export default async function AboutPage() {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <Link
               href="/quote"
-              className="px-8 py-4 rounded-xl bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] font-black text-xs uppercase tracking-wider transition-all shadow-lg hover:scale-105 inline-flex items-center gap-2"
+              className="px-8 py-4 rounded-xl bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] font-black text-xs uppercase tracking-wider transition-all shadow-lg hover:scale-105 inline-flex items-center gap-2"
             >
               <span>Get An Instant Quote</span>
               <ArrowRight className="w-4 h-4" />
@@ -756,7 +756,7 @@ export default async function AboutPage() {
               href="tel:8125954033"
               className="px-8 py-4 rounded-xl bg-transparent hover:bg-white/5 text-stone-300 hover:text-white font-bold text-xs uppercase tracking-wider transition-all inline-flex items-center gap-2"
             >
-              <PhoneCall className="w-4 h-4 text-[#ffab46]" />
+              <PhoneCall className="w-4 h-4 text-[#38bdf8]" />
               <span>Call 812-595-4033</span>
             </a>
           </div>

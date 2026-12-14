@@ -25,13 +25,13 @@ export default function NotFound() {
           />
         </Link>
 
-        <div className="w-20 h-20 rounded-full bg-amber-50 border border-amber-200 text-[#ba470c] shadow-sm flex items-center justify-center mx-auto">
+        <div className="w-20 h-20 rounded-full bg-amber-50 border border-amber-200 text-[#1d4ed8] shadow-sm flex items-center justify-center mx-auto">
           <Building2 className="w-10 h-10" />
         </div>
 
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-[#ba470c] text-xs font-bold uppercase tracking-wider mb-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#ffab46] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-[#1d4ed8] text-xs font-bold uppercase tracking-wider mb-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] animate-pulse" />
             404 Error • Structure Not Found
           </div>
           <h1 className="text-4xl sm:text-5xl font-black uppercase tracking-tight text-[var(--ink)] mt-2 font-display">
@@ -45,7 +45,7 @@ export default function NotFound() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4 w-full">
           <Link
             href="/"
-            className="w-full sm:w-auto px-6 py-3.5 bg-[#ffab46] hover:bg-[#fb9430] text-[#242520] text-xs font-black uppercase tracking-wider rounded-[14px] transition-all flex items-center justify-center gap-2 shadow-sm"
+            className="w-full sm:w-auto px-6 py-3.5 bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0f172a] text-xs font-black uppercase tracking-wider rounded-[14px] transition-all flex items-center justify-center gap-2 shadow-sm"
           >
             <Home className="w-4 h-4" />
             <span>Return Home</span>
@@ -81,7 +81,7 @@ export default function NotFound() {
               <Link
                 key={cat.href}
                 href={cat.href}
-                className="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-[#ffab46] hover:text-black font-semibold text-gray-700 transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-[#38bdf8] hover:text-black font-semibold text-gray-700 transition-colors"
               >
                 {cat.label}
               </Link>
