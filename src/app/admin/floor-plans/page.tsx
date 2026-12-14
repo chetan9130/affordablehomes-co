@@ -77,7 +77,7 @@ export default function AdminFloorPlansPage() {
         </div>
         <Link
           href="/admin/floor-plans/new"
-          className="px-5 py-3 bg-[#1d4ed8] hover:bg-[#1e40af] text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-sm transition-all inline-flex items-center gap-2 self-start sm:self-auto cursor-pointer"
+          className="px-5 py-3 bg-[#1e3a8a] hover:bg-[#172554] text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-sm transition-all inline-flex items-center gap-2 self-start sm:self-auto cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Floor Plan</span>
@@ -93,7 +93,7 @@ export default function AdminFloorPlansPage() {
             placeholder="Search blueprints by name, slug..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+            className="w-full pl-10 pr-4 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
           />
         </div>
 
@@ -119,7 +119,7 @@ export default function AdminFloorPlansPage() {
       <div className="bg-white rounded-[20px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] overflow-hidden">
         {loading ? (
           <div className="py-20 text-center text-xs text-[#475569] flex flex-col items-center gap-2">
-            <Loader2 className="w-6 h-6 animate-spin text-[#38bdf8]" />
+            <Loader2 className="w-6 h-6 animate-spin text-[#60a5fa]" />
             <span>Loading floor plan packages...</span>
           </div>
         ) : filtered.length > 0 ? (
@@ -190,7 +190,7 @@ export default function AdminFloorPlansPage() {
                       <button
                         type="button"
                         onClick={() => handleDelete(plan.id, plan.title)}
-                        className="p-2 rounded-xl text-[#475569] hover:text-[#1d4ed8] hover:bg-red-50 border border-transparent hover:border-red-200 inline-block transition-all cursor-pointer"
+                        className="p-2 rounded-xl text-[#475569] hover:text-[#1e3a8a] hover:bg-red-50 border border-transparent hover:border-red-200 inline-block transition-all cursor-pointer"
                         title="Delete Blueprint Kit"
                       >
                         <Trash2 className="w-4 h-4" />

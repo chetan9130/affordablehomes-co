@@ -86,7 +86,7 @@ export default function AdminLogsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e2e8f0] pb-5">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0f172a] font-serif flex items-center gap-2.5">
-            <Activity className="w-7 h-7 text-[#38bdf8]" />
+            <Activity className="w-7 h-7 text-[#60a5fa]" />
             <span>Audit Trail & Activity Logs</span>
           </h1>
           <p className="text-xs sm:text-sm text-[#475569] mt-1 font-medium">
@@ -98,7 +98,7 @@ export default function AdminLogsPage() {
           onClick={fetchLogs}
           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#e2e8f0] bg-white hover:bg-gray-50 text-[#0f172a] text-xs font-bold shadow-xs transition-all cursor-pointer self-start sm:self-auto"
         >
-          <RefreshCw className="w-4 h-4 text-[#1d4ed8]" />
+          <RefreshCw className="w-4 h-4 text-[#1e3a8a]" />
           <span>Refresh Feed</span>
         </button>
       </div>
@@ -112,7 +112,7 @@ export default function AdminLogsPage() {
             placeholder="Filter logs by keyword, user, action..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#38bdf8] font-medium"
+            className="w-full pl-10 pr-4 py-2 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#60a5fa] font-medium"
           />
         </div>
 
@@ -121,7 +121,7 @@ export default function AdminLogsPage() {
           <select
             value={filterAction}
             onChange={(e) => setFilterAction(e.target.value)}
-            className="px-3 py-1.5 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#38bdf8] font-bold"
+            className="px-3 py-1.5 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#60a5fa] font-bold"
           >
             <option value="ALL">All Actions</option>
             <option value="LOGIN_SUCCESS">Login Success</option>
@@ -136,7 +136,7 @@ export default function AdminLogsPage() {
       {/* Log Feed */}
       {isLoading ? (
         <div className="py-24 text-center text-[#475569] text-xs flex flex-col items-center gap-2 font-medium">
-          <Loader2 className="w-8 h-8 animate-spin text-[#38bdf8]" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#60a5fa]" />
           <span>Loading activity logs...</span>
         </div>
       ) : filteredLogs.length === 0 ? (

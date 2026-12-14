@@ -102,7 +102,7 @@ export default function WoodCabinsPage() {
     <main className="bg-[#f8fafc] min-h-screen">
       <section className="bg-[#0f172a] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-          <div className="flex items-center gap-2 text-[#38bdf8] text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="flex items-center gap-2 text-[#60a5fa] text-xs font-bold uppercase tracking-wider mb-3">
             <Trees className="w-4 h-4" />
             Rustic Series
           </div>
@@ -133,7 +133,7 @@ export default function WoodCabinsPage() {
               </div>
               <div className="p-5 flex flex-col flex-1">
                 <h2 className="text-lg font-black text-[#0f172a]">{c.name}</h2>
-                <p className="mt-1 text-[#1d4ed8] font-black text-xl">
+                <p className="mt-1 text-[#1e3a8a] font-black text-xl">
                   From {usd(c.priceFrom)}
                 </p>
                 <p className="text-xs text-gray-500">{c.priceNote}</p>
@@ -145,7 +145,7 @@ export default function WoodCabinsPage() {
                 <div className="mt-5 flex gap-2">
                   <Link
                     href="/quote"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#38bdf8] text-[#0f172a] font-bold text-sm rounded-xl py-2.5 hover:bg-[#e5a806]"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#60a5fa] text-[#0f172a] font-bold text-sm rounded-xl py-2.5 hover:bg-[#e5a806]"
                   >
                     Get a Quote <ArrowRight className="w-4 h-4" />
                   </Link>

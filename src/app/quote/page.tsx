@@ -45,8 +45,8 @@ export default async function QuotePage() {
       <div className="wrap">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8] mb-2">
-            <span className="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a] mb-2">
+            <span className="w-2 h-2 rounded-full bg-[#60a5fa]"></span>
             <span>{heroBadge}</span>
           </div>
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#0f172a]">
@@ -59,15 +59,15 @@ export default async function QuotePage() {
           {/* Quick trust bar */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs text-[#0f172a]">
             <span className="flex items-center gap-1.5 bg-[#f8fafc] border border-[#e2e8f0] px-3.5 py-1.5 rounded-full font-bold">
-              <Clock className="w-3.5 h-3.5 text-[#1d4ed8]" />
+              <Clock className="w-3.5 h-3.5 text-[#1e3a8a]" />
               Takes 2 Minutes
             </span>
             <span className="flex items-center gap-1.5 bg-[#f8fafc] border border-[#e2e8f0] px-3.5 py-1.5 rounded-full font-bold">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#1d4ed8]" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#1e3a8a]" />
               No Obligation Estimate
             </span>
             <span className="flex items-center gap-1.5 bg-[#f8fafc] border border-[#e2e8f0] px-3.5 py-1.5 rounded-full font-bold">
-              <Award className="w-3.5 h-3.5 text-[#1d4ed8]" />
+              <Award className="w-3.5 h-3.5 text-[#1e3a8a]" />
               Direct Factory Pricing
             </span>
           </div>
@@ -81,7 +81,7 @@ export default async function QuotePage() {
         {/* Assistive footer callout */}
         <div className="mt-14 text-center text-xs text-[#475569]">
           Prefer to speak directly with an estimator? Call us at{" "}
-          <a href={`tel:${phone.replace(/[^0-9+]/g, "")}`} className="text-[#1d4ed8] font-bold hover:underline">
+          <a href={`tel:${phone.replace(/[^0-9+]/g, "")}`} className="text-[#1e3a8a] font-bold hover:underline">
             {phone}
           </a>{" "}
           (Monday–Friday 7am–6pm EST).

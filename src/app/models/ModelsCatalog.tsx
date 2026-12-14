@@ -324,8 +324,8 @@ export default function ModelsCatalog() {
       <div className="wrap">
         {/* Page Header */}
         <div className="py-4 border-b border-[#e2e8f0]">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8] mb-2">
-            <span className="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a] mb-2">
+            <span className="w-2 h-2 rounded-full bg-[#60a5fa]"></span>
             <span>Floor Plans & Architectural Catalog</span>
           </div>
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#0f172a]">
@@ -344,7 +344,7 @@ export default function ModelsCatalog() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search floor plans by name, style, or type..."
-                className="w-full bg-white border border-[#dfe2e7] pl-10 pr-4 py-2.5 text-xs text-[#0f172a] placeholder-[#9ca3af] focus:outline-none focus:border-[#38bdf8] rounded-[9px]"
+                className="w-full bg-white border border-[#dfe2e7] pl-10 pr-4 py-2.5 text-xs text-[#0f172a] placeholder-[#9ca3af] focus:outline-none focus:border-[#60a5fa] rounded-[9px]"
               />
               {searchQuery && (
                 <button
@@ -362,7 +362,7 @@ export default function ModelsCatalog() {
                 onClick={handleResetFilters}
                 className="btn-outline py-2 px-3 text-xs font-bold rounded-[9px] flex items-center gap-1.5 self-start md:self-auto cursor-pointer"
               >
-                <RotateCcw className="w-3.5 h-3.5 text-[#1d4ed8]" />
+                <RotateCcw className="w-3.5 h-3.5 text-[#1e3a8a]" />
                 <span>Reset All Filters</span>
               </button>
             )}
@@ -492,7 +492,7 @@ export default function ModelsCatalog() {
         {/* Results Counter & Active Criteria */}
         <div ref={catalogRef} className="py-4 flex items-center justify-between text-xs text-[#475569] scroll-mt-24">
           {loading ? (
-            <div className="flex items-center gap-2 text-[#1d4ed8] font-bold">
+            <div className="flex items-center gap-2 text-[#1e3a8a] font-bold">
               <Loader2 className="w-4 h-4 animate-spin" />
               <span>Fetching live architectural models &amp; floor plans...</span>
             </div>
@@ -506,7 +506,7 @@ export default function ModelsCatalog() {
               </span>{" "}
               of <span className="text-[#0f172a] font-bold">{filteredModels.length}</span> models
               {selectedCategory !== "All" && (
-                <span className="ml-1 text-[#1d4ed8] font-bold">
+                <span className="ml-1 text-[#1e3a8a] font-bold">
                   in {selectedCategory}
                 </span>
               )}
@@ -520,7 +520,7 @@ export default function ModelsCatalog() {
               </span>
             )}
             {isFiltered && !loading && (
-              <span className="text-[#1d4ed8] font-bold">
+              <span className="text-[#1e3a8a] font-bold">
                 Filtered results active
               </span>
             )}
@@ -579,7 +579,7 @@ export default function ModelsCatalog() {
                       aria-current={isActive ? "page" : undefined}
                       className={`min-w-9 h-9 px-3 text-xs font-black rounded-xl transition-all ${
                         isActive
-                          ? "bg-[#0f172a] text-[#38bdf8] shadow-sm"
+                          ? "bg-[#0f172a] text-[#60a5fa] shadow-sm"
                           : "bg-white border border-gray-200 text-[#0f172a] hover:bg-gray-50 hover:border-gray-300 shadow-2xs"
                       }`}
                     >

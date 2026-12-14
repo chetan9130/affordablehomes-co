@@ -238,7 +238,7 @@ export default function HomeModelsShowcase({
           <div className="flex items-center gap-3">
             <Link
               href={activeConfig.viewAllHref}
-              className="px-5 py-2.5 bg-[#0f172a] hover:bg-[#202530] text-[#38bdf8] font-black text-xs rounded-xl transition-all shadow-xs flex items-center gap-1.5"
+              className="px-5 py-2.5 bg-[#0f172a] hover:bg-[#202530] text-[#60a5fa] font-black text-xs rounded-xl transition-all shadow-xs flex items-center gap-1.5"
             >
               <span>Explore All {activeConfig.label}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -247,7 +247,7 @@ export default function HomeModelsShowcase({
               href="/quote"
               className="px-4 py-2.5 bg-white hover:bg-gray-50 border border-[#e2e8f0] text-[#0f172a] font-bold text-xs rounded-xl transition-colors flex items-center gap-1.5"
             >
-              <Layers className="w-3.5 h-3.5 text-[#1d4ed8]" />
+              <Layers className="w-3.5 h-3.5 text-[#1e3a8a]" />
               <span>Request Quote</span>
             </Link>
           </div>
@@ -268,7 +268,7 @@ export default function HomeModelsShowcase({
             <div className="mt-4 flex justify-center gap-3">
               <Link
                 href="/buildings"
-                className="px-5 py-2.5 bg-[#38bdf8] hover:bg-[#e0a406] text-[#0f172a] font-bold text-xs rounded-xl transition-all shadow-xs"
+                className="px-5 py-2.5 bg-[#60a5fa] hover:bg-[#e0a406] text-[#0f172a] font-bold text-xs rounded-xl transition-all shadow-xs"
               >
                 Browse All Models
               </Link>

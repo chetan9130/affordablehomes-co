@@ -182,13 +182,13 @@ export default function AdminProductsPage() {
             className="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-[#d5d9e0] bg-white hover:bg-[#f8f9fa] text-[#0f172a] text-xs font-black uppercase tracking-wider shadow-xs transition-all cursor-pointer disabled:opacity-50"
             title="Synchronize all storefront models and catalog records"
           >
-            <RefreshCw className={`w-4 h-4 ${isSyncing ? "animate-spin text-[#38bdf8]" : "text-[#475569]"}`} />
+            <RefreshCw className={`w-4 h-4 ${isSyncing ? "animate-spin text-[#60a5fa]" : "text-[#475569]"}`} />
             <span>{isSyncing ? "Syncing..." : "Sync Storefront"}</span>
           </button>
 
           <Link
             href="/admin/products/new"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-black uppercase tracking-wider shadow-xs transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-black uppercase tracking-wider shadow-xs transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Add New Model</span>
@@ -212,7 +212,7 @@ export default function AdminProductsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by model name, slug, or category..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
           />
           <Search className="w-4 h-4 text-[#475569] absolute left-3.5 top-1/2 -translate-y-1/2" />
         </div>
@@ -223,7 +223,7 @@ export default function AdminProductsPage() {
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="px-3.5 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+              className="px-3.5 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
             >
               <option value="ALL">All Categories</option>
               {categories.map((c) => (
@@ -239,7 +239,7 @@ export default function AdminProductsPage() {
             <select
               value={publishFilter}
               onChange={(e) => setPublishFilter(e.target.value)}
-              className="px-3.5 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+              className="px-3.5 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
             >
               <option value="ALL">All Statuses</option>
               <option value="PUBLISHED">Published Only</option>
@@ -286,7 +286,7 @@ export default function AdminProductsPage() {
       <div className="bg-white rounded-[20px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] overflow-hidden">
         {isLoading ? (
           <div className="py-20 text-center text-[#475569] text-xs flex flex-col items-center gap-2 font-medium">
-            <Loader2 className="w-6 h-6 animate-spin text-[#38bdf8]" />
+            <Loader2 className="w-6 h-6 animate-spin text-[#60a5fa]" />
             <span>Loading product catalog...</span>
           </div>
         ) : products.length === 0 ? (
@@ -357,7 +357,7 @@ export default function AdminProductsPage() {
                         </Link>
                         <button
                           onClick={() => handleDelete(prodId, prod.name || prod.title)}
-                          className="p-2 rounded-xl text-[#475569] hover:text-[#1d4ed8] hover:bg-red-50 border border-transparent hover:border-red-200 inline-block transition-all cursor-pointer"
+                          className="p-2 rounded-xl text-[#475569] hover:text-[#1e3a8a] hover:bg-red-50 border border-transparent hover:border-red-200 inline-block transition-all cursor-pointer"
                           title="Delete Model"
                         >
                           <Trash2 className="w-4 h-4" />

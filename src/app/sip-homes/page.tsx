@@ -203,7 +203,7 @@ export default async function SipHomesPage() {
               <span className="text-gray-300 hidden sm:inline">•</span>
               <Link
                 href="/steel-house-kits"
-                className="text-xs sm:text-sm font-bold text-[#1d4ed8] hover:text-[#1e40af] hover:underline"
+                className="text-xs sm:text-sm font-bold text-[#1e3a8a] hover:text-[#172554] hover:underline"
               >
                 Switch to Steel House Kits (Installed) →
               </Link>

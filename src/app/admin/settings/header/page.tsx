@@ -60,7 +60,7 @@ export default function AdminHeaderSettingsPage() {
   if (isLoading) {
     return (
       <div className="py-20 text-center text-gray-500 text-xs flex flex-col items-center gap-2">
-        <Loader2 className="w-6 h-6 animate-spin text-[#38bdf8]" />
+        <Loader2 className="w-6 h-6 animate-spin text-[#60a5fa]" />
         <span>Loading Header configuration...</span>
       </div>
     );
@@ -93,13 +93,13 @@ export default function AdminHeaderSettingsPage() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#d5d9e0] bg-white text-[#0f172a] hover:bg-[#f8fafc] text-xs font-bold transition-all shadow-2xs"
           >
-            <ExternalLink className="w-4 h-4 text-[#1d4ed8]" />
+            <ExternalLink className="w-4 h-4 text-[#1e3a8a]" />
             <span>View Public Site</span>
           </a>
           <button
             type="submit"
             disabled={isSaving}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
           >
             {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             <span>Save Header</span>
@@ -154,7 +154,7 @@ export default function AdminHeaderSettingsPage() {
               type="text"
               value={settings?.companyName || ""}
               onChange={(e) => setSettings({ ...settings, companyName: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
             />
           </div>
         </div>
@@ -171,7 +171,7 @@ export default function AdminHeaderSettingsPage() {
                 id="annEnabled"
                 checked={settings?.announcementEnabled !== false}
                 onChange={(e) => setSettings({ ...settings, announcementEnabled: e.target.checked })}
-                className="rounded text-[#38bdf8] focus:ring-[#38bdf8] cursor-pointer"
+                className="rounded text-[#60a5fa] focus:ring-[#60a5fa] cursor-pointer"
               />
               <label htmlFor="annEnabled" className="text-xs font-bold text-[#0f172a] cursor-pointer">
                 Enabled
@@ -186,7 +186,7 @@ export default function AdminHeaderSettingsPage() {
               value={settings?.announcementText || ""}
               onChange={(e) => setSettings({ ...settings, announcementText: e.target.value })}
               placeholder="e.g. Factory-Direct Precision Modular Homes • 2026 Models Available"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
             />
           </div>
 
@@ -197,7 +197,7 @@ export default function AdminHeaderSettingsPage() {
               value={settings?.announcementLink || ""}
               onChange={(e) => setSettings({ ...settings, announcementLink: e.target.value })}
               placeholder="e.g. /buildings"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
             />
           </div>
         </div>
@@ -216,7 +216,7 @@ export default function AdminHeaderSettingsPage() {
                 value={settings?.ctaLabel || ""}
                 onChange={(e) => setSettings({ ...settings, ctaLabel: e.target.value })}
                 placeholder="e.g. Get a Free Quote"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
               />
             </div>
 
@@ -227,7 +227,7 @@ export default function AdminHeaderSettingsPage() {
                 value={settings?.ctaLink || ""}
                 onChange={(e) => setSettings({ ...settings, ctaLink: e.target.value })}
                 placeholder="e.g. /quote"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
               />
             </div>
 
@@ -238,7 +238,7 @@ export default function AdminHeaderSettingsPage() {
                 value={settings?.phone || ""}
                 onChange={(e) => setSettings({ ...settings, phone: e.target.value })}
                 placeholder="+1 (812) 595-4033"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
               />
             </div>
 
@@ -249,7 +249,7 @@ export default function AdminHeaderSettingsPage() {
                 value={settings?.email || ""}
                 onChange={(e) => setSettings({ ...settings, email: e.target.value })}
                 placeholder="amishbuiltbuildings@gmail.com"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
               />
             </div>
           </div>

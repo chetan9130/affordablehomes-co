@@ -235,7 +235,7 @@ export default function ModelDetailClient({
               {categoryDisplay}
             </Link>
             <span>/</span>
-            <span className="text-[#1d4ed8] font-bold uppercase truncate">{model?.name}</span>
+            <span className="text-[#1e3a8a] font-bold uppercase truncate">{model?.name}</span>
           </div>
 
           <ShareButton
@@ -254,10 +254,10 @@ export default function ModelDetailClient({
           <div className="lg:col-span-7 space-y-4">
             {/* Shelter Certification Bar (Positioned above stage so top-left plan numbers are never covered) */}
             {isShelter && (
-              <div className="flex flex-wrap items-center justify-between gap-2 font-sans bg-[#0f1218] px-3.5 py-2 rounded-[10px] border border-[#38bdf8]/30">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-sans bg-[#0f1218] px-3.5 py-2 rounded-[10px] border border-[#60a5fa]/30">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-[#38bdf8] text-[11px] font-black uppercase tracking-wider">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] animate-pulse" />
+                  <span className="inline-flex items-center gap-1.5 text-[#60a5fa] text-[11px] font-black uppercase tracking-wider">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#60a5fa] animate-pulse" />
                     <span>CERTIFIED BLAST BUNKER</span>
                   </span>
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/10 text-white text-[10px] font-mono uppercase tracking-widest border border-white/15">
@@ -308,9 +308,9 @@ export default function ModelDetailClient({
                 onClick={handleOpenVideo}
                 className={`absolute bottom-4 ${
                   isShelter ? "right-4" : "left-4"
-                } inline-flex items-center gap-2 px-3.5 py-2 rounded-[9px] bg-[#0f1218]/90 hover:bg-[#38bdf8] text-white hover:text-[#0f172a] border border-[#38bdf8]/30 text-xs font-black uppercase tracking-wider backdrop-blur-md transition-all shadow-md cursor-pointer`}
+                } inline-flex items-center gap-2 px-3.5 py-2 rounded-[9px] bg-[#0f1218]/90 hover:bg-[#60a5fa] text-white hover:text-[#0f172a] border border-[#60a5fa]/30 text-xs font-black uppercase tracking-wider backdrop-blur-md transition-all shadow-md cursor-pointer`}
               >
-                <Play className="w-3.5 h-3.5 fill-[#38bdf8] group-hover:fill-[#0f172a]" />
+                <Play className="w-3.5 h-3.5 fill-[#60a5fa] group-hover:fill-[#0f172a]" />
                 <span>Watch Video Tour ({model?.videoDuration || "Tour"})</span>
               </button>
             </div>
@@ -325,7 +325,7 @@ export default function ModelDetailClient({
                     onClick={() => setActiveImage(img)}
                     className={`relative aspect-[16/10] rounded-[9px] overflow-hidden border transition-all cursor-pointer ${
                       activeImage === img
-                        ? "border-[#38bdf8] ring-2 ring-[#38bdf8]/40 scale-[1.02]"
+                        ? "border-[#60a5fa] ring-2 ring-[#60a5fa]/40 scale-[1.02]"
                         : "border-[#e2e8f0] opacity-70 hover:opacity-100"
                     } ${isShelter ? "bg-white p-1" : "bg-[#f8fafc]"}`}
                   >
@@ -346,7 +346,7 @@ export default function ModelDetailClient({
           <div className="lg:col-span-5 space-y-6">
             <div className="p-6 sm:p-7 bg-[#f8fafc] border border-[#e2e8f0] rounded-[18px] shadow-sm space-y-5">
               <div>
-                <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#1d4ed8]">
+                <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#1e3a8a]">
                   {model.series} • {model.category}
                 </span>
                 <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-[#0f172a] mt-1">
@@ -362,7 +362,7 @@ export default function ModelDetailClient({
                 <div className="space-y-2 pt-1 border-t border-[#e2e8f0]">
                   <label className="text-[11px] font-extrabold uppercase tracking-wider text-[#0f172a] flex items-center justify-between">
                     <span>Select Build Package / Size</span>
-                    <span className="text-[#1d4ed8] font-semibold lowercase">
+                    <span className="text-[#1e3a8a] font-semibold lowercase">
                       {variants.length} options available
                     </span>
                   </label>
@@ -376,7 +376,7 @@ export default function ModelDetailClient({
                           onClick={() => setSelectedVariantId(v.id)}
                           className={`flex items-center justify-between p-3 rounded-[10px] border text-left transition-all cursor-pointer ${
                             isSelected
-                              ? "bg-white border-[#1d4ed8] ring-2 ring-[#1d4ed8]/20 shadow-xs"
+                              ? "bg-white border-[#1e3a8a] ring-2 ring-[#1e3a8a]/20 shadow-xs"
                               : "bg-white/60 border-[#e2e8f0] hover:bg-white hover:border-[#cbd5e1]"
                           }`}
                         >
@@ -384,7 +384,7 @@ export default function ModelDetailClient({
                             <div
                               className={`w-4 h-4 rounded-full border flex items-center justify-center ${
                                 isSelected
-                                  ? "border-[#1d4ed8] bg-[#1d4ed8]"
+                                  ? "border-[#1e3a8a] bg-[#1e3a8a]"
                                   : "border-[#9ca3af]"
                               }`}
                             >
@@ -392,7 +392,7 @@ export default function ModelDetailClient({
                             </div>
                             <span className="text-xs font-bold text-[#0f172a]">{v.title}</span>
                           </div>
-                          <span className="text-xs font-extrabold text-[#1d4ed8]">
+                          <span className="text-xs font-extrabold text-[#1e3a8a]">
                             {formatPrice(v.price)}
                           </span>
                         </button>
@@ -405,28 +405,28 @@ export default function ModelDetailClient({
               {/* Core Specs Grid (4 Badges) */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3.5 bg-white border border-[#e2e8f0] rounded-[11px] text-center">
                 <div className="flex flex-col items-center">
-                  <Maximize2 className="w-4 h-4 text-[#1d4ed8] mb-1" />
+                  <Maximize2 className="w-4 h-4 text-[#1e3a8a] mb-1" />
                   <span className="text-[10px] uppercase text-[#475569] font-bold">Area</span>
                   <span className="font-bold text-xs text-[#0f172a]">
                     {model.sqft > 0 ? `${model.sqft.toLocaleString()} SQ FT` : (model.dimensions || "Custom Size")}
                   </span>
                 </div>
                 <div className="flex flex-col items-center border-l border-[#e2e8f0]">
-                  <Bed className="w-4 h-4 text-[#1d4ed8] mb-1" />
+                  <Bed className="w-4 h-4 text-[#1e3a8a] mb-1" />
                   <span className="text-[10px] uppercase text-[#475569] font-bold">Bedrooms</span>
                   <span className="font-bold text-xs text-[#0f172a]">
                     {model.bedrooms > 0 ? `${model.bedrooms} Bed` : (model.sqft > 0 ? "Studio / Open" : "Open Layout")}
                   </span>
                 </div>
                 <div className="flex flex-col items-center border-l border-[#e2e8f0]">
-                  <Bath className="w-4 h-4 text-[#1d4ed8] mb-1" />
+                  <Bath className="w-4 h-4 text-[#1e3a8a] mb-1" />
                   <span className="text-[10px] uppercase text-[#475569] font-bold">Bathrooms</span>
                   <span className="font-bold text-xs text-[#0f172a]">
                     {model.bathrooms > 0 ? `${model.bathrooms} Bath` : (model.bedrooms > 0 ? "1 Bath" : "Shell / Open")}
                   </span>
                 </div>
                 <div className="flex flex-col items-center border-l border-[#e2e8f0]">
-                  <Layers className="w-4 h-4 text-[#1d4ed8] mb-1" />
+                  <Layers className="w-4 h-4 text-[#1e3a8a] mb-1" />
                   <span className="text-[10px] uppercase text-[#475569] font-bold">Stories</span>
                   <span className="font-bold text-xs text-[#0f172a]">
                     {formattedStories}
@@ -436,8 +436,8 @@ export default function ModelDetailClient({
 
               {/* Installation Notice Card for Kits */}
               {isSteelHouseKit(model) && (
-                <div className="p-3.5 bg-[#20211d] border border-[#38bdf8]/40 rounded-[11px] text-white space-y-1.5 shadow-sm">
-                  <div className="flex items-center gap-2 text-xs font-black text-[#38bdf8] uppercase tracking-wider">
+                <div className="p-3.5 bg-[#20211d] border border-[#60a5fa]/40 rounded-[11px] text-white space-y-1.5 shadow-sm">
+                  <div className="flex items-center gap-2 text-xs font-black text-[#60a5fa] uppercase tracking-wider">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                     <span>Professional Installation Included</span>
                   </div>
@@ -448,7 +448,7 @@ export default function ModelDetailClient({
               )}
               {!isSteelHouseKit(model) && isBudgetHouseKit(model) && (
                 <div className="p-3.5 bg-amber-50/70 border border-amber-200/80 rounded-[11px] text-[#0f172a] space-y-1.5 shadow-sm">
-                  <div className="flex items-center gap-2 text-xs font-black text-[#1e40af] uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-xs font-black text-[#172554] uppercase tracking-wider">
                     <span className="w-2 h-2 rounded-full bg-amber-500" />
                     <span>Installation Excluded • DIY / Contractor Kit</span>
                   </div>
@@ -464,13 +464,13 @@ export default function ModelDetailClient({
                   <div className="text-[10px] uppercase tracking-wider text-[#475569] font-bold">
                     {activeVariant ? `${activeVariant.title} Price` : "Starting Price"}
                   </div>
-                  <div className="text-3xl font-black text-[#1d4ed8]">
+                  <div className="text-3xl font-black text-[#1e3a8a]">
                     {totalCalculatedPrice > 0 ? formatPrice(totalCalculatedPrice) : "Custom Quote"}
                   </div>
                 </div>
                 {selectedOptions.length > 0 && optionsTotal > 0 && (
                   <div className="text-right">
-                    <span className="text-[11px] text-[#1d4ed8] font-bold">
+                    <span className="text-[11px] text-[#1e3a8a] font-bold">
                       +{formatPrice(optionsTotal)} in Options
                     </span>
                   </div>
@@ -498,9 +498,9 @@ export default function ModelDetailClient({
                   type="button"
                   id="customize-plan-button"
                   onClick={() => setCustomizeModalOpen(true)}
-                  className="w-full py-3 text-xs sm:text-sm font-extrabold rounded-[11px] border-2 border-[#1d4ed8] bg-[#fef3c7] hover:bg-[#fde68a] text-[#92400e] flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs"
+                  className="w-full py-3 text-xs sm:text-sm font-extrabold rounded-[11px] border-2 border-[#1e3a8a] bg-[#fef3c7] hover:bg-[#fde68a] text-[#92400e] flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs"
                 >
-                  <Sliders className="w-4 h-4 text-[#1d4ed8]" />
+                  <Sliders className="w-4 h-4 text-[#1e3a8a]" />
                   <span>Customize Plan</span>
                 </button>
 
@@ -510,7 +510,7 @@ export default function ModelDetailClient({
                     href="tel:8125954033"
                     className="btn-outline py-2.5 px-2 text-[11px] sm:text-xs font-bold rounded-[9px] flex items-center justify-center gap-1.5 whitespace-nowrap"
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#1d4ed8] shrink-0" />
+                    <Phone className="w-3.5 h-3.5 text-[#1e3a8a] shrink-0" />
                     <span>Call 812-595-4033</span>
                   </a>
 
@@ -526,7 +526,7 @@ export default function ModelDetailClient({
                 <div className="text-center pt-1">
                   <Link
                     href={`/quote?model=${encodeURIComponent(model.slug)}${activeVariant ? `&variant=${encodeURIComponent(activeVariant.id)}` : ""}`}
-                    className="text-[11px] text-[#475569] hover:text-[#1d4ed8] font-semibold underline underline-offset-4"
+                    className="text-[11px] text-[#475569] hover:text-[#1e3a8a] font-semibold underline underline-offset-4"
                   >
                     Or open full 3D quote configuration wizard →
                   </Link>
@@ -544,7 +544,7 @@ export default function ModelDetailClient({
 
               {/* Engineering highlights badge */}
               <div className="p-3 bg-white border border-[#e2e8f0] rounded-[9px] flex items-center gap-2.5 text-xs text-[#475569]">
-                <ShieldCheck className="w-4 h-4 text-[#38bdf8] shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-[#60a5fa] shrink-0" />
                 <span>{model.warranty || "50-Year Structural"} • IBC & IRC Engineered</span>
               </div>
             </div>
@@ -557,7 +557,7 @@ export default function ModelDetailClient({
           <div className="lg:col-span-8 space-y-12">
             {/* Overview */}
             <section className="space-y-3">
-              <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+              <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a]">
                 Design & Architecture
               </div>
               <div className="pt-1">
@@ -575,7 +575,7 @@ export default function ModelDetailClient({
             <section className="space-y-5 pt-8 border-t border-[#e2e8f0]">
               <div className="flex items-center justify-between">
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+                  <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a]">
                     Layout & Dimensions
                   </div>
                   <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0f172a]">
@@ -609,22 +609,22 @@ export default function ModelDetailClient({
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80 pointer-events-none" />
                   <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-white">
                     <span className="font-semibold">{formattedDimensions}</span>
-                    <span className="text-[#38bdf8] font-bold">Click to view full layout →</span>
+                    <span className="text-[#60a5fa] font-bold">Click to view full layout →</span>
                   </div>
                 </div>
               ) : (
                 <div className="relative rounded-[16px] overflow-hidden bg-[#0f1218] border border-[#262b36] p-7 sm:p-9 text-white shadow-md">
                   {/* Grid background effect */}
-                  <div className="absolute inset-0 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none" />
+                  <div className="absolute inset-0 bg-[radial-gradient(#60a5fa_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none" />
                   
                   <div className="relative z-10 space-y-6">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-[12px] bg-[#38bdf8]/10 border border-[#38bdf8]/30 flex items-center justify-center shrink-0">
-                          <Compass className="w-6 h-6 text-[#38bdf8]" />
+                        <div className="w-12 h-12 rounded-[12px] bg-[#60a5fa]/10 border border-[#60a5fa]/30 flex items-center justify-center shrink-0">
+                          <Compass className="w-6 h-6 text-[#60a5fa]" />
                         </div>
                         <div>
-                          <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#38bdf8]">
+                          <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#60a5fa]">
                             Engineered Blueprint Schematic
                           </span>
                           <h3 className="text-xl font-black text-white">
@@ -634,7 +634,7 @@ export default function ModelDetailClient({
                       </div>
 
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-gray-200 border border-white/15 w-fit">
-                        <FileCheck className="w-3.5 h-3.5 text-[#38bdf8]" />
+                        <FileCheck className="w-3.5 h-3.5 text-[#60a5fa]" />
                         <span>CAD & PDF Available</span>
                       </span>
                     </div>
@@ -661,7 +661,7 @@ export default function ModelDetailClient({
                       </div>
                       <div className="p-3.5 rounded-[10px] bg-white/5 border border-white/10">
                         <span className="text-[10px] uppercase text-gray-400 font-bold block">Framing</span>
-                        <span className="text-sm font-black text-[#38bdf8]">
+                        <span className="text-sm font-black text-[#60a5fa]">
                           {model.frameType || "Precision Steel / Timber"}
                         </span>
                       </div>
@@ -678,7 +678,7 @@ export default function ModelDetailClient({
                           setQuoteSuccess(false);
                           setQuoteModalOpen(true);
                         }}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[9px] bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-black uppercase tracking-wider transition-all shadow-md cursor-pointer"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[9px] bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-black uppercase tracking-wider transition-all shadow-md cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>Request Official Floor Plan CAD & PDF</span>
@@ -700,7 +700,7 @@ export default function ModelDetailClient({
             {/* Technical Specifications Table */}
             <section className="space-y-5 pt-8 border-t border-[#e2e8f0]">
               <div>
-                <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+                <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a]">
                   Structural Tolerances
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0f172a]">
@@ -736,7 +736,7 @@ export default function ModelDetailClient({
                   </div>
                   <div className="grid grid-cols-2 p-3.5 text-xs">
                     <span className="text-[#475569] uppercase font-bold">Structural Warranty</span>
-                    <span className="text-[#1d4ed8] font-bold">{model?.warranty || "50-Year Structural"}</span>
+                    <span className="text-[#1e3a8a] font-bold">{model?.warranty || "50-Year Structural"}</span>
                   </div>
 
                   {specsList.map((spec, idx) => (
@@ -752,7 +752,7 @@ export default function ModelDetailClient({
             {/* Included Architectural Features */}
             <section className="space-y-5 pt-8 border-t border-[#e2e8f0]">
               <div>
-                <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+                <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a]">
                   Standard Package
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0f172a]">
@@ -778,7 +778,7 @@ export default function ModelDetailClient({
           <div className="lg:col-span-4 space-y-6">
             <div className="bg-[#f8fafc] border border-[#e2e8f0] rounded-[18px] p-6 space-y-5 sticky top-28 shadow-sm">
               <div>
-                <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+                <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a]">
                   Factory Add-ons
                 </div>
                 <h3 className="text-xl font-black uppercase tracking-tight text-[#0f172a] mt-1">
@@ -798,8 +798,8 @@ export default function ModelDetailClient({
                       onClick={() => toggleOption(option.id)}
                       className={`cursor-pointer p-3.5 rounded-[11px] border transition-all ${
                         isChecked
-                          ? "bg-white border-[#38bdf8] shadow-xs ring-1 ring-[#38bdf8]"
-                          : "bg-white/80 border-[#e2e8f0] hover:border-[#38bdf8]"
+                          ? "bg-white border-[#60a5fa] shadow-xs ring-1 ring-[#60a5fa]"
+                          : "bg-white/80 border-[#e2e8f0] hover:border-[#60a5fa]"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
@@ -807,7 +807,7 @@ export default function ModelDetailClient({
                           <div
                             className={`w-4 h-4 rounded-[4px] border mt-0.5 flex items-center justify-center shrink-0 ${
                               isChecked
-                                ? "border-[#38bdf8] bg-[#38bdf8] text-[#0f172a]"
+                                ? "border-[#60a5fa] bg-[#60a5fa] text-[#0f172a]"
                                 : "border-[#475569]"
                             }`}
                           >
@@ -823,7 +823,7 @@ export default function ModelDetailClient({
                           </div>
                         </div>
 
-                        <span className="text-xs font-bold text-[#1d4ed8] shrink-0">
+                        <span className="text-xs font-bold text-[#1e3a8a] shrink-0">
                           +{formatPrice(option.price)}
                         </span>
                       </div>
@@ -841,12 +841,12 @@ export default function ModelDetailClient({
                 {selectedOptions.length > 0 && optionsTotal > 0 && (
                   <div className="flex justify-between text-xs text-[#475569]">
                     <span>Selected Upgrades:</span>
-                    <span className="text-[#1d4ed8] font-bold">+{formatPrice(optionsTotal)}</span>
+                    <span className="text-[#1e3a8a] font-bold">+{formatPrice(optionsTotal)}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-sm font-bold text-[#0f172a] pt-2 border-t border-[#e2e8f0]">
                   <span>Updated Estimate:</span>
-                  <span className="text-[#1d4ed8] text-xl font-black">
+                  <span className="text-[#1e3a8a] text-xl font-black">
                     {formatPrice(totalCalculatedPrice)}
                   </span>
                 </div>
@@ -868,7 +868,7 @@ export default function ModelDetailClient({
                   <button
                     type="button"
                     onClick={() => setCustomizeModalOpen(true)}
-                    className="w-full py-2.5 text-xs font-extrabold rounded-[11px] border border-[#1d4ed8] bg-[#fef3c7] hover:bg-[#fde68a] text-[#92400e] flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-2.5 text-xs font-extrabold rounded-[11px] border border-[#1e3a8a] bg-[#fef3c7] hover:bg-[#fde68a] text-[#92400e] flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Sliders className="w-3.5 h-3.5" />
                     <span>Customize Plan & Layout</span>
@@ -878,7 +878,7 @@ export default function ModelDetailClient({
                     href="tel:8125954033"
                     className="btn-outline w-full py-2.5 text-xs font-bold rounded-[11px] flex items-center justify-center gap-2"
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#1d4ed8] shrink-0" />
+                    <Phone className="w-3.5 h-3.5 text-[#1e3a8a] shrink-0" />
                     <span>Call 812-595-4033</span>
                   </a>
 
@@ -902,7 +902,7 @@ export default function ModelDetailClient({
         {/* PRODUCT SPECIFICATION & BUYER FAQ ACCORDION */}
         <div className="mt-16 pt-12 border-t border-[#e2e8f0] space-y-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a]">
               <HelpCircle className="w-3.5 h-3.5" />
               <span>Model Inquiries</span>
             </div>
@@ -918,9 +918,9 @@ export default function ModelDetailClient({
             {getProductFaqs(model).map((faq, idx) => (
               <details
                 key={idx}
-                className="group bg-white border border-[#e2e8f0] rounded-xl overflow-hidden transition-all duration-200 open:border-[#38bdf8] open:shadow-sm"
+                className="group bg-white border border-[#e2e8f0] rounded-xl overflow-hidden transition-all duration-200 open:border-[#60a5fa] open:shadow-sm"
               >
-                <summary className="flex items-center justify-between p-4 sm:p-5 font-bold text-sm text-[#0f172a] cursor-pointer list-none select-none hover:text-[#1d4ed8] transition-colors">
+                <summary className="flex items-center justify-between p-4 sm:p-5 font-bold text-sm text-[#0f172a] cursor-pointer list-none select-none hover:text-[#1e3a8a] transition-colors">
                   <span className="pr-4">{faq.q}</span>
                   <ChevronDown className="w-4 h-4 text-[#475569] group-open:rotate-180 transition-transform duration-200 shrink-0" />
                 </summary>
@@ -936,7 +936,7 @@ export default function ModelDetailClient({
         {relatedModels.length > 0 && (
           <div className="mt-20 pt-12 border-t border-[#e2e8f0]">
             <div className="mb-8">
-              <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+              <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a]">
                 Similar Footprints
               </div>
               <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0f172a] mt-1">
@@ -959,7 +959,7 @@ export default function ModelDetailClient({
           <div className="relative max-w-lg w-full bg-white border border-[#e2e8f0] rounded-[20px] p-6 sm:p-7 shadow-2xl overflow-y-auto max-h-[92vh]">
             <div className="flex items-center justify-between pb-4 border-b border-[#e2e8f0]">
               <div>
-                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#1d4ed8]">Official Pricing Request</span>
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#1e3a8a]">Official Pricing Request</span>
                 <h3 className="text-lg sm:text-xl font-black text-[#0f172a]">{model?.name}</h3>
               </div>
               <button
@@ -981,7 +981,7 @@ export default function ModelDetailClient({
                   Thank you, <strong>{quoteForm.name || "Customer"}</strong>. An engineering advisor is preparing your itemized build estimate for the <strong>{model.name}</strong> and will reach out to you within 24 hours.
                 </p>
                 <div className="p-3 bg-[#f8fafc] rounded-[11px] text-xs font-bold text-[#0f172a]">
-                  Estimated Build: <span className="text-[#1d4ed8]">{formatPrice(totalCalculatedPrice)}</span>
+                  Estimated Build: <span className="text-[#1e3a8a]">{formatPrice(totalCalculatedPrice)}</span>
                 </div>
                 <button
                   type="button"
@@ -1000,7 +1000,7 @@ export default function ModelDetailClient({
                   </div>
                   <div className="text-right">
                     <span className="text-[#475569] block text-[10px] uppercase font-bold">Estimated Total</span>
-                    <span className="font-black text-[#1d4ed8] text-sm">{formatPrice(totalCalculatedPrice)}</span>
+                    <span className="font-black text-[#1e3a8a] text-sm">{formatPrice(totalCalculatedPrice)}</span>
                   </div>
                 </div>
 
@@ -1019,7 +1019,7 @@ export default function ModelDetailClient({
                       value={quoteForm.name}
                       onChange={(e) => setQuoteForm({ ...quoteForm, name: e.target.value })}
                       placeholder="e.g. John Miller"
-                      className="w-full px-3 py-2 text-xs rounded-[8px] border border-[#e2e8f0] focus:border-[#38bdf8] focus:outline-none"
+                      className="w-full px-3 py-2 text-xs rounded-[8px] border border-[#e2e8f0] focus:border-[#60a5fa] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -1030,7 +1030,7 @@ export default function ModelDetailClient({
                       value={quoteForm.email}
                       onChange={(e) => setQuoteForm({ ...quoteForm, email: e.target.value })}
                       placeholder="e.g. john@example.com"
-                      className="w-full px-3 py-2 text-xs rounded-[8px] border border-[#e2e8f0] focus:border-[#38bdf8] focus:outline-none"
+                      className="w-full px-3 py-2 text-xs rounded-[8px] border border-[#e2e8f0] focus:border-[#60a5fa] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -1043,7 +1043,7 @@ export default function ModelDetailClient({
                       value={quoteForm.phone}
                       onChange={(e) => setQuoteForm({ ...quoteForm, phone: e.target.value })}
                       placeholder="e.g. (812) 555-0199"
-                      className="w-full px-3 py-2 text-xs rounded-[8px] border border-[#e2e8f0] focus:border-[#38bdf8] focus:outline-none"
+                      className="w-full px-3 py-2 text-xs rounded-[8px] border border-[#e2e8f0] focus:border-[#60a5fa] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -1054,7 +1054,7 @@ export default function ModelDetailClient({
                       value={quoteForm.zip}
                       onChange={(e) => setQuoteForm({ ...quoteForm, zip: e.target.value })}
                       placeholder="e.g. 47401"
-                      className="w-full px-3 py-2 text-xs rounded-[8px] border border-[#e2e8f0] focus:border-[#38bdf8] focus:outline-none"
+                      className="w-full px-3 py-2 text-xs rounded-[8px] border border-[#e2e8f0] focus:border-[#60a5fa] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -1064,7 +1064,7 @@ export default function ModelDetailClient({
                   <select
                     value={quoteForm.timeline}
                     onChange={(e) => setQuoteForm({ ...quoteForm, timeline: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-[8px] border border-[#e2e8f0] focus:border-[#38bdf8] focus:outline-none bg-white"
+                    className="w-full px-3 py-2 text-xs rounded-[8px] border border-[#e2e8f0] focus:border-[#60a5fa] focus:outline-none bg-white"
                   >
                     <option value="Immediately (1-3 months)">Immediately (1-3 months)</option>
                     <option value="Planning for 3-6 months">Planning for 3-6 months</option>
@@ -1080,7 +1080,7 @@ export default function ModelDetailClient({
                     value={quoteForm.notes}
                     onChange={(e) => setQuoteForm({ ...quoteForm, notes: e.target.value })}
                     placeholder="Specific foundation, porch extensions, or layout alterations..."
-                    className="w-full px-3 py-2 text-xs rounded-[8px] border border-[#e2e8f0] focus:border-[#38bdf8] focus:outline-none"
+                    className="w-full px-3 py-2 text-xs rounded-[8px] border border-[#e2e8f0] focus:border-[#60a5fa] focus:outline-none"
                   />
                 </div>
 
@@ -1104,7 +1104,7 @@ export default function ModelDetailClient({
           <div className="relative max-w-2xl w-full bg-white border border-[#e2e8f0] rounded-[20px] p-6 sm:p-8 shadow-2xl overflow-y-auto max-h-[92vh]">
             <div className="flex items-center justify-between pb-4 border-b border-[#e2e8f0]">
               <div>
-                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#1d4ed8]">Plan Customizer</span>
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#1e3a8a]">Plan Customizer</span>
                 <h3 className="text-xl font-black text-[#0f172a]">Customize {model?.name}</h3>
               </div>
               <button
@@ -1131,13 +1131,13 @@ export default function ModelDetailClient({
                           onClick={() => setSelectedVariantId(v.id)}
                           className={`p-3 rounded-[10px] border text-left transition-all cursor-pointer ${
                             isSelected
-                              ? "bg-amber-50/50 border-[#1d4ed8] ring-1 ring-[#1d4ed8]"
+                              ? "bg-amber-50/50 border-[#1e3a8a] ring-1 ring-[#1e3a8a]"
                               : "bg-white border-[#e2e8f0] hover:border-[#cbd5e1]"
                           }`}
                         >
                           <div className="flex items-center justify-between">
                             <span className="text-xs font-bold text-[#0f172a]">{v.title}</span>
-                            <span className="text-xs font-extrabold text-[#1d4ed8]">{formatPrice(v.price)}</span>
+                            <span className="text-xs font-extrabold text-[#1e3a8a]">{formatPrice(v.price)}</span>
                           </div>
                         </button>
                       );
@@ -1159,15 +1159,15 @@ export default function ModelDetailClient({
                         onClick={() => toggleOption(opt.id)}
                         className={`p-3 rounded-[10px] border text-left flex items-center justify-between transition-all cursor-pointer ${
                           isChecked
-                            ? "bg-amber-50/50 border-[#38bdf8] ring-1 ring-[#38bdf8]"
-                            : "bg-white border-[#e2e8f0] hover:border-[#38bdf8]"
+                            ? "bg-amber-50/50 border-[#60a5fa] ring-1 ring-[#60a5fa]"
+                            : "bg-white border-[#e2e8f0] hover:border-[#60a5fa]"
                         }`}
                       >
                         <div>
                           <span className="text-xs font-bold text-[#0f172a] block">{opt.name}</span>
                           <span className="text-[10px] text-[#475569]">{opt.description}</span>
                         </div>
-                        <span className="text-xs font-bold text-[#1d4ed8] shrink-0 ml-2">+{formatPrice(opt.price)}</span>
+                        <span className="text-xs font-bold text-[#1e3a8a] shrink-0 ml-2">+{formatPrice(opt.price)}</span>
                       </button>
                     );
                   })}
@@ -1179,7 +1179,7 @@ export default function ModelDetailClient({
                 <div className="flex items-baseline justify-between">
                   <div>
                     <span className="text-[10px] uppercase font-bold text-[#475569] block">Current Custom Configuration</span>
-                    <span className="text-2xl font-black text-[#1d4ed8]">{formatPrice(totalCalculatedPrice)}</span>
+                    <span className="text-2xl font-black text-[#1e3a8a]">{formatPrice(totalCalculatedPrice)}</span>
                   </div>
                   <span className="text-xs font-semibold text-[#475569]">
                     {selectedOptions.length} upgrades selected
@@ -1223,7 +1223,7 @@ export default function ModelDetailClient({
               </h3>
               <button
                 onClick={() => setFloorPlanExpanded(false)}
-                className="p-1.5 text-[#475569] hover:text-[#1d4ed8] rounded-md cursor-pointer"
+                className="p-1.5 text-[#475569] hover:text-[#1e3a8a] rounded-md cursor-pointer"
               >
                 <X className="w-6 h-6" />
               </button>

@@ -52,7 +52,7 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
             placeholder="Search FAQs (e.g., permits, financing, foundation, delivery timeline)..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-11 pr-4 py-3.5 bg-[#f8f9fa] border border-[#e2e8f0] rounded-[14px] text-xs sm:text-sm text-[#0f172a] placeholder:text-[#9ca3af] focus:outline-none focus:border-[#38bdf8] focus:bg-white transition-all shadow-sm"
+            className="w-full pl-11 pr-4 py-3.5 bg-[#f8f9fa] border border-[#e2e8f0] rounded-[14px] text-xs sm:text-sm text-[#0f172a] placeholder:text-[#9ca3af] focus:outline-none focus:border-[#60a5fa] focus:bg-white transition-all shadow-sm"
           />
         </div>
 
@@ -65,7 +65,7 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
               onClick={() => setSelectedCategory(cat)}
               className={`text-xs font-bold px-4 py-2 rounded-full transition-all cursor-pointer ${
                 selectedCategory === cat
-                  ? "bg-[#0f172a] text-[#38bdf8] shadow-sm"
+                  ? "bg-[#0f172a] text-[#60a5fa] shadow-sm"
                   : "bg-[#f8f9fa] text-[#4b5563] border border-[#e2e8f0] hover:bg-gray-100"
               }`}
             >
@@ -88,7 +88,7 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
             return (
               <div
                 key={idx}
-                className="bg-[#f8f9fa] border border-[#e2e8f0] rounded-[16px] overflow-hidden transition-colors hover:border-[#38bdf8]/60"
+                className="bg-[#f8f9fa] border border-[#e2e8f0] rounded-[16px] overflow-hidden transition-colors hover:border-[#60a5fa]/60"
               >
                 <button
                   type="button"
@@ -97,7 +97,7 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
                   aria-expanded={isOpen}
                 >
                   <div className="flex items-start gap-3">
-                    <span className="text-[10px] font-black uppercase tracking-wider bg-white text-[#1d4ed8] px-2.5 py-1 rounded-md border border-[#e2e8f0] shrink-0 mt-0.5">
+                    <span className="text-[10px] font-black uppercase tracking-wider bg-white text-[#1e3a8a] px-2.5 py-1 rounded-md border border-[#e2e8f0] shrink-0 mt-0.5">
                       {faq.category}
                     </span>
                     <h3 className="font-bold text-xs sm:text-sm text-[#0f172a] leading-snug">
@@ -106,14 +106,14 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
                   </div>
                   <ChevronDown
                     className={`w-4 h-4 text-[#8c94a0] shrink-0 transition-transform duration-200 mt-1 ${
-                      isOpen ? "rotate-180 text-[#1d4ed8]" : ""
+                      isOpen ? "rotate-180 text-[#1e3a8a]" : ""
                     }`}
                   />
                 </button>
 
                 {isOpen && (
                   <div className="px-4 sm:px-5 pb-5 pt-1 text-xs sm:text-sm text-[#4b5563] leading-relaxed border-t border-[#e2e8f0]/60 bg-white/70">
-                    <div className="pt-2 pl-2 border-l-2 border-[#38bdf8]">
+                    <div className="pt-2 pl-2 border-l-2 border-[#60a5fa]">
                       {faq.answer}
                     </div>
                   </div>

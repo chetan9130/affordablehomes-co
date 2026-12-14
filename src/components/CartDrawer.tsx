@@ -104,9 +104,9 @@ export default function CartDrawer() {
           {/* Header */}
           <div className="px-6 py-5 bg-[#0f172a] text-white flex items-center justify-between border-b border-white/10">
             <div className="flex items-center gap-2.5">
-              <ShoppingBag className="w-5 h-5 text-[#38bdf8]" />
+              <ShoppingBag className="w-5 h-5 text-[#60a5fa]" />
               <h2 className="text-lg font-black tracking-tight">Your Blueprint Cart</h2>
-              <span className="bg-[#38bdf8] text-[#0f172a] text-xs font-bold px-2 py-0.5 rounded-full">
+              <span className="bg-[#60a5fa] text-[#0f172a] text-xs font-bold px-2 py-0.5 rounded-full">
                 {itemCount}
               </span>
             </div>
@@ -121,7 +121,7 @@ export default function CartDrawer() {
           {/* Cart Content */}
           {items.length === 0 ? (
             <div className="flex-1 flex flex-col items-center justify-center p-8 text-center">
-              <div className="w-16 h-16 rounded-full bg-amber-50 flex items-center justify-center text-[#38bdf8] mb-4">
+              <div className="w-16 h-16 rounded-full bg-amber-50 flex items-center justify-center text-[#60a5fa] mb-4">
                 <ShoppingBag className="w-8 h-8" />
               </div>
               <h3 className="text-lg font-bold text-[#0f172a]">Your cart is empty</h3>
@@ -131,7 +131,7 @@ export default function CartDrawer() {
               <Link
                 href="/floor-plans"
                 onClick={() => setIsCartOpen(false)}
-                className="mt-6 bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold text-sm px-6 py-3 rounded-xl transition-all shadow-md"
+                className="mt-6 bg-[#1e3a8a] hover:bg-[#172554] text-white font-bold text-sm px-6 py-3 rounded-xl transition-all shadow-md"
               >
                 Browse Floor Plans →
               </Link>
@@ -203,7 +203,7 @@ export default function CartDrawer() {
                   {isAuthenticated && customer ? (
                     <div className="p-2.5 bg-amber-50/80 border border-amber-200 rounded-xl flex items-center justify-between text-xs text-gray-700">
                       <div className="flex items-center gap-2 truncate">
-                        <span className="w-5 h-5 rounded-full bg-[#38bdf8] text-[#0f172a] flex items-center justify-center text-[10px] font-black shrink-0">
+                        <span className="w-5 h-5 rounded-full bg-[#60a5fa] text-[#0f172a] flex items-center justify-center text-[10px] font-black shrink-0">
                           {customer.name ? customer.name.charAt(0).toUpperCase() : "U"}
                         </span>
                         <span className="truncate font-semibold">
@@ -220,7 +220,7 @@ export default function CartDrawer() {
                       <Link
                         href="/account/login"
                         onClick={() => setIsCartOpen(false)}
-                        className="text-[#1d4ed8] font-bold hover:underline"
+                        className="text-[#1e3a8a] font-bold hover:underline"
                       >
                         Sign in for faster checkout
                       </Link>
@@ -234,7 +234,7 @@ export default function CartDrawer() {
                       onChange={(e) => setCustomerName(e.target.value)}
                       placeholder="Full Name *"
                       required
-                      className="w-full bg-white border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-[#0f172a] placeholder-gray-400 focus:outline-none focus:border-[#38bdf8] focus:ring-1 focus:ring-[#38bdf8]"
+                      className="w-full bg-white border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-[#0f172a] placeholder-gray-400 focus:outline-none focus:border-[#60a5fa] focus:ring-1 focus:ring-[#60a5fa]"
                     />
                     <input
                       type="email"
@@ -242,14 +242,14 @@ export default function CartDrawer() {
                       onChange={(e) => setCustomerEmail(e.target.value)}
                       placeholder="Email Address (for blueprint download link) *"
                       required
-                      className="w-full bg-white border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-[#0f172a] placeholder-gray-400 focus:outline-none focus:border-[#38bdf8] focus:ring-1 focus:ring-[#38bdf8]"
+                      className="w-full bg-white border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-[#0f172a] placeholder-gray-400 focus:outline-none focus:border-[#60a5fa] focus:ring-1 focus:ring-[#60a5fa]"
                     />
                     <input
                       type="text"
                       value={customerZip}
                       onChange={(e) => setCustomerZip(e.target.value)}
                       placeholder="ZIP / Postal Code (optional)"
-                      className="w-full bg-white border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-[#0f172a] placeholder-gray-400 focus:outline-none focus:border-[#38bdf8] focus:ring-1 focus:ring-[#38bdf8]"
+                      className="w-full bg-white border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-[#0f172a] placeholder-gray-400 focus:outline-none focus:border-[#60a5fa] focus:ring-1 focus:ring-[#60a5fa]"
                     />
                   </div>
 
@@ -264,14 +264,14 @@ export default function CartDrawer() {
                     </div>
                     <div className="flex justify-between text-sm font-black text-[#0f172a] pt-1">
                       <span>Total Due</span>
-                      <span className="text-[#1d4ed8] text-base">${subtotal.toLocaleString()} USD</span>
+                      <span className="text-[#1e3a8a] text-base">${subtotal.toLocaleString()} USD</span>
                     </div>
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-sm py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="w-full bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-sm py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     {isSubmitting ? (
                       <>
@@ -292,7 +292,7 @@ export default function CartDrawer() {
                       <span>256-Bit SSL Encrypted</span>
                     </div>
                     <div className="flex items-center gap-1">
-                      <Download className="w-3.5 h-3.5 text-[#38bdf8]" />
+                      <Download className="w-3.5 h-3.5 text-[#60a5fa]" />
                       <span>Single-Build License</span>
                     </div>
                   </div>

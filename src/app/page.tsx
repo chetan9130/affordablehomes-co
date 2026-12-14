@@ -213,7 +213,7 @@ export default async function HomePage() {
             </div>
             <Link
               href="/buildings"
-              className="text-[#1d4ed8] hover:text-[#1e40af] font-extrabold text-sm sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto"
+              className="text-[#1e3a8a] hover:text-[#172554] font-extrabold text-sm sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto"
             >
               View Trending Homes →
             </Link>

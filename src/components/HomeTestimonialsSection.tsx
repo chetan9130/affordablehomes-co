@@ -33,7 +33,7 @@ export default function HomeTestimonialsSection({ initialReviews }: HomeTestimon
           </div>
           <Link
             href="/contact"
-            className="text-[#1d4ed8] hover:text-[#1e40af] font-extrabold text-xs sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto"
+            className="text-[#1e3a8a] hover:text-[#172554] font-extrabold text-xs sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto"
           >
             Contact Our Team →
           </Link>
@@ -47,7 +47,7 @@ export default function HomeTestimonialsSection({ initialReviews }: HomeTestimon
               className="card p-4 sm:p-6 flex flex-col justify-between bg-white hover:-translate-y-1 transition-all"
             >
               <div>
-                <div className="text-[#38bdf8] text-xl font-bold tracking-wider mb-3">
+                <div className="text-[#60a5fa] text-xl font-bold tracking-wider mb-3">
                   {rev.stars}
                 </div>
                 <p className="text-sm sm:text-base text-[#0f172a] font-medium leading-relaxed italic mb-4">

@@ -134,15 +134,15 @@ export default async function WarrantyPage() {
         <div className="wrap py-3 text-xs text-[#475569] flex items-center gap-2">
           <Link href="/" className="hover:text-[#0f172a] transition-colors">Home</Link>
           <span>/</span>
-          <span className="text-[#1d4ed8] font-bold">Warranty Information</span>
+          <span className="text-[#1e3a8a] font-bold">Warranty Information</span>
         </div>
       </div>
 
       {/* Hero */}
       <section className="py-12 sm:py-16 bg-gradient-to-b from-[#f8f9fa] to-white border-b border-[#e2e8f0]">
         <div className="wrap max-w-4xl text-center mx-auto">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8] mb-3 bg-[#fef3c7] px-3 py-1 rounded-full">
-            <Award className="w-3.5 h-3.5 text-[#1d4ed8]" />
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a] mb-3 bg-[#fef3c7] px-3 py-1 rounded-full">
+            <Award className="w-3.5 h-3.5 text-[#1e3a8a]" />
             <span>Built to Last for Generations</span>
           </div>
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#0f172a] leading-[1.05]">
@@ -166,7 +166,7 @@ export default async function WarrantyPage() {
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-3xl font-black text-[#0f172a]">{tier.period}</span>
-                    <span className="text-[10px] font-bold uppercase tracking-wider bg-[#fef3c7] text-[#1d4ed8] px-2.5 py-1 rounded-md">
+                    <span className="text-[10px] font-bold uppercase tracking-wider bg-[#fef3c7] text-[#1e3a8a] px-2.5 py-1 rounded-md">
                       {tier.badge}
                     </span>
                   </div>
@@ -235,7 +235,7 @@ export default async function WarrantyPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {CLAIM_STEPS.map((step) => (
               <div key={step.num} className="bg-[#f8f9fa] p-6 rounded-[16px] border border-[#e2e8f0]">
-                <div className="w-8 h-8 rounded-full bg-[#38bdf8] text-[#0f172a] flex items-center justify-center font-black text-sm mb-3">
+                <div className="w-8 h-8 rounded-full bg-[#60a5fa] text-[#0f172a] flex items-center justify-center font-black text-sm mb-3">
                   {step.num}
                 </div>
                 <h3 className="font-bold text-sm text-[#0f172a] mb-1.5">{step.title}</h3>
@@ -258,7 +258,7 @@ export default async function WarrantyPage() {
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <a
               href="mailto:amishbuiltbuildings@gmail.com"
-              className="bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-[10px] transition-all flex items-center gap-2"
+              className="bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-[10px] transition-all flex items-center gap-2"
             >
               <Mail className="w-4 h-4" />
               <span>Email Warranty Department</span>

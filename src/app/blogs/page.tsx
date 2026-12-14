@@ -82,8 +82,8 @@ export default async function BlogsIndexPage() {
       <div className="wrap">
         {/* Header */}
         <div className="py-6 border-b border-[#e2e8f0] mb-8">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8] mb-2">
-            <BookOpen className="w-4 h-4 text-[#38bdf8]" />
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a] mb-2">
+            <BookOpen className="w-4 h-4 text-[#60a5fa]" />
             <span>ModularCabins.com Knowledge Hub</span>
           </div>
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#0f172a]">

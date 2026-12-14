@@ -126,7 +126,7 @@ export default function AdminFloorPlanEditPage() {
   if (loading) {
     return (
       <div className="py-24 text-center text-xs text-[#475569] flex flex-col items-center gap-2 font-medium">
-        <Loader2 className="w-8 h-8 animate-spin text-[#38bdf8]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#60a5fa]" />
         <span>Loading floor plan details...</span>
       </div>
     );
@@ -157,7 +157,7 @@ export default function AdminFloorPlanEditPage() {
           type="button"
           onClick={handleSubmit}
           disabled={saving}
-          className="inline-flex items-center gap-2 px-6 py-3 bg-[#1d4ed8] hover:bg-[#1e40af] text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-[#1e3a8a] hover:bg-[#172554] text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer disabled:opacity-50"
         >
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           <span>Save Blueprint</span>
@@ -201,7 +201,7 @@ export default function AdminFloorPlanEditPage() {
                       setForm({ ...form, title, slug: form.slug || slug });
                     }}
                     placeholder="e.g. Modern Barnhouse 1200"
-                    className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#38bdf8] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#60a5fa] focus:outline-none"
                   />
                 </div>
 
@@ -213,7 +213,7 @@ export default function AdminFloorPlanEditPage() {
                     value={form.slug}
                     onChange={(e) => setForm({ ...form, slug: e.target.value })}
                     placeholder="modern-barnhouse-1200"
-                    className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-mono focus:bg-white focus:ring-2 focus:ring-[#38bdf8] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-mono focus:bg-white focus:ring-2 focus:ring-[#60a5fa] focus:outline-none"
                   />
                 </div>
               </div>
@@ -226,7 +226,7 @@ export default function AdminFloorPlanEditPage() {
                     value={form.tagline}
                     onChange={(e) => setForm({ ...form, tagline: e.target.value })}
                     placeholder="e.g. Compact 2-Bedroom Minimalist Cabin with Vaulted Ceilings"
-                    className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#38bdf8] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#60a5fa] focus:outline-none"
                   />
                 </div>
 
@@ -235,7 +235,7 @@ export default function AdminFloorPlanEditPage() {
                   <select
                     value={form.category}
                     onChange={(e) => setForm({ ...form, category: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-bold focus:bg-white focus:ring-2 focus:ring-[#38bdf8] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-bold focus:bg-white focus:ring-2 focus:ring-[#60a5fa] focus:outline-none"
                   >
                     <option value="Cabins">Cabins</option>
                     <option value="ADUs">ADUs</option>
@@ -253,7 +253,7 @@ export default function AdminFloorPlanEditPage() {
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
                   placeholder="Architectural overview, inclusions, CAD file deliverables..."
-                  className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#38bdf8] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#60a5fa] focus:outline-none"
                 />
               </div>
             </div>
@@ -272,7 +272,7 @@ export default function AdminFloorPlanEditPage() {
                     required
                     value={form.price}
                     onChange={(e) => setForm({ ...form, price: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-serif font-bold focus:bg-white focus:ring-2 focus:ring-[#38bdf8] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-serif font-bold focus:bg-white focus:ring-2 focus:ring-[#60a5fa] focus:outline-none"
                   />
                 </div>
 
@@ -282,7 +282,7 @@ export default function AdminFloorPlanEditPage() {
                     type="number"
                     value={form.salePrice}
                     onChange={(e) => setForm({ ...form, salePrice: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-serif font-bold focus:bg-white focus:ring-2 focus:ring-[#38bdf8] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-serif font-bold focus:bg-white focus:ring-2 focus:ring-[#60a5fa] focus:outline-none"
                   />
                 </div>
 
@@ -292,7 +292,7 @@ export default function AdminFloorPlanEditPage() {
                     type="number"
                     value={form.squareFeet}
                     onChange={(e) => setForm({ ...form, squareFeet: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#38bdf8] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#60a5fa] focus:outline-none"
                   />
                 </div>
 
@@ -303,7 +303,7 @@ export default function AdminFloorPlanEditPage() {
                     value={form.dimensions}
                     onChange={(e) => setForm({ ...form, dimensions: e.target.value })}
                     placeholder="24x36 ft"
-                    className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#38bdf8] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#60a5fa] focus:outline-none"
                   />
                 </div>
               </div>
@@ -315,7 +315,7 @@ export default function AdminFloorPlanEditPage() {
                     type="number"
                     value={form.bedrooms}
                     onChange={(e) => setForm({ ...form, bedrooms: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#38bdf8] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#60a5fa] focus:outline-none"
                   />
                 </div>
 
@@ -325,7 +325,7 @@ export default function AdminFloorPlanEditPage() {
                     type="number"
                     value={form.bathrooms}
                     onChange={(e) => setForm({ ...form, bathrooms: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#38bdf8] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#60a5fa] focus:outline-none"
                   />
                 </div>
 
@@ -335,7 +335,7 @@ export default function AdminFloorPlanEditPage() {
                     type="number"
                     value={form.stories}
                     onChange={(e) => setForm({ ...form, stories: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#38bdf8] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#60a5fa] focus:outline-none"
                   />
                 </div>
               </div>
@@ -389,7 +389,7 @@ export default function AdminFloorPlanEditPage() {
                 <select
                   value={form.status}
                   onChange={(e) => setForm({ ...form, status: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-bold focus:bg-white focus:ring-2 focus:ring-[#38bdf8]"
+                  className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-bold focus:bg-white focus:ring-2 focus:ring-[#60a5fa]"
                 >
                   <option value="PUBLISHED">Published (Live in Blueprint Store)</option>
                   <option value="DRAFT">Draft</option>
@@ -402,7 +402,7 @@ export default function AdminFloorPlanEditPage() {
                   type="checkbox"
                   checked={form.isFeatured}
                   onChange={(e) => setForm({ ...form, isFeatured: e.target.checked })}
-                  className="w-4 h-4 text-[#1d4ed8] rounded-sm focus:ring-[#38bdf8]"
+                  className="w-4 h-4 text-[#1e3a8a] rounded-sm focus:ring-[#60a5fa]"
                 />
                 <span className="text-xs font-bold text-[#0f172a]">Feature in Homepage Carousel</span>
               </label>

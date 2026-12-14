@@ -157,7 +157,7 @@ export default function AdminNavigationSettingsPage() {
   if (isLoading) {
     return (
       <div className="py-20 text-center text-gray-500 text-xs flex flex-col items-center gap-2">
-        <Loader2 className="w-6 h-6 animate-spin text-[#38bdf8]" />
+        <Loader2 className="w-6 h-6 animate-spin text-[#60a5fa]" />
         <span>Loading navigation menus...</span>
       </div>
     );
@@ -189,13 +189,13 @@ export default function AdminNavigationSettingsPage() {
             onClick={openAddModal}
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#d5d9e0] bg-white text-[#0f172a] hover:bg-[#f8fafc] text-xs font-bold transition-all shadow-2xs cursor-pointer"
           >
-            <Plus className="w-4 h-4 text-[#38bdf8]" />
+            <Plus className="w-4 h-4 text-[#60a5fa]" />
             <span>Add Menu Item</span>
           </button>
           <button
             onClick={() => handleSave()}
             disabled={isSaving}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
           >
             {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             <span>Save Navigation</span>
@@ -288,7 +288,7 @@ export default function AdminNavigationSettingsPage() {
                       {item.href}
                     </div>
                     {item.children && item.children.length > 0 && (
-                      <div className="text-[11px] text-[#1d4ed8] font-medium flex items-center gap-1">
+                      <div className="text-[11px] text-[#1e3a8a] font-medium flex items-center gap-1">
                         <CornerDownRight className="w-3 h-3" />
                         <span>{item.children.length} sub-menu dropdown items</span>
                       </div>
@@ -390,7 +390,7 @@ export default function AdminNavigationSettingsPage() {
                     type="checkbox"
                     checked={editingItem.isExternal || false}
                     onChange={(e) => setEditingItem({ ...editingItem, isExternal: e.target.checked })}
-                    className="rounded text-[#38bdf8]"
+                    className="rounded text-[#60a5fa]"
                   />
                   <span>Open in new tab (External Link)</span>
                 </label>
@@ -406,7 +406,7 @@ export default function AdminNavigationSettingsPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold"
+                  className="px-5 py-2 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white font-bold"
                 >
                   {editingIndex !== null ? "Update Item" : "Add Item"}
                 </button>

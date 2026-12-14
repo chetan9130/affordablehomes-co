@@ -90,7 +90,7 @@ function ResetPasswordContent() {
           </p>
           <Link
             href="/account"
-            className="inline-flex items-center gap-2 bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs px-6 py-3 rounded-xl shadow-md transition-all"
+            className="inline-flex items-center gap-2 bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-xs px-6 py-3 rounded-xl shadow-md transition-all"
           >
             <span>Open Dashboard</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -126,7 +126,7 @@ function ResetPasswordContent() {
                   value={manualToken}
                   onChange={(e) => setManualToken(e.target.value)}
                   placeholder="Paste token from email"
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs text-[#0f172a] font-mono focus:bg-white focus:outline-none focus:border-[#38bdf8]"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs text-[#0f172a] font-mono focus:bg-white focus:outline-none focus:border-[#60a5fa]"
                 />
               </div>
             )}
@@ -144,7 +144,7 @@ function ResetPasswordContent() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-xs text-[#0f172a] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#38bdf8] focus:ring-1 focus:ring-[#38bdf8] transition-all"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-xs text-[#0f172a] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#60a5fa] focus:ring-1 focus:ring-[#60a5fa] transition-all"
                 />
               </div>
             </div>
@@ -162,7 +162,7 @@ function ResetPasswordContent() {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-xs text-[#0f172a] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#38bdf8] focus:ring-1 focus:ring-[#38bdf8] transition-all"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-xs text-[#0f172a] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#60a5fa] focus:ring-1 focus:ring-[#60a5fa] transition-all"
                 />
               </div>
             </div>
@@ -170,7 +170,7 @@ function ResetPasswordContent() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-sm py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-sm py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {isLoading ? (
                 <>

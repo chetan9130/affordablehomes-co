@@ -56,7 +56,7 @@ export default function AdminAnalyticsPage() {
   if (isLoading) {
     return (
       <div className="py-24 flex flex-col items-center justify-center text-gray-500 space-y-3">
-        <Loader2 className="w-8 h-8 animate-spin text-[#38bdf8]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#60a5fa]" />
         <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#0f172a]">
           Aggregating Ecommerce Analytics...
         </span>
@@ -86,7 +86,7 @@ export default function AdminAnalyticsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#38bdf8]">
+          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#60a5fa]">
             <TrendingUp className="w-4 h-4" />
             <span>Financial &amp; Funnel Performance</span>
           </div>
@@ -104,7 +104,7 @@ export default function AdminAnalyticsPage() {
             <button
               onClick={() => setRange("today")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                range === "today" ? "bg-[#0f172a] text-[#38bdf8]" : "text-gray-600 hover:text-[#0f172a]"
+                range === "today" ? "bg-[#0f172a] text-[#60a5fa]" : "text-gray-600 hover:text-[#0f172a]"
               }`}
             >
               Today
@@ -112,7 +112,7 @@ export default function AdminAnalyticsPage() {
             <button
               onClick={() => setRange("7d")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                range === "7d" ? "bg-[#0f172a] text-[#38bdf8]" : "text-gray-600 hover:text-[#0f172a]"
+                range === "7d" ? "bg-[#0f172a] text-[#60a5fa]" : "text-gray-600 hover:text-[#0f172a]"
               }`}
             >
               7 Days
@@ -120,7 +120,7 @@ export default function AdminAnalyticsPage() {
             <button
               onClick={() => setRange("30d")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                range === "30d" ? "bg-[#0f172a] text-[#38bdf8]" : "text-gray-600 hover:text-[#0f172a]"
+                range === "30d" ? "bg-[#0f172a] text-[#60a5fa]" : "text-gray-600 hover:text-[#0f172a]"
               }`}
             >
               30 Days
@@ -128,7 +128,7 @@ export default function AdminAnalyticsPage() {
             <button
               onClick={() => setRange("all")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                range === "all" ? "bg-[#0f172a] text-[#38bdf8]" : "text-gray-600 hover:text-[#0f172a]"
+                range === "all" ? "bg-[#0f172a] text-[#60a5fa]" : "text-gray-600 hover:text-[#0f172a]"
               }`}
             >
               All Time
@@ -150,11 +150,11 @@ export default function AdminAnalyticsPage() {
         {/* Gross Paid Revenue */}
         <Link
           href="/admin/orders"
-          className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs hover:border-[#38bdf8] transition-all group block space-y-2"
+          className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs hover:border-[#60a5fa] transition-all group block space-y-2"
         >
           <div className="flex items-center justify-between text-gray-500">
             <span className="text-xs font-bold uppercase tracking-wider">Gross Revenue</span>
-            <div className="w-8 h-8 rounded-xl bg-amber-50 text-[#1d4ed8] flex items-center justify-center group-hover:scale-110 transition-transform">
+            <div className="w-8 h-8 rounded-xl bg-amber-50 text-[#1e3a8a] flex items-center justify-center group-hover:scale-110 transition-transform">
               <DollarSign className="w-4 h-4" />
             </div>
           </div>
@@ -170,7 +170,7 @@ export default function AdminAnalyticsPage() {
         {/* Paid Orders */}
         <Link
           href="/admin/orders"
-          className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs hover:border-[#38bdf8] transition-all group block space-y-2"
+          className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs hover:border-[#60a5fa] transition-all group block space-y-2"
         >
           <div className="flex items-center justify-between text-gray-500">
             <span className="text-xs font-bold uppercase tracking-wider">Paid Orders</span>
@@ -206,7 +206,7 @@ export default function AdminAnalyticsPage() {
         {/* Registered Customers */}
         <Link
           href="/admin/customers"
-          className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs hover:border-[#38bdf8] transition-all group block space-y-2"
+          className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs hover:border-[#60a5fa] transition-all group block space-y-2"
         >
           <div className="flex items-center justify-between text-gray-500">
             <span className="text-xs font-bold uppercase tracking-wider">Customers</span>
@@ -217,7 +217,7 @@ export default function AdminAnalyticsPage() {
           <div className="text-3xl font-black text-[#0f172a]">{d.registeredCustomers}</div>
           <div className="text-[11px] text-gray-500 flex items-center justify-between pt-1">
             <span>Verified: {d.verifiedCustomers}</span>
-            <span className="text-[#1d4ed8] font-bold">Manage Accounts →</span>
+            <span className="text-[#1e3a8a] font-bold">Manage Accounts →</span>
           </div>
         </Link>
       </div>
@@ -294,7 +294,7 @@ export default function AdminAnalyticsPage() {
 
           <div className="p-4 bg-amber-50 rounded-2xl border border-amber-200 flex items-center justify-between">
             <span className="text-xs font-bold text-amber-900">Funnel Conversion Rate</span>
-            <span className="text-lg font-black text-[#1d4ed8]">{d.conversionRate.toFixed(1)}%</span>
+            <span className="text-lg font-black text-[#1e3a8a]">{d.conversionRate.toFixed(1)}%</span>
           </div>
         </div>
 
@@ -313,7 +313,7 @@ export default function AdminAnalyticsPage() {
               </div>
               <Link
                 href="/admin/floor-plans"
-                className="text-xs font-bold text-[#1d4ed8] hover:underline"
+                className="text-xs font-bold text-[#1e3a8a] hover:underline"
               >
                 Manage Plans →
               </Link>
@@ -364,7 +364,7 @@ export default function AdminAnalyticsPage() {
                       {attr.source.replace(/_/g, " ")}
                     </div>
                     <div className="text-lg font-black text-[#0f172a]">{attr.count} orders</div>
-                    <div className="text-[11px] text-[#1d4ed8] font-bold">
+                    <div className="text-[11px] text-[#1e3a8a] font-bold">
                       ${attr.revenue.toLocaleString()} USD
                     </div>
                   </div>

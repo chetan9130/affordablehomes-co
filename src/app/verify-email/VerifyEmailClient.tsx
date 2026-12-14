@@ -182,7 +182,7 @@ function VerifyEmailInner() {
       {/* STATE 1: Verifying in progress */}
       {status === "VERIFYING" && (
         <div className="py-8 space-y-4 animate-in fade-in">
-          <Loader2 className="w-12 h-12 animate-spin text-[#38bdf8] mx-auto" />
+          <Loader2 className="w-12 h-12 animate-spin text-[#60a5fa] mx-auto" />
           <h2 className="text-2xl font-black text-[#0f172a]">Verifying Your Email...</h2>
           <p className="text-xs sm:text-sm text-gray-500 max-w-xs mx-auto">
             Please wait while we confirm your security verification token.
@@ -206,7 +206,7 @@ function VerifyEmailInner() {
           </div>
           <Link
             href="/account?verified=true"
-            className="inline-flex items-center gap-2 bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-sm px-8 py-3.5 rounded-xl shadow-lg transition-all"
+            className="inline-flex items-center gap-2 bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-sm px-8 py-3.5 rounded-xl shadow-lg transition-all"
           >
             <span>Enter Customer Portal</span>
             <ArrowRight className="w-4 h-4" />
@@ -218,7 +218,7 @@ function VerifyEmailInner() {
       {(status === "INITIAL" || status === "ERROR") && (
         <div className="space-y-6">
           {/* Header Icon */}
-          <div className="w-16 h-16 rounded-3xl bg-amber-50 border border-amber-200 text-[#1d4ed8] flex items-center justify-center mx-auto">
+          <div className="w-16 h-16 rounded-3xl bg-amber-50 border border-amber-200 text-[#1e3a8a] flex items-center justify-center mx-auto">
             <Mail className="w-8 h-8" />
           </div>
 
@@ -275,7 +275,7 @@ function VerifyEmailInner() {
               </p>
               <Link
                 href={devDirectUrl}
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs py-2.5 px-4 rounded-xl shadow-sm transition-all"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-xs py-2.5 px-4 rounded-xl shadow-sm transition-all"
               >
                 <span>Verify Account Now (Local Dev)</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -298,7 +298,7 @@ function VerifyEmailInner() {
                 placeholder="Enter your registered email"
                 value={targetEmail}
                 onChange={(e) => setTargetEmail(e.target.value)}
-                className="w-full bg-white border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#38bdf8]"
+                className="w-full bg-white border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#60a5fa]"
               />
             )}
 
@@ -310,7 +310,7 @@ function VerifyEmailInner() {
             >
               {isResending ? (
                 <>
-                  <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#38bdf8]" />
+                  <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#60a5fa]" />
                   <span>Sending fresh link...</span>
                 </>
               ) : cooldownSeconds > 0 ? (
@@ -320,7 +320,7 @@ function VerifyEmailInner() {
                 </>
               ) : (
                 <>
-                  <Send className="w-3.5 h-3.5 text-[#38bdf8]" />
+                  <Send className="w-3.5 h-3.5 text-[#60a5fa]" />
                   <span>Resend Verification Email</span>
                 </>
               )}
@@ -346,11 +346,11 @@ function VerifyEmailInner() {
                 value={manualToken}
                 onChange={(e) => setManualToken(e.target.value)}
                 placeholder="Paste token here..."
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-mono text-[#0f172a] focus:outline-none focus:border-[#38bdf8]"
+                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-mono text-[#0f172a] focus:outline-none focus:border-[#60a5fa]"
               />
               <button
                 type="submit"
-                className="w-full bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs py-2.5 rounded-xl transition-all cursor-pointer"
+                className="w-full bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-xs py-2.5 rounded-xl transition-all cursor-pointer"
               >
                 Submit Token
               </button>
@@ -362,7 +362,7 @@ function VerifyEmailInner() {
             <Link href="/account/login" className="text-gray-500 hover:text-[#0f172a] font-medium">
               ← Back to Sign In
             </Link>
-            <Link href="/signup" className="text-[#1d4ed8] font-bold hover:underline">
+            <Link href="/signup" className="text-[#1e3a8a] font-bold hover:underline">
               Create another account →
             </Link>
           </div>

@@ -166,7 +166,7 @@ export default async function BombSheltersPage() {
               <div className="space-y-1">
                 <div className="text-xs uppercase tracking-wider text-[#475569] font-bold">Blast Protection</div>
                 <div className="text-2xl sm:text-3xl font-black text-[#0f172a] font-display">3+ BAR</div>
-                <div className="text-[11px] text-[#1d4ed8] font-medium">45+ PSI Overpressure</div>
+                <div className="text-[11px] text-[#1e3a8a] font-medium">45+ PSI Overpressure</div>
               </div>
               <div className="space-y-1">
                 <div className="text-xs uppercase tracking-wider text-[#475569] font-bold">Life Support</div>
@@ -176,7 +176,7 @@ export default async function BombSheltersPage() {
               <div className="space-y-1">
                 <div className="text-xs uppercase tracking-wider text-[#475569] font-bold">Steel Hull</div>
                 <div className="text-2xl sm:text-3xl font-black text-[#0f172a] font-display">ASTM A36</div>
-                <div className="text-[11px] text-[#2563eb]">Heavy Corrugated Plate</div>
+                <div className="text-[11px] text-[#1e40af]">Heavy Corrugated Plate</div>
               </div>
               <div className="space-y-1">
                 <div className="text-xs uppercase tracking-wider text-[#475569] font-bold">Warranty</div>
@@ -189,7 +189,7 @@ export default async function BombSheltersPage() {
           {/* Tier Overview Cards */}
           <div className="space-y-6">
             <div className="max-w-2xl">
-              <span className="text-xs font-bold text-[#1d4ed8] uppercase tracking-wider">Turnkey Defense Tiers</span>
+              <span className="text-xs font-bold text-[#1e3a8a] uppercase tracking-wider">Turnkey Defense Tiers</span>
               <h2 className="text-2xl sm:text-3xl font-black text-[#0f172a] tracking-tight mt-1">
                 Subterranean Shelter Capacities &amp; Investment Levels
               </h2>
@@ -205,11 +205,11 @@ export default async function BombSheltersPage() {
                   className="bg-white border border-[#e2e8f0] hover:border-[#0f172a] rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:shadow-md transition-all group"
                 >
                   <div className="space-y-4">
-                    <div className="inline-block px-3 py-1 rounded-full bg-amber-50 text-[#1e40af] border border-amber-200/60 text-[11px] font-bold uppercase tracking-wide">
+                    <div className="inline-block px-3 py-1 rounded-full bg-amber-50 text-[#172554] border border-amber-200/60 text-[11px] font-bold uppercase tracking-wide">
                       {tier.sqft}
                     </div>
                     <div>
-                      <h3 className="text-lg font-black text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors">
+                      <h3 className="text-lg font-black text-[#0f172a] group-hover:text-[#1e3a8a] transition-colors">
                         {tier.tier}
                       </h3>
                       <div className="text-xl sm:text-2xl font-black text-[#0f172a] mt-1 font-display">
@@ -236,7 +236,7 @@ export default async function BombSheltersPage() {
                   <div className="pt-6">
                     <Link
                       href="/quote?category=bomb-shelters"
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-black transition-all shadow-xs"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-black transition-all shadow-xs"
                     >
                       <span>Request Turnkey Quote</span>
                       <ShieldCheck className="w-4 h-4 text-[#0f172a]" />
@@ -250,7 +250,7 @@ export default async function BombSheltersPage() {
           {/* Defense Engineering Pillars */}
           <div className="bg-[#09151e] text-white rounded-3xl p-8 sm:p-12 space-y-8">
             <div className="max-w-2xl space-y-2">
-              <span className="text-xs font-bold text-[#38bdf8] uppercase tracking-wider">Engineering Standards</span>
+              <span className="text-xs font-bold text-[#60a5fa] uppercase tracking-wider">Engineering Standards</span>
               <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
                 Built to Survive Nuclear, Biological, Chemical &amp; Natural Disasters
               </h2>
@@ -325,7 +325,7 @@ export default async function BombSheltersPage() {
           {/* Frequently Asked Questions */}
           <div className="space-y-6">
             <div className="max-w-2xl space-y-1">
-              <span className="text-xs font-bold text-[#1d4ed8] uppercase tracking-wider">Buyer Insights &amp; Logistics</span>
+              <span className="text-xs font-bold text-[#1e3a8a] uppercase tracking-wider">Buyer Insights &amp; Logistics</span>
               <h2 className="text-2xl sm:text-3xl font-black text-[#0f172a] tracking-tight">
                 Frequently Asked Bomb Shelter Questions
               </h2>
@@ -338,7 +338,7 @@ export default async function BombSheltersPage() {
                   className="bg-white border border-[#e2e8f0] rounded-2xl p-5 sm:p-6 space-y-2 shadow-xs"
                 >
                   <h4 className="text-sm font-bold text-[#0f172a] flex items-start gap-2">
-                    <HelpCircle className="w-4 h-4 text-[#1d4ed8] shrink-0 mt-0.5" />
+                    <HelpCircle className="w-4 h-4 text-[#1e3a8a] shrink-0 mt-0.5" />
                     <span>{faq.q}</span>
                   </h4>
                   <p className="text-xs text-[#4b5563] leading-relaxed pl-6">

@@ -82,7 +82,7 @@ export default function AdminFooterSettingsPage() {
   if (isLoading) {
     return (
       <div className="py-20 text-center text-gray-500 text-xs flex flex-col items-center gap-2">
-        <Loader2 className="w-6 h-6 animate-spin text-[#38bdf8]" />
+        <Loader2 className="w-6 h-6 animate-spin text-[#60a5fa]" />
         <span>Loading Footer settings...</span>
       </div>
     );
@@ -115,13 +115,13 @@ export default function AdminFooterSettingsPage() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#d5d9e0] bg-white text-[#0f172a] hover:bg-[#f8fafc] text-xs font-bold transition-all shadow-2xs"
           >
-            <ExternalLink className="w-4 h-4 text-[#1d4ed8]" />
+            <ExternalLink className="w-4 h-4 text-[#1e3a8a]" />
             <span>View Public Site</span>
           </a>
           <button
             type="submit"
             disabled={isSaving}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
           >
             {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             <span>Save Footer</span>
@@ -168,7 +168,7 @@ export default function AdminFooterSettingsPage() {
               value={settings?.footerText || ""}
               onChange={(e) => setSettings({ ...settings, footerText: e.target.value })}
               placeholder="e.g. ModularCabins.com leads the American prefabricated housing movement..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
             />
           </div>
 
@@ -179,7 +179,7 @@ export default function AdminFooterSettingsPage() {
               value={settings?.address || ""}
               onChange={(e) => setSettings({ ...settings, address: e.target.value })}
               placeholder="Factory Headquarters, IN & Nationwide Delivery"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
             />
           </div>
 
@@ -190,7 +190,7 @@ export default function AdminFooterSettingsPage() {
                 type="text"
                 value={settings?.phone || ""}
                 onChange={(e) => setSettings({ ...settings, phone: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
               />
             </div>
             <div>
@@ -199,7 +199,7 @@ export default function AdminFooterSettingsPage() {
                 type="email"
                 value={settings?.email || ""}
                 onChange={(e) => setSettings({ ...settings, email: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
               />
             </div>
           </div>
@@ -223,7 +223,7 @@ export default function AdminFooterSettingsPage() {
                 })
               }
               placeholder="https://www.youtube.com/@modularhome"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
             />
           </div>
 
@@ -239,7 +239,7 @@ export default function AdminFooterSettingsPage() {
                 })
               }
               placeholder="https://www.facebook.com/modularhome"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
             />
           </div>
 
@@ -255,7 +255,7 @@ export default function AdminFooterSettingsPage() {
                 })
               }
               placeholder="https://www.instagram.com/modularhome"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
             />
           </div>
 
@@ -271,7 +271,7 @@ export default function AdminFooterSettingsPage() {
                 })
               }
               placeholder="https://www.tiktok.com/@modularhome"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
             />
           </div>
 
@@ -287,7 +287,7 @@ export default function AdminFooterSettingsPage() {
                 })
               }
               placeholder="https://x.com/modularhome"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
             />
           </div>
         </div>
@@ -308,7 +308,7 @@ export default function AdminFooterSettingsPage() {
               onClick={addFooterLink}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#f8fafc] hover:bg-[#eaecee] text-[#0f172a] text-xs font-bold border border-[#d5d9e0] transition-colors cursor-pointer"
             >
-              <Plus className="w-3.5 h-3.5 text-[#1d4ed8]" />
+              <Plus className="w-3.5 h-3.5 text-[#1e3a8a]" />
               <span>Add Link</span>
             </button>
           </div>
@@ -327,14 +327,14 @@ export default function AdminFooterSettingsPage() {
                       value={link.label}
                       onChange={(e) => updateFooterLink(idx, "label", e.target.value)}
                       placeholder="Link Label"
-                      className="px-3 py-1.5 rounded-lg border border-[#d5d9e0] bg-white text-xs text-[#0f172a] font-bold focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                      className="px-3 py-1.5 rounded-lg border border-[#d5d9e0] bg-white text-xs text-[#0f172a] font-bold focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
                     />
                     <input
                       type="text"
                       value={link.href}
                       onChange={(e) => updateFooterLink(idx, "href", e.target.value)}
                       placeholder="Target URL (e.g. /floor-plans)"
-                      className="px-3 py-1.5 rounded-lg border border-[#d5d9e0] bg-white text-xs font-mono text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                      className="px-3 py-1.5 rounded-lg border border-[#d5d9e0] bg-white text-xs font-mono text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
                     />
                   </div>
                   <button

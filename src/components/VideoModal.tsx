@@ -62,7 +62,7 @@ export default function VideoModal({ video, onClose }: VideoModalProps) {
         {/* Top Header Bar */}
         <div className="flex items-center justify-between px-5 py-3.5 bg-[#161a22] text-white border-b border-white/10 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0 pr-4">
-            <span className="px-2.5 py-0.5 text-[10px] uppercase tracking-wider font-extrabold bg-[#38bdf8] text-[#0f172a] rounded-full shrink-0">
+            <span className="px-2.5 py-0.5 text-[10px] uppercase tracking-wider font-extrabold bg-[#60a5fa] text-[#0f172a] rounded-full shrink-0">
               {video.category || "Tour"}
             </span>
             <h3 className="text-xs sm:text-sm font-bold truncate text-white">

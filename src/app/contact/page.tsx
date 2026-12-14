@@ -172,13 +172,13 @@ export default async function ContactPage() {
           
           {/* Top Hero Breadcrumb & Header */}
           <div className="mb-10 text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#38bdf8]/15 border border-[#38bdf8]/30 text-xs font-black uppercase tracking-wider text-[#1e40af] mb-3">
-              <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-pulse"></span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#60a5fa]/15 border border-[#60a5fa]/30 text-xs font-black uppercase tracking-wider text-[#172554] mb-3">
+              <span className="w-2 h-2 rounded-full bg-[#60a5fa] animate-pulse"></span>
               <span>Factory Direct & Architectural Support</span>
             </div>
             
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0f172a] tracking-tight uppercase leading-[0.98]">
-              Connect With Our <span className="text-[#1d4ed8]">Engineering</span> & Estimations Desk
+              Connect With Our <span className="text-[#1e3a8a]">Engineering</span> & Estimations Desk
             </h1>
             
             <p className="mt-4 text-sm sm:text-base text-[#4b5563] max-w-3xl leading-relaxed">
@@ -196,7 +196,7 @@ export default async function ContactPage() {
               </div>
 
               <div className="flex items-center gap-2.5 p-3 bg-white border border-[#e5e7eb] rounded-xl shadow-xs">
-                <FileCheck2 className="w-4 h-4 text-[#1d4ed8]" />
+                <FileCheck2 className="w-4 h-4 text-[#1e3a8a]" />
                 <div className="text-xs">
                   <div className="font-bold text-[#0f172a]">Stamped Blueprints</div>
                   <div className="text-[#475569] text-[11px]">All 50 US States</div>
@@ -228,10 +228,10 @@ export default async function ContactPage() {
             <div className="lg:col-span-5 space-y-5">
               
               {/* Primary Direct Phone Card */}
-              <div className="card p-5 bg-white border border-[#e5e7eb] rounded-2xl shadow-sm hover:border-[#38bdf8] transition-all space-y-3">
+              <div className="card p-5 bg-white border border-[#e5e7eb] rounded-2xl shadow-sm hover:border-[#60a5fa] transition-all space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-[#1d4ed8] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-[#1e3a8a] flex items-center justify-center">
                       <Phone className="w-5 h-5" />
                     </div>
                     <div>
@@ -240,7 +240,7 @@ export default async function ContactPage() {
                       </div>
                       <a
                         href={`tel:${phone.replace(/[^0-9+]/g, "")}`}
-                        className="text-lg font-black text-[#0f172a] hover:text-[#1d4ed8] transition-colors"
+                        className="text-lg font-black text-[#0f172a] hover:text-[#1e3a8a] transition-colors"
                       >
                         {phone}
                       </a>
@@ -257,10 +257,10 @@ export default async function ContactPage() {
               </div>
 
               {/* Primary Direct Email Card */}
-              <div className="card p-5 bg-white border border-[#e5e7eb] rounded-2xl shadow-sm hover:border-[#38bdf8] transition-all space-y-3">
+              <div className="card p-5 bg-white border border-[#e5e7eb] rounded-2xl shadow-sm hover:border-[#60a5fa] transition-all space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-[#1d4ed8] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-[#1e3a8a] flex items-center justify-center">
                       <Mail className="w-5 h-5" />
                     </div>
                     <div>
@@ -269,7 +269,7 @@ export default async function ContactPage() {
                       </div>
                       <a
                         href={`mailto:${email}`}
-                        className="text-base font-black text-[#0f172a] hover:text-[#1d4ed8] transition-colors break-all"
+                        className="text-base font-black text-[#0f172a] hover:text-[#1e3a8a] transition-colors break-all"
                       >
                         {email}
                       </a>
@@ -304,7 +304,7 @@ export default async function ContactPage() {
 
               {/* Fast-Track Quick Action Shortcuts */}
               <div className="p-5 bg-[#0f172a] text-white rounded-2xl shadow-lg space-y-4">
-                <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#38bdf8]">
+                <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#60a5fa]">
                   <span>Instant Planning Tools</span>
                 </div>
 
@@ -314,10 +314,10 @@ export default async function ContactPage() {
                     className="flex items-center justify-between p-3 rounded-xl bg-white/10 hover:bg-white/15 transition-all text-xs font-bold text-white group"
                   >
                     <div className="flex items-center gap-2.5">
-                      <Calculator className="w-4 h-4 text-[#38bdf8]" />
+                      <Calculator className="w-4 h-4 text-[#60a5fa]" />
                       <span>Interactive Quote Calculator</span>
                     </div>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#38bdf8] group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#60a5fa] group-hover:translate-x-1 transition-transform" />
                   </Link>
 
                   <Link
@@ -325,10 +325,10 @@ export default async function ContactPage() {
                     className="flex items-center justify-between p-3 rounded-xl bg-white/10 hover:bg-white/15 transition-all text-xs font-bold text-white group"
                   >
                     <div className="flex items-center gap-2.5">
-                      <UploadCloud className="w-4 h-4 text-[#38bdf8]" />
+                      <UploadCloud className="w-4 h-4 text-[#60a5fa]" />
                       <span>Upload Custom CAD / PDF Blueprint</span>
                     </div>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#38bdf8] group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#60a5fa] group-hover:translate-x-1 transition-transform" />
                   </Link>
 
                   <Link
@@ -336,10 +336,10 @@ export default async function ContactPage() {
                     className="flex items-center justify-between p-3 rounded-xl bg-white/10 hover:bg-white/15 transition-all text-xs font-bold text-white group"
                   >
                     <div className="flex items-center gap-2.5">
-                      <Layers className="w-4 h-4 text-[#38bdf8]" />
+                      <Layers className="w-4 h-4 text-[#60a5fa]" />
                       <span>Browse 50+ Prefab & Modular Models</span>
                     </div>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#38bdf8] group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#60a5fa] group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
               </div>
@@ -356,8 +356,8 @@ export default async function ContactPage() {
           {/* Regional Logistics & Manufacturing Hubs Section */}
           <div className="mt-16 pt-12 border-t border-[#e5e7eb]">
             <div className="max-w-3xl mb-8">
-              <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-[#1d4ed8] mb-2">
-                <Truck className="w-4 h-4 text-[#1d4ed8]" />
+              <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-[#1e3a8a] mb-2">
+                <Truck className="w-4 h-4 text-[#1e3a8a]" />
                 <span>Nationwide Staging & Logistics</span>
               </div>
               <h2 className="text-2xl sm:text-4xl font-black text-[#0f172a] tracking-tight">
@@ -375,7 +375,7 @@ export default async function ContactPage() {
                   className="card p-5 bg-white border border-[#e5e7eb] rounded-2xl shadow-xs space-y-3 hover:shadow-md transition-shadow"
                 >
                   <div className="flex items-start justify-between">
-                    <div className="p-2 rounded-xl bg-amber-50 text-[#1d4ed8]">
+                    <div className="p-2 rounded-xl bg-amber-50 text-[#1e3a8a]">
                       <Building2 className="w-5 h-5" />
                     </div>
                     <span className="text-[10px] font-black uppercase text-[#475569] bg-gray-100 px-2 py-0.5 rounded">
@@ -384,7 +384,7 @@ export default async function ContactPage() {
                   </div>
                   <div>
                     <h3 className="text-sm font-black text-[#0f172a]">{hub.city}</h3>
-                    <div className="text-xs font-bold text-[#1d4ed8] mt-0.5">{hub.location}</div>
+                    <div className="text-xs font-bold text-[#1e3a8a] mt-0.5">{hub.location}</div>
                   </div>
                   <div className="text-[11px] text-[#4b5563] leading-relaxed pt-2 border-t border-[#f3f4f6]">
                     <strong>Coverage:</strong> {hub.coverage}
@@ -400,8 +400,8 @@ export default async function ContactPage() {
           {/* Interactive Frequently Asked Questions */}
           <div className="mt-16 pt-12 border-t border-[#e5e7eb]" id="faq">
             <div className="max-w-3xl mb-8">
-              <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-[#1d4ed8] mb-2">
-                <HelpCircle className="w-4 h-4 text-[#1d4ed8]" />
+              <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-[#1e3a8a] mb-2">
+                <HelpCircle className="w-4 h-4 text-[#1e3a8a]" />
                 <span>Expert Guidance</span>
               </div>
               <h2 className="text-2xl sm:text-4xl font-black text-[#0f172a] tracking-tight">
@@ -416,10 +416,10 @@ export default async function ContactPage() {
               {FAQS.map((faq, idx) => (
                 <div
                   key={idx}
-                  className="card p-6 bg-white border border-[#e5e7eb] rounded-2xl space-y-2.5 shadow-xs hover:border-[#38bdf8] transition-all"
+                  className="card p-6 bg-white border border-[#e5e7eb] rounded-2xl space-y-2.5 shadow-xs hover:border-[#60a5fa] transition-all"
                 >
                   <h3 className="text-sm sm:text-base font-black text-[#0f172a] flex items-start gap-2">
-                    <span className="text-[#1d4ed8] font-mono text-xs mt-0.5">0{idx + 1}.</span>
+                    <span className="text-[#1e3a8a] font-mono text-xs mt-0.5">0{idx + 1}.</span>
                     <span>{faq.q}</span>
                   </h3>
                   <p className="text-xs sm:text-sm text-[#475569] leading-relaxed pl-6 m-0">
@@ -433,7 +433,7 @@ export default async function ContactPage() {
           {/* Bottom Call-To-Action Banner */}
           <div className="mt-16 p-8 sm:p-12 bg-gradient-to-r from-[#0f172a] via-[#1a1c23] to-[#0f172a] text-white rounded-3xl shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-2 text-center md:text-left max-w-xl">
-              <span className="text-xs font-black uppercase tracking-widest text-[#38bdf8]">
+              <span className="text-xs font-black uppercase tracking-widest text-[#60a5fa]">
                 Ready to Start Your Build?
               </span>
               <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
@@ -447,7 +447,7 @@ export default async function ContactPage() {
             <div className="flex flex-col sm:flex-row gap-3 shrink-0">
               <Link
                 href="/quote"
-                className="px-6 py-3.5 bg-[#38bdf8] hover:bg-[#e0a506] text-[#0f172a] text-xs font-black uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center justify-center gap-2"
+                className="px-6 py-3.5 bg-[#60a5fa] hover:bg-[#e0a506] text-[#0f172a] text-xs font-black uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center justify-center gap-2"
               >
                 <span>Launch Quote Wizard</span>
                 <ArrowRight className="w-4 h-4" />
@@ -456,7 +456,7 @@ export default async function ContactPage() {
                 href={`tel:${phone.replace(/[^0-9+]/g, "")}`}
                 className="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all border border-white/20 flex items-center justify-center gap-2"
               >
-                <Phone className="w-4 h-4 text-[#38bdf8]" />
+                <Phone className="w-4 h-4 text-[#60a5fa]" />
                 <span>Call {phone}</span>
               </a>
             </div>

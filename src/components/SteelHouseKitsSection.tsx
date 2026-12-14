@@ -23,8 +23,8 @@ export default function SteelHouseKitsSection({ products = [] }: SteelHouseKitsS
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#38bdf8]/15 border border-[#38bdf8]/30 text-[#1d4ed8] text-[11px] sm:text-xs font-black uppercase tracking-wider mb-2">
-              <HardHat className="w-3.5 h-3.5 text-[#1d4ed8]" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#60a5fa]/15 border border-[#60a5fa]/30 text-[#1e3a8a] text-[11px] sm:text-xs font-black uppercase tracking-wider mb-2">
+              <HardHat className="w-3.5 h-3.5 text-[#1e3a8a]" />
               <span>Amish Built Cabins Steel Kits Process</span>
               <span className="text-gray-400">•</span>
               <span className="text-[#0f172a]">Professional Installation Included</span>
@@ -39,7 +39,7 @@ export default function SteelHouseKitsSection({ products = [] }: SteelHouseKitsS
 
           <Link
             href="/steel-house-kits"
-            className="text-[#1d4ed8] hover:text-[#1e40af] font-black text-sm sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto flex items-center gap-1 group"
+            className="text-[#1e3a8a] hover:text-[#172554] font-black text-sm sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto flex items-center gap-1 group"
           >
             <span>Explore All Steel Kits</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -49,19 +49,19 @@ export default function SteelHouseKitsSection({ products = [] }: SteelHouseKitsS
         {/* Feature Highlights Ribbon */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 bg-white border border-[#e2e8f0] rounded-2xl mb-6 shadow-2xs text-xs">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-[#1d4ed8] shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[#1e3a8a] shrink-0" />
             <span className="font-bold text-[#0f172a]">Full Installation Included</span>
           </div>
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#1d4ed8] shrink-0" />
+            <ShieldCheck className="w-4 h-4 text-[#1e3a8a] shrink-0" />
             <span className="font-bold text-[#0f172a]">16-Gauge Commercial Steel</span>
           </div>
           <div className="flex items-center gap-2">
-            <Layers className="w-4 h-4 text-[#1d4ed8] shrink-0" />
+            <Layers className="w-4 h-4 text-[#1e3a8a] shrink-0" />
             <span className="font-bold text-[#0f172a]">ZIP Wall & Roof Sheathing</span>
           </div>
           <div className="flex items-center gap-2">
-            <Zap className="w-4 h-4 text-[#1d4ed8] shrink-0" />
+            <Zap className="w-4 h-4 text-[#1e3a8a] shrink-0" />
             <span className="font-bold text-[#0f172a]">Crew Installs Windows/Doors</span>
           </div>
         </div>

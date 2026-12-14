@@ -168,7 +168,7 @@ export default async function FinancingPage() {
         <div className="wrap py-3 text-xs text-[#475569] flex items-center gap-2">
           <Link href="/" className="hover:text-[#0f172a] transition-colors">Home</Link>
           <span>/</span>
-          <span className="text-[#1d4ed8] font-bold">Financing &amp; Loans</span>
+          <span className="text-[#1e3a8a] font-bold">Financing &amp; Loans</span>
         </div>
       </div>
 
@@ -178,8 +178,8 @@ export default async function FinancingPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8] bg-[#fef3c7] px-3.5 py-1.5 rounded-full">
-                <Percent className="w-3.5 h-3.5 text-[#1d4ed8]" />
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a] bg-[#fef3c7] px-3.5 py-1.5 rounded-full">
+                <Percent className="w-3.5 h-3.5 text-[#1e3a8a]" />
                 <span>Smart Home Lending</span>
               </div>
 
@@ -202,7 +202,7 @@ export default async function FinancingPage() {
                   <div className="text-[11px] font-semibold text-[#475569]">For Eligible VA &amp; USDA</div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-white border border-[#e2e8f0] shadow-2xs">
-                  <div className="text-xl sm:text-2xl font-black text-[#1d4ed8] font-display">1-Close</div>
+                  <div className="text-xl sm:text-2xl font-black text-[#1e3a8a] font-display">1-Close</div>
                   <div className="text-[11px] font-semibold text-[#475569]">Construction-to-Perm</div>
                 </div>
               </div>
@@ -210,7 +210,7 @@ export default async function FinancingPage() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href="/quote"
-                  className="px-6 py-3.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs uppercase tracking-wider transition-all shadow-md inline-flex items-center gap-2"
+                  className="px-6 py-3.5 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-xs uppercase tracking-wider transition-all shadow-md inline-flex items-center gap-2"
                 >
                   <span>Check Loan Pre-Approval</span>
                   <ArrowRight className="w-4 h-4" />
@@ -242,7 +242,7 @@ export default async function FinancingPage() {
                   </span>
                 </div>
                 <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-black/75 backdrop-blur-md text-white border border-white/15">
-                  <div className="text-xs uppercase font-extrabold tracking-wider text-[#38bdf8]">
+                  <div className="text-xs uppercase font-extrabold tracking-wider text-[#60a5fa]">
                     100% Mortgage Eligible
                   </div>
                   <div className="text-sm font-bold mt-0.5 text-white/95">
@@ -262,7 +262,7 @@ export default async function FinancingPage() {
       <section className="py-16 bg-white">
         <div className="wrap">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a]">
               Modular Mortgage Solutions
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-[#0f172a] tracking-tight font-display mt-1">
@@ -280,7 +280,7 @@ export default async function FinancingPage() {
                 <div key={idx} className="bg-[#f8f9fa] border border-[#e2e8f0] p-6 sm:p-8 rounded-[20px] flex flex-col justify-between hover:shadow-md transition-shadow">
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <div className="w-11 h-11 rounded-xl bg-[#38bdf8]/20 text-[#1d4ed8] flex items-center justify-center">
+                      <div className="w-11 h-11 rounded-xl bg-[#60a5fa]/20 text-[#1e3a8a] flex items-center justify-center">
                         <Icon className="w-5 h-5" />
                       </div>
                       <span className="text-[11px] font-bold uppercase tracking-wider bg-white px-3 py-1 rounded-full border border-[#e2e8f0] text-[#0f172a]">
@@ -309,7 +309,7 @@ export default async function FinancingPage() {
       <section className="py-16 bg-[#f8f9fa] border-y border-[#e2e8f0]">
         <div className="wrap">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a]">
               Clear Milestone Roadmap
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-[#0f172a] tracking-tight font-display mt-1">
@@ -323,7 +323,7 @@ export default async function FinancingPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {FINANCING_STEPS.map((step) => (
               <div key={step.num} className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] relative shadow-2xs hover:shadow-md transition-shadow">
-                <div className="text-3xl font-black text-[#38bdf8] mb-3 font-mono">{step.num}</div>
+                <div className="text-3xl font-black text-[#60a5fa] mb-3 font-mono">{step.num}</div>
                 <h3 className="text-sm font-black text-[#0f172a] mb-2">{step.title}</h3>
                 <p className="text-xs text-[#475569] leading-relaxed">{step.desc}</p>
               </div>
@@ -336,7 +336,7 @@ export default async function FinancingPage() {
       <section className="py-16 bg-white">
         <div className="wrap max-w-3xl">
           <div className="text-center mb-10">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a]">
               Buyer Knowledge
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-[#0f172a] tracking-tight font-display mt-1">
@@ -348,7 +348,7 @@ export default async function FinancingPage() {
             {FAQS.map((faq, idx) => (
               <div key={idx} className="p-6 bg-[#f8f9fa] rounded-[18px] border border-[#e2e8f0]">
                 <h3 className="font-bold text-sm text-[#0f172a] flex items-center gap-2.5 mb-2">
-                  <HelpCircle className="w-4 h-4 text-[#1d4ed8] shrink-0" />
+                  <HelpCircle className="w-4 h-4 text-[#1e3a8a] shrink-0" />
                   <span>{faq.q}</span>
                 </h3>
                 <p className="text-xs text-[#4b5563] leading-relaxed pl-6.5 font-body">{faq.a}</p>
@@ -361,7 +361,7 @@ export default async function FinancingPage() {
       {/* CTA */}
       <section className="py-16 bg-[#0f172a] text-white">
         <div className="wrap max-w-4xl text-center space-y-5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#38bdf8] text-xs font-black uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#60a5fa] text-xs font-black uppercase tracking-widest">
             <span>Approved Lending Network</span>
           </div>
 
@@ -376,7 +376,7 @@ export default async function FinancingPage() {
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link
               href="/quote"
-              className="bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs uppercase tracking-wider py-4 px-7 rounded-[12px] transition-all flex items-center gap-2 shadow-lg hover:scale-105"
+              className="bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-xs uppercase tracking-wider py-4 px-7 rounded-[12px] transition-all flex items-center gap-2 shadow-lg hover:scale-105"
             >
               <span>Request Pre-Approval Assistance</span>
               <ArrowRight className="w-4 h-4" />
@@ -385,7 +385,7 @@ export default async function FinancingPage() {
               href="tel:8125954033"
               className="bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider py-4 px-7 rounded-[12px] transition-all border border-white/20 inline-flex items-center gap-2"
             >
-              <PhoneCall className="w-4 h-4 text-[#38bdf8]" />
+              <PhoneCall className="w-4 h-4 text-[#60a5fa]" />
               <span>Call 812-595-4033</span>
             </a>
           </div>

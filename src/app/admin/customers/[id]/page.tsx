@@ -143,7 +143,7 @@ export default function AdminCustomerDetailPage() {
   if (isLoading) {
     return (
       <div className="py-24 flex flex-col items-center justify-center text-gray-500 space-y-3">
-        <Loader2 className="w-8 h-8 animate-spin text-[#38bdf8]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#60a5fa]" />
         <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#0f172a]">
           Loading Customer Profile...
         </span>
@@ -158,7 +158,7 @@ export default function AdminCustomerDetailPage() {
         <h3 className="text-base font-bold text-[#0f172a]">Customer Not Found</h3>
         <Link
           href="/admin/customers"
-          className="inline-block bg-[#38bdf8] text-[#0f172a] font-bold text-xs px-4 py-2.5 rounded-xl shadow-xs"
+          className="inline-block bg-[#60a5fa] text-[#0f172a] font-bold text-xs px-4 py-2.5 rounded-xl shadow-xs"
         >
           ← Return to Customers List
         </Link>
@@ -280,7 +280,7 @@ export default function AdminCustomerDetailPage() {
               <div className="text-[10px] uppercase font-bold text-gray-400">Orders</div>
             </div>
             <div className="text-center px-3 border-r border-gray-200">
-              <div className="text-lg font-black text-[#1d4ed8]">${totalPaid.toLocaleString()}</div>
+              <div className="text-lg font-black text-[#1e3a8a]">${totalPaid.toLocaleString()}</div>
               <div className="text-[10px] uppercase font-bold text-gray-400">Paid LTV</div>
             </div>
             <div className="text-center px-3">
@@ -373,7 +373,7 @@ export default function AdminCustomerDetailPage() {
           <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <ShoppingBag className="w-5 h-5 text-[#38bdf8]" />
+                <ShoppingBag className="w-5 h-5 text-[#60a5fa]" />
                 <h3 className="text-base font-black text-[#0f172a]">Order History ({orders.length})</h3>
               </div>
             </div>
@@ -415,7 +415,7 @@ export default function AdminCustomerDetailPage() {
                       <Link
                         href={`/account/invoices/${ord.id}`}
                         target="_blank"
-                        className="text-[11px] text-[#1d4ed8] font-bold hover:underline inline-flex items-center gap-1"
+                        className="text-[11px] text-[#1e3a8a] font-bold hover:underline inline-flex items-center gap-1"
                       >
                         <FileText className="w-3 h-3" />
                         <span>Invoice</span>
@@ -430,7 +430,7 @@ export default function AdminCustomerDetailPage() {
           {/* Blueprint Downloads */}
           <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-xs space-y-4">
             <div className="flex items-center gap-2">
-              <Download className="w-5 h-5 text-[#38bdf8]" />
+              <Download className="w-5 h-5 text-[#60a5fa]" />
               <h3 className="text-base font-black text-[#0f172a]">Active Download Entitlements ({downloads.length})</h3>
             </div>
 
@@ -458,7 +458,7 @@ export default function AdminCustomerDetailPage() {
                       href={`/api/downloads/${dl.download_token}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold text-xs px-3 py-1.5 rounded-xl shadow-xs transition-colors shrink-0"
+                      className="bg-[#1e3a8a] hover:bg-[#172554] text-white font-bold text-xs px-3 py-1.5 rounded-xl shadow-xs transition-colors shrink-0"
                     >
                       Download PDF
                     </a>
@@ -472,7 +472,7 @@ export default function AdminCustomerDetailPage() {
         {/* Customer Activity Timeline (1 Col) */}
         <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-xs space-y-4">
           <div className="flex items-center gap-2">
-            <Activity className="w-5 h-5 text-[#38bdf8]" />
+            <Activity className="w-5 h-5 text-[#60a5fa]" />
             <h3 className="text-base font-black text-[#0f172a]">Customer Timeline</h3>
           </div>
 
@@ -509,7 +509,7 @@ export default function AdminCustomerDetailPage() {
                         isCreation
                           ? "bg-emerald-500"
                           : isOrder
-                          ? "bg-[#38bdf8]"
+                          ? "bg-[#60a5fa]"
                           : isDownload
                           ? "bg-blue-500"
                           : isAuth
@@ -569,7 +569,7 @@ export default function AdminCustomerDetailPage() {
 
                           {detailsObj.order_number && (
                             <div className="flex items-center gap-1.5 text-gray-700 bg-white p-2 rounded-xl border border-gray-100 shadow-2xs">
-                              <ShoppingBag className="w-3.5 h-3.5 text-[#1d4ed8] shrink-0" />
+                              <ShoppingBag className="w-3.5 h-3.5 text-[#1e3a8a] shrink-0" />
                               <span className="truncate font-medium">Order: {detailsObj.order_number}</span>
                             </div>
                           )}
@@ -619,7 +619,7 @@ export default function AdminCustomerDetailPage() {
                   required
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2 text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:border-[#38bdf8]"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2 text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:border-[#60a5fa]"
                 />
               </div>
 
@@ -631,7 +631,7 @@ export default function AdminCustomerDetailPage() {
                   type="tel"
                   value={editPhone}
                   onChange={(e) => setEditPhone(e.target.value)}
-                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2 text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:border-[#38bdf8]"
+                  className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2 text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:border-[#60a5fa]"
                 />
               </div>
 
@@ -646,7 +646,7 @@ export default function AdminCustomerDetailPage() {
                 <button
                   type="submit"
                   disabled={actionLoading === "save-profile"}
-                  className="bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-black px-5 py-2.5 rounded-xl shadow-xs cursor-pointer disabled:opacity-50"
+                  className="bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-black px-5 py-2.5 rounded-xl shadow-xs cursor-pointer disabled:opacity-50"
                 >
                   {actionLoading === "save-profile" ? "Saving..." : "Save Changes"}
                 </button>

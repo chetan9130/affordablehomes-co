@@ -140,7 +140,7 @@ export default function ContactForm() {
           particleCount: 90,
           spread: 70,
           origin: { y: 0.6 },
-          colors: ["#38bdf8", "#1d4ed8", "#0f172a", "#10b981"],
+          colors: ["#60a5fa", "#1e3a8a", "#0f172a", "#10b981"],
         });
       } catch {}
     } catch (errCause: unknown) {
@@ -197,7 +197,7 @@ export default function ContactForm() {
           </div>
           <div className="flex items-center justify-between text-xs border-b border-[#e5e7eb] pb-2.5">
             <span className="text-[#475569] font-semibold">Inquiry Type:</span>
-            <span className="font-bold text-[#1d4ed8]">{form.buildingType}</span>
+            <span className="font-bold text-[#1e3a8a]">{form.buildingType}</span>
           </div>
           <div className="flex items-center justify-between text-xs border-b border-[#e5e7eb] pb-2.5">
             <span className="text-[#475569] font-semibold">Contact Email:</span>
@@ -248,8 +248,8 @@ export default function ContactForm() {
       {/* Form Header */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#38bdf8]/20 text-[#1e40af] text-[11px] font-black uppercase tracking-wider">
-            <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-pulse"></span>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#60a5fa]/20 text-[#172554] text-[11px] font-black uppercase tracking-wider">
+            <span className="w-2 h-2 rounded-full bg-[#60a5fa] animate-pulse"></span>
             Direct Factory Desk
           </span>
           <span className="text-[11px] text-[#475569] font-bold flex items-center gap-1">
@@ -309,7 +309,7 @@ export default function ContactForm() {
       {isAuthenticated && customer && (
         <div className="p-3 bg-amber-50/80 border border-amber-200/90 rounded-xl flex items-center justify-between text-xs text-[#0f172a]">
           <div className="flex items-center gap-2.5 truncate">
-            <span className="w-6 h-6 rounded-full bg-[#38bdf8] text-[#0f172a] flex items-center justify-center text-xs font-black shrink-0">
+            <span className="w-6 h-6 rounded-full bg-[#60a5fa] text-[#0f172a] flex items-center justify-center text-xs font-black shrink-0">
               {customer.name ? customer.name.charAt(0).toUpperCase() : "U"}
             </span>
             <div className="truncate">
@@ -351,7 +351,7 @@ export default function ContactForm() {
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="e.g. Eleanor Vance"
-                className="w-full bg-[#f9fafb] border border-[#d1d5db] focus:border-[#38bdf8] focus:bg-white px-3.5 py-2.5 text-xs text-[#0f172a] rounded-xl transition-all focus:outline-none focus:ring-2 focus:ring-[#38bdf8]/20"
+                className="w-full bg-[#f9fafb] border border-[#d1d5db] focus:border-[#60a5fa] focus:bg-white px-3.5 py-2.5 text-xs text-[#0f172a] rounded-xl transition-all focus:outline-none focus:ring-2 focus:ring-[#60a5fa]/20"
               />
             </div>
 
@@ -365,7 +365,7 @@ export default function ContactForm() {
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 placeholder="eleanor@example.com"
-                className="w-full bg-[#f9fafb] border border-[#d1d5db] focus:border-[#38bdf8] focus:bg-white px-3.5 py-2.5 text-xs text-[#0f172a] rounded-xl transition-all focus:outline-none focus:ring-2 focus:ring-[#38bdf8]/20"
+                className="w-full bg-[#f9fafb] border border-[#d1d5db] focus:border-[#60a5fa] focus:bg-white px-3.5 py-2.5 text-xs text-[#0f172a] rounded-xl transition-all focus:outline-none focus:ring-2 focus:ring-[#60a5fa]/20"
               />
             </div>
 
@@ -379,7 +379,7 @@ export default function ContactForm() {
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 placeholder="+1 (812) 595-4033"
-                className="w-full bg-[#f9fafb] border border-[#d1d5db] focus:border-[#38bdf8] focus:bg-white px-3.5 py-2.5 text-xs text-[#0f172a] rounded-xl transition-all focus:outline-none focus:ring-2 focus:ring-[#38bdf8]/20"
+                className="w-full bg-[#f9fafb] border border-[#d1d5db] focus:border-[#60a5fa] focus:bg-white px-3.5 py-2.5 text-xs text-[#0f172a] rounded-xl transition-all focus:outline-none focus:ring-2 focus:ring-[#60a5fa]/20"
               />
             </div>
 
@@ -394,7 +394,7 @@ export default function ContactForm() {
                   value={form.zip}
                   onChange={(e) => setForm({ ...form, zip: e.target.value })}
                   placeholder="e.g. 78701"
-                  className="w-full bg-[#f9fafb] border border-[#d1d5db] focus:border-[#38bdf8] focus:bg-white px-3 py-2.5 text-xs text-[#0f172a] rounded-xl transition-all focus:outline-none focus:ring-2 focus:ring-[#38bdf8]/20"
+                  className="w-full bg-[#f9fafb] border border-[#d1d5db] focus:border-[#60a5fa] focus:bg-white px-3 py-2.5 text-xs text-[#0f172a] rounded-xl transition-all focus:outline-none focus:ring-2 focus:ring-[#60a5fa]/20"
                 />
               </div>
               <div>
@@ -406,7 +406,7 @@ export default function ContactForm() {
                   value={form.city}
                   onChange={(e) => setForm({ ...form, city: e.target.value })}
                   placeholder="Austin, TX"
-                  className="w-full bg-[#f9fafb] border border-[#d1d5db] focus:border-[#38bdf8] focus:bg-white px-3 py-2.5 text-xs text-[#0f172a] rounded-xl transition-all focus:outline-none focus:ring-2 focus:ring-[#38bdf8]/20"
+                  className="w-full bg-[#f9fafb] border border-[#d1d5db] focus:border-[#60a5fa] focus:bg-white px-3 py-2.5 text-xs text-[#0f172a] rounded-xl transition-all focus:outline-none focus:ring-2 focus:ring-[#60a5fa]/20"
                 />
               </div>
             </div>
@@ -436,13 +436,13 @@ export default function ContactForm() {
                       onClick={() => setForm({ ...form, buildingType: bt.id })}
                       className={`p-3 text-left rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
                         isSelected
-                          ? "bg-[#0f172a] border-[#0f172a] text-white shadow-md ring-2 ring-[#38bdf8]"
+                          ? "bg-[#0f172a] border-[#0f172a] text-white shadow-md ring-2 ring-[#60a5fa]"
                           : "bg-[#f9fafb] border-[#e5e7eb] text-[#0f172a] hover:border-[#9ca3af] hover:bg-white"
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1.5">
-                        <Icon className={`w-4 h-4 ${isSelected ? "text-[#38bdf8]" : "text-[#1d4ed8]"}`} />
-                        {isSelected && <Check className="w-3.5 h-3.5 text-[#38bdf8]" />}
+                        <Icon className={`w-4 h-4 ${isSelected ? "text-[#60a5fa]" : "text-[#1e3a8a]"}`} />
+                        {isSelected && <Check className="w-3.5 h-3.5 text-[#60a5fa]" />}
                       </div>
                       <div className="text-xs font-black">{bt.label}</div>
                       <div className={`text-[10px] mt-0.5 leading-tight ${isSelected ? "text-gray-300" : "text-[#475569]"}`}>
@@ -463,7 +463,7 @@ export default function ContactForm() {
                 <select
                   value={form.approxSqft}
                   onChange={(e) => setForm({ ...form, approxSqft: e.target.value })}
-                  className="w-full bg-[#f9fafb] border border-[#d1d5db] focus:border-[#38bdf8] px-3 py-2.5 text-xs text-[#0f172a] rounded-xl focus:outline-none cursor-pointer"
+                  className="w-full bg-[#f9fafb] border border-[#d1d5db] focus:border-[#60a5fa] px-3 py-2.5 text-xs text-[#0f172a] rounded-xl focus:outline-none cursor-pointer"
                 >
                   <option value="Under 600 sq ft">Compact (&lt; 600 SQ FT)</option>
                   <option value="600 – 1,200 sq ft">Medium (600–1,200 SQ FT)</option>
@@ -480,7 +480,7 @@ export default function ContactForm() {
                 <select
                   value={form.budget}
                   onChange={(e) => setForm({ ...form, budget: e.target.value })}
-                  className="w-full bg-[#f9fafb] border border-[#d1d5db] focus:border-[#38bdf8] px-3 py-2.5 text-xs text-[#0f172a] rounded-xl focus:outline-none cursor-pointer"
+                  className="w-full bg-[#f9fafb] border border-[#d1d5db] focus:border-[#60a5fa] px-3 py-2.5 text-xs text-[#0f172a] rounded-xl focus:outline-none cursor-pointer"
                 >
                   {BUDGET_RANGES.map((b) => (
                     <option key={b} value={b}>{b}</option>
@@ -495,7 +495,7 @@ export default function ContactForm() {
                 <select
                   value={form.timeline}
                   onChange={(e) => setForm({ ...form, timeline: e.target.value })}
-                  className="w-full bg-[#f9fafb] border border-[#d1d5db] focus:border-[#38bdf8] px-3 py-2.5 text-xs text-[#0f172a] rounded-xl focus:outline-none cursor-pointer"
+                  className="w-full bg-[#f9fafb] border border-[#d1d5db] focus:border-[#60a5fa] px-3 py-2.5 text-xs text-[#0f172a] rounded-xl focus:outline-none cursor-pointer"
                 >
                   {TIMELINES.map((t) => (
                     <option key={t} value={t}>{t}</option>
@@ -516,7 +516,7 @@ export default function ContactForm() {
               <select
                 value={form.subject}
                 onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                className="w-full bg-[#f9fafb] border border-[#d1d5db] focus:border-[#38bdf8] px-3 py-2.5 text-xs text-[#0f172a] rounded-xl focus:outline-none cursor-pointer"
+                className="w-full bg-[#f9fafb] border border-[#d1d5db] focus:border-[#60a5fa] px-3 py-2.5 text-xs text-[#0f172a] rounded-xl focus:outline-none cursor-pointer"
               >
                 <option value="Building Code & Permit Feasibility">Building Code & Permit Feasibility</option>
                 <option value="Existing Order / Blueprint Delivery">Existing Order / Blueprint Delivery</option>
@@ -542,7 +542,7 @@ export default function ContactForm() {
             {intent === "CUSTOM_PLAN" && (
               <Link
                 href="/upload-floor-plan"
-                className="text-[11px] font-bold text-[#1d4ed8] hover:underline flex items-center gap-1"
+                className="text-[11px] font-bold text-[#1e3a8a] hover:underline flex items-center gap-1"
               >
                 Have CAD/PDF files? Upload blueprint directly →
               </Link>
@@ -558,7 +558,7 @@ export default function ContactForm() {
                 ? "Describe room layouts, preferred exterior cladding, roof pitch, porch extensions, or link to your CAD blueprint..."
                 : "Include any details about your land (flat vs sloped, grid-tied vs off-grid), preferred floor plan model, or financing questions..."
             }
-            className="w-full bg-[#f9fafb] border border-[#d1d5db] focus:border-[#38bdf8] focus:bg-white p-3.5 text-xs text-[#0f172a] rounded-xl transition-all focus:outline-none focus:ring-2 focus:ring-[#38bdf8]/20 leading-relaxed"
+            className="w-full bg-[#f9fafb] border border-[#d1d5db] focus:border-[#60a5fa] focus:bg-white p-3.5 text-xs text-[#0f172a] rounded-xl transition-all focus:outline-none focus:ring-2 focus:ring-[#60a5fa]/20 leading-relaxed"
           />
         </div>
 
@@ -577,7 +577,7 @@ export default function ContactForm() {
             ) : (
               <>
                 <span>Submit Consultation Request</span>
-                <ArrowRight className="w-4 h-4 text-[#38bdf8] group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 text-[#60a5fa] group-hover:translate-x-1 transition-transform" />
               </>
             )}
           </button>
@@ -586,7 +586,7 @@ export default function ContactForm() {
         {/* Privacy & Guarantee Trust Bar */}
         <div className="pt-1 flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#475569] gap-2 border-t border-[#f3f4f6]">
           <span className="flex items-center gap-1.5">
-            <Shield className="w-3.5 h-3.5 text-[#38bdf8]" />
+            <Shield className="w-3.5 h-3.5 text-[#60a5fa]" />
             Strict Privacy: Never sold to third-party lead brokers.
           </span>
           <span className="font-semibold text-[#0f172a]">

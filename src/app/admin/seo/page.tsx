@@ -76,7 +76,7 @@ export default function AdminSeoPage() {
   if (isLoading && !data) {
     return (
       <div className="py-24 flex flex-col items-center justify-center text-gray-500 space-y-3">
-        <Loader2 className="w-8 h-8 animate-spin text-[#38bdf8]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#60a5fa]" />
         <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#0f172a]">
           Loading Search Console &amp; SEO Intelligence...
         </span>
@@ -114,8 +114,8 @@ export default function AdminSeoPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#1d4ed8]">
-            <Globe className="w-4 h-4 text-[#38bdf8]" />
+          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#1e3a8a]">
+            <Globe className="w-4 h-4 text-[#60a5fa]" />
             <span>Search Engine Optimization &amp; Google Console Intelligence</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-[#0f172a] tracking-tight">
@@ -219,7 +219,7 @@ export default function AdminSeoPage() {
         <div className="bg-white border border-[#e2e8f0] rounded-xl p-5 shadow-sm space-y-2">
           <div className="flex items-center justify-between text-gray-500">
             <span className="text-xs font-bold uppercase tracking-wider">Organic Sessions</span>
-            <Users className="w-4 h-4 text-[#38bdf8]" />
+            <Users className="w-4 h-4 text-[#60a5fa]" />
           </div>
           <div className="text-2xl sm:text-3xl font-black text-[#0f172a] font-display">
             {summary.organicSessions.toLocaleString()}
@@ -262,9 +262,9 @@ export default function AdminSeoPage() {
         <div className="bg-white border border-[#e2e8f0] rounded-xl p-5 shadow-sm space-y-2">
           <div className="flex items-center justify-between text-gray-500">
             <span className="text-xs font-bold uppercase tracking-wider">Organic Inbound Leads</span>
-            <Sparkles className="w-4 h-4 text-[#1d4ed8]" />
+            <Sparkles className="w-4 h-4 text-[#1e3a8a]" />
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-[#1d4ed8] font-display">
+          <div className="text-2xl sm:text-3xl font-black text-[#1e3a8a] font-display">
             {summary.organicLeads.toLocaleString()}
           </div>
           <div className="text-[11px] text-emerald-600 font-bold">
@@ -289,7 +289,7 @@ export default function AdminSeoPage() {
                 placeholder="Filter keyword..."
                 value={querySearch}
                 onChange={(e) => setQuerySearch(e.target.value)}
-                className="pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[#e2e8f0] focus:outline-none focus:border-[#38bdf8]"
+                className="pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[#e2e8f0] focus:outline-none focus:border-[#60a5fa]"
               />
             </div>
           </div>
@@ -309,7 +309,7 @@ export default function AdminSeoPage() {
                 {filteredQueries.map((q, idx) => (
                   <tr key={idx} className="hover:bg-amber-50/30 transition-colors">
                     <td className="py-2.5 px-3 font-bold text-[#0f172a]">{q.query}</td>
-                    <td className="py-2.5 px-2 text-right font-extrabold text-[#1d4ed8]">{q.clicks}</td>
+                    <td className="py-2.5 px-2 text-right font-extrabold text-[#1e3a8a]">{q.clicks}</td>
                     <td className="py-2.5 px-2 text-right text-gray-500">{q.impressions.toLocaleString()}</td>
                     <td className="py-2.5 px-2 text-right text-gray-700 font-medium">{q.ctr}%</td>
                     <td className="py-2.5 px-3 text-right font-mono font-bold text-emerald-600">
@@ -336,7 +336,7 @@ export default function AdminSeoPage() {
                 placeholder="Filter URL path..."
                 value={pageSearch}
                 onChange={(e) => setPageSearch(e.target.value)}
-                className="pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[#e2e8f0] focus:outline-none focus:border-[#38bdf8]"
+                className="pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[#e2e8f0] focus:outline-none focus:border-[#60a5fa]"
               />
             </div>
           </div>
@@ -358,7 +358,7 @@ export default function AdminSeoPage() {
                       <Link
                         href={p.path}
                         target="_blank"
-                        className="font-bold text-[#0f172a] hover:text-[#1d4ed8] inline-flex items-center gap-1"
+                        className="font-bold text-[#0f172a] hover:text-[#1e3a8a] inline-flex items-center gap-1"
                       >
                         <span>{p.path}</span>
                         <ExternalLink className="w-3 h-3 text-gray-400" />
@@ -366,7 +366,7 @@ export default function AdminSeoPage() {
                       <div className="text-[10px] text-gray-400 truncate max-w-xs">{p.title}</div>
                     </td>
                     <td className="py-2.5 px-2 text-right font-bold text-gray-700">{p.sessions}</td>
-                    <td className="py-2.5 px-2 text-right font-extrabold text-[#1d4ed8]">{p.leads}</td>
+                    <td className="py-2.5 px-2 text-right font-extrabold text-[#1e3a8a]">{p.leads}</td>
                     <td className="py-2.5 px-3 text-right font-mono font-bold text-emerald-600">
                       {p.conversionRate}%
                     </td>
@@ -388,7 +388,7 @@ export default function AdminSeoPage() {
               <div key={idx} className="space-y-1">
                 <div className="flex items-center justify-between text-xs font-bold text-[#0f172a]">
                   <div className="flex items-center gap-2">
-                    {dev.device === "Mobile" && <Smartphone className="w-4 h-4 text-[#1d4ed8]" />}
+                    {dev.device === "Mobile" && <Smartphone className="w-4 h-4 text-[#1e3a8a]" />}
                     {dev.device === "Desktop" && <Monitor className="w-4 h-4 text-blue-500" />}
                     {dev.device === "Tablet" && <Tablet className="w-4 h-4 text-indigo-500" />}
                     <span>{dev.device}</span>
@@ -399,7 +399,7 @@ export default function AdminSeoPage() {
                 </div>
                 <div className="w-full bg-[#f0f2f5] rounded-full h-2 overflow-hidden">
                   <div
-                    className="h-2 rounded-full bg-[#38bdf8]"
+                    className="h-2 rounded-full bg-[#60a5fa]"
                     style={{ width: `${dev.percentage}%` }}
                   ></div>
                 </div>
@@ -441,7 +441,7 @@ export default function AdminSeoPage() {
       <div className="bg-[#0f172a] text-white rounded-2xl p-6 sm:p-8 space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-xs uppercase font-mono font-bold tracking-widest text-[#38bdf8]">
+            <div className="text-xs uppercase font-mono font-bold tracking-widest text-[#60a5fa]">
               Conversion Instrumentation
             </div>
             <h3 className="text-lg font-black text-white mt-1">
@@ -467,7 +467,7 @@ export default function AdminSeoPage() {
             { ev: "request_quote", desc: "Model quote request" },
           ].map((item, idx) => (
             <div key={idx} className="bg-white/5 border border-white/10 rounded-xl p-3">
-              <div className="font-mono text-xs font-bold text-[#38bdf8]">{item.ev}</div>
+              <div className="font-mono text-xs font-bold text-[#60a5fa]">{item.ev}</div>
               <div className="text-[10px] text-gray-400 mt-0.5">{item.desc}</div>
             </div>
           ))}

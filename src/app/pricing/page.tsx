@@ -174,7 +174,7 @@ export default async function PricingPage() {
         <div className="wrap py-3 text-xs text-[#475569] flex items-center gap-2">
           <Link href="/" className="hover:text-[#0f172a] transition-colors">Home</Link>
           <span>/</span>
-          <span className="text-[#1d4ed8] font-bold">Pricing & Packages</span>
+          <span className="text-[#1e3a8a] font-bold">Pricing & Packages</span>
         </div>
       </div>
 
@@ -184,7 +184,7 @@ export default async function PricingPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8] bg-[#fef3c7] px-3.5 py-1.5 rounded-full">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a] bg-[#fef3c7] px-3.5 py-1.5 rounded-full">
                 <span>Direct-From-Factory Pricing</span>
               </div>
 
@@ -207,7 +207,7 @@ export default async function PricingPage() {
                   <div className="text-[11px] font-semibold text-[#475569]">Move-In Speed</div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-white border border-[#e2e8f0] shadow-2xs">
-                  <div className="text-xl sm:text-2xl font-black text-[#1d4ed8] font-display">100%</div>
+                  <div className="text-xl sm:text-2xl font-black text-[#1e3a8a] font-display">100%</div>
                   <div className="text-[11px] font-semibold text-[#475569]">Price Certainty</div>
                 </div>
               </div>
@@ -215,7 +215,7 @@ export default async function PricingPage() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href="/quote"
-                  className="px-6 py-3.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs uppercase tracking-wider transition-all shadow-md inline-flex items-center gap-2"
+                  className="px-6 py-3.5 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-xs uppercase tracking-wider transition-all shadow-md inline-flex items-center gap-2"
                 >
                   <span>Get Instant Turnkey Quote</span>
                   <ArrowRight className="w-4 h-4" />
@@ -247,7 +247,7 @@ export default async function PricingPage() {
                   </span>
                 </div>
                 <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-black/75 backdrop-blur-md text-white border border-white/15">
-                  <div className="text-xs uppercase font-extrabold tracking-wider text-[#38bdf8]">
+                  <div className="text-xs uppercase font-extrabold tracking-wider text-[#60a5fa]">
                     The Modern Craftsman Modular Residence
                   </div>
                   <div className="text-sm font-bold mt-0.5 text-white/95">
@@ -267,7 +267,7 @@ export default async function PricingPage() {
       <section className="py-16 bg-white">
         <div className="wrap">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a]">
               Package Architecture &amp; Specifications
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-[#0f172a] tracking-tight font-display mt-1">
@@ -284,12 +284,12 @@ export default async function PricingPage() {
                 key={tier.name}
                 className={`relative flex flex-col justify-between rounded-[22px] overflow-hidden transition-all ${
                   tier.popular
-                    ? "bg-[#0f172a] text-white shadow-2xl ring-2 ring-[#38bdf8] scale-[1.02]"
+                    ? "bg-[#0f172a] text-white shadow-2xl ring-2 ring-[#60a5fa] scale-[1.02]"
                     : "bg-[#f8f9fa] text-[#0f172a] border border-[#e2e8f0] hover:shadow-lg"
                 }`}
               >
                 {tier.popular && (
-                  <div className="absolute top-3 right-3 z-20 bg-[#38bdf8] text-[#0f172a] text-[10px] font-black uppercase tracking-widest px-3.5 py-1 rounded-full shadow-md">
+                  <div className="absolute top-3 right-3 z-20 bg-[#60a5fa] text-[#0f172a] text-[10px] font-black uppercase tracking-widest px-3.5 py-1 rounded-full shadow-md">
                     Most Popular
                   </div>
                 )}
@@ -311,7 +311,7 @@ export default async function PricingPage() {
 
                 <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#1d4ed8] mb-1">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#1e3a8a] mb-1">
                       {tier.tagline}
                     </div>
                     <h3 className={`text-xl sm:text-2xl font-black tracking-tight ${tier.popular ? "text-white" : "text-[#0f172a]"}`}>
@@ -332,7 +332,7 @@ export default async function PricingPage() {
                       </div>
                       {tier.features.map((f, idx) => (
                         <div key={idx} className="flex items-start gap-2.5 text-xs">
-                          <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${tier.popular ? "text-[#38bdf8]" : "text-[#1d4ed8]"}`} />
+                          <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${tier.popular ? "text-[#60a5fa]" : "text-[#1e3a8a]"}`} />
                           <span className={tier.popular ? "text-gray-200" : "text-[#4b5563]"}>{f}</span>
                         </div>
                       ))}
@@ -343,7 +343,7 @@ export default async function PricingPage() {
                     href={tier.ctaHref}
                     className={`w-full text-center py-3.5 px-4 rounded-[12px] font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
                       tier.popular
-                        ? "bg-[#1d4ed8] hover:bg-[#1e40af] text-white shadow-md"
+                        ? "bg-[#1e3a8a] hover:bg-[#172554] text-white shadow-md"
                         : "bg-[#0f172a] hover:bg-[#262830] text-white"
                     }`}
                   >
@@ -361,7 +361,7 @@ export default async function PricingPage() {
       <section className="py-16 bg-[#f8f9fa] border-y border-[#e2e8f0]">
         <div className="wrap max-w-5xl">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a]">
               Turnkey Cost Architecture
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-[#0f172a] tracking-tight font-display mt-1">
@@ -377,7 +377,7 @@ export default async function PricingPage() {
               <div key={idx} className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] shadow-sm hover:shadow-md transition-shadow">
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <h3 className="font-bold text-sm text-[#0f172a]">{item.phase}</h3>
-                  <span className="text-xs font-black bg-[#fef3c7] text-[#1d4ed8] px-3 py-1 rounded-full">
+                  <span className="text-xs font-black bg-[#fef3c7] text-[#1e3a8a] px-3 py-1 rounded-full">
                     {item.percentage}
                   </span>
                 </div>
@@ -394,7 +394,7 @@ export default async function PricingPage() {
       <section className="py-16 bg-white">
         <div className="wrap max-w-5xl">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a]">
               Head-To-Head Comparison
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-[#0f172a] tracking-tight font-display mt-1">
@@ -410,7 +410,7 @@ export default async function PricingPage() {
               <thead>
                 <tr className="bg-[#0f172a] text-white">
                   <th className="p-4.5 font-bold text-xs uppercase tracking-wider">Factor</th>
-                  <th className="p-4.5 font-bold text-xs uppercase tracking-wider text-[#38bdf8]">ModularCabins.com</th>
+                  <th className="p-4.5 font-bold text-xs uppercase tracking-wider text-[#60a5fa]">ModularCabins.com</th>
                   <th className="p-4.5 font-bold text-xs uppercase tracking-wider text-gray-400">Traditional Site-Built</th>
                 </tr>
               </thead>
@@ -449,7 +449,7 @@ export default async function PricingPage() {
       {/* CTA Box */}
       <section className="py-16 bg-[#0f172a] text-white">
         <div className="wrap max-w-4xl text-center space-y-5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#38bdf8] text-xs font-black uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#60a5fa] text-xs font-black uppercase tracking-widest">
             <span>Guaranteed Price Certainty</span>
           </div>
 
@@ -464,7 +464,7 @@ export default async function PricingPage() {
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link
               href="/quote"
-              className="bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs uppercase tracking-wider py-4 px-7 rounded-[12px] transition-all flex items-center gap-2 shadow-lg hover:scale-105"
+              className="bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-xs uppercase tracking-wider py-4 px-7 rounded-[12px] transition-all flex items-center gap-2 shadow-lg hover:scale-105"
             >
               <span>Request Free Custom Quote</span>
               <ArrowRight className="w-4 h-4" />
@@ -479,7 +479,7 @@ export default async function PricingPage() {
               href="tel:8125954033"
               className="bg-transparent hover:bg-white/5 text-stone-300 hover:text-white font-bold text-xs uppercase tracking-wider py-4 px-7 rounded-[12px] transition-all inline-flex items-center gap-2 border border-white/10"
             >
-              <PhoneCall className="w-4 h-4 text-[#38bdf8]" />
+              <PhoneCall className="w-4 h-4 text-[#60a5fa]" />
               <span>Call 812-595-4033</span>
             </a>
           </div>

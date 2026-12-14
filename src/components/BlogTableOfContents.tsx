@@ -37,7 +37,7 @@ export default function BlogTableOfContents({
       {/* Header */}
       <div className="flex items-center justify-between border-b border-[#f1f3f7] pb-3 mb-4">
         <div className="flex items-center gap-2 font-black text-base text-[#0f172a] tracking-tight">
-          <ListOrdered className="w-5 h-5 text-[#1d4ed8]" />
+          <ListOrdered className="w-5 h-5 text-[#1e3a8a]" />
           <span>Table of Contents</span>
         </div>
         <button
@@ -48,9 +48,9 @@ export default function BlogTableOfContents({
         >
           <span>{collapsed ? "Expand" : "Collapse"}</span>
           {collapsed ? (
-            <ChevronDown className="w-4 h-4 text-[#1d4ed8]" />
+            <ChevronDown className="w-4 h-4 text-[#1e3a8a]" />
           ) : (
-            <ChevronUp className="w-4 h-4 text-[#1d4ed8]" />
+            <ChevronUp className="w-4 h-4 text-[#1e3a8a]" />
           )}
         </button>
       </div>
@@ -63,9 +63,9 @@ export default function BlogTableOfContents({
               key={item.id}
               type="button"
               onClick={() => scrollToSection(item.id)}
-              className="text-left flex items-start gap-2.5 text-[#374151] hover:text-[#1d4ed8] transition-colors py-1 group cursor-pointer"
+              className="text-left flex items-start gap-2.5 text-[#374151] hover:text-[#1e3a8a] transition-colors py-1 group cursor-pointer"
             >
-              <span className="font-extrabold text-[#1d4ed8] group-hover:text-[#1e40af] shrink-0 w-4 text-right">
+              <span className="font-extrabold text-[#1e3a8a] group-hover:text-[#172554] shrink-0 w-4 text-right">
                 {item.number}
               </span>
               <span className="font-semibold group-hover:underline text-stone-700">

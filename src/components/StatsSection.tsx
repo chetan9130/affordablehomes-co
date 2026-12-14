@@ -73,16 +73,16 @@ export default function StatsSection() {
               className="card p-6 flex flex-col justify-between group hover:-translate-y-1 transition-all bg-white"
             >
               <div className="flex items-center justify-between pb-3 border-b border-[#e2e8f0]">
-                <span className="text-xs font-black uppercase tracking-[0.2em] text-[#1d4ed8]">
+                <span className="text-xs font-black uppercase tracking-[0.2em] text-[#1e3a8a]">
                   0{idx + 1}
                 </span>
-                <stat.icon className="w-5 h-5 text-[#475569] group-hover:text-[#38bdf8] transition-colors" />
+                <stat.icon className="w-5 h-5 text-[#475569] group-hover:text-[#60a5fa] transition-colors" />
               </div>
 
               <div className="py-5">
                 <div className="text-4xl sm:text-5xl font-black text-[#0f172a] tracking-tight flex items-baseline">
                   <span>{isVisible ? stat.value : 0}</span>
-                  <span className="text-[#1d4ed8] ml-0.5">{stat.suffix}</span>
+                  <span className="text-[#1e3a8a] ml-0.5">{stat.suffix}</span>
                 </div>
                 <div className="text-sm sm:text-base font-black text-[#0f172a] mt-2">
                   {stat.label}

@@ -140,15 +140,15 @@ export default async function HowItWorksPage() {
         <div className="wrap py-3 text-xs text-[#475569] flex items-center gap-2">
           <Link href="/" className="hover:text-[#0f172a] transition-colors">Home</Link>
           <span>/</span>
-          <span className="text-[#1d4ed8] font-bold">How It Works</span>
+          <span className="text-[#1e3a8a] font-bold">How It Works</span>
         </div>
       </div>
 
       {/* Hero */}
       <section className="py-12 sm:py-16 bg-gradient-to-b from-[#f8f9fa] to-white border-b border-[#e2e8f0]">
         <div className="wrap max-w-4xl text-center mx-auto">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8] mb-3 bg-[#fef3c7] px-3 py-1 rounded-full">
-            <Clock className="w-3.5 h-3.5 text-[#1d4ed8]" />
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a] mb-3 bg-[#fef3c7] px-3 py-1 rounded-full">
+            <Clock className="w-3.5 h-3.5 text-[#1e3a8a]" />
             <span>Faster, Smarter, Stronger</span>
           </div>
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#0f172a] leading-[1.05]">
@@ -169,20 +169,20 @@ export default async function HowItWorksPage() {
               return (
                 <div
                   key={step.step}
-                  className="flex flex-col md:flex-row items-start gap-6 sm:gap-10 p-6 sm:p-8 rounded-[20px] bg-[#f8f9fa] border border-[#e2e8f0] hover:border-[#38bdf8] transition-all"
+                  className="flex flex-col md:flex-row items-start gap-6 sm:gap-10 p-6 sm:p-8 rounded-[20px] bg-[#f8f9fa] border border-[#e2e8f0] hover:border-[#60a5fa] transition-all"
                 >
                   <div className="shrink-0 flex md:flex-col items-center gap-3">
-                    <div className="w-14 h-14 rounded-2xl bg-[#0f172a] text-[#38bdf8] flex items-center justify-center font-black text-xl shadow-md">
+                    <div className="w-14 h-14 rounded-2xl bg-[#0f172a] text-[#60a5fa] flex items-center justify-center font-black text-xl shadow-md">
                       {step.step}
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#1d4ed8] bg-[#fef3c7] px-2.5 py-1 rounded-md">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#1e3a8a] bg-[#fef3c7] px-2.5 py-1 rounded-md">
                       {step.subtitle}
                     </span>
                   </div>
 
                   <div className="flex-1 space-y-3">
                     <div className="flex items-center gap-2.5">
-                      <Icon className="w-5 h-5 text-[#1d4ed8]" />
+                      <Icon className="w-5 h-5 text-[#1e3a8a]" />
                       <h2 className="text-xl sm:text-2xl font-black text-[#0f172a] tracking-tight">
                         {step.title}
                       </h2>
@@ -209,7 +209,7 @@ export default async function HowItWorksPage() {
       {/* Video Banner Callout */}
       <section className="py-14 bg-[#f8f9fa] border-t border-[#e2e8f0]">
         <div className="wrap max-w-4xl text-center space-y-4">
-          <div className="w-12 h-12 rounded-full bg-[#0f172a] text-[#38bdf8] flex items-center justify-center mx-auto shadow-lg">
+          <div className="w-12 h-12 rounded-full bg-[#0f172a] text-[#60a5fa] flex items-center justify-center mx-auto shadow-lg">
             <Play className="w-5 h-5 fill-current ml-0.5" />
           </div>
           <h2 className="text-2xl sm:text-3xl font-black text-[#0f172a] tracking-tight">
@@ -242,7 +242,7 @@ export default async function HowItWorksPage() {
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link
               href="/floor-plans"
-              className="bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-[10px] transition-all flex items-center gap-2"
+              className="bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-[10px] transition-all flex items-center gap-2"
             >
               <span>Browse Modular Floor Plans</span>
               <ArrowRight className="w-4 h-4" />

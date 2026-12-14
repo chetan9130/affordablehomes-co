@@ -91,7 +91,7 @@ export default function BuildingCard({ model, priority = false, categorySlug }: 
 
         {/* Installation Status Badge */}
         {isSteelKit && (
-          <div className="absolute top-2.5 left-2.5 z-10 bg-[#0f1218]/90 backdrop-blur-md text-[#38bdf8] border border-[#38bdf8]/40 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded shadow-sm flex items-center gap-1.5">
+          <div className="absolute top-2.5 left-2.5 z-10 bg-[#0f1218]/90 backdrop-blur-md text-[#60a5fa] border border-[#60a5fa]/40 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded shadow-sm flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             <span>Installed Shell</span>
           </div>
@@ -130,20 +130,20 @@ export default function BuildingCard({ model, priority = false, categorySlug }: 
       <div className="p-4 flex-1 flex flex-col justify-between space-y-2.5 bg-white font-sans">
         <div>
           {isShelter && (
-            <div className="mb-1.5 inline-flex items-center gap-1.5 bg-[#0f1218] text-[#38bdf8] border border-[#38bdf8]/40 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded shadow-2xs font-sans">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] animate-pulse" />
+            <div className="mb-1.5 inline-flex items-center gap-1.5 bg-[#0f1218] text-[#60a5fa] border border-[#60a5fa]/40 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded shadow-2xs font-sans">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#60a5fa] animate-pulse" />
               <span>Subterranean • Bunker</span>
             </div>
           )}
           <Link href={modelUrl} className="block group/title">
-            <h3 className="font-sans text-base sm:text-lg font-black tracking-tight text-[#0f172a] group-hover/title:text-[#1d4ed8] transition-colors line-clamp-2 min-h-[2.5rem]">
+            <h3 className="font-sans text-base sm:text-lg font-black tracking-tight text-[#0f172a] group-hover/title:text-[#1e3a8a] transition-colors line-clamp-2 min-h-[2.5rem]">
               {model.name}
             </h3>
           </Link>
           <p className="text-xs text-[#475569] font-medium mt-1 font-sans">
             {specsText}
           </p>
-          <div className="text-lg sm:text-[21px] font-black text-[#1d4ed8] mt-2 font-sans">
+          <div className="text-lg sm:text-[21px] font-black text-[#1e3a8a] mt-2 font-sans">
             {formattedPrice}
           </div>
         </div>
@@ -158,7 +158,7 @@ export default function BuildingCard({ model, priority = false, categorySlug }: 
           </Link>
           <Link
             href={`/quote?model=${encodeURIComponent(model.slug || model.id)}`}
-            className="shrink-0 h-8.5 px-2.5 text-[11px] font-black rounded-[8px] text-center justify-center bg-[#1d4ed8] hover:bg-[#1e40af] text-white transition-all duration-200 shadow-xs flex items-center whitespace-nowrap"
+            className="shrink-0 h-8.5 px-2.5 text-[11px] font-black rounded-[8px] text-center justify-center bg-[#1e3a8a] hover:bg-[#172554] text-white transition-all duration-200 shadow-xs flex items-center whitespace-nowrap"
           >
             <span>Get Quote</span>
           </Link>
@@ -166,7 +166,7 @@ export default function BuildingCard({ model, priority = false, categorySlug }: 
             href="tel:8125954033"
             title="Call 812-595-4033"
             aria-label="Call 812-595-4033"
-            className="w-8.5 h-8.5 shrink-0 rounded-[8px] bg-[#0f1218] hover:bg-[#1a202c] text-[#38bdf8] transition-all duration-200 shadow-xs flex items-center justify-center"
+            className="w-8.5 h-8.5 shrink-0 rounded-[8px] bg-[#0f1218] hover:bg-[#1a202c] text-[#60a5fa] transition-all duration-200 shadow-xs flex items-center justify-center"
           >
             <Phone className="w-3.5 h-3.5" />
           </a>

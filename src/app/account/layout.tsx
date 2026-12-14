@@ -116,12 +116,12 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {/* Left: Breadcrumbs & Client Portal Title */}
           <div className="flex items-center gap-2 text-xs font-medium text-[#475569]">
-            <Link href="/" className="hover:text-[#1d4ed8] transition-colors">
+            <Link href="/" className="hover:text-[#1e3a8a] transition-colors">
               Home
             </Link>
             <span className="text-gray-300">/</span>
             <span className="font-bold text-[#0f172a] flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#38bdf8] inline-block animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#60a5fa] inline-block animate-pulse" />
               Client Portal
             </span>
           </div>
@@ -130,7 +130,7 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
           {customer && (
             <div className="flex items-center gap-4 text-xs">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-full bg-[#38bdf8]/20 text-[#1d4ed8] font-black flex items-center justify-center text-xs">
+                <div className="w-7 h-7 rounded-full bg-[#60a5fa]/20 text-[#1e3a8a] font-black flex items-center justify-center text-xs">
                   {customer.name ? customer.name.charAt(0).toUpperCase() : "H"}
                 </div>
                 <div>

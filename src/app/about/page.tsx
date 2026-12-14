@@ -146,8 +146,8 @@ export default async function AboutPage() {
         <div className="wrap">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-[#1e40af] text-xs font-black uppercase tracking-wider">
-                <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-pulse"></span>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-[#172554] text-xs font-black uppercase tracking-wider">
+                <span className="w-2 h-2 rounded-full bg-[#60a5fa] animate-pulse"></span>
                 <span>{heroBadge}</span>
               </div>
 
@@ -166,7 +166,7 @@ export default async function AboutPage() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href="/buildings"
-                  className="px-6 py-3.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs uppercase tracking-wider transition-all shadow-md inline-flex items-center gap-2 hover:scale-[1.02]"
+                  className="px-6 py-3.5 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-xs uppercase tracking-wider transition-all shadow-md inline-flex items-center gap-2 hover:scale-[1.02]"
                 >
                   <span>Explore Modular Homes</span>
                   <ArrowRight className="w-4 h-4" />
@@ -200,7 +200,7 @@ export default async function AboutPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5 p-4 rounded-xl bg-black/60 backdrop-blur-md text-white border border-white/20">
-                  <div className="text-xs uppercase font-extrabold tracking-widest text-[#38bdf8]">
+                  <div className="text-xs uppercase font-extrabold tracking-widest text-[#60a5fa]">
                     Factory Built Precision
                   </div>
                   <div className="text-sm font-bold mt-0.5">
@@ -220,7 +220,7 @@ export default async function AboutPage() {
       <section className="py-20 bg-white">
         <div className="wrap">
           <div className="max-w-3xl mx-auto text-center space-y-3 mb-14">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a]">
               The Modular Housing Revolution
             </span>
             <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#0f172a] font-display">
@@ -233,7 +233,7 @@ export default async function AboutPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <div className="p-7 rounded-[22px] bg-[#f8f9fa] border border-[#e2e8f0] space-y-4 hover:shadow-lg transition-all">
-              <div className="w-12 h-12 rounded-2xl bg-amber-100 text-[#1e40af] flex items-center justify-center font-black">
+              <div className="w-12 h-12 rounded-2xl bg-amber-100 text-[#172554] flex items-center justify-center font-black">
                 <Building className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-black uppercase tracking-tight text-[#0f172a]">
@@ -311,7 +311,7 @@ export default async function AboutPage() {
       <section className="py-20 bg-[#f8f9fa] border-y border-[#e2e8f0]">
         <div className="wrap">
           <div className="max-w-3xl mx-auto text-center space-y-3 mb-14">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a]">
               Clear Distinction &amp; Building Standards
             </span>
             <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#0f172a] font-display">
@@ -330,7 +330,7 @@ export default async function AboutPage() {
                     <th className="py-4.5 px-6 text-xs font-black uppercase tracking-wider text-[#0f172a] w-1/4">
                       Feature / Standard
                     </th>
-                    <th className="py-4.5 px-6 text-xs font-black uppercase tracking-wider text-[#1e40af] bg-amber-50/70 border-x border-amber-200 w-1/3">
+                    <th className="py-4.5 px-6 text-xs font-black uppercase tracking-wider text-[#172554] bg-amber-50/70 border-x border-amber-200 w-1/3">
                       ⭐ Modular Homes (ModularCabins.com)
                     </th>
                     <th className="py-4.5 px-6 text-xs font-bold uppercase tracking-wider text-[#475569] w-1/5">
@@ -424,7 +424,7 @@ export default async function AboutPage() {
       <section className="py-20 bg-white">
         <div className="wrap">
           <div className="max-w-3xl mx-auto text-center space-y-3 mb-16">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a]">
               End-To-End Precision Journey
             </span>
             <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#0f172a] font-display">
@@ -470,17 +470,17 @@ export default async function AboutPage() {
             ].map((s, idx) => (
               <div
                 key={idx}
-                className="p-6 rounded-[20px] bg-[#f8f9fa] border border-[#e2e8f0] flex flex-col justify-between space-y-4 hover:border-[#38bdf8] transition-all group"
+                className="p-6 rounded-[20px] bg-[#f8f9fa] border border-[#e2e8f0] flex flex-col justify-between space-y-4 hover:border-[#60a5fa] transition-all group"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-2xl font-black text-[#38bdf8] font-mono">{s.step}</span>
-                    <s.icon className="w-5 h-5 text-[#475569] group-hover:text-[#38bdf8] transition-colors" />
+                    <span className="text-2xl font-black text-[#60a5fa] font-mono">{s.step}</span>
+                    <s.icon className="w-5 h-5 text-[#475569] group-hover:text-[#60a5fa] transition-colors" />
                   </div>
                   <h3 className="text-sm font-black uppercase tracking-tight text-[#0f172a]">{s.title}</h3>
                   <p className="text-xs text-[#4b5563] leading-relaxed">{s.desc}</p>
                 </div>
-                <div className="pt-2 text-[10px] font-bold uppercase tracking-wider text-[#1e40af]">
+                <div className="pt-2 text-[10px] font-bold uppercase tracking-wider text-[#172554]">
                   Phase {idx + 1}
                 </div>
               </div>
@@ -490,7 +490,7 @@ export default async function AboutPage() {
           <div className="mt-12 text-center">
             <Link
               href="/how-it-works"
-              className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#0f172a] hover:text-[#1d4ed8] transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#0f172a] hover:text-[#1e3a8a] transition-colors"
             >
               <span>Read Full Step-By-Step Engineering Guide</span>
               <ArrowRight className="w-4 h-4" />
@@ -503,7 +503,7 @@ export default async function AboutPage() {
       <section className="py-20 bg-[#0f172a] text-white">
         <div className="wrap">
           <div className="max-w-3xl mx-auto text-center space-y-3 mb-16">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#38bdf8]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#60a5fa]">
               Uncompromising Quality &amp; Efficiency
             </span>
             <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-white font-display">
@@ -516,7 +516,7 @@ export default async function AboutPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <div className="p-8 rounded-[24px] bg-[#1a1e26] border border-white/10 space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#38bdf8]/20 text-[#38bdf8] flex items-center justify-center">
+              <div className="w-12 h-12 rounded-xl bg-[#60a5fa]/20 text-[#60a5fa] flex items-center justify-center">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-black uppercase tracking-tight text-white">
@@ -528,7 +528,7 @@ export default async function AboutPage() {
             </div>
 
             <div className="p-8 rounded-[24px] bg-[#1a1e26] border border-white/10 space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#38bdf8]/20 text-[#38bdf8] flex items-center justify-center">
+              <div className="w-12 h-12 rounded-xl bg-[#60a5fa]/20 text-[#60a5fa] flex items-center justify-center">
                 <Clock className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-black uppercase tracking-tight text-white">
@@ -540,7 +540,7 @@ export default async function AboutPage() {
             </div>
 
             <div className="p-8 rounded-[24px] bg-[#1a1e26] border border-white/10 space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#38bdf8]/20 text-[#38bdf8] flex items-center justify-center">
+              <div className="w-12 h-12 rounded-xl bg-[#60a5fa]/20 text-[#60a5fa] flex items-center justify-center">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-black uppercase tracking-tight text-white">
@@ -552,7 +552,7 @@ export default async function AboutPage() {
             </div>
 
             <div className="p-8 rounded-[24px] bg-[#1a1e26] border border-white/10 space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#38bdf8]/20 text-[#38bdf8] flex items-center justify-center">
+              <div className="w-12 h-12 rounded-xl bg-[#60a5fa]/20 text-[#60a5fa] flex items-center justify-center">
                 <Leaf className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-black uppercase tracking-tight text-white">
@@ -564,7 +564,7 @@ export default async function AboutPage() {
             </div>
 
             <div className="p-8 rounded-[24px] bg-[#1a1e26] border border-white/10 space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#38bdf8]/20 text-[#38bdf8] flex items-center justify-center">
+              <div className="w-12 h-12 rounded-xl bg-[#60a5fa]/20 text-[#60a5fa] flex items-center justify-center">
                 <DollarSign className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-black uppercase tracking-tight text-white">
@@ -576,7 +576,7 @@ export default async function AboutPage() {
             </div>
 
             <div className="p-8 rounded-[24px] bg-[#1a1e26] border border-white/10 space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#38bdf8]/20 text-[#38bdf8] flex items-center justify-center">
+              <div className="w-12 h-12 rounded-xl bg-[#60a5fa]/20 text-[#60a5fa] flex items-center justify-center">
                 <Zap className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-black uppercase tracking-tight text-white">
@@ -594,7 +594,7 @@ export default async function AboutPage() {
       <section className="py-20 bg-white">
         <div className="wrap">
           <div className="max-w-3xl mx-auto text-center space-y-3 mb-14">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a]">
               Modular Solutions For Every Lifestyle
             </span>
             <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#0f172a] font-display">
@@ -659,20 +659,20 @@ export default async function AboutPage() {
               <Link
                 key={idx}
                 href={cat.href}
-                className="p-6 rounded-[20px] bg-[#f8f9fa] border border-[#e2e8f0] hover:border-[#38bdf8] hover:shadow-lg transition-all flex flex-col justify-between group"
+                className="p-6 rounded-[20px] bg-[#f8f9fa] border border-[#e2e8f0] hover:border-[#60a5fa] hover:shadow-lg transition-all flex flex-col justify-between group"
               >
                 <div className="space-y-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#1d4ed8] block">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#1e3a8a] block">
                     {cat.tag}
                   </span>
-                  <h3 className="text-base font-black text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors">
+                  <h3 className="text-base font-black text-[#0f172a] group-hover:text-[#1e3a8a] transition-colors">
                     {cat.title}
                   </h3>
                   <p className="text-xs text-[#475569] leading-relaxed">
                     {cat.desc}
                   </p>
                 </div>
-                <div className="pt-4 flex items-center gap-1.5 text-xs font-bold text-[#0f172a] group-hover:text-[#38bdf8] transition-colors">
+                <div className="pt-4 flex items-center gap-1.5 text-xs font-bold text-[#0f172a] group-hover:text-[#60a5fa] transition-colors">
                   <span>Browse Models</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -686,7 +686,7 @@ export default async function AboutPage() {
       <section className="py-20 bg-[#f8f9fa] border-t border-[#e2e8f0]">
         <div className="wrap max-w-4xl">
           <div className="text-center space-y-3 mb-14">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a]">
               Buyer Knowledge &amp; Clarity
             </span>
             <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#0f172a] font-display">
@@ -701,11 +701,11 @@ export default async function AboutPage() {
             {faqs.map((faq, idx) => (
               <details
                 key={idx}
-                className="group bg-white rounded-2xl border border-[#e2e8f0] p-5 sm:p-6 transition-all shadow-2xs open:border-[#38bdf8] open:shadow-md"
+                className="group bg-white rounded-2xl border border-[#e2e8f0] p-5 sm:p-6 transition-all shadow-2xs open:border-[#60a5fa] open:shadow-md"
               >
                 <summary className="flex items-center justify-between font-black text-sm sm:text-base text-[#0f172a] cursor-pointer list-none select-none">
                   <span className="flex items-center gap-3">
-                    <span className="w-7 h-7 rounded-full bg-amber-50 text-[#1e40af] font-black text-xs flex items-center justify-center shrink-0">
+                    <span className="w-7 h-7 rounded-full bg-amber-50 text-[#172554] font-black text-xs flex items-center justify-center shrink-0">
                       ?
                     </span>
                     <span>{faq.q}</span>
@@ -724,7 +724,7 @@ export default async function AboutPage() {
       {/* ── 9. CALL TO ACTION BANNER ── */}
       <section className="py-16 sm:py-24 bg-[#0f172a] text-white">
         <div className="wrap text-center max-w-3xl space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#38bdf8] text-xs font-black uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#60a5fa] text-xs font-black uppercase tracking-widest">
             <span>Ready To Start Your Modular Project?</span>
           </div>
 
@@ -739,7 +739,7 @@ export default async function AboutPage() {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <Link
               href="/quote"
-              className="px-8 py-4 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-black text-xs uppercase tracking-wider transition-all shadow-lg hover:scale-105 inline-flex items-center gap-2"
+              className="px-8 py-4 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-xs uppercase tracking-wider transition-all shadow-lg hover:scale-105 inline-flex items-center gap-2"
             >
               <span>Get An Instant Quote</span>
               <ArrowRight className="w-4 h-4" />
@@ -756,7 +756,7 @@ export default async function AboutPage() {
               href="tel:8125954033"
               className="px-8 py-4 rounded-xl bg-transparent hover:bg-white/5 text-stone-300 hover:text-white font-bold text-xs uppercase tracking-wider transition-all inline-flex items-center gap-2"
             >
-              <PhoneCall className="w-4 h-4 text-[#38bdf8]" />
+              <PhoneCall className="w-4 h-4 text-[#60a5fa]" />
               <span>Call 812-595-4033</span>
             </a>
           </div>

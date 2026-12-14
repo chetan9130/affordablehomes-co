@@ -67,7 +67,7 @@ export default function AdminDashboardClient() {
   if (isLoading && !data) {
     return (
       <div className="flex flex-col items-center justify-center py-28 text-[#475569] space-y-3">
-        <Loader2 className="w-8 h-8 animate-spin text-[#38bdf8]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#60a5fa]" />
         <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#0f172a]">
           Loading Management Console...
         </span>
@@ -95,8 +95,8 @@ export default function AdminDashboardClient() {
         : "Live published catalog models",
       href: "/admin/products",
       icon: Home,
-      accentBorder: "hover:border-[#38bdf8]",
-      iconBg: "bg-amber-50 text-[#1e40af] border-amber-200",
+      accentBorder: "hover:border-[#60a5fa]",
+      iconBg: "bg-amber-50 text-[#172554] border-amber-200",
     },
     {
       label: "Collections & Series",
@@ -113,8 +113,8 @@ export default function AdminDashboardClient() {
       subtext: "Downloadable architectural sets",
       href: "/admin/floor-plans",
       icon: Download,
-      accentBorder: "hover:border-[#38bdf8]",
-      iconBg: "bg-amber-50 text-[#1e40af] border-amber-200",
+      accentBorder: "hover:border-[#60a5fa]",
+      iconBg: "bg-amber-50 text-[#172554] border-amber-200",
     },
     {
       label: "Inbound Leads",
@@ -195,11 +195,11 @@ export default function AdminDashboardClient() {
       {/* 1. Hero Command Banner */}
       <div className="bg-[#0b0d11] rounded-[22px] p-6 sm:p-8 lg:p-10 text-white shadow-[0_20px_45px_rgba(11,13,17,0.15)] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-white/10 relative overflow-hidden">
         {/* Subtle radial golden glow */}
-        <div className="absolute right-0 top-0 w-96 h-96 bg-[#38bdf8]/10 rounded-full blur-[110px] pointer-events-none" />
-        <div className="absolute left-1/3 bottom-0 w-64 h-64 bg-[#1d4ed8]/10 rounded-full blur-[90px] pointer-events-none" />
+        <div className="absolute right-0 top-0 w-96 h-96 bg-[#60a5fa]/10 rounded-full blur-[110px] pointer-events-none" />
+        <div className="absolute left-1/3 bottom-0 w-64 h-64 bg-[#1e3a8a]/10 rounded-full blur-[90px] pointer-events-none" />
 
         <div className="space-y-2.5 relative z-10 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#38bdf8] text-[11px] font-mono font-bold uppercase tracking-widest backdrop-blur-xs">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#60a5fa] text-[11px] font-mono font-bold uppercase tracking-widest backdrop-blur-xs">
             <span>ModularCabins.com CMS • Online & Connected</span>
           </div>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white font-serif">
@@ -217,12 +217,12 @@ export default function AdminDashboardClient() {
             className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider border border-white/15 transition-all cursor-pointer backdrop-blur-xs disabled:opacity-50"
             title="Refresh dashboard stats now"
           >
-            <RefreshCw className={`w-4 h-4 text-[#38bdf8] ${isRefreshing ? "animate-spin" : ""}`} />
+            <RefreshCw className={`w-4 h-4 text-[#60a5fa] ${isRefreshing ? "animate-spin" : ""}`} />
             <span>{isRefreshing ? "Syncing..." : "Refresh"}</span>
           </button>
           <Link
             href="/admin/products/new"
-            className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-black uppercase tracking-wider shadow-md hover:shadow-lg transition-all"
+            className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-black uppercase tracking-wider shadow-md hover:shadow-lg transition-all"
           >
             <Plus className="w-4 h-4" />
             <span>Add New Model</span>
@@ -231,7 +231,7 @@ export default function AdminDashboardClient() {
             href="/admin/settings"
             className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold uppercase tracking-wider border border-white/15 transition-all backdrop-blur-xs"
           >
-            <Globe className="w-4 h-4 text-[#38bdf8]" />
+            <Globe className="w-4 h-4 text-[#60a5fa]" />
             <span>Site Settings</span>
           </Link>
         </div>
@@ -251,7 +251,7 @@ export default function AdminDashboardClient() {
                 <div className={`p-3.5 rounded-2xl border ${card.iconBg} group-hover:scale-105 transition-transform`}>
                   <Icon className="w-5 h-5" />
                 </div>
-                <div className="p-1 text-[#475569] group-hover:text-[#1d4ed8] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
+                <div className="p-1 text-[#475569] group-hover:text-[#1e3a8a] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
                   <ArrowUpRight className="w-4 h-4" />
                 </div>
               </div>
@@ -289,13 +289,13 @@ export default function AdminDashboardClient() {
               <Link
                 key={act.title}
                 href={act.href}
-                className="p-4 rounded-2xl bg-[#f8f9fa] hover:bg-[#fffcf2] border border-[#e2e8f0] hover:border-[#38bdf8] transition-all flex items-start gap-3.5 group shadow-2xs"
+                className="p-4 rounded-2xl bg-[#f8f9fa] hover:bg-[#fffcf2] border border-[#e2e8f0] hover:border-[#60a5fa] transition-all flex items-start gap-3.5 group shadow-2xs"
               >
-                <div className="p-2.5 rounded-xl bg-white border border-[#e2e8f0] text-[#0f172a] group-hover:bg-[#38bdf8] group-hover:text-[#0f172a] transition-colors shrink-0">
+                <div className="p-2.5 rounded-xl bg-white border border-[#e2e8f0] text-[#0f172a] group-hover:bg-[#60a5fa] group-hover:text-[#0f172a] transition-colors shrink-0">
                   <Icon className="w-5 h-5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-bold text-[#0f172a] group-hover:text-[#1e40af] transition-colors flex items-center justify-between">
+                  <div className="text-xs font-bold text-[#0f172a] group-hover:text-[#172554] transition-colors flex items-center justify-between">
                     <span>{act.title}</span>
                     <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </div>
@@ -322,7 +322,7 @@ export default function AdminDashboardClient() {
             </div>
             <Link
               href="/admin/leads"
-              className="text-xs font-bold text-[#1d4ed8] hover:underline inline-flex items-center gap-1"
+              className="text-xs font-bold text-[#1e3a8a] hover:underline inline-flex items-center gap-1"
             >
               <span>View All</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -340,7 +340,7 @@ export default function AdminDashboardClient() {
                     className="p-4 rounded-2xl bg-[#f8f9fa] border border-[#e2e8f0] hover:border-[#d5d9e0] flex items-start justify-between gap-3 text-xs transition-colors"
                   >
                     <div className="flex items-start gap-3 min-w-0">
-                      <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-100 to-amber-200 text-[#1e40af] font-bold flex items-center justify-center shrink-0 text-xs">
+                      <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-100 to-amber-200 text-[#172554] font-bold flex items-center justify-center shrink-0 text-xs">
                         {leadName.charAt(0).toUpperCase()}
                       </div>
                       <div className="min-w-0">
@@ -380,7 +380,7 @@ export default function AdminDashboardClient() {
             </div>
             <Link
               href="/admin/quotations"
-              className="text-xs font-bold text-[#1d4ed8] hover:underline inline-flex items-center gap-1"
+              className="text-xs font-bold text-[#1e3a8a] hover:underline inline-flex items-center gap-1"
             >
               <span>View All</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -406,7 +406,7 @@ export default function AdminDashboardClient() {
                         {modelName} • {sqft ? `${Number(sqft).toLocaleString()} sq ft` : "Standard Model"}
                       </div>
                       {estAmount && (
-                        <div className="text-[#1e40af] font-bold text-xs mt-1.5 font-mono">
+                        <div className="text-[#172554] font-bold text-xs mt-1.5 font-mono">
                           Est: ${Number(estAmount).toLocaleString()}
                         </div>
                       )}

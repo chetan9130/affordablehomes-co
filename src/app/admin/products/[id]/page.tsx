@@ -120,7 +120,7 @@ export default function AdminEditProductPage() {
   if (isLoading) {
     return (
       <div className="py-24 text-center text-[#475569] text-xs flex flex-col items-center gap-2 font-medium">
-        <Loader2 className="w-8 h-8 animate-spin text-[#1d4ed8]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#1e3a8a]" />
         <span>Loading product model details...</span>
       </div>
     );
@@ -130,7 +130,7 @@ export default function AdminEditProductPage() {
     return (
       <div className="text-center py-20 bg-white rounded-[18px] border border-[#e2e8f0] p-8">
         <p className="text-sm font-bold text-[#0f172a]">Product model not found.</p>
-        <Link href="/admin/products" className="text-xs font-bold text-[#1d4ed8] mt-3 inline-block hover:underline">
+        <Link href="/admin/products" className="text-xs font-bold text-[#1e3a8a] mt-3 inline-block hover:underline">
           ← Back to Catalog
         </Link>
       </div>
@@ -161,7 +161,7 @@ export default function AdminEditProductPage() {
         <button
           type="submit"
           disabled={isSaving}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
         >
           {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           <span>Save Changes</span>
@@ -201,7 +201,7 @@ export default function AdminEditProductPage() {
                   required
                   value={product.name || ""}
                   onChange={(e) => setProduct({ ...product, name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
                 />
               </div>
 
@@ -212,7 +212,7 @@ export default function AdminEditProductPage() {
                   required
                   value={product.slug || ""}
                   onChange={(e) => setProduct({ ...product, slug: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs font-mono text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs font-mono text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
                 />
               </div>
             </div>
@@ -223,7 +223,7 @@ export default function AdminEditProductPage() {
                 <select
                   value={normalizeToCanonicalCategory(product.category) || "Modular Homes"}
                   onChange={(e) => setProduct({ ...product, category: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
                 >
                   <option value="Bomb Shelters">Bomb Shelters</option>
                   <option value="Modular Homes">Modular Homes</option>
@@ -248,7 +248,7 @@ export default function AdminEditProductPage() {
                   required
                   value={product.startingPrice || 0}
                   onChange={(e) => setProduct({ ...product, startingPrice: Number(e.target.value) })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-bold font-serif focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-bold font-serif focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
                 />
               </div>
 
@@ -258,7 +258,7 @@ export default function AdminEditProductPage() {
                   type="number"
                   value={product.sqft || 0}
                   onChange={(e) => setProduct({ ...product, sqft: Number(e.target.value) })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
                 />
               </div>
             </div>
@@ -269,7 +269,7 @@ export default function AdminEditProductPage() {
                 type="text"
                 value={product.tagline || ""}
                 onChange={(e) => setProduct({ ...product, tagline: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
               />
             </div>
 
@@ -279,7 +279,7 @@ export default function AdminEditProductPage() {
                 rows={4}
                 value={product.description || ""}
                 onChange={(e) => setProduct({ ...product, description: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
               />
             </div>
           </div>
@@ -297,7 +297,7 @@ export default function AdminEditProductPage() {
                   type="number"
                   value={product.bedrooms || 0}
                   onChange={(e) => setProduct({ ...product, bedrooms: Number(e.target.value) })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
                 />
               </div>
 
@@ -307,7 +307,7 @@ export default function AdminEditProductPage() {
                   type="number"
                   value={product.bathrooms || 0}
                   onChange={(e) => setProduct({ ...product, bathrooms: Number(e.target.value) })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
                 />
               </div>
 
@@ -317,7 +317,7 @@ export default function AdminEditProductPage() {
                   type="number"
                   value={product.stories || 1}
                   onChange={(e) => setProduct({ ...product, stories: Number(e.target.value) })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
                 />
               </div>
             </div>
@@ -329,7 +329,7 @@ export default function AdminEditProductPage() {
                   type="text"
                   value={product.dimensions || ""}
                   onChange={(e) => setProduct({ ...product, dimensions: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
                 />
               </div>
 
@@ -339,7 +339,7 @@ export default function AdminEditProductPage() {
                   type="text"
                   value={product.frameType || ""}
                   onChange={(e) => setProduct({ ...product, frameType: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
                 />
               </div>
             </div>
@@ -348,7 +348,7 @@ export default function AdminEditProductPage() {
           {/* SEO Metadata Box */}
           <div className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0f172a] border-b border-[#e2e8f0] pb-3">
-              <Search className="w-4 h-4 text-[#1d4ed8]" />
+              <Search className="w-4 h-4 text-[#1e3a8a]" />
               <span>Product SEO Metadata</span>
             </div>
 
@@ -363,7 +363,7 @@ export default function AdminEditProductPage() {
                 type="text"
                 value={product.seoTitle || ""}
                 onChange={(e) => setProduct({ ...product, seoTitle: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
               />
             </div>
 
@@ -378,7 +378,7 @@ export default function AdminEditProductPage() {
                 rows={2}
                 value={product.metaDescription || ""}
                 onChange={(e) => setProduct({ ...product, metaDescription: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
               />
             </div>
           </div>
@@ -389,7 +389,7 @@ export default function AdminEditProductPage() {
           {/* Media Links & Uploads */}
           <div className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-5">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0f172a] border-b border-[#e2e8f0] pb-3">
-              <ImageIcon className="w-4 h-4 text-[#1d4ed8]" />
+              <ImageIcon className="w-4 h-4 text-[#1e3a8a]" />
               <span>Media & Visual Assets</span>
             </div>
 
@@ -412,7 +412,7 @@ export default function AdminEditProductPage() {
 
             <div>
               <label className="block text-xs font-bold text-[#0f172a] mb-1.5 flex items-center gap-1.5">
-                <Video className="w-3.5 h-3.5 text-[#1d4ed8]" />
+                <Video className="w-3.5 h-3.5 text-[#1e3a8a]" />
                 <span>YouTube Walkthrough URL</span>
               </label>
               <input
@@ -420,7 +420,7 @@ export default function AdminEditProductPage() {
                 placeholder="https://www.youtube.com/watch?v=..."
                 value={product.videoUrl || ""}
                 onChange={(e) => setProduct({ ...product, videoUrl: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
               />
             </div>
           </div>
@@ -428,7 +428,7 @@ export default function AdminEditProductPage() {
           {/* Collection Assignments */}
           <div className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0f172a] border-b border-[#e2e8f0] pb-3">
-              <FolderOpen className="w-4 h-4 text-[#1d4ed8]" />
+              <FolderOpen className="w-4 h-4 text-[#1e3a8a]" />
               <span>Assign to Collections</span>
             </div>
 
@@ -444,7 +444,7 @@ export default function AdminEditProductPage() {
                       type="checkbox"
                       checked={product.collectionIds?.includes(cId)}
                       onChange={() => handleCollectionToggle(cId)}
-                      className="w-4 h-4 text-[#1d4ed8] rounded-sm focus:ring-[#38bdf8]"
+                      className="w-4 h-4 text-[#1e3a8a] rounded-sm focus:ring-[#60a5fa]"
                     />
                     <span>{c.name}</span>
                   </label>
@@ -460,7 +460,7 @@ export default function AdminEditProductPage() {
                 type="checkbox"
                 checked={!!product.isPublished}
                 onChange={(e) => setProduct({ ...product, isPublished: e.target.checked })}
-                className="w-4 h-4 text-[#1d4ed8] rounded-sm focus:ring-[#38bdf8]"
+                className="w-4 h-4 text-[#1e3a8a] rounded-sm focus:ring-[#60a5fa]"
               />
               <span>Published (Live in Model Catalog)</span>
             </label>
@@ -470,7 +470,7 @@ export default function AdminEditProductPage() {
                 type="checkbox"
                 checked={!!product.isFeatured}
                 onChange={(e) => setProduct({ ...product, isFeatured: e.target.checked })}
-                className="w-4 h-4 text-[#1d4ed8] rounded-sm focus:ring-[#38bdf8]"
+                className="w-4 h-4 text-[#1e3a8a] rounded-sm focus:ring-[#60a5fa]"
               />
               <span>Featured on Homepage</span>
             </label>
