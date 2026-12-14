@@ -16,14 +16,11 @@ node_modules/
 ~$*
 
 # Offline Shopify/Matrixify migration exports & ETL scripts (~48.6 MB)
-migration/*
-# ...except the two files imported by src/lib/shopify/collectionParser.ts
-!migration/mappers/
-migration/mappers/*
-!migration/mappers/branding_cleaner.ts
-!migration/validators/
-migration/validators/*
-!migration/validators/types.ts
+migration/docs/
+migration/scripts/
+migration/source/
+migration/sql/
+migration/mappers/*.mapper.ts
 
 # CLI-only maintenance scripts & test suites
 scripts/
