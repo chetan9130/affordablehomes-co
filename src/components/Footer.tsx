@@ -307,9 +307,9 @@ export default function Footer({ initialSettings, customPages = [] }: FooterProp
                 <Link href="/" prefetch={true} className="inline-block max-w-full">
                   <Image
                     src={
-                      logoUrl === "/modularcabins-logo.png" ||
-                      logoUrl === "/tinyhomes-logo.png"
-                        ? "/modularcabins-logo-light.png"
+                      logoUrl.startsWith("/modularcabins-logo.png") ||
+                      logoUrl.startsWith("/tinyhomes-logo.png")
+                        ? "/modularcabins-logo-light.png?v=10"
                         : logoUrl
                     }
                     alt={companyName}
