@@ -40,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = settings.defaultMetaDescription || "Browse turnkey modular cabins, timber cabins, A-frames, ADUs, and custom cabin kits delivered nationwide from ModularCabins.com.";
   const siteUrl = PRODUCTION_CANONICAL_HOST;
   const logoUrl = settings.logoUrl || "/modularcabins-logo.png";
-  const faviconUrl = settings.faviconUrl || "/favicon.png?v=8";
+  const faviconUrl = settings.faviconUrl || "/favicon.png?v=9";
 
   return {
     metadataBase: new URL(siteUrl),
@@ -66,13 +66,13 @@ export async function generateMetadata(): Promise<Metadata> {
     icons: {
       icon: [
         { url: faviconUrl, type: "image/png" },
-        { url: "/favicon-32x32.png?v=8", sizes: "32x32", type: "image/png" },
-        { url: "/favicon-16x16.png?v=8", sizes: "16x16", type: "image/png" },
-        { url: "/favicon.ico?v=8" },
+        { url: "/favicon-32x32.png?v=9", sizes: "32x32", type: "image/png" },
+        { url: "/favicon-16x16.png?v=9", sizes: "16x16", type: "image/png" },
+        { url: "/favicon.ico?v=9" },
       ],
       shortcut: faviconUrl,
       apple: [
-        { url: "/apple-touch-icon.png?v=8", sizes: "180x180", type: "image/png" },
+        { url: "/apple-touch-icon.png?v=9", sizes: "180x180", type: "image/png" },
       ],
     },
     openGraph: {
