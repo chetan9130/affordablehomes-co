@@ -592,10 +592,10 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
       >
         {/* --- ROW 1: BRAND LOGO + GLOBAL SEARCH + CTAs --- */}
         <div className="border-b border-[#f0f2f5] w-full bg-white">
-          <div className="wrap h-[72px] sm:h-[88px] md:h-[96px] flex items-center justify-between gap-1.5 xs:gap-2 sm:gap-4 md:gap-6">
+          <div className="wrap h-[64px] sm:h-[82px] md:h-[92px] flex items-center justify-between gap-2 sm:gap-4 md:gap-6">
             
             {/* Left: Mobile Hamburger Toggle + Logo */}
-            <div className="flex items-center gap-1.5 xs:gap-2.5 sm:gap-3 min-w-0">
+            <div className="flex items-center gap-1.5 sm:gap-3 min-w-0 flex-1 md:flex-initial">
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="lg:hidden p-1.5 -ml-1 text-[#0f172a] hover:text-[#1657b2] rounded-lg hover:bg-gray-100 transition-colors cursor-pointer shrink-0"
@@ -608,7 +608,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                 href="/"
                 prefetch={true}
                 onMouseEnter={() => router.prefetch("/")}
-                className="flex items-center group select-none min-w-0 py-0.5"
+                className="flex items-center group select-none min-w-0 py-0.5 overflow-hidden"
               >
                 <Image
                   src={logoUrl}
@@ -617,8 +617,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                   height={100}
                   priority
                   unoptimized
-                  style={{ height: `${logoSize}px`, width: "auto" }}
-                  className="max-h-[56px] sm:max-h-[76px] md:max-h-[82px] w-auto max-w-[min(100%,66vw,290px)] sm:max-w-[360px] md:max-w-[420px] object-contain hover:opacity-95 transition-opacity"
+                  className="h-[36px] min-[380px]:h-[42px] sm:h-[64px] md:h-[74px] w-auto max-w-[158px] min-[380px]:max-w-[190px] sm:max-w-[340px] md:max-w-[420px] object-contain object-left hover:opacity-95 transition-opacity"
                 />
               </Link>
             </div>
