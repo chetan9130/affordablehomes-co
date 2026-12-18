@@ -34,7 +34,7 @@ export default function ResourcesClient({ initialArticles, pageData }: Resources
       <div className="wrap">
         {/* Header Banner */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 text-[#1e3a8a] text-xs font-bold uppercase tracking-wider mb-4 border border-amber-200">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 text-[#1657b2] text-xs font-bold uppercase tracking-wider mb-4 border border-amber-200">
             <span>{headerBadge}</span>
           </div>
 
@@ -55,7 +55,7 @@ export default function ResourcesClient({ initialArticles, pageData }: Resources
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search guides, pricing, permits, foundation..."
-                className="w-full bg-[#f8f9fa] border border-[#d5d9e0] pl-11 pr-4 py-3 text-xs text-[#0f172a] rounded-full focus:outline-none focus:border-[#60a5fa] focus:bg-white shadow-xs transition-all"
+                className="w-full bg-[#f8f9fa] border border-[#d5d9e0] pl-11 pr-4 py-3 text-xs text-[#0f172a] rounded-full focus:outline-none focus:border-[#f7c61f] focus:bg-white shadow-xs transition-all"
               />
             </div>
           </div>
@@ -71,7 +71,7 @@ export default function ResourcesClient({ initialArticles, pageData }: Resources
             </p>
             <button
               onClick={() => setSearchQuery("")}
-              className="text-xs font-bold text-[#1e3a8a] hover:underline cursor-pointer"
+              className="text-xs font-bold text-[#1657b2] hover:underline cursor-pointer"
             >
               Clear Search
             </button>
@@ -82,7 +82,7 @@ export default function ResourcesClient({ initialArticles, pageData }: Resources
               <Link
                 key={article.id || article.slug}
                 href={`/resources/${article.slug}`}
-                className="card overflow-hidden flex flex-col justify-between hover:-translate-y-1 transition-all group bg-white rounded-[20px] border border-[#e2e8f0] shadow-xs hover:border-[#1e3a8a] hover:shadow-lg"
+                className="card overflow-hidden flex flex-col justify-between hover:-translate-y-1 transition-all group bg-white rounded-[20px] border border-[#e2e8f0] shadow-xs hover:border-[#1657b2] hover:shadow-lg"
               >
                 <div>
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-100">
@@ -93,20 +93,20 @@ export default function ResourcesClient({ initialArticles, pageData }: Resources
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute top-3.5 left-3.5 bg-[#60a5fa] text-[#0f172a] text-[10px] font-black uppercase px-2.5 py-1 rounded-[6px] shadow-xs">
+                    <div className="absolute top-3.5 left-3.5 bg-[#f7c61f] text-[#0f172a] text-[10px] font-black uppercase px-2.5 py-1 rounded-[6px] shadow-xs">
                       {article.category}
                     </div>
                   </div>
 
                   <div className="p-5 sm:p-6 space-y-2.5">
                     <div className="flex items-center gap-2 text-xs text-[#475569]">
-                      <Clock className="w-3.5 h-3.5 text-[#1e3a8a]" />
+                      <Clock className="w-3.5 h-3.5 text-[#1657b2]" />
                       <span>{article.readTime}</span>
                       <span>•</span>
                       <span>{article.date}</span>
                     </div>
 
-                    <h2 className="text-lg font-black text-[#0f172a] line-clamp-2 group-hover:text-[#1e3a8a] transition-colors">
+                    <h2 className="text-lg font-black text-[#0f172a] line-clamp-2 group-hover:text-[#1657b2] transition-colors">
                       {article.title}
                     </h2>
 
@@ -116,7 +116,7 @@ export default function ResourcesClient({ initialArticles, pageData }: Resources
                   </div>
                 </div>
 
-                <div className="px-5 sm:px-6 pb-5 pt-2 border-t border-[#e2e8f0]/60 flex items-center justify-between text-xs font-bold text-[#1e3a8a]">
+                <div className="px-5 sm:px-6 pb-5 pt-2 border-t border-[#e2e8f0]/60 flex items-center justify-between text-xs font-bold text-[#1657b2]">
                   <span>Read Full Guide</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>

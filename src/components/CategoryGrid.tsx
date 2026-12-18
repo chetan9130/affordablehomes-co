@@ -65,7 +65,7 @@ export default function CategoryGrid({ categories, collections }: CategoryGridPr
 
   return (
     <section className="store-styles wrap">
-      <h2 className="store-heading">Explore <em>Modular Cabin Styles</em></h2>
+      <h2 className="store-heading">Shop by <em>Category</em></h2>
       <div className="style-grid">
         {styles.map(style => (
           <Link key={style.image} href={style.href} className="style-card">

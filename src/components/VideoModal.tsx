@@ -38,12 +38,12 @@ export default function VideoModal({ video, onClose }: VideoModalProps) {
   const isDirectVideo = embedSrc.endsWith(".mp4") || embedSrc.endsWith(".webm") || embedSrc.endsWith(".mov");
   const watchUrl = video.youtubeUrl || (video.youtubeVideoId ? `https://www.youtube.com/watch?v=${video.youtubeVideoId}` : "");
   const detailSlug = getVideoSlug(video);
-  const canonicalUrl = `https://modularcabins.com/videos/${detailSlug}`;
+  const canonicalUrl = `https://affordablehomes.co/videos/${detailSlug}`;
 
   const shareItem = {
-    title: `${video.title} | ModularCabins.com Video Tour`,
+    title: `${video.title} | AffordableHomes.co Video Tour`,
     url: canonicalUrl,
-    description: video.description || `Watch this official video tour on ModularCabins.com`,
+    description: video.description || `Watch this official video tour on AffordableHomes.co`,
     image: video.thumbnail,
     category: video.category,
   };
@@ -62,7 +62,7 @@ export default function VideoModal({ video, onClose }: VideoModalProps) {
         {/* Top Header Bar */}
         <div className="flex items-center justify-between px-5 py-3.5 bg-[#161a22] text-white border-b border-white/10 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0 pr-4">
-            <span className="px-2.5 py-0.5 text-[10px] uppercase tracking-wider font-extrabold bg-[#60a5fa] text-[#0f172a] rounded-full shrink-0">
+            <span className="px-2.5 py-0.5 text-[10px] uppercase tracking-wider font-extrabold bg-[#f7c61f] text-[#0f172a] rounded-full shrink-0">
               {video.category || "Tour"}
             </span>
             <h3 className="text-xs sm:text-sm font-bold truncate text-white">
@@ -111,7 +111,7 @@ export default function VideoModal({ video, onClose }: VideoModalProps) {
         <div className="p-4 sm:p-5 bg-[#161a22] border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1 min-w-0">
             <p className="text-xs text-white/75 line-clamp-2 leading-relaxed">
-              {video.description || "Official architectural tour and modular home build guide by ModularCabins.com."}
+              {video.description || "Official architectural tour and modular home build guide by AffordableHomes.co."}
             </p>
             <div className="flex items-center gap-3 text-[11px] text-white/60 font-mono">
               {video.duration && <span>Duration: {video.duration}</span>}
@@ -131,7 +131,7 @@ export default function VideoModal({ video, onClose }: VideoModalProps) {
               label="Share"
               buttonTitle="Share video tour with SEO link"
               modalTitle="Share Video Tour"
-              modalSubtitle="Share this video tour with canonical ModularCabins.com link"
+              modalSubtitle="Share this video tour with canonical AffordableHomes.co link"
               className="!bg-[var(--r)] hover:!bg-[var(--r-dark)] !text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5"
               iconClassName="w-3.5 h-3.5"
             />

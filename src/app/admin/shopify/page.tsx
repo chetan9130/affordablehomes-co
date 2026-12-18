@@ -83,7 +83,7 @@ export default function AdminShopifyMigrationPage() {
       <div className="bg-white p-6 sm:p-8 rounded-[22px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#e2e8f0]">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-[#172554] border border-amber-200 flex items-center justify-center font-bold shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-[#11448f] border border-amber-200 flex items-center justify-center font-bold shrink-0">
               <ShoppingBag className="w-6 h-6" />
             </div>
             <div>
@@ -100,7 +100,7 @@ export default function AdminShopifyMigrationPage() {
             type="button"
             onClick={handleRunMigration}
             disabled={running}
-            className="px-6 py-3.5 bg-[#1e3a8a] hover:bg-[#172554] text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-sm transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50 shrink-0"
+            className="px-6 py-3.5 bg-[#1657b2] hover:bg-[#11448f] text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-sm transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50 shrink-0"
           >
             {running ? (
               <>
@@ -134,7 +134,7 @@ export default function AdminShopifyMigrationPage() {
               placeholder="modularhome.myshopify.com"
               value={storeDomain}
               onChange={(e) => setStoreDomain(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+              className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
             />
           </div>
 
@@ -147,7 +147,7 @@ export default function AdminShopifyMigrationPage() {
               placeholder="shpat_xxxxxxxxxxxxxxxxxxxx"
               value={accessToken}
               onChange={(e) => setAccessToken(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+              className="w-full px-3.5 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
             />
           </div>
         </div>
@@ -165,7 +165,7 @@ export default function AdminShopifyMigrationPage() {
         <div className="space-y-6 animate-in fade-in">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div className="bg-white p-5 rounded-[20px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] text-center space-y-1">
-              <div className="w-9 h-9 rounded-xl bg-amber-50 text-[#172554] border border-amber-200 flex items-center justify-center mx-auto mb-2">
+              <div className="w-9 h-9 rounded-xl bg-amber-50 text-[#11448f] border border-amber-200 flex items-center justify-center mx-auto mb-2">
                 <ShoppingBag className="w-4 h-4" />
               </div>
               <div className="text-3xl font-black text-[#0f172a] font-serif">
@@ -209,7 +209,7 @@ export default function AdminShopifyMigrationPage() {
           <div className="bg-[#0b0d11] text-gray-200 rounded-[22px] p-6 shadow-2xl border border-white/10 space-y-3 font-mono text-xs">
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <div className="flex items-center gap-2 text-gray-300">
-                <Terminal className="w-4 h-4 text-[#60a5fa]" />
+                <Terminal className="w-4 h-4 text-[#f7c61f]" />
                 <span className="font-bold text-white">Migration Execution Log</span>
               </div>
               <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold uppercase border border-emerald-500/30">

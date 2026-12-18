@@ -103,7 +103,7 @@ export async function POST(request: NextRequest) {
       title: title || `Modular Home Factory Tour & Walkthrough (${vId})`,
       description: description || "Exclusive behind-the-scenes walkthrough of precision modular home engineering and construction.",
       thumbnail: thumbnail || `https://img.youtube.com/vi/${vId}/maxresdefault.jpg`,
-      channelTitle: channelTitle || "ModularCabins.com Video Hub",
+      channelTitle: channelTitle || "AffordableHomes.co Video Hub",
     };
 
     // Use SEO Blog Generator
@@ -125,7 +125,7 @@ export async function POST(request: NextRequest) {
               {
                 role: "system",
                 content:
-                  "You are an expert architectural content editor and SEO specialist for ModularCabins.com, a premier builder of steel-framed modular homes and luxury barndominiums. Generate an in-depth, high-ranking SEO blog post based on the provided YouTube video metadata.",
+                  "You are an expert architectural content editor and SEO specialist for AffordableHomes.co, a premier builder of steel-framed modular homes and luxury barndominiums. Generate an in-depth, high-ranking SEO blog post based on the provided YouTube video metadata.",
               },
               {
                 role: "user",
@@ -183,7 +183,7 @@ export async function POST(request: NextRequest) {
         generatedBlog.title,
         status,
         generatedBlog.category || "Building Guides",
-        generatedBlog.author || "ModularCabins.com Editorial Team",
+        generatedBlog.author || "AffordableHomes.co Editorial Team",
         generatedBlog.excerpt,
         contentStr,
         generatedBlog.featuredImage,

@@ -31,7 +31,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const TITLE = "Steel House Kits & Barndominium Shells | Professional Installation Included | ModularCabins.com";
+const TITLE = "Steel House Kits & Barndominium Shells | Professional Installation Included | AffordableHomes.co";
 const DESCRIPTION =
   "Explore commercial-grade 16-gauge steel house kits and barndominium shells. Follows Amish Built Cabins steel kits process. Stamped blueprints and professional factory installation included on your concrete slab.";
 const CANONICAL = getCanonicalUrl("/steel-house-kits");
@@ -49,10 +49,10 @@ export async function generateMetadata(): Promise<Metadata> {
     robots,
     alternates: { canonical: CANONICAL },
     openGraph: {
-      title: `${TITLE} | ModularCabins.com`,
+      title: `${TITLE} | AffordableHomes.co`,
       description: DESCRIPTION,
       url: CANONICAL,
-      siteName: "ModularCabins.com",
+      siteName: "AffordableHomes.co",
       images: [
         {
           url: HERO_IMAGE,
@@ -63,7 +63,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${TITLE} | ModularCabins.com`,
+      title: `${TITLE} | AffordableHomes.co`,
       description: DESCRIPTION,
       images: [HERO_IMAGE],
     },
@@ -156,7 +156,7 @@ export default async function SteelHouseKitsPage() {
           <div className="max-w-3xl">
             {/* Top Navigation Pill & Badge */}
             <div className="flex flex-wrap items-center gap-2 mb-1.5">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#60a5fa]/20 border border-[#60a5fa]/40 text-[#60a5fa] text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#f7c61f]/20 border border-[#f7c61f]/40 text-[#f7c61f] text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
                 <ShieldCheck className="w-3 h-3" />
                 16-Gauge Real Steel Framing
               </span>
@@ -175,8 +175,8 @@ export default async function SteelHouseKitsPage() {
             </p>
 
             {/* Clear Advantage Callout Banner - Ultra-Compact */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#121824]/90 border border-[#60a5fa]/40 text-amber-200 text-xs mb-3 shadow-xs">
-              <HardHat className="w-3.5 h-3.5 text-[#60a5fa] shrink-0" />
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#121824]/90 border border-[#f7c61f]/40 text-amber-200 text-xs mb-3 shadow-xs">
+              <HardHat className="w-3.5 h-3.5 text-[#f7c61f] shrink-0" />
               <span>
                 <strong className="text-white font-bold uppercase text-[10px] tracking-wider mr-1">
                   Factory Installation Included:
@@ -211,7 +211,7 @@ export default async function SteelHouseKitsPage() {
         <div className="wrap">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <span className="text-xs font-black uppercase tracking-widest text-[#1e3a8a]">
+              <span className="text-xs font-black uppercase tracking-widest text-[#1657b2]">
                 Commercial Steel Catalog
               </span>
               <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#0f172a] m-0">
@@ -225,7 +225,7 @@ export default async function SteelHouseKitsPage() {
             <div className="flex items-center gap-2">
               <Link
                 href="/budget-house-kits"
-                className="text-xs sm:text-sm font-bold text-[#1e3a8a] hover:text-[#172554] hover:underline"
+                className="text-xs sm:text-sm font-bold text-[#1657b2] hover:text-[#11448f] hover:underline"
               >
                 Switch to Budget House Kits (DIY) →
               </Link>
@@ -246,7 +246,7 @@ export default async function SteelHouseKitsPage() {
       <section className="py-14 sm:py-20 bg-[#fafafa] border-t border-b border-gray-200/80">
         <div className="wrap max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <span className="text-xs font-black uppercase tracking-widest text-[#1e3a8a] mb-2 block">
+            <span className="text-xs font-black uppercase tracking-widest text-[#1657b2] mb-2 block">
               Proven 5-Step Execution
             </span>
             <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#0f172a] mb-3">
@@ -261,10 +261,10 @@ export default async function SteelHouseKitsPage() {
             {PROCESS_STEPS.map((step, idx) => (
               <div
                 key={idx}
-                className="p-6 bg-white rounded-2xl border border-gray-200/90 shadow-[0_2px_10px_rgba(0,0,0,0.03)] flex flex-col justify-between hover:border-[#60a5fa] transition-all duration-300"
+                className="p-6 bg-white rounded-2xl border border-gray-200/90 shadow-[0_2px_10px_rgba(0,0,0,0.03)] flex flex-col justify-between hover:border-[#f7c61f] transition-all duration-300"
               >
                 <div>
-                  <div className="text-2xl font-black text-[#1e3a8a] mb-3">
+                  <div className="text-2xl font-black text-[#1657b2] mb-3">
                     {step.step}
                   </div>
                   <h3 className="text-sm sm:text-base font-black text-[#0f172a] mb-2 leading-snug">
@@ -368,7 +368,7 @@ export default async function SteelHouseKitsPage() {
       <section className="py-12 sm:py-16 bg-[#f8f9fa] border-t border-gray-200">
         <div className="wrap max-w-4xl mx-auto">
           <div className="text-center mb-10">
-            <span className="text-xs font-black uppercase tracking-widest text-[#1e3a8a] mb-1.5 block">
+            <span className="text-xs font-black uppercase tracking-widest text-[#1657b2] mb-1.5 block">
               Frequently Asked Questions
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-[#0f172a]">
@@ -383,7 +383,7 @@ export default async function SteelHouseKitsPage() {
             {STEEL_KIT_FAQS.map((faq, idx) => (
               <div key={idx} className="p-5 sm:p-6 bg-white rounded-2xl border border-gray-200/90 shadow-xs">
                 <h3 className="text-base sm:text-lg font-bold text-[#0f172a] mb-2 flex items-start gap-2.5">
-                  <span className="text-[#1e3a8a] font-black">Q:</span>
+                  <span className="text-[#1657b2] font-black">Q:</span>
                   <span>{faq.q}</span>
                 </h3>
                 <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed pl-6 m-0">

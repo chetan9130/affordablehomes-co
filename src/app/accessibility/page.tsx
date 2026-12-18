@@ -9,8 +9,8 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("accessibility");
-  const title = page?.seoTitle || "Accessibility Statement | ModularCabins.com";
-  const description = page?.metaDescription || "Read ModularCabins.com's Accessibility Statement highlighting our commitment to ADA and WCAG 2.1 AA digital accessibility standards.";
+  const title = page?.seoTitle || "Accessibility Statement | AffordableHomes.co";
+  const description = page?.metaDescription || "Read AffordableHomes.co's Accessibility Statement highlighting our commitment to ADA and WCAG 2.1 AA digital accessibility standards.";
   const canonical = getCanonicalUrl("/accessibility");
 
   return {
@@ -21,15 +21,15 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "ModularCabins.com",
-      images: [{ url: "/modularcabins-logo.png", alt: "Accessibility Statement" }],
+      siteName: "AffordableHomes.co",
+      images: [{ url: "/affordablehomes-logo.png", alt: "Accessibility Statement" }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/modularcabins-logo.png"],
+      images: ["/affordablehomes-logo.png"],
     },
   };
 }
@@ -50,22 +50,22 @@ export default async function AccessibilityPage() {
         <div className="wrap py-3 text-xs text-[#475569] flex items-center gap-2">
           <Link href="/" className="hover:text-[#0f172a] transition-colors">Home</Link>
           <span>/</span>
-          <span className="text-[#1e3a8a] font-bold">Accessibility Statement</span>
+          <span className="text-[#1657b2] font-bold">Accessibility Statement</span>
         </div>
       </div>
 
       {/* Hero Header */}
       <section className="py-10 sm:py-14 bg-gradient-to-b from-[#f8f9fa] to-white border-b border-[#e2e8f0]">
         <div className="wrap max-w-4xl">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a] mb-3 bg-[#fef3c7] px-3 py-1 rounded-full">
-            <HeartHandshake className="w-3.5 h-3.5 text-[#1e3a8a]" />
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1657b2] mb-3 bg-[#fef3c7] px-3 py-1 rounded-full">
+            <HeartHandshake className="w-3.5 h-3.5 text-[#1657b2]" />
             <span>Inclusion & Digital Accessibility</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-[-1.5px] text-[#0f172a]">
             Accessibility Statement
           </h1>
           <p className="mt-2 text-xs sm:text-sm text-[#475569]">
-            Last Updated: {lastUpdated} • ModularCabins.com
+            Last Updated: {lastUpdated} • AffordableHomes.co
           </p>
         </div>
       </section>
@@ -75,7 +75,7 @@ export default async function AccessibilityPage() {
         <div className="wrap max-w-4xl space-y-8 text-xs sm:text-sm text-[#374151] leading-relaxed">
           <div className="p-4 sm:p-5 rounded-[14px] bg-[#f8f9fa] border border-[#e2e8f0]">
             <p className="font-medium text-[#0f172a]">
-              ModularCabins.com is dedicated to ensuring digital accessibility for all visitors, including individuals with visual, auditory, cognitive, or motor impairments. We are continually improving the user experience for everyone and applying relevant accessibility standards.
+              AffordableHomes.co is dedicated to ensuring digital accessibility for all visitors, including individuals with visual, auditory, cognitive, or motor impairments. We are continually improving the user experience for everyone and applying relevant accessibility standards.
             </p>
           </div>
 
@@ -105,11 +105,11 @@ export default async function AccessibilityPage() {
               3. Feedback & Contact Assistance
             </h2>
             <p>
-              We welcome your feedback on the accessibility of ModularCabins.com. If you encounter accessibility barriers or require assistance with floor plan blueprints in an alternative accessible format, please reach out to us:
+              We welcome your feedback on the accessibility of AffordableHomes.co. If you encounter accessibility barriers or require assistance with floor plan blueprints in an alternative accessible format, please reach out to us:
             </p>
             <div className="p-4 bg-[#f8f9fa] rounded-[12px] border border-[#e2e8f0] space-y-1 text-xs">
               <div className="font-bold text-[#0f172a]">Accessibility Coordinator</div>
-              <div>Email: <a href="mailto:amishbuiltbuildings@gmail.com" className="text-[#1e3a8a]">amishbuiltbuildings@gmail.com</a></div>
+              <div>Email: <a href="mailto:amishbuiltbuildings@gmail.com" className="text-[#1657b2]">amishbuiltbuildings@gmail.com</a></div>
               <div>Phone: +1 (812) 595-4033</div>
             </div>
           </div>

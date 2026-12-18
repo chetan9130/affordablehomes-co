@@ -91,14 +91,14 @@ export default function CategoryCollectionRenderer({
               Collections
             </Link>
             <span>/</span>
-            <span className="text-[#1e3a8a] font-bold truncate">{title}</span>
+            <span className="text-[#1657b2] font-bold truncate">{title}</span>
           </div>
 
           <ShareButton
             variant="button"
             label="Share Collection"
             item={{
-              title: `${title} - ModularCabins.com`,
+              title: `${title} - AffordableHomes.co`,
               url: canonicalPath,
               description: defaultTagline,
               image: heroImage,
@@ -110,8 +110,8 @@ export default function CategoryCollectionRenderer({
 
         {/* Clean Page Title Header */}
         <div className="pb-6 border-b border-[#e2e8f0] mb-6">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a] mb-1.5">
-            <span className="w-2 h-2 rounded-full bg-[#60a5fa]"></span>
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1657b2] mb-1.5">
+            <span className="w-2 h-2 rounded-full bg-[#f7c61f]"></span>
             <span>{defaultTagline}</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-[-1.5px] text-[#0f172a]">
@@ -145,7 +145,7 @@ export default function CategoryCollectionRenderer({
               </h3>
               <Link
                 href="/collections"
-                className="text-xs font-bold text-[#1e3a8a] hover:underline flex items-center gap-1"
+                className="text-xs font-bold text-[#1657b2] hover:underline flex items-center gap-1"
               >
                 <span>All Collections</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -163,9 +163,9 @@ export default function CategoryCollectionRenderer({
                     <Link
                       key={col.id}
                       href={colHref}
-                      className="p-4 bg-[#f8f9fa] hover:bg-[#60a5fa]/15 border border-[#e2e8f0] rounded-[14px] transition-all group text-center space-y-2"
+                      className="p-4 bg-[#f8f9fa] hover:bg-[#f7c61f]/15 border border-[#e2e8f0] rounded-[14px] transition-all group text-center space-y-2"
                     >
-                      <div className="text-xs font-black text-[#0f172a] group-hover:text-[#1e3a8a] transition-colors leading-snug">
+                      <div className="text-xs font-black text-[#0f172a] group-hover:text-[#1657b2] transition-colors leading-snug">
                         {col.name}
                       </div>
                       <div className="text-[11px] text-[#475569]">

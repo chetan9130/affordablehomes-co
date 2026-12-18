@@ -433,7 +433,7 @@ function SectionsManager() {
               href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-amber-200 bg-amber-50 text-[#172554] hover:bg-amber-100 text-xs font-bold transition-all shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-amber-200 bg-amber-50 text-[#11448f] hover:bg-amber-100 text-xs font-bold transition-all shadow-2xs"
             >
               <ExternalLink className="w-4 h-4" />
               <span>View Live Page</span>
@@ -441,7 +441,7 @@ function SectionsManager() {
           )}
           <button
             onClick={openCreateModal}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1657b2] hover:bg-[#11448f] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Add Section Block</span>
@@ -469,7 +469,7 @@ function SectionsManager() {
       {/* Target Page Selector Banner */}
       <div className="bg-white p-5 rounded-[20px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="p-3 rounded-xl bg-[#60a5fa]/20 text-[#0f172a] shrink-0 font-bold">
+          <div className="p-3 rounded-xl bg-[#f7c61f]/20 text-[#0f172a] shrink-0 font-bold">
             <Layout className="w-5 h-5" />
           </div>
           <div>
@@ -496,7 +496,7 @@ function SectionsManager() {
           </span>
           <Link
             href={`/admin/pages/${selectedPageId}`}
-            className="text-xs font-bold text-[#1e3a8a] hover:underline"
+            className="text-xs font-bold text-[#1657b2] hover:underline"
           >
             Edit Page SEO & Metadata →
           </Link>
@@ -507,12 +507,12 @@ function SectionsManager() {
       <div className="bg-white rounded-[20px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] overflow-hidden p-5 space-y-4">
         {isLoading ? (
           <div className="py-20 text-center text-[#475569] text-xs flex flex-col items-center gap-2">
-            <Loader2 className="w-6 h-6 animate-spin text-[#60a5fa]" />
+            <Loader2 className="w-6 h-6 animate-spin text-[#f7c61f]" />
             <span className="font-semibold">Loading section blocks from database...</span>
           </div>
         ) : sections.length === 0 ? (
           <div className="py-20 text-center space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-[#1e3a8a] flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-[#1657b2] flex items-center justify-center mx-auto">
               <Layers className="w-6 h-6" />
             </div>
             <h3 className="text-sm font-bold text-[#0f172a]">No Section Blocks Yet</h3>
@@ -521,7 +521,7 @@ function SectionsManager() {
             </p>
             <button
               onClick={openCreateModal}
-              className="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#60a5fa] text-[#0f172a] text-xs font-bold shadow-xs cursor-pointer"
+              className="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#f7c61f] text-[#0f172a] text-xs font-bold shadow-xs cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Add First Section</span>
@@ -534,7 +534,7 @@ function SectionsManager() {
                 key={sec.id || sec._id || idx}
                 className={`p-4 sm:p-5 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                   sec.isVisible
-                    ? "bg-white border-[#e2e8f0] hover:border-[#60a5fa]/50 shadow-xs"
+                    ? "bg-white border-[#e2e8f0] hover:border-[#f7c61f]/50 shadow-xs"
                     : "bg-[#f8f9fa] border-dashed border-[#d5d9e0] opacity-70"
                 }`}
               >
@@ -565,7 +565,7 @@ function SectionsManager() {
 
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="px-2 py-0.5 rounded-md bg-[#60a5fa]/20 text-[#0f172a] font-mono text-[10px] font-black uppercase">
+                      <span className="px-2 py-0.5 rounded-md bg-[#f7c61f]/20 text-[#0f172a] font-mono text-[10px] font-black uppercase">
                         {sec.type}
                       </span>
                       <h4 className="text-sm font-bold text-[#0f172a] font-serif">
@@ -589,7 +589,7 @@ function SectionsManager() {
                     title="Duplicate Section"
                   >
                     {duplicatingId === (sec.id || sec._id) ? (
-                      <Loader2 className="w-4 h-4 animate-spin text-[#60a5fa]" />
+                      <Loader2 className="w-4 h-4 animate-spin text-[#f7c61f]" />
                     ) : (
                       <Copy className="w-4 h-4" />
                     )}
@@ -658,7 +658,7 @@ function SectionsManager() {
                 <select
                   value={formType}
                   onChange={(e) => setFormType(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#0f172a] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] cursor-pointer"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#0f172a] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] cursor-pointer"
                 >
                   {SECTION_TYPES.map((t) => (
                     <option key={t.value} value={t.value}>
@@ -677,7 +677,7 @@ function SectionsManager() {
                     value={formTitle}
                     onChange={(e) => setFormTitle(e.target.value)}
                     placeholder="e.g. Engineered For Life"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                   />
                 </div>
                 <div>
@@ -687,7 +687,7 @@ function SectionsManager() {
                     value={formSubtitle}
                     onChange={(e) => setFormSubtitle(e.target.value)}
                     placeholder="e.g. Precision manufactured in 4-8 weeks"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                   />
                 </div>
               </div>
@@ -864,7 +864,7 @@ function SectionsManager() {
                             cards: [...(formSchema.cards || []), { title: "New Feature", description: "Feature detail description", link: "/about" }],
                           })
                         }
-                        className="text-xs font-bold text-[#1e3a8a] hover:underline cursor-pointer"
+                        className="text-xs font-bold text-[#1657b2] hover:underline cursor-pointer"
                       >
                         + Add Card
                       </button>
@@ -945,7 +945,7 @@ function SectionsManager() {
                             ],
                           })
                         }
-                        className="text-xs font-bold text-[#1e3a8a] hover:underline cursor-pointer"
+                        className="text-xs font-bold text-[#1657b2] hover:underline cursor-pointer"
                       >
                         + Add Step
                       </button>
@@ -967,7 +967,7 @@ function SectionsManager() {
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
                         <div className="flex items-center gap-2 pr-6">
-                          <span className="w-6 h-6 rounded-full bg-[#60a5fa] font-bold text-[10px] flex items-center justify-center shrink-0">
+                          <span className="w-6 h-6 rounded-full bg-[#f7c61f] font-bold text-[10px] flex items-center justify-center shrink-0">
                             {sIdx + 1}
                           </span>
                           <input
@@ -1011,7 +1011,7 @@ function SectionsManager() {
                             faqs: [...(formSchema.faqs || []), { question: "Frequently asked question?", answer: "Clear, detailed answer for homebuyers." }],
                           })
                         }
-                        className="text-xs font-bold text-[#1e3a8a] hover:underline cursor-pointer"
+                        className="text-xs font-bold text-[#1657b2] hover:underline cursor-pointer"
                       >
                         + Add Question
                       </button>
@@ -1075,7 +1075,7 @@ function SectionsManager() {
                             ],
                           })
                         }
-                        className="text-xs font-bold text-[#1e3a8a] hover:underline cursor-pointer"
+                        className="text-xs font-bold text-[#1657b2] hover:underline cursor-pointer"
                       >
                         + Add Review
                       </button>
@@ -1164,7 +1164,7 @@ function SectionsManager() {
                             ],
                           })
                         }
-                        className="text-xs font-bold text-[#1e3a8a] hover:underline cursor-pointer"
+                        className="text-xs font-bold text-[#1657b2] hover:underline cursor-pointer"
                       >
                         + Add Image
                       </button>
@@ -1280,7 +1280,7 @@ function SectionsManager() {
                   className="w-full px-4 py-3 bg-[#f8f9fa] flex items-center justify-between text-xs font-bold text-[#0f172a] hover:bg-[#eef0f4] transition-colors cursor-pointer"
                 >
                   <span className="flex items-center gap-2">
-                    <Code className="w-4 h-4 text-[#1e3a8a]" />
+                    <Code className="w-4 h-4 text-[#1657b2]" />
                     <span>Advanced / Developer Settings (JSON Payload)</span>
                   </span>
                   {showAdvancedJson ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -1295,7 +1295,7 @@ function SectionsManager() {
                       rows={8}
                       value={rawJsonText}
                       onChange={(e) => setRawJsonText(e.target.value)}
-                      className="w-full p-3 rounded-xl bg-black text-amber-400 font-mono text-[11px] focus:outline-none focus:ring-1 focus:ring-[#60a5fa]"
+                      className="w-full p-3 rounded-xl bg-black text-amber-400 font-mono text-[11px] focus:outline-none focus:ring-1 focus:ring-[#f7c61f]"
                     />
                   </div>
                 )}
@@ -1308,7 +1308,7 @@ function SectionsManager() {
                   id="formIsVisible"
                   checked={formIsVisible}
                   onChange={(e) => setFormIsVisible(e.target.checked)}
-                  className="rounded text-[#60a5fa] focus:ring-[#60a5fa] cursor-pointer"
+                  className="rounded text-[#f7c61f] focus:ring-[#f7c61f] cursor-pointer"
                 />
                 <label htmlFor="formIsVisible" className="font-bold text-[#0f172a] cursor-pointer">
                   Section is visible on live page
@@ -1327,7 +1327,7 @@ function SectionsManager() {
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-5 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white font-bold disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="px-5 py-2.5 rounded-xl bg-[#1657b2] hover:bg-[#11448f] text-white font-bold disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
                   {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>{isEditing ? "Save Changes to DB" : "Create Section in DB"}</span>

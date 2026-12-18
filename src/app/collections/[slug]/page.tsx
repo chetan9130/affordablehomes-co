@@ -36,7 +36,7 @@ export async function generateMetadata({
 }: CollectionPageProps): Promise<Metadata> {
   const { slug } = await params;
   if (!slug || slug === "undefined" || slug === "null") {
-    return { title: "Collection Not Found | ModularCabins.com", robots: { index: false, follow: false } };
+    return { title: "Collection Not Found | AffordableHomes.co", robots: { index: false, follow: false } };
   }
 
   const cleanSlug = slug.toLowerCase().trim();
@@ -49,7 +49,7 @@ export async function generateMetadata({
   const robots = getRobotsMetadata(host);
 
   if (slug === "all") {
-    const title = "All Modular Home Models & Floor Plans | ModularCabins.com";
+    const title = "All Modular Home Models & Floor Plans | AffordableHomes.co";
     const description = "Browse our complete catalog of precision-engineered modular homes, prefab houses, barndominiums, cabins, and turnkey ADUs.";
     const canonical = getCanonicalUrl("/collections/all");
     return {
@@ -61,8 +61,8 @@ export async function generateMetadata({
         title,
         description,
         url: canonical,
-        siteName: "ModularCabins.com",
-        images: [{ url: "/modularcabins-logo.png", alt: title }],
+        siteName: "AffordableHomes.co",
+        images: [{ url: "/affordablehomes-logo.png", alt: title }],
       },
     };
   }
@@ -70,10 +70,10 @@ export async function generateMetadata({
   const collection = await getPublicCollectionBySlug(slug);
 
   if (collection) {
-    const title = collection.seoTitle || `${collection.name} | ModularCabins.com`;
+    const title = collection.seoTitle || `${collection.name} | AffordableHomes.co`;
     const description = collection.metaDescription || collection.tagline || `Explore our ${collection.name} architectural collection engineered for lifetime durability.`;
     const canonical = collection.canonicalUrl || getCanonicalUrl(`/collections/${slug}`);
-    const imgUrl = collection.image || collection.bannerImage || "/modularcabins-logo.png";
+    const imgUrl = collection.image || collection.bannerImage || "/affordablehomes-logo.png";
 
     return {
       title,
@@ -84,7 +84,7 @@ export async function generateMetadata({
         title,
         description,
         url: canonical,
-        siteName: "ModularCabins.com",
+        siteName: "AffordableHomes.co",
         images: [{ url: imgUrl, alt: collection.name }],
       },
       twitter: {
@@ -100,8 +100,8 @@ export async function generateMetadata({
   const canonical = getCanonicalUrl(`/collections/${slug}`);
   const formattedName = slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   return {
-    title: `${formattedName} | ModularCabins.com`,
-    description: `Explore the ${formattedName} collection of modular homes, cabins, and turnkey building kits on ModularCabins.com.`,
+    title: `${formattedName} | AffordableHomes.co`,
+    description: `Explore the ${formattedName} collection of modular homes, cabins, and turnkey building kits on AffordableHomes.co.`,
     alternates: { canonical },
     robots,
   };
@@ -193,7 +193,7 @@ export default async function CollectionDetailPage({ params }: CollectionPagePro
               Collections
             </Link>
             <span>/</span>
-            <span className="text-[#1e3a8a] font-bold truncate">
+            <span className="text-[#1657b2] font-bold truncate">
               {collectionTitle}
             </span>
           </div>
@@ -227,7 +227,7 @@ export default async function CollectionDetailPage({ params }: CollectionPagePro
           </div>
 
           <div className="relative z-10 max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#60a5fa]/20 border border-[#60a5fa]/30 text-[#60a5fa] text-xs font-black uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f7c61f]/20 border border-[#f7c61f]/30 text-[#f7c61f] text-xs font-black uppercase tracking-wider">
               <span>{collectionTagline}</span>
             </div>
 
@@ -249,15 +249,15 @@ export default async function CollectionDetailPage({ params }: CollectionPagePro
             {/* Quick Highlights Pills */}
             <div className="pt-2 flex flex-wrap gap-2.5 sm:gap-4 text-xs font-semibold text-gray-300">
               <div className="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-lg backdrop-blur-xs border border-white/10">
-                <ShieldCheck className="w-4 h-4 text-[#60a5fa]" />
+                <ShieldCheck className="w-4 h-4 text-[#f7c61f]" />
                 <span>40-Yr Metal Roof Warranty</span>
               </div>
               <div className="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-lg backdrop-blur-xs border border-white/10">
-                <Truck className="w-4 h-4 text-[#60a5fa]" />
+                <Truck className="w-4 h-4 text-[#f7c61f]" />
                 <span>Nationwide Direct Delivery</span>
               </div>
               <div className="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-lg backdrop-blur-xs border border-white/10">
-                <FileCheck className="w-4 h-4 text-[#60a5fa]" />
+                <FileCheck className="w-4 h-4 text-[#f7c61f]" />
                 <span>Stamped Engineered Drawings</span>
               </div>
             </div>
@@ -268,7 +268,7 @@ export default async function CollectionDetailPage({ params }: CollectionPagePro
         {isStateCollection && (
           <div className="mb-8 p-4 sm:p-5 bg-[#fef9c3] border border-[#fde047] rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[#713f12]">
             <div className="flex items-start gap-3">
-              <div className="p-2 bg-[#60a5fa] rounded-lg text-[#0f172a] mt-0.5 sm:mt-0">
+              <div className="p-2 bg-[#f7c61f] rounded-lg text-[#0f172a] mt-0.5 sm:mt-0">
                 <MapPin className="w-5 h-5" />
               </div>
               <div>
@@ -282,7 +282,7 @@ export default async function CollectionDetailPage({ params }: CollectionPagePro
             </div>
             <Link
               href={`/quote?collection=${slug}&state=${encodeURIComponent(stateName)}`}
-              className="whitespace-nowrap px-4 py-2 bg-[#0f172a] hover:bg-[#252830] text-[#60a5fa] font-bold text-xs rounded-lg transition-colors flex items-center gap-1.5 shadow-xs"
+              className="whitespace-nowrap px-4 py-2 bg-[#0f172a] hover:bg-[#252830] text-[#f7c61f] font-bold text-xs rounded-lg transition-colors flex items-center gap-1.5 shadow-xs"
             >
               <span>Get State Quote</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -293,7 +293,7 @@ export default async function CollectionDetailPage({ params }: CollectionPagePro
         {/* Catalog Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#e2e8f0] pb-4 mb-6">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-[#1e3a8a] mb-1">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#1657b2] mb-1">
               Available Models ({matchedProducts.length})
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-[#0f172a]">
@@ -316,7 +316,7 @@ export default async function CollectionDetailPage({ params }: CollectionPagePro
         {/* Custom Quote & Consultation Banner */}
         <section className="mt-16 bg-[#f8f9fa] border border-[#e2e8f0] rounded-[20px] p-6 sm:p-10 text-center relative overflow-hidden">
           <div className="max-w-2xl mx-auto space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#60a5fa]/20 text-[#1e3a8a] text-xs font-bold uppercase">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f7c61f]/20 text-[#1657b2] text-xs font-bold uppercase">
               <PhoneCall className="w-3.5 h-3.5" />
               <span>Direct Builder Consultation</span>
             </div>
@@ -329,7 +329,7 @@ export default async function CollectionDetailPage({ params }: CollectionPagePro
             <div className="pt-2 flex flex-wrap justify-center gap-3">
               <Link
                 href={`/quote?collection=${slug}&title=${encodeURIComponent(collectionTitle)}`}
-                className="px-6 py-3 bg-[#60a5fa] hover:bg-[#e0a406] text-[#0f172a] font-black text-sm rounded-xl transition-all shadow-md hover:shadow-lg flex items-center gap-2"
+                className="px-6 py-3 bg-[#f7c61f] hover:bg-[#e0a406] text-[#0f172a] font-black text-sm rounded-xl transition-all shadow-md hover:shadow-lg flex items-center gap-2"
               >
                 <span>Request Custom Quote & Plans</span>
                 <ArrowRight className="w-4 h-4" />
@@ -353,7 +353,7 @@ export default async function CollectionDetailPage({ params }: CollectionPagePro
               </h3>
               <Link
                 href="/collections"
-                className="text-xs font-bold text-[#1e3a8a] hover:underline flex items-center gap-1"
+                className="text-xs font-bold text-[#1657b2] hover:underline flex items-center gap-1"
               >
                 <span>View All Collections</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -364,14 +364,14 @@ export default async function CollectionDetailPage({ params }: CollectionPagePro
                 <Link
                   key={col.id}
                   href={`/collections/${col.slug}`}
-                  className="p-4 bg-white hover:bg-[#60a5fa]/10 border border-[#e2e8f0] rounded-[14px] transition-all group flex flex-col justify-between text-left space-y-2 hover:-translate-y-0.5"
+                  className="p-4 bg-white hover:bg-[#f7c61f]/10 border border-[#e2e8f0] rounded-[14px] transition-all group flex flex-col justify-between text-left space-y-2 hover:-translate-y-0.5"
                 >
                   <div>
-                    <div className="text-xs font-black text-[#0f172a] group-hover:text-[#1e3a8a] transition-colors line-clamp-2 leading-snug">
+                    <div className="text-xs font-black text-[#0f172a] group-hover:text-[#1657b2] transition-colors line-clamp-2 leading-snug">
                       {col.name}
                     </div>
                   </div>
-                  <div className="text-[11px] font-semibold text-[#1e3a8a]">
+                  <div className="text-[11px] font-semibold text-[#1657b2]">
                     {col.productCount || 0} Models →
                   </div>
                 </Link>

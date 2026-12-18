@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = reqHeaders.get("host") || "";
   const robots = getRobotsMetadata(host);
 
-  const title = "Modular & Prefab Home Collections | ModularCabins.com";
+  const title = "Modular & Prefab Home Collections | AffordableHomes.co";
   const description =
     "Explore our complete curated collections of modular homes, prefab houses, log cabins, barndominiums, ADUs, and house kits.";
   const canonical = getCanonicalUrl("/collections");
@@ -26,14 +26,14 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "ModularCabins.com",
-      images: [{ url: "/modularcabins-logo.png", alt: title }],
+      siteName: "AffordableHomes.co",
+      images: [{ url: "/affordablehomes-logo.png", alt: title }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/modularcabins-logo.png"],
+      images: ["/affordablehomes-logo.png"],
     },
   };
 }
@@ -63,8 +63,8 @@ export default async function CollectionsIndexPage() {
       <div className="wrap">
         {/* Header */}
         <div className="py-4 border-b border-[#e2e8f0] mb-8">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a] mb-2">
-            <Layers className="w-4 h-4 text-[#60a5fa]" />
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1657b2] mb-2">
+            <Layers className="w-4 h-4 text-[#f7c61f]" />
             <span>Curated Architectural Series</span>
           </div>
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#0f172a]">

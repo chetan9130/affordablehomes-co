@@ -106,7 +106,7 @@ export default function AdminEditBlogPage() {
             price: b.price || b.startingPrice || "$265,000",
             qualityBadge: b.qualityBadge || "Amish-Built Quality",
             pullQuote: b.pullQuote || "A spacious, stylish, and affordable modular cabin — perfect for your forever home, vacation retreat, or rental property.",
-            pullQuoteAuthor: b.pullQuoteAuthor || "ModularCabins.com Architectural Review",
+            pullQuoteAuthor: b.pullQuoteAuthor || "AffordableHomes.co Architectural Review",
             customFeatures: parsedFeatures,
           });
 
@@ -190,7 +190,7 @@ export default function AdminEditBlogPage() {
   if (isLoading) {
     return (
       <div className="py-20 text-center text-gray-500 text-xs flex flex-col items-center gap-2">
-        <Loader2 className="w-6 h-6 animate-spin text-[#1e3a8a]" />
+        <Loader2 className="w-6 h-6 animate-spin text-[#1657b2]" />
         <span>Loading article data...</span>
       </div>
     );
@@ -200,7 +200,7 @@ export default function AdminEditBlogPage() {
     return (
       <div className="text-center py-20">
         <p className="text-sm text-gray-600">Article not found.</p>
-        <Link href="/admin/blogs" className="text-xs font-bold text-[#1e3a8a] mt-2 inline-block">
+        <Link href="/admin/blogs" className="text-xs font-bold text-[#1657b2] mt-2 inline-block">
           ← Back to Articles
         </Link>
       </div>
@@ -230,7 +230,7 @@ export default function AdminEditBlogPage() {
                 href={publicUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-1 text-gray-400 hover:text-[#1e3a8a] transition-colors"
+                className="p-1 text-gray-400 hover:text-[#1657b2] transition-colors"
                 title="View live article"
               >
                 <ExternalLink className="w-4 h-4" />
@@ -245,7 +245,7 @@ export default function AdminEditBlogPage() {
         <button
           type="submit"
           disabled={isSaving}
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#1657b2] hover:bg-[#11448f] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
         >
           {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           <span>Save Changes</span>
@@ -263,7 +263,7 @@ export default function AdminEditBlogPage() {
           {message.type === "success" ? (
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
           ) : (
-            <AlertCircle className="w-4 h-4 text-[#1e3a8a] shrink-0" />
+            <AlertCircle className="w-4 h-4 text-[#1657b2] shrink-0" />
           )}
           <span>{message.text}</span>
         </div>
@@ -275,7 +275,7 @@ export default function AdminEditBlogPage() {
           {/* 1. Core Article Details */}
           <div className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
             <h2 className="text-sm font-serif font-bold text-[#0f172a] border-b border-[#e2e8f0] pb-3 flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-[#1e3a8a]" />
+              <BookOpen className="w-4 h-4 text-[#1657b2]" />
               <span>Article Details &amp; Headline</span>
             </h2>
 
@@ -286,7 +286,7 @@ export default function AdminEditBlogPage() {
                 required
                 value={blog.title || ""}
                 onChange={(e) => setBlog({ ...blog, title: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
 
@@ -297,7 +297,7 @@ export default function AdminEditBlogPage() {
                 required
                 value={blog.slug || ""}
                 onChange={(e) => setBlog({ ...blog, slug: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] font-mono text-[11px] text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] font-mono text-[11px] text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
 
@@ -307,14 +307,14 @@ export default function AdminEditBlogPage() {
                 rows={2}
                 value={blog.excerpt || ""}
                 onChange={(e) => setBlog({ ...blog, excerpt: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
           </div>
 
           {/* 2. Article Introduction (Screenshot Section) */}
           <div className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
-            <div className="border-l-4 border-[#60a5fa] pl-3 flex items-center justify-between">
+            <div className="border-l-4 border-[#f7c61f] pl-3 flex items-center justify-between">
               <div>
                 <h2 className="text-sm font-serif font-bold text-[#0f172a]">
                   Article &amp; Resource Introduction
@@ -323,7 +323,7 @@ export default function AdminEditBlogPage() {
                   Appears at the very top of the article body under the &ldquo;Introduction&rdquo; headline.
                 </p>
               </div>
-              <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-50 text-[#1e3a8a] border border-amber-200">
+              <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-50 text-[#1657b2] border border-amber-200">
                 Introduction
               </span>
             </div>
@@ -339,7 +339,7 @@ export default function AdminEditBlogPage() {
                 placeholder={`The New Home is one of the most popular designs for families, vacation rentals, and full-time living. With 3 Bed, 2 Bath, and a spacious loft, this 1,750 Sq Ft modular cabin offers the perfect combination of rustic elegance and modern functionality.
 
 Amish-built with high-quality materials and expert craftsmanship, the New Home delivers timeless design, energy efficiency, and a comfortable open-concept layout — all at an incredible starting price of only $265,000.`}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] leading-relaxed"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] leading-relaxed"
               />
               <p className="text-[11px] text-[#475569] mt-1">
                 Leave empty to automatically generate from model title, specs, and price.
@@ -350,7 +350,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
           {/* 3. Key Specs & Ribbon Bar Settings */}
           <div className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
             <h2 className="text-sm font-serif font-bold text-[#0f172a] border-b border-[#e2e8f0] pb-3 flex items-center gap-2">
-              <Sliders className="w-4 h-4 text-[#1e3a8a]" />
+              <Sliders className="w-4 h-4 text-[#1657b2]" />
               <span>Model Specs &amp; Ribbon Bar (Appears on Hero &amp; Sidebar)</span>
             </h2>
 
@@ -362,7 +362,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                   value={blog.sqft || ""}
                   onChange={(e) => setBlog({ ...blog, sqft: e.target.value })}
                   placeholder="e.g. 1,750 Sq Ft"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -373,7 +373,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                   value={blog.bedrooms || ""}
                   onChange={(e) => setBlog({ ...blog, bedrooms: e.target.value })}
                   placeholder="e.g. 3 Bed"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -384,7 +384,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                   value={blog.bathrooms || ""}
                   onChange={(e) => setBlog({ ...blog, bathrooms: e.target.value })}
                   placeholder="e.g. 2 Bath"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -395,7 +395,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                   value={blog.stories || ""}
                   onChange={(e) => setBlog({ ...blog, stories: e.target.value })}
                   placeholder="e.g. 1 Story"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -406,7 +406,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                   value={blog.price || ""}
                   onChange={(e) => setBlog({ ...blog, price: e.target.value })}
                   placeholder="e.g. $265,000"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-bold text-[#1e3a8a] focus:bg-white focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-bold text-[#1657b2] focus:bg-white focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -417,7 +417,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                   value={blog.buildingStyle || ""}
                   onChange={(e) => setBlog({ ...blog, buildingStyle: e.target.value })}
                   placeholder="e.g. Prefab Modular Home"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -428,7 +428,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                   value={blog.buildType || ""}
                   onChange={(e) => setBlog({ ...blog, buildType: e.target.value })}
                   placeholder="e.g. Modular / Prefab"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -439,7 +439,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                   value={blog.qualityBadge || ""}
                   onChange={(e) => setBlog({ ...blog, qualityBadge: e.target.value })}
                   placeholder="e.g. Amish-Built Quality"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -449,7 +449,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                   id="editHasLoft"
                   checked={Boolean(blog.hasLoft)}
                   onChange={(e) => setBlog({ ...blog, hasLoft: e.target.checked })}
-                  className="w-4 h-4 text-[#60a5fa] rounded-md border-gray-300 focus:ring-[#60a5fa] cursor-pointer"
+                  className="w-4 h-4 text-[#f7c61f] rounded-md border-gray-300 focus:ring-[#f7c61f] cursor-pointer"
                 />
                 <label htmlFor="editHasLoft" className="text-xs font-bold text-[#0f172a] cursor-pointer">
                   Loft Included in Model
@@ -461,7 +461,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
           {/* 3. Editorial Pull Quote Card */}
           <div className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
             <h2 className="text-sm font-serif font-bold text-[#0f172a] border-b border-[#e2e8f0] pb-3 flex items-center gap-2">
-              <Quote className="w-4 h-4 text-[#1e3a8a]" />
+              <Quote className="w-4 h-4 text-[#1657b2]" />
               <span>Editorial Highlight / Pull Quote</span>
             </h2>
 
@@ -472,7 +472,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 value={blog.pullQuote || ""}
                 onChange={(e) => setBlog({ ...blog, pullQuote: e.target.value })}
                 placeholder="e.g. A spacious, stylish, and affordable modular cabin — perfect for your forever home, vacation retreat, or rental property."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] italic focus:bg-white focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] italic focus:bg-white focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
 
@@ -482,8 +482,8 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 type="text"
                 value={blog.pullQuoteAuthor || ""}
                 onChange={(e) => setBlog({ ...blog, pullQuoteAuthor: e.target.value })}
-                placeholder="e.g. ModularCabins.com Architectural Review"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#60a5fa]"
+                placeholder="e.g. AffordableHomes.co Architectural Review"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
           </div>
@@ -497,7 +497,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
               <button
                 type="button"
                 onClick={handleAddFeature}
-                className="text-xs font-bold text-[#1e3a8a] hover:text-[#172554] flex items-center gap-1 cursor-pointer"
+                className="text-xs font-bold text-[#1657b2] hover:text-[#11448f] flex items-center gap-1 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Feature Card</span>
@@ -528,14 +528,14 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                     value={feat.title}
                     onChange={(e) => handleUpdateFeature(idx, "title", e.target.value)}
                     placeholder="Feature title"
-                    className="w-full px-2.5 py-1.5 rounded-lg border border-[#d5d9e0] bg-white text-xs font-bold text-[#0f172a] focus:ring-2 focus:ring-[#60a5fa]"
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-[#d5d9e0] bg-white text-xs font-bold text-[#0f172a] focus:ring-2 focus:ring-[#f7c61f]"
                   />
                   <textarea
                     rows={2}
                     value={feat.desc}
                     onChange={(e) => handleUpdateFeature(idx, "desc", e.target.value)}
                     placeholder="Short description..."
-                    className="w-full px-2.5 py-1.5 rounded-lg border border-[#d5d9e0] bg-white text-[11px] text-[#4b5563] focus:ring-2 focus:ring-[#60a5fa]"
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-[#d5d9e0] bg-white text-[11px] text-[#4b5563] focus:ring-2 focus:ring-[#f7c61f]"
                   />
                 </div>
               ))}
@@ -552,14 +552,14 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
               required
               value={blog.content || ""}
               onChange={(e) => setBlog({ ...blog, content: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] font-mono text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] font-mono text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
             />
           </div>
 
           {/* 6. SEO Metadata */}
           <div className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
             <div className="flex items-center gap-2 text-sm font-serif font-bold text-[#0f172a] border-b border-[#e2e8f0] pb-3">
-              <Search className="w-4 h-4 text-[#1e3a8a]" />
+              <Search className="w-4 h-4 text-[#1657b2]" />
               <span>SEO &amp; Search Engine Optimization</span>
             </div>
 
@@ -574,7 +574,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 type="text"
                 value={blog.seoTitle || ""}
                 onChange={(e) => setBlog({ ...blog, seoTitle: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
 
@@ -589,7 +589,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 rows={2}
                 value={blog.metaDescription || ""}
                 onChange={(e) => setBlog({ ...blog, metaDescription: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
           </div>
@@ -607,7 +607,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
               <select
                 value={blog.status || "PUBLISHED"}
                 onChange={(e) => setBlog({ ...blog, status: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] cursor-pointer"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] cursor-pointer"
               >
                 <option value="PUBLISHED">Published (Live on Site)</option>
                 <option value="DRAFT">Draft</option>
@@ -617,7 +617,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
 
             <div>
               <label className="block text-xs font-bold text-[#0f172a] mb-1.5 flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-[#1e3a8a]" />
+                <Calendar className="w-3.5 h-3.5 text-[#1657b2]" />
                 <span>Publication Date</span>
               </label>
               <input
@@ -625,7 +625,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 required
                 value={blog.publishedAt || ""}
                 onChange={(e) => setBlog({ ...blog, publishedAt: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] cursor-pointer"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] cursor-pointer"
               />
               <p className="text-[10px] text-[#475569] mt-1">
                 Displayed on the article hero, card grids, and search results.
@@ -640,7 +640,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                   setBlog({ ...blog, category: e.target.value });
                   setCategoriesText(e.target.value);
                 }}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] cursor-pointer mb-2"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] cursor-pointer mb-2"
               >
                 {POPULAR_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -656,7 +656,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                   setBlog({ ...blog, category: e.target.value.split(",")[0]?.trim() || "Modular Cabins" });
                 }}
                 placeholder="Or comma-separated custom categories..."
-                className="w-full px-3.5 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
 
@@ -666,7 +666,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 type="text"
                 value={blog.author || ""}
                 onChange={(e) => setBlog({ ...blog, author: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
 
@@ -677,7 +677,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 value={tagsText}
                 onChange={(e) => setTagsText(e.target.value)}
                 placeholder="Modular Cabins, Prefab, Price Guide"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
           </div>
@@ -685,7 +685,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
           {/* Media & Video */}
           <div className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-5">
             <h3 className="text-sm font-serif font-bold text-[#0f172a] border-b border-[#e2e8f0] pb-3 flex items-center gap-2">
-              <ImageIcon className="w-4 h-4 text-[#1e3a8a]" />
+              <ImageIcon className="w-4 h-4 text-[#1657b2]" />
               <span>Media &amp; Video Tour</span>
             </h3>
 
@@ -700,7 +700,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
 
             <div>
               <label className="block text-xs font-bold text-[#0f172a] mb-1.5 flex items-center gap-1.5">
-                <Video className="w-3.5 h-3.5 text-[#1e3a8a]" />
+                <Video className="w-3.5 h-3.5 text-[#1657b2]" />
                 <span>Embedded YouTube Video Tour URL</span>
               </label>
               <input
@@ -708,7 +708,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 placeholder="https://www.youtube.com/watch?v=..."
                 value={blog.embeddedVideoUrl || ""}
                 onChange={(e) => setBlog({ ...blog, embeddedVideoUrl: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
           </div>

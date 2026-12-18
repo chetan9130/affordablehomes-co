@@ -44,8 +44,8 @@ export default function ForgotPasswordPage() {
       <div className="w-full max-w-md bg-white rounded-3xl border border-gray-200 shadow-xl p-8 sm:p-10 space-y-6 text-center">
         <Link href="/" className="inline-block hover:opacity-90 transition-opacity">
           <Image
-            src="/modularcabins-logo.png"
-            alt="ModularCabins.com"
+            src="/affordablehomes-logo.png"
+            alt="AffordableHomes.co"
             width={280}
             height={60}
             className="h-11 sm:h-12 w-auto mx-auto object-contain"
@@ -65,7 +65,7 @@ export default function ForgotPasswordPage() {
             <div className="pt-4 border-t border-gray-100">
               <Link
                 href="/account/login"
-                className="inline-flex items-center gap-2 bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-xs px-6 py-3 rounded-xl shadow-md transition-all"
+                className="inline-flex items-center gap-2 bg-[#1657b2] hover:bg-[#11448f] text-white font-black text-xs px-6 py-3 rounded-xl shadow-md transition-all"
               >
                 <span>Back to Sign In</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -103,7 +103,7 @@ export default function ForgotPasswordPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
-                    className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-xs text-[#0f172a] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#60a5fa] focus:ring-1 focus:ring-[#60a5fa] transition-all"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-xs text-[#0f172a] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#f7c61f] focus:ring-1 focus:ring-[#f7c61f] transition-all"
                   />
                 </div>
               </div>
@@ -111,7 +111,7 @@ export default function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-sm py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full bg-[#1657b2] hover:bg-[#11448f] text-white font-black text-sm py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {isLoading ? (
                   <>

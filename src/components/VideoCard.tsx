@@ -16,12 +16,12 @@ interface VideoCardProps {
 export default function VideoCard({ video, onPlay, dark = false }: VideoCardProps) {
   const videoSlug = (video as any).slug || slugifyVideoTitle(video.title, video.youtubeVideoId);
   const videoUrl = `/videos/${videoSlug}`;
-  const canonicalVideoUrl = `https://modularcabins.com/videos/${videoSlug}`;
+  const canonicalVideoUrl = `https://affordablehomes.co/videos/${videoSlug}`;
 
   const shareItem = {
-    title: `${video.title} | ModularCabins.com Video Tour`,
+    title: `${video.title} | AffordableHomes.co Video Tour`,
     url: canonicalVideoUrl,
-    description: video.description || `Watch the official video tour of ${video.title} on ModularCabins.com`,
+    description: video.description || `Watch the official video tour of ${video.title} on AffordableHomes.co`,
     image: video.thumbnail,
     category: video.category,
   };
@@ -82,7 +82,7 @@ export default function VideoCard({ video, onPlay, dark = false }: VideoCardProp
             variant="icon"
             buttonTitle="Share video tour"
             modalTitle="Share Video Tour"
-            modalSubtitle="Share this video tour with canonical ModularCabins.com SEO link"
+            modalSubtitle="Share this video tour with canonical AffordableHomes.co SEO link"
             className="!w-7.5 !h-7.5 !rounded-full !bg-black/70 hover:!bg-[var(--r)] !text-white !border-0 backdrop-blur-md transition-all shadow-md"
             iconClassName="w-3.5 h-3.5"
           />
@@ -133,7 +133,7 @@ export default function VideoCard({ video, onPlay, dark = false }: VideoCardProp
               label="Share"
               buttonTitle="Share video"
               modalTitle="Share Video Tour"
-              modalSubtitle="Share this video tour with canonical ModularCabins.com SEO link"
+              modalSubtitle="Share this video tour with canonical AffordableHomes.co SEO link"
               className={`!px-2 !py-0.5 !text-[10px] !font-bold ${
                 dark
                   ? "!bg-white/10 hover:!bg-[var(--r)] !text-white"

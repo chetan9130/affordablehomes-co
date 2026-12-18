@@ -126,7 +126,7 @@ export default function FloorPlanUploader() {
           )}
           {/* Drag and Drop Zone */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a] mb-2.5">
+            <label className="block text-xs font-bold uppercase tracking-[0.2em] text-[#1657b2] mb-2.5">
               1. Floor Plan Document (PDF, PNG, JPG or CAD)
             </label>
 
@@ -138,10 +138,10 @@ export default function FloorPlanUploader() {
               onClick={() => inputRef.current?.click()}
               className={`cursor-pointer relative border-2 border-dashed rounded-[14px] p-8 text-center transition-all duration-300 ${
                 dragActive
-                  ? "border-[#60a5fa] bg-[#fdfaf2]"
+                  ? "border-[#f7c61f] bg-[#fdfaf2]"
                   : file
-                  ? "border-[#60a5fa] bg-[#fdfaf2]"
-                  : "border-[#dfe2e7] bg-[#f8fafc]/60 hover:border-[#60a5fa] hover:bg-white"
+                  ? "border-[#f7c61f] bg-[#fdfaf2]"
+                  : "border-[#dfe2e7] bg-[#f8fafc]/60 hover:border-[#f7c61f] hover:bg-white"
               }`}
             >
               <input
@@ -154,7 +154,7 @@ export default function FloorPlanUploader() {
 
               {file ? (
                 <div className="flex flex-col items-center justify-center space-y-2">
-                  <div className="w-12 h-12 rounded-full bg-[#60a5fa]/15 text-[#1e3a8a] flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-full bg-[#f7c61f]/15 text-[#1657b2] flex items-center justify-center">
                     <FileCheck2 className="w-6 h-6" />
                   </div>
                   <div>
@@ -169,14 +169,14 @@ export default function FloorPlanUploader() {
                       e.stopPropagation();
                       setFile(null);
                     }}
-                    className="text-xs text-[#1e3a8a] hover:underline font-bold pt-1"
+                    className="text-xs text-[#1657b2] hover:underline font-bold pt-1"
                   >
                     Change File
                   </button>
                 </div>
               ) : (
                 <div className="flex flex-col items-center justify-center space-y-2">
-                  <div className="w-12 h-12 rounded-full bg-[#60a5fa]/15 text-[#1e3a8a] flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-full bg-[#f7c61f]/15 text-[#1657b2] flex items-center justify-center">
                     <UploadCloud className="w-6 h-6" />
                   </div>
                   <div>
@@ -194,14 +194,14 @@ export default function FloorPlanUploader() {
 
           {/* Contact & Project Specifics */}
           <div className="space-y-4">
-            <label className="block text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a]">
+            <label className="block text-xs font-bold uppercase tracking-[0.2em] text-[#1657b2]">
               2. Project & Contact Information
             </label>
 
             {isAuthenticated && customer && (
               <div className="p-2.5 bg-amber-50/80 border border-amber-200 rounded-xl flex items-center justify-between text-xs text-[#0f172a]">
                 <div className="flex items-center gap-2 truncate">
-                  <span className="w-5 h-5 rounded-full bg-[#60a5fa] text-[#0f172a] flex items-center justify-center text-[10px] font-black shrink-0">
+                  <span className="w-5 h-5 rounded-full bg-[#f7c61f] text-[#0f172a] flex items-center justify-center text-[10px] font-black shrink-0">
                     {customer.name ? customer.name.charAt(0).toUpperCase() : "U"}
                   </span>
                   <span className="truncate">
@@ -225,7 +225,7 @@ export default function FloorPlanUploader() {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="John Doe"
-                  className="w-full bg-[#f8fafc] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#60a5fa] rounded-[9px]"
+                  className="w-full bg-[#f8fafc] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#f7c61f] rounded-[9px]"
                 />
               </div>
 
@@ -239,7 +239,7 @@ export default function FloorPlanUploader() {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="amishbuiltbuildings@gmail.com"
-                  className="w-full bg-[#f8fafc] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#60a5fa] rounded-[9px]"
+                  className="w-full bg-[#f8fafc] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#f7c61f] rounded-[9px]"
                 />
               </div>
 
@@ -253,7 +253,7 @@ export default function FloorPlanUploader() {
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   placeholder="+1-812-595-4033"
-                  className="w-full bg-[#f8fafc] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#60a5fa] rounded-[9px]"
+                  className="w-full bg-[#f8fafc] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#f7c61f] rounded-[9px]"
                 />
               </div>
 
@@ -267,7 +267,7 @@ export default function FloorPlanUploader() {
                   value={form.zip}
                   onChange={(e) => setForm({ ...form, zip: e.target.value })}
                   placeholder="e.g. 78701"
-                  className="w-full bg-[#f8fafc] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#60a5fa] rounded-[9px]"
+                  className="w-full bg-[#f8fafc] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#f7c61f] rounded-[9px]"
                 />
               </div>
             </div>
@@ -281,7 +281,7 @@ export default function FloorPlanUploader() {
                 value={form.approximateSqFt}
                 onChange={(e) => setForm({ ...form, approximateSqFt: e.target.value })}
                 placeholder="e.g. 1,600 sq ft"
-                className="w-full bg-[#f8fafc] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#60a5fa] rounded-[9px]"
+                className="w-full bg-[#f8fafc] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#f7c61f] rounded-[9px]"
               />
             </div>
 
@@ -294,7 +294,7 @@ export default function FloorPlanUploader() {
                 value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
                 placeholder="Detail any desired ceiling heights, porch overhangs, exterior finish materials, or timeline goals..."
-                className="w-full bg-[#f8fafc] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#60a5fa] rounded-[9px]"
+                className="w-full bg-[#f8fafc] border border-[#dfe2e7] px-3.5 py-2.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#f7c61f] rounded-[9px]"
               />
             </div>
           </div>
@@ -317,14 +317,14 @@ export default function FloorPlanUploader() {
           </div>
 
           <div className="flex items-center justify-center gap-2 text-xs text-[#475569]">
-            <Shield className="w-3.5 h-3.5 text-[#60a5fa]" />
+            <Shield className="w-3.5 h-3.5 text-[#f7c61f]" />
             <span>Your architectural documents and contact details are 100% confidential.</span>
           </div>
         </form>
       ) : (
         /* Success Screen */
         <div className="text-center py-10 space-y-4 animate-in zoom-in-95 duration-200">
-          <div className="w-16 h-16 rounded-full bg-[#60a5fa]/15 text-[#1e3a8a] flex items-center justify-center mx-auto">
+          <div className="w-16 h-16 rounded-full bg-[#f7c61f]/15 text-[#1657b2] flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-8 h-8 text-emerald-600" />
           </div>
           <h3 className="text-2xl font-black uppercase text-[#0f172a]">

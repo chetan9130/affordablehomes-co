@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("upload-floor-plan");
   if (page) {
-    const title = page.seoTitle || `${page.title} | ModularCabins.com`;
+    const title = page.seoTitle || `${page.title} | AffordableHomes.co`;
     const description = page.metaDescription || page.subtitle || "Already have a blueprint or architectural drawing? Upload your plan for a complimentary modular home engineering breakdown and custom bid package.";
     return {
       title,
@@ -16,14 +16,14 @@ export async function generateMetadata(): Promise<Metadata> {
       openGraph: {
         title: page.ogTitle || title,
         description: page.ogDescription || description,
-        images: page.ogImage ? [{ url: page.ogImage }] : (page.featuredImage ? [{ url: page.featuredImage }] : [{ url: "/modularcabins-logo.png" }]),
+        images: page.ogImage ? [{ url: page.ogImage }] : (page.featuredImage ? [{ url: page.featuredImage }] : [{ url: "/affordablehomes-logo.png" }]),
       },
       alternates: page.canonicalUrl ? { canonical: page.canonicalUrl } : undefined,
     };
   }
 
   return {
-    title: "Upload Your Floor Plan | ModularCabins.com",
+    title: "Upload Your Floor Plan | AffordableHomes.co",
     description: "Already have a blueprint or architectural drawing? Upload your plan for a complimentary modular home engineering breakdown and custom bid package.",
   };
 }
@@ -40,8 +40,8 @@ export default async function UploadFloorPlanPage() {
       <div className="wrap">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a] mb-2">
-            <span className="w-2 h-2 rounded-full bg-[#60a5fa]"></span>
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1657b2] mb-2">
+            <span className="w-2 h-2 rounded-full bg-[#f7c61f]"></span>
             <span>{heroBadge}</span>
           </div>
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#0f172a]">
@@ -68,7 +68,7 @@ export default async function UploadFloorPlanPage() {
 
               <div className="space-y-3.5 text-xs text-[#475569]">
                 <div className="flex items-start gap-3">
-                  <span className="w-6 h-6 rounded-full bg-[#60a5fa] text-[#0f172a] font-black flex items-center justify-center shrink-0 shadow-xs text-xs">
+                  <span className="w-6 h-6 rounded-full bg-[#f7c61f] text-[#0f172a] font-black flex items-center justify-center shrink-0 shadow-xs text-xs">
                     1
                   </span>
                   <div>
@@ -78,7 +78,7 @@ export default async function UploadFloorPlanPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <span className="w-6 h-6 rounded-full bg-[#60a5fa] text-[#0f172a] font-black flex items-center justify-center shrink-0 shadow-xs text-xs">
+                  <span className="w-6 h-6 rounded-full bg-[#f7c61f] text-[#0f172a] font-black flex items-center justify-center shrink-0 shadow-xs text-xs">
                     2
                   </span>
                   <div>
@@ -88,7 +88,7 @@ export default async function UploadFloorPlanPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <span className="w-6 h-6 rounded-full bg-[#60a5fa] text-[#0f172a] font-black flex items-center justify-center shrink-0 shadow-xs text-xs">
+                  <span className="w-6 h-6 rounded-full bg-[#f7c61f] text-[#0f172a] font-black flex items-center justify-center shrink-0 shadow-xs text-xs">
                     3
                   </span>
                   <div>
@@ -100,11 +100,11 @@ export default async function UploadFloorPlanPage() {
 
               <div className="pt-3 border-t border-[#e2e8f0] space-y-2 text-[11px] text-[#475569]">
                 <div className="flex items-center gap-2 text-[#0f172a] font-semibold">
-                  <FileCheck className="w-4 h-4 text-[#1e3a8a]" />
+                  <FileCheck className="w-4 h-4 text-[#1657b2]" />
                   <span>Accepted: PDF, PNG, JPG, DWG, DXF</span>
                 </div>
                 <div className="flex items-center gap-2 text-[#0f172a] font-semibold">
-                  <Clock className="w-4 h-4 text-[#1e3a8a]" />
+                  <Clock className="w-4 h-4 text-[#1657b2]" />
                   <span>Turnaround: 24–48 Business Hours</span>
                 </div>
               </div>
@@ -114,7 +114,7 @@ export default async function UploadFloorPlanPage() {
               <span className="font-bold text-[#0f172a] block">Need help drafting from scratch?</span>
               <p className="m-0 leading-relaxed">
                 If you don&apos;t have drawings yet, you can also browse our{" "}
-                <a href="/buildings" className="text-[#1e3a8a] hover:underline font-bold">
+                <a href="/buildings" className="text-[#1657b2] hover:underline font-bold">
                   pre-engineered architectural floor plans
                 </a>{" "}
                 which come complete with stamped structural calculations.

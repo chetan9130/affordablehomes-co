@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("warranty");
-  const title = page?.seoTitle || "10-Year Structural Warranty & Homeowner Guarantee | ModularCabins.com";
+  const title = page?.seoTitle || "10-Year Structural Warranty & Homeowner Guarantee | AffordableHomes.co";
   const description = page?.metaDescription || "Learn about our comprehensive 10-year major structural warranty, 2-year mechanical protection, and 1-year fit-and-finish homeowner guarantee.";
   const canonical = getCanonicalUrl("/warranty");
 
@@ -31,15 +31,15 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "ModularCabins.com",
-      images: [{ url: "/modularcabins-logo.png", alt: "Modular Home Warranty Coverage" }],
+      siteName: "AffordableHomes.co",
+      images: [{ url: "/affordablehomes-logo.png", alt: "Modular Home Warranty Coverage" }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/modularcabins-logo.png"],
+      images: ["/affordablehomes-logo.png"],
     },
   };
 }
@@ -114,11 +114,11 @@ export default async function WarrantyPage() {
     "@type": "WebPage",
     name: "Modular Home Warranty Coverage",
     description: "10-year structural warranty and homeowner protection policies for modular residences.",
-    url: "https://modularcabins.com/warranty",
+    url: "https://affordablehomes.co/warranty",
     publisher: {
       "@type": "Organization",
-      name: "ModularCabins.com",
-      logo: "https://modularcabins.com/modularcabins-logo.png",
+      name: "AffordableHomes.co",
+      logo: "https://affordablehomes.co/affordablehomes-logo.png",
     },
   };
 
@@ -134,22 +134,22 @@ export default async function WarrantyPage() {
         <div className="wrap py-3 text-xs text-[#475569] flex items-center gap-2">
           <Link href="/" className="hover:text-[#0f172a] transition-colors">Home</Link>
           <span>/</span>
-          <span className="text-[#1e3a8a] font-bold">Warranty Information</span>
+          <span className="text-[#1657b2] font-bold">Warranty Information</span>
         </div>
       </div>
 
       {/* Hero */}
       <section className="py-12 sm:py-16 bg-gradient-to-b from-[#f8f9fa] to-white border-b border-[#e2e8f0]">
         <div className="wrap max-w-4xl text-center mx-auto">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a] mb-3 bg-[#fef3c7] px-3 py-1 rounded-full">
-            <Award className="w-3.5 h-3.5 text-[#1e3a8a]" />
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1657b2] mb-3 bg-[#fef3c7] px-3 py-1 rounded-full">
+            <Award className="w-3.5 h-3.5 text-[#1657b2]" />
             <span>Built to Last for Generations</span>
           </div>
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#0f172a] leading-[1.05]">
             10-Year Structural Warranty & Guarantee
           </h1>
           <p className="mt-4 text-base sm:text-lg text-[#475569] max-w-2xl mx-auto leading-relaxed">
-            Every home manufactured through ModularCabins.com is backed by our multi-tiered warranty coverage, protecting your investment with absolute peace of mind.
+            Every home manufactured through AffordableHomes.co is backed by our multi-tiered warranty coverage, protecting your investment with absolute peace of mind.
           </p>
         </div>
       </section>
@@ -166,7 +166,7 @@ export default async function WarrantyPage() {
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-3xl font-black text-[#0f172a]">{tier.period}</span>
-                    <span className="text-[10px] font-bold uppercase tracking-wider bg-[#fef3c7] text-[#1e3a8a] px-2.5 py-1 rounded-md">
+                    <span className="text-[10px] font-bold uppercase tracking-wider bg-[#fef3c7] text-[#1657b2] px-2.5 py-1 rounded-md">
                       {tier.badge}
                     </span>
                   </div>
@@ -235,7 +235,7 @@ export default async function WarrantyPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {CLAIM_STEPS.map((step) => (
               <div key={step.num} className="bg-[#f8f9fa] p-6 rounded-[16px] border border-[#e2e8f0]">
-                <div className="w-8 h-8 rounded-full bg-[#60a5fa] text-[#0f172a] flex items-center justify-center font-black text-sm mb-3">
+                <div className="w-8 h-8 rounded-full bg-[#f7c61f] text-[#0f172a] flex items-center justify-center font-black text-sm mb-3">
                   {step.num}
                 </div>
                 <h3 className="font-bold text-sm text-[#0f172a] mb-1.5">{step.title}</h3>
@@ -258,7 +258,7 @@ export default async function WarrantyPage() {
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <a
               href="mailto:amishbuiltbuildings@gmail.com"
-              className="bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-[10px] transition-all flex items-center gap-2"
+              className="bg-[#1657b2] hover:bg-[#11448f] text-white font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-[10px] transition-all flex items-center gap-2"
             >
               <Mail className="w-4 h-4" />
               <span>Email Warranty Department</span>

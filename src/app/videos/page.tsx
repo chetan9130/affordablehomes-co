@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPublicPageBySlug } from "@/lib/pageDataServer";
 import { getPaginatedVideos } from "@/lib/videoStore";
+import { triggerAutoSyncIfDue } from "@/lib/youtubeAutoSync";
 import VideosClient from "./VideosClient";
 
 export const dynamic = "force-dynamic";
@@ -31,7 +32,7 @@ export async function generateMetadata({ searchParams }: VideosPageProps): Promi
 
   if (pageNum > totalPages && totalPages > 0) {
     return {
-      title: "Page Not Found | ModularCabins.com",
+      title: "Page Not Found | AffordableHomes.co",
       robots: { index: false, follow: false },
     };
   }
@@ -41,10 +42,10 @@ export async function generateMetadata({ searchParams }: VideosPageProps): Promi
   let title =
     page?.seoTitle && !page.seoTitle.includes("Video Gallery & Home Tours")
       ? page.seoTitle
-      : "Modular Home & Prefab Home Video Tours | ModularCabins.com";
+      : "Modular Home & Prefab Home Video Tours | AffordableHomes.co";
 
   if (category) {
-    title = `${category} Video Tours | ModularCabins.com`;
+    title = `${category} Video Tours | AffordableHomes.co`;
   }
   if (pageNum > 1) {
     title = `${title} (Page ${pageNum})`;
@@ -57,7 +58,7 @@ export async function generateMetadata({ searchParams }: VideosPageProps): Promi
   if (category) canonicalParams.set("category", category);
   if (pageNum > 1) canonicalParams.set("page", pageNum.toString());
   const canonicalQuery = canonicalParams.toString();
-  const canonicalUrl = canonicalQuery ? `https://modularcabins.com/videos?${canonicalQuery}` : "https://modularcabins.com/videos";
+  const canonicalUrl = canonicalQuery ? `https://affordablehomes.co/videos?${canonicalQuery}` : "https://affordablehomes.co/videos";
 
   return {
     title,
@@ -65,7 +66,7 @@ export async function generateMetadata({ searchParams }: VideosPageProps): Promi
     openGraph: {
       title,
       description,
-      images: page?.ogImage ? [{ url: page.ogImage }] : (page?.featuredImage ? [{ url: page.featuredImage }] : [{ url: "/modularcabins-logo.png" }]),
+      images: page?.ogImage ? [{ url: page.ogImage }] : (page?.featuredImage ? [{ url: page.featuredImage }] : [{ url: "/affordablehomes-logo.png" }]),
     },
     alternates: {
       canonical: canonicalUrl,
@@ -74,6 +75,7 @@ export async function generateMetadata({ searchParams }: VideosPageProps): Promi
 }
 
 export default async function VideosPage({ searchParams }: VideosPageProps) {
+  triggerAutoSyncIfDue();
   const sp = searchParams ? await searchParams : {};
   const page = Math.max(1, parseInt(sp.page || "1", 10) || 1);
   const category = sp.category || "All";

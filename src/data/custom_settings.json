@@ -1,37 +1,37 @@
 {
-  "logoSize": 80,
-  "companyName": "ModularCabins.com",
-  "logoUrl": "/modularcabins-logo.png",
-  "faviconUrl": "/favicon.png?v=9",
+  "logoSize": 74,
+  "companyName": "AffordableHomes.co",
+  "logoUrl": "/affordablehomes-logo.png",
+  "faviconUrl": "/favicon.png?v=14",
   "phone": "+1 (812) 595-4033",
   "email": "amishbuiltbuildings@gmail.com",
   "address": "100 Industrial Parkway, Austin, TX 78701",
   "socialLinks": {
     "0": {
-      "url": "https://youtube.com/@modularcabins",
+      "url": "https://youtube.com/@affordablehomes",
       "platform": "youtube"
     },
     "1": {
-      "url": "https://instagram.com/modularcabins",
+      "url": "https://instagram.com/affordablehomes",
       "platform": "instagram"
     },
     "2": {
-      "url": "https://facebook.com/modularcabins",
+      "url": "https://facebook.com/affordablehomes",
       "platform": "facebook"
     },
     "3": {
-      "url": "https://tiktok.com/@modularcabins",
+      "url": "https://tiktok.com/@affordablehomes",
       "platform": "tiktok"
     },
-    "facebook": "https://facebook.com/modularcabins",
-    "instagram": "https://instagram.com/modularcabins",
-    "youtube": "https://youtube.com/@modularcabins",
-    "tiktok": "https://tiktok.com/@modularcabins",
+    "facebook": "https://facebook.com/affordablehomes",
+    "instagram": "https://instagram.com/affordablehomes",
+    "youtube": "https://youtube.com/@affordablehomes",
+    "tiktok": "https://tiktok.com/@affordablehomes",
     "twitter": "",
     "linkedin": ""
   },
   "announcementEnabled": true,
-  "announcementText": "✨ Nationwide Factory Modular Delivery & Precision Engineering",
+  "announcementText": "Limited-Time Offer: Save up to $15,000 on Select Prefab & Modular Homes!",
   "announcementLink": "/buildings",
   "navLinks": [
     {
@@ -77,7 +77,7 @@
       "isVisible": true
     }
   ],
-  "footerText": "ModularCabins.com is the leading precision steel-frame and modular home manufacturer delivering sustainable, energy-efficient luxury homes in record time.",
+  "footerText": "AffordableHomes.co leads the American prefabricated housing movement with precision-engineered modular residences, family homes, and rapid-deployment cabin kits.",
   "footerLinks": [
     {
       "href": "/privacy",
@@ -96,8 +96,8 @@
       "label": "Admin Portal"
     }
   ],
-  "defaultSeoTitle": "ModularCabins.com | Turnkey Modular Cabins, Timber Cabins, A-Frames & Cabin Kits",
-  "defaultMetaDescription": "Browse turnkey modular cabins, timber cabins, A-frames, ADUs, and custom cabin kits delivered nationwide from ModularCabins.com.",
-  "ctaLabel": "Get Your Free Quote",
+  "defaultSeoTitle": "AffordableHomes.co | Find Your Dream Home at a Price You Can Afford",
+  "defaultMetaDescription": "Affordable prefab, modular, and family homes across the country — quality, comfort, and value for every stage of life at AffordableHomes.co.",
+  "ctaLabel": "Request Consultation",
   "ctaLink": "/quote"
 }

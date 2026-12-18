@@ -50,7 +50,7 @@ export async function GET() {
     const fullResponse = {
       ...currentSettings,
       id: dbSettings?.id || "primary",
-      logoAlt: dbSettings?.logo_alt || "ModularCabins.com Logo",
+      logoAlt: dbSettings?.logo_alt || "AffordableHomes.co Logo",
       headerNavigation: dbSettings?.header_navigation || currentSettings.navLinks,
       footerNavigation: dbSettings?.footer_navigation || currentSettings.footerLinks,
       footerColumns: dbSettings?.footer_columns || [],
@@ -60,7 +60,7 @@ export async function GET() {
         showPhone: true,
         showSearch: true,
       },
-      copyrightText: dbSettings?.copyright_text || "© 2026 ModularCabins.com. All rights reserved.",
+      copyrightText: dbSettings?.copyright_text || "© 2026 AffordableHomes.co. All rights reserved.",
     };
 
     return NextResponse.json({

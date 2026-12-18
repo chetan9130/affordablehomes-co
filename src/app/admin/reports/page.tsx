@@ -64,7 +64,7 @@ export default function AdminReportsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#60a5fa]">
+          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#f7c61f]">
             <FileSpreadsheet className="w-4 h-4" />
             <span>Audit &amp; Management Reports</span>
           </div>
@@ -97,7 +97,7 @@ export default function AdminReportsPage() {
             download
             className="inline-flex items-center gap-1.5 bg-[#0f172a] hover:bg-black text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-md transition-colors"
           >
-            <Download className="w-4 h-4 text-[#60a5fa]" />
+            <Download className="w-4 h-4 text-[#f7c61f]" />
             <span>Export Active Tab (CSV)</span>
           </a>
         </div>
@@ -109,7 +109,7 @@ export default function AdminReportsPage() {
           onClick={() => setActiveTab("sales")}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
             activeTab === "sales"
-              ? "bg-[#60a5fa] text-[#0f172a] shadow-xs"
+              ? "bg-[#f7c61f] text-[#0f172a] shadow-xs"
               : "text-gray-600 hover:text-[#0f172a] hover:bg-gray-100"
           }`}
         >
@@ -119,7 +119,7 @@ export default function AdminReportsPage() {
           onClick={() => setActiveTab("orders")}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
             activeTab === "orders"
-              ? "bg-[#60a5fa] text-[#0f172a] shadow-xs"
+              ? "bg-[#f7c61f] text-[#0f172a] shadow-xs"
               : "text-gray-600 hover:text-[#0f172a] hover:bg-gray-100"
           }`}
         >
@@ -129,7 +129,7 @@ export default function AdminReportsPage() {
           onClick={() => setActiveTab("customers")}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
             activeTab === "customers"
-              ? "bg-[#60a5fa] text-[#0f172a] shadow-xs"
+              ? "bg-[#f7c61f] text-[#0f172a] shadow-xs"
               : "text-gray-600 hover:text-[#0f172a] hover:bg-gray-100"
           }`}
         >
@@ -139,7 +139,7 @@ export default function AdminReportsPage() {
 
       {isLoading ? (
         <div className="py-20 flex flex-col items-center justify-center text-gray-500 space-y-2">
-          <Loader2 className="w-6 h-6 animate-spin text-[#60a5fa]" />
+          <Loader2 className="w-6 h-6 animate-spin text-[#f7c61f]" />
           <span className="text-xs font-mono font-bold">Generating Report Data...</span>
         </div>
       ) : (
@@ -168,7 +168,7 @@ export default function AdminReportsPage() {
                 </div>
                 <div className="bg-white p-5 rounded-2xl border border-gray-200 space-y-1">
                   <div className="text-[11px] font-bold text-gray-400 uppercase">Average Order Value</div>
-                  <div className="text-2xl font-black text-[#1e3a8a]">
+                  <div className="text-2xl font-black text-[#1657b2]">
                     ${Math.round(salesData.aov || 0).toLocaleString()} USD
                   </div>
                 </div>
@@ -264,7 +264,7 @@ export default function AdminReportsPage() {
                           <Link
                             href={`/account/invoices/${ord.id}`}
                             target="_blank"
-                            className="inline-flex items-center gap-1 text-[#1e3a8a] font-bold hover:underline"
+                            className="inline-flex items-center gap-1 text-[#1657b2] font-bold hover:underline"
                           >
                             <FileText className="w-3.5 h-3.5" />
                             <span>View</span>
@@ -309,7 +309,7 @@ export default function AdminReportsPage() {
                           )}
                         </td>
                         <td className="px-5 py-4 text-gray-700 font-bold">{c.orderCount || 0}</td>
-                        <td className="px-5 py-4 font-black text-[#1e3a8a]">
+                        <td className="px-5 py-4 font-black text-[#1657b2]">
                           ${Number(c.ltv || 0).toLocaleString()} USD
                         </td>
                         <td className="px-5 py-4 text-gray-500">
@@ -318,7 +318,7 @@ export default function AdminReportsPage() {
                         <td className="px-5 py-4 text-right">
                           <Link
                             href={`/admin/customers/${c.id}`}
-                            className="font-bold text-[#1e3a8a] hover:underline"
+                            className="font-bold text-[#1657b2] hover:underline"
                           >
                             Manage →
                           </Link>

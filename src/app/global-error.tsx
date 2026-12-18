@@ -17,7 +17,7 @@ export default function GlobalError({
           <button
             type="button"
             onClick={() => reset()}
-            className="px-5 py-2.5 rounded-xl bg-[#60a5fa] text-[#0f172a] text-sm font-black cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-[#f7c61f] text-[#0f172a] text-sm font-black cursor-pointer"
           >
             Reload Application
           </button>

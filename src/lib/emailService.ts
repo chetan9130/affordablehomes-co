@@ -71,12 +71,12 @@ export function getAppBaseUrl(): string {
   const url =
     process.env.NEXT_PUBLIC_APP_URL?.trim() ||
     process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-    (process.env.NODE_ENV === "production" ? "https://modularcabins.com" : "http://localhost:3000");
+    (process.env.NODE_ENV === "production" ? "https://affordablehomes.co" : "http://localhost:3000");
   return url.replace(/\/$/, "");
 }
 
 function getCompanyName(): string {
-  return process.env.NEXT_PUBLIC_COMPANY_NAME || "ModularCabins.com";
+  return process.env.NEXT_PUBLIC_COMPANY_NAME || "AffordableHomes.co";
 }
 
 function getContactPhone(): string {
@@ -111,9 +111,9 @@ function wrapEmailTemplate(title: string, bodyContent: string): string {
         <table role="presentation" width="100%" style="max-width: 600px; background-color: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid #e5e7eb;" cellspacing="0" cellpadding="0">
           <!-- Header -->
           <tr>
-            <td style="background-color: #0f172a; padding: 28px 24px; text-align: center; border-bottom: 3px solid #60a5fa;">
+            <td style="background-color: #0f172a; padding: 28px 24px; text-align: center; border-bottom: 3px solid #f7c61f;">
               <h1 style="color: #ffffff; margin: 0; font-size: 26px; font-weight: 900; letter-spacing: -0.5px;">
-                Modular<span style="color: #60a5fa;">Home</span>
+                Modular<span style="color: #f7c61f;">Home</span>
               </h1>
               <p style="color: #9ca3af; margin: 6px 0 0 0; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">
                 Premium Steel Modular Residences
@@ -130,7 +130,7 @@ function wrapEmailTemplate(title: string, bodyContent: string): string {
               <div style="color: #9ca3af; font-size: 12px; margin-top: 36px; border-top: 1px solid #e5e7eb; padding-top: 20px;">
                 <p style="margin: 0 0 4px 0; color: #475569; font-weight: 600;">Need assistance? Our modular housing specialists are here to help:</p>
                 <p style="margin: 0; line-height: 1.6;">
-                  📞 ${contactPhone} &nbsp;|&nbsp; ✉️ <a href="mailto:${contactEmail}" style="color: #1e3a8a; text-decoration: underline;">${contactEmail}</a>
+                  📞 ${contactPhone} &nbsp;|&nbsp; ✉️ <a href="mailto:${contactEmail}" style="color: #1657b2; text-decoration: underline;">${contactEmail}</a>
                 </p>
                 <p style="margin: 12px 0 0 0; font-size: 11px; color: #9ca3af;">
                   © ${new Date().getFullYear()} ${companyName}. All rights reserved.
@@ -163,19 +163,19 @@ export async function sendVerificationEmail(params: {
   const baseUrl = getAppBaseUrl();
   const callbackUrl = `${baseUrl}/auth/callback?token=${params.token}`;
   const directVerifyUrl = `${baseUrl}/verify-email?token=${params.token}`;
-  const subject = "Verify your ModularCabins.com customer account";
+  const subject = "Verify your AffordableHomes.co customer account";
 
   const bodyContent = `
     <h2 style="color: #0f172a; margin-top: 0; font-size: 22px; font-weight: 800;">
       Welcome, ${params.name || "Valued Customer"}!
     </h2>
     <p style="color: #4b5563; font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
-      Thank you for creating your customer account with ModularCabins.com. Please confirm your email address to activate your customer portal, unlock instant CAD/PDF blueprint downloads, and track your architectural orders.
+      Thank you for creating your customer account with AffordableHomes.co. Please confirm your email address to activate your customer portal, unlock instant CAD/PDF blueprint downloads, and track your architectural orders.
     </p>
 
     <!-- CTA Button -->
     <div style="text-align: center; margin: 32px 0;">
-      <a href="${callbackUrl}" style="background-color: #60a5fa; color: #0f172a; font-size: 15px; font-weight: 800; padding: 16px 36px; text-decoration: none; border-radius: 12px; display: inline-block; box-shadow: 0 4px 14px rgba(252, 185, 7, 0.35);">
+      <a href="${callbackUrl}" style="background-color: #f7c61f; color: #0f172a; font-size: 15px; font-weight: 800; padding: 16px 36px; text-decoration: none; border-radius: 12px; display: inline-block; box-shadow: 0 4px 14px rgba(252, 185, 7, 0.35);">
         Verify Email Address →
       </a>
     </div>
@@ -189,12 +189,12 @@ export async function sendVerificationEmail(params: {
 
     <p style="color: #475569; font-size: 12px; line-height: 1.5;">
       If the button above does not work, copy and paste this link into your browser:<br/>
-      <a href="${directVerifyUrl}" style="color: #1e3a8a; word-break: break-all;">${directVerifyUrl}</a>
+      <a href="${directVerifyUrl}" style="color: #1657b2; word-break: break-all;">${directVerifyUrl}</a>
     </p>
   `;
 
   const html = wrapEmailTemplate(subject, bodyContent);
-  const text = `Welcome ${params.name || "Customer"}!\n\nPlease verify your ModularCabins.com account by visiting:\n${callbackUrl}\n\nThis link expires in 24 hours.`;
+  const text = `Welcome ${params.name || "Customer"}!\n\nPlease verify your AffordableHomes.co account by visiting:\n${callbackUrl}\n\nThis link expires in 24 hours.`;
 
   const result = await sendResendEmail({
     to: params.email,
@@ -238,19 +238,19 @@ export async function sendPasswordResetEmail(params: {
 }): Promise<boolean> {
   const baseUrl = getAppBaseUrl();
   const resetUrl = `${baseUrl}/account/reset-password?token=${params.token}`;
-  const subject = "Reset your ModularCabins.com account password";
+  const subject = "Reset your AffordableHomes.co account password";
 
   const bodyContent = `
     <h2 style="color: #0f172a; margin-top: 0; font-size: 22px; font-weight: 800;">
       Password Reset Request
     </h2>
     <p style="color: #4b5563; font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
-      Hello ${params.name || "Customer"}, we received a request to reset your password for your ModularCabins.com account. Click the button below to choose a new secure password.
+      Hello ${params.name || "Customer"}, we received a request to reset your password for your AffordableHomes.co account. Click the button below to choose a new secure password.
     </p>
 
     <!-- CTA Button -->
     <div style="text-align: center; margin: 32px 0;">
-      <a href="${resetUrl}" style="background-color: #60a5fa; color: #0f172a; font-size: 15px; font-weight: 800; padding: 16px 36px; text-decoration: none; border-radius: 12px; display: inline-block; box-shadow: 0 4px 14px rgba(252, 185, 7, 0.35);">
+      <a href="${resetUrl}" style="background-color: #f7c61f; color: #0f172a; font-size: 15px; font-weight: 800; padding: 16px 36px; text-decoration: none; border-radius: 12px; display: inline-block; box-shadow: 0 4px 14px rgba(252, 185, 7, 0.35);">
         Reset My Password →
       </a>
     </div>
@@ -263,7 +263,7 @@ export async function sendPasswordResetEmail(params: {
     </div>
 
     <p style="color: #475569; font-size: 12px; line-height: 1.5;">
-      Or visit directly: <a href="${resetUrl}" style="color: #1e3a8a; word-break: break-all;">${resetUrl}</a>
+      Or visit directly: <a href="${resetUrl}" style="color: #1657b2; word-break: break-all;">${resetUrl}</a>
     </p>
   `;
 
@@ -316,7 +316,7 @@ export async function sendOrderConfirmationEmail(params: {
   const baseUrl = getAppBaseUrl();
   const downloadUrl = params.downloadToken ? `${baseUrl}/api/downloads/${params.downloadToken}` : `${baseUrl}/account`;
   const invoiceUrl = params.orderId ? `${baseUrl}/account/invoices/${params.orderId}` : `${baseUrl}/account`;
-  const subject = `Order Confirmed: ${params.orderNumber} - ModularCabins.com Blueprints`;
+  const subject = `Order Confirmed: ${params.orderNumber} - AffordableHomes.co Blueprints`;
 
   const itemsHtml = params.items
     .map(
@@ -346,7 +346,7 @@ export async function sendOrderConfirmationEmail(params: {
       <p style="margin: 0 0 12px 0; font-size: 14px; font-weight: 700; color: #854d0e;">
         📐 Instant Blueprint Download Access (Active for 7 Days)
       </p>
-      <a href="${downloadUrl}" style="background-color: #60a5fa; color: #0f172a; font-size: 15px; font-weight: 800; padding: 15px 32px; text-decoration: none; border-radius: 10px; display: inline-block; box-shadow: 0 4px 12px rgba(252, 185, 7, 0.3);">
+      <a href="${downloadUrl}" style="background-color: #f7c61f; color: #0f172a; font-size: 15px; font-weight: 800; padding: 15px 32px; text-decoration: none; border-radius: 10px; display: inline-block; box-shadow: 0 4px 12px rgba(252, 185, 7, 0.3);">
         Download Architectural Files (.ZIP) →
       </a>
     </div>
@@ -370,7 +370,7 @@ export async function sendOrderConfirmationEmail(params: {
     </table>
 
     <p style="color: #475569; font-size: 13px; line-height: 1.6;">
-      You can also access this order, download your VAT/GST receipt, and manage your account at <a href="${invoiceUrl}" style="color: #1e3a8a; text-decoration: underline;">Your Customer Portal</a>.
+      You can also access this order, download your VAT/GST receipt, and manage your account at <a href="${invoiceUrl}" style="color: #1657b2; text-decoration: underline;">Your Customer Portal</a>.
     </p>
   `;
 
@@ -491,7 +491,7 @@ export async function sendLeadNotificationEmail(params: {
     </h2>
     <table role="presentation" width="100%" style="margin: 16px 0; font-size: 14px; color: #374151;">
       <tr><td style="padding: 6px 0; font-weight: bold; width: 140px;">Name:</td><td>${params.name}</td></tr>
-      <tr><td style="padding: 6px 0; font-weight: bold;">Email:</td><td><a href="mailto:${params.email}" style="color: #1e3a8a;">${params.email}</a></td></tr>
+      <tr><td style="padding: 6px 0; font-weight: bold;">Email:</td><td><a href="mailto:${params.email}" style="color: #1657b2;">${params.email}</a></td></tr>
       <tr><td style="padding: 6px 0; font-weight: bold;">Phone:</td><td>${params.phone || "Not provided"}</td></tr>
       <tr><td style="padding: 6px 0; font-weight: bold;">Location / ZIP:</td><td>${params.location || params.zip || "Not provided"}</td></tr>
       <tr><td style="padding: 6px 0; font-weight: bold;">Source:</td><td>${params.source || "WEBSITE"}</td></tr>
@@ -499,7 +499,7 @@ export async function sendLeadNotificationEmail(params: {
     ${
       params.enquiryDetails
         ? `
-      <div style="background: #f8fafc; border-left: 4px solid #60a5fa; padding: 14px 18px; margin: 16px 0; border-radius: 6px;">
+      <div style="background: #f8fafc; border-left: 4px solid #f7c61f; padding: 14px 18px; margin: 16px 0; border-radius: 6px;">
         <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #1e293b;">${params.enquiryDetails}</p>
       </div>
     `
@@ -521,10 +521,10 @@ export async function sendLeadNotificationEmail(params: {
   });
 
   // B. Customer confirmation auto-reply
-  const custSubject = `We received your inquiry - ModularCabins.com`;
+  const custSubject = `We received your inquiry - AffordableHomes.co`;
   const custBody = `
     <h2 style="color: #0f172a; margin-top: 0; font-size: 22px; font-weight: 800;">
-      Thank You for Contacting ModularCabins.com, ${params.name}!
+      Thank You for Contacting AffordableHomes.co, ${params.name}!
     </h2>
     <p style="color: #4b5563; font-size: 15px; line-height: 1.6; margin-bottom: 20px;">
       We have received your project inquiry. One of our regional modular housing specialists will review your requirements and follow up within <strong>24 business hours</strong>.
@@ -585,7 +585,7 @@ export async function sendQuoteNotificationEmail(params: {
     </h2>
     <table role="presentation" width="100%" style="margin: 16px 0; font-size: 14px; color: #374151;">
       <tr><td style="padding: 6px 0; font-weight: bold; width: 140px;">Customer:</td><td>${params.customerName}</td></tr>
-      <tr><td style="padding: 6px 0; font-weight: bold;">Email:</td><td><a href="mailto:${params.customerEmail}" style="color: #1e3a8a;">${params.customerEmail}</a></td></tr>
+      <tr><td style="padding: 6px 0; font-weight: bold;">Email:</td><td><a href="mailto:${params.customerEmail}" style="color: #1657b2;">${params.customerEmail}</a></td></tr>
       <tr><td style="padding: 6px 0; font-weight: bold;">Phone:</td><td>${params.customerPhone || "N/A"}</td></tr>
       <tr><td style="padding: 6px 0; font-weight: bold;">Delivery ZIP:</td><td>${params.customerZip || "N/A"}</td></tr>
       <tr><td style="padding: 6px 0; font-weight: bold;">Selected Model:</td><td><strong>${params.modelName}</strong></td></tr>
@@ -596,7 +596,7 @@ export async function sendQuoteNotificationEmail(params: {
     ${
       params.requirements
         ? `
-      <div style="background: #f8fafc; border-left: 4px solid #60a5fa; padding: 14px 18px; margin: 16px 0; border-radius: 6px;">
+      <div style="background: #f8fafc; border-left: 4px solid #f7c61f; padding: 14px 18px; margin: 16px 0; border-radius: 6px;">
         <p style="margin: 0; font-size: 13px; font-weight: bold; color: #64748b; margin-bottom: 4px;">Custom Requirements & Notes:</p>
         <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #1e293b;">${params.requirements}</p>
       </div>
@@ -620,13 +620,13 @@ export async function sendQuoteNotificationEmail(params: {
       Your Modular Home Estimate is Ready, ${params.customerName}!
     </h2>
     <p style="color: #4b5563; font-size: 15px; line-height: 1.6; margin-bottom: 20px;">
-      Thank you for designing your build with the ModularCabins.com Quote Wizard. Below is the summary of your estimate for the <strong>${params.modelName}</strong>.
+      Thank you for designing your build with the AffordableHomes.co Quote Wizard. Below is the summary of your estimate for the <strong>${params.modelName}</strong>.
     </p>
 
     <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px 24px; margin: 20px 0;">
       <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 12px;">
         <span style="font-size: 14px; font-weight: 700; color: #0f172a;">${params.modelName}</span>
-        ${params.estimatedAmount ? `<span style="font-size: 20px; font-weight: 900; color: #1e3a8a;">$${params.estimatedAmount.toLocaleString()}</span>` : ""}
+        ${params.estimatedAmount ? `<span style="font-size: 20px; font-weight: 900; color: #1657b2;">$${params.estimatedAmount.toLocaleString()}</span>` : ""}
       </div>
       ${params.sqft ? `<p style="margin: 4px 0; font-size: 13px; color: #64748b;">📐 Sizing: <strong>${params.sqft} sq ft</strong></p>` : ""}
       ${params.customerZip ? `<p style="margin: 4px 0; font-size: 13px; color: #64748b;">📍 Delivery Region: <strong>ZIP ${params.customerZip}</strong></p>` : ""}

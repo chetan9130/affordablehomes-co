@@ -31,7 +31,7 @@ export default function InvoicePage() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-white flex flex-col items-center justify-center space-y-3">
-        <Loader2 className="w-8 h-8 animate-spin text-[#60a5fa]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#f7c61f]" />
         <span className="text-xs font-mono font-bold text-gray-500 uppercase">Generating Invoice...</span>
       </div>
     );
@@ -42,7 +42,7 @@ export default function InvoicePage() {
       <div className="min-h-screen bg-white flex flex-col items-center justify-center p-4 text-center space-y-4">
         <h2 className="text-lg font-bold text-[#0f172a]">Invoice Not Found</h2>
         <p className="text-xs text-gray-500">The requested invoice could not be located.</p>
-        <Link href="/account" className="text-xs font-bold text-[#1e3a8a] hover:underline">
+        <Link href="/account" className="text-xs font-bold text-[#1657b2] hover:underline">
           Return to Customer Portal
         </Link>
       </div>
@@ -71,7 +71,7 @@ export default function InvoicePage() {
           onClick={() => window.print()}
           className="inline-flex items-center gap-2 bg-[#0f172a] hover:bg-black text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-md cursor-pointer transition-colors"
         >
-          <Printer className="w-4 h-4 text-[#60a5fa]" />
+          <Printer className="w-4 h-4 text-[#f7c61f]" />
           <span>Print / Save as PDF</span>
         </button>
       </div>
@@ -82,15 +82,15 @@ export default function InvoicePage() {
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 border-b border-gray-200 pb-8">
           <div className="space-y-3">
             <Image
-              src="/modularcabins-logo.png"
-              alt="ModularCabins.com"
+              src="/affordablehomes-logo.png"
+              alt="AffordableHomes.co"
               width={240}
               height={56}
               className="h-10 sm:h-11 w-auto object-contain"
               priority
             />
             <div className="text-xs text-gray-500 leading-relaxed">
-              <div className="font-bold text-[#0f172a]">ModularCabins.com LLC</div>
+              <div className="font-bold text-[#0f172a]">AffordableHomes.co LLC</div>
               <div>100 Industrial Parkway</div>
               <div>Austin, TX 78701</div>
               <div>Phone: +1 (812) 595-4033</div>
@@ -100,7 +100,7 @@ export default function InvoicePage() {
 
           <div className="sm:text-right space-y-1">
             <h1 className="text-2xl font-black text-[#0f172a] tracking-tight">TAX INVOICE</h1>
-            <div className="text-xs font-mono font-bold text-[#1e3a8a]">{invoiceNumber}</div>
+            <div className="text-xs font-mono font-bold text-[#1657b2]">{invoiceNumber}</div>
             <div className="text-xs text-gray-500">Order Ref: {order.order_number}</div>
             <div className="text-xs text-gray-500">Date: {orderDate}</div>
             <div className="pt-2">
@@ -175,16 +175,16 @@ export default function InvoicePage() {
             </div>
             <div className="flex justify-between text-base font-black text-[#0f172a] pt-2 border-t border-gray-200">
               <span>Total Amount</span>
-              <span className="text-[#1e3a8a]">${Number(order.total_amount).toLocaleString()} USD</span>
+              <span className="text-[#1657b2]">${Number(order.total_amount).toLocaleString()} USD</span>
             </div>
           </div>
         </div>
 
         {/* Footer Notes */}
         <div className="pt-8 border-t border-gray-200 text-center space-y-1 text-xs text-gray-400">
-          <p className="font-bold text-gray-600">Thank you for choosing ModularCabins.com Precision Engineering.</p>
+          <p className="font-bold text-gray-600">Thank you for choosing AffordableHomes.co Precision Engineering.</p>
           <p>This invoice serves as proof of purchase and grants licensing for single-structure construction.</p>
-          <p>ModularCabins.com • amishbuiltbuildings@gmail.com • +1 (812) 595-4033</p>
+          <p>AffordableHomes.co • amishbuiltbuildings@gmail.com • +1 (812) 595-4033</p>
         </div>
       </div>
     </div>

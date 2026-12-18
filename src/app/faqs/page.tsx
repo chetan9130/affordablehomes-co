@@ -23,7 +23,7 @@ const ACCURATE_FAQS_HERO_IMAGE = "https://cdn.shopify.com/s/files/1/0897/2959/77
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("faqs");
-  const title = page?.seoTitle || "Frequently Asked Questions (FAQs) | ModularCabins.com";
+  const title = page?.seoTitle || "Frequently Asked Questions (FAQs) | AffordableHomes.co";
   const description = page?.metaDescription || "Find clear answers to common questions regarding modular homes, factory construction, building permits, financing, delivery logistics, and warranties.";
   const canonical = getCanonicalUrl("/faqs");
   const metaImage = page?.featuredImage || ACCURATE_FAQS_HERO_IMAGE;
@@ -36,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "ModularCabins.com",
+      siteName: "AffordableHomes.co",
       images: [{ url: metaImage, alt: "Modular Home FAQs" }],
       type: "website",
     },
@@ -97,7 +97,7 @@ const MODULAR_FAQS: FaqItem[] = [
   },
   {
     category: "Financing & Mortgages",
-    question: "Does ModularCabins.com work with approved construction lenders?",
+    question: "Does AffordableHomes.co work with approved construction lenders?",
     answer: "Yes. We partner with national and regional mortgage lenders who specialize in factory modular single-close financing. We provide all required factory draw schedules, builder risk insurance, and architectural specifications directly to your loan officer.",
   },
 
@@ -191,7 +191,7 @@ export default async function FaqsPage() {
         <div className="wrap py-3 text-xs text-[#475569] flex items-center gap-2">
           <Link href="/" className="hover:text-[#0f172a] transition-colors">Home</Link>
           <span>/</span>
-          <span className="text-[#1e3a8a] font-bold">Frequently Asked Questions</span>
+          <span className="text-[#1657b2] font-bold">Frequently Asked Questions</span>
         </div>
       </div>
 
@@ -202,8 +202,8 @@ export default async function FaqsPage() {
             
             {/* Left Column: Messaging */}
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a] bg-[#fef3c7] px-3.5 py-1.5 rounded-full">
-                <HelpCircle className="w-3.5 h-3.5 text-[#1e3a8a]" />
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1657b2] bg-[#fef3c7] px-3.5 py-1.5 rounded-full">
+                <HelpCircle className="w-3.5 h-3.5 text-[#1657b2]" />
                 <span>Knowledge Base & Buyer Guide</span>
               </div>
               <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-[-1.5px] text-[#0f172a] leading-[1.05]">
@@ -224,7 +224,7 @@ export default async function FaqsPage() {
                   <span className="text-xs font-bold text-[#0f172a]">FHA, VA & Conventional Loans</span>
                 </div>
                 <div className="flex items-center gap-2.5 bg-[#f8f9fa] p-3 rounded-xl border border-[#e2e8f0]">
-                  <Clock className="w-5 h-5 text-[#1e3a8a] shrink-0" />
+                  <Clock className="w-5 h-5 text-[#1657b2] shrink-0" />
                   <span className="text-xs font-bold text-[#0f172a]">50% Faster Build Timelines</span>
                 </div>
                 <div className="flex items-center gap-2.5 bg-[#f8f9fa] p-3 rounded-xl border border-[#e2e8f0]">
@@ -262,7 +262,7 @@ export default async function FaqsPage() {
                   </div>
                   <div className="text-[11px] text-gray-600 mt-0.5 flex items-center justify-between">
                     <span>Precision Factory Framing • Permanent Foundation</span>
-                    <span className="font-bold text-[#1e3a8a]">IRC Certified</span>
+                    <span className="font-bold text-[#1657b2]">IRC Certified</span>
                   </div>
                 </div>
               </div>
@@ -291,7 +291,7 @@ export default async function FaqsPage() {
       {/* Still Have Questions CTA */}
       <section className="py-14 bg-[#0f172a] text-white">
         <div className="wrap max-w-4xl text-center space-y-5">
-          <div className="w-12 h-12 rounded-full bg-[#60a5fa] text-[#0f172a] flex items-center justify-center mx-auto font-black shadow-md">
+          <div className="w-12 h-12 rounded-full bg-[#f7c61f] text-[#0f172a] flex items-center justify-center mx-auto font-black shadow-md">
             <MessageSquare className="w-5 h-5" />
           </div>
           <h2 className="text-2xl sm:text-4xl font-black tracking-tight">
@@ -303,7 +303,7 @@ export default async function FaqsPage() {
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link
               href="/contact"
-              className="bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-xl transition-all shadow-md flex items-center gap-2"
+              className="bg-[#1657b2] hover:bg-[#11448f] text-white font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-xl transition-all shadow-md flex items-center gap-2"
             >
               <span>Speak with a Modular Specialist</span>
               <ArrowRight className="w-4 h-4" />

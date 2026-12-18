@@ -33,7 +33,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const TITLE = "Budget House Kits & Affordable Home Packages | Installation Excluded | ModularCabins.com";
+const TITLE = "Budget House Kits & Affordable Home Packages | Installation Excluded | AffordableHomes.co";
 const DESCRIPTION =
   "Explore affordable budget house kits and DIY-friendly 2x6 timber-framed building shells. Designed for slab foundations with factory-direct savings. Follows Amish Built Cabins budget collection. On-site installation excluded.";
 const CANONICAL = getCanonicalUrl("/budget-house-kits");
@@ -51,10 +51,10 @@ export async function generateMetadata(): Promise<Metadata> {
     robots,
     alternates: { canonical: CANONICAL },
     openGraph: {
-      title: `${TITLE} | ModularCabins.com`,
+      title: `${TITLE} | AffordableHomes.co`,
       description: DESCRIPTION,
       url: CANONICAL,
-      siteName: "ModularCabins.com",
+      siteName: "AffordableHomes.co",
       images: [
         {
           url: HERO_IMAGE,
@@ -65,7 +65,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${TITLE} | ModularCabins.com`,
+      title: `${TITLE} | AffordableHomes.co`,
       description: DESCRIPTION,
       images: [HERO_IMAGE],
     },
@@ -190,7 +190,7 @@ export default async function BudgetHouseKitsPage() {
         <div className="wrap">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <span className="text-xs font-black uppercase tracking-widest text-[#1e3a8a]">
+              <span className="text-xs font-black uppercase tracking-widest text-[#1657b2]">
                 Explore Models
               </span>
               <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#0f172a] m-0">
@@ -211,7 +211,7 @@ export default async function BudgetHouseKitsPage() {
               <span className="text-gray-300 hidden sm:inline">•</span>
               <Link
                 href="/steel-house-kits"
-                className="text-xs sm:text-sm font-bold text-[#1e3a8a] hover:text-[#172554] hover:underline"
+                className="text-xs sm:text-sm font-bold text-[#1657b2] hover:text-[#11448f] hover:underline"
               >
                 Switch to Steel House Kits (Installed) →
               </Link>
@@ -232,7 +232,7 @@ export default async function BudgetHouseKitsPage() {
       <section className="py-16 sm:py-24 bg-white border-t border-b border-gray-100">
         <div className="wrap max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <span className="text-xs font-black uppercase tracking-widest text-[#1e3a8a] mb-2.5 block">
+            <span className="text-xs font-black uppercase tracking-widest text-[#1657b2] mb-2.5 block">
               Transparent Package Breakdown
             </span>
             <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#0f172a] mb-3">
@@ -245,9 +245,9 @@ export default async function BudgetHouseKitsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* 1 */}
-            <div className="p-7 sm:p-8 bg-white rounded-3xl border border-gray-100 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:border-[#60a5fa] transition-all duration-300 flex flex-col justify-between">
+            <div className="p-7 sm:p-8 bg-white rounded-3xl border border-gray-100 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:border-[#f7c61f] transition-all duration-300 flex flex-col justify-between">
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-[#fff8ed] text-[#1e3a8a] flex items-center justify-center mb-5 shadow-xs">
+                <div className="w-12 h-12 rounded-2xl bg-[#fff8ed] text-[#1657b2] flex items-center justify-center mb-5 shadow-xs">
                   <Layers className="w-6 h-6 stroke-[2]" />
                 </div>
                 <h3 className="text-base sm:text-lg font-black text-[#0f172a] mb-2.5">
@@ -260,9 +260,9 @@ export default async function BudgetHouseKitsPage() {
             </div>
 
             {/* 2 */}
-            <div className="p-7 sm:p-8 bg-white rounded-3xl border border-gray-100 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:border-[#60a5fa] transition-all duration-300 flex flex-col justify-between">
+            <div className="p-7 sm:p-8 bg-white rounded-3xl border border-gray-100 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:border-[#f7c61f] transition-all duration-300 flex flex-col justify-between">
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-[#fff8ed] text-[#1e3a8a] flex items-center justify-center mb-5 shadow-xs">
+                <div className="w-12 h-12 rounded-2xl bg-[#fff8ed] text-[#1657b2] flex items-center justify-center mb-5 shadow-xs">
                   <Home className="w-6 h-6 stroke-[2]" />
                 </div>
                 <h3 className="text-base sm:text-lg font-black text-[#0f172a] mb-2.5">
@@ -275,9 +275,9 @@ export default async function BudgetHouseKitsPage() {
             </div>
 
             {/* 3 */}
-            <div className="p-7 sm:p-8 bg-white rounded-3xl border border-gray-100 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:border-[#60a5fa] transition-all duration-300 flex flex-col justify-between">
+            <div className="p-7 sm:p-8 bg-white rounded-3xl border border-gray-100 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:border-[#f7c61f] transition-all duration-300 flex flex-col justify-between">
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-[#fff8ed] text-[#1e3a8a] flex items-center justify-center mb-5 shadow-xs">
+                <div className="w-12 h-12 rounded-2xl bg-[#fff8ed] text-[#1657b2] flex items-center justify-center mb-5 shadow-xs">
                   <ShieldCheck className="w-6 h-6 stroke-[2]" />
                 </div>
                 <h3 className="text-base sm:text-lg font-black text-[#0f172a] mb-2.5">
@@ -290,9 +290,9 @@ export default async function BudgetHouseKitsPage() {
             </div>
 
             {/* 4 */}
-            <div className="p-7 sm:p-8 bg-white rounded-3xl border border-gray-100 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:border-[#60a5fa] transition-all duration-300 flex flex-col justify-between">
+            <div className="p-7 sm:p-8 bg-white rounded-3xl border border-gray-100 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:border-[#f7c61f] transition-all duration-300 flex flex-col justify-between">
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-[#fff8ed] text-[#1e3a8a] flex items-center justify-center mb-5 shadow-xs">
+                <div className="w-12 h-12 rounded-2xl bg-[#fff8ed] text-[#1657b2] flex items-center justify-center mb-5 shadow-xs">
                   <Package className="w-6 h-6 stroke-[2]" />
                 </div>
                 <h3 className="text-base sm:text-lg font-black text-[#0f172a] mb-2.5">
@@ -305,9 +305,9 @@ export default async function BudgetHouseKitsPage() {
             </div>
 
             {/* 5 */}
-            <div className="p-7 sm:p-8 bg-white rounded-3xl border border-gray-100 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:border-[#60a5fa] transition-all duration-300 flex flex-col justify-between">
+            <div className="p-7 sm:p-8 bg-white rounded-3xl border border-gray-100 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:border-[#f7c61f] transition-all duration-300 flex flex-col justify-between">
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-[#fff8ed] text-[#1e3a8a] flex items-center justify-center mb-5 shadow-xs">
+                <div className="w-12 h-12 rounded-2xl bg-[#fff8ed] text-[#1657b2] flex items-center justify-center mb-5 shadow-xs">
                   <FileText className="w-6 h-6 stroke-[2]" />
                 </div>
                 <h3 className="text-base sm:text-lg font-black text-[#0f172a] mb-2.5">
@@ -341,7 +341,7 @@ export default async function BudgetHouseKitsPage() {
       <section className="py-12 sm:py-16 bg-[#f8f9fa] border-t border-gray-200">
         <div className="wrap max-w-4xl mx-auto">
           <div className="text-center mb-10">
-            <span className="text-xs font-black uppercase tracking-widest text-[#1e3a8a] mb-1.5 block">
+            <span className="text-xs font-black uppercase tracking-widest text-[#1657b2] mb-1.5 block">
               Common Questions
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-[#0f172a]">
@@ -356,7 +356,7 @@ export default async function BudgetHouseKitsPage() {
             {BUDGET_KIT_FAQS.map((faq, idx) => (
               <div key={idx} className="p-5 sm:p-6 bg-white rounded-2xl border border-gray-200/90 shadow-xs">
                 <h3 className="text-base sm:text-lg font-bold text-[#0f172a] mb-2 flex items-start gap-2.5">
-                  <span className="text-[#1e3a8a] font-black">Q:</span>
+                  <span className="text-[#1657b2] font-black">Q:</span>
                   <span>{faq.q}</span>
                 </h3>
                 <p className="text-xs sm:text-sm text-[#4b5563] leading-relaxed pl-6 m-0">

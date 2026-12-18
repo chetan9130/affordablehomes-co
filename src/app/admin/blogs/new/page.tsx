@@ -51,7 +51,7 @@ export default function AdminNewBlogPage() {
     content: "",
     featuredImage: "https://cdn.shopify.com/s/files/1/0897/2959/7756/files/newwow.jpg?v=1732341345",
     heroBackground: "",
-    author: "ModularCabins.com Editorial Team",
+    author: "AffordableHomes.co Editorial Team",
     publishedAt: new Date().toISOString().split("T")[0],
     status: "PUBLISHED",
     category: "Modular Cabins",
@@ -74,7 +74,7 @@ export default function AdminNewBlogPage() {
     qualityBadge: "Amish-Built Quality",
     // Pull Quote
     pullQuote: "A spacious, stylish, and affordable modular cabin — perfect for your forever home, vacation retreat, or rental property.",
-    pullQuoteAuthor: "ModularCabins.com Architectural Review",
+    pullQuoteAuthor: "AffordableHomes.co Architectural Review",
     // Custom Features
     customFeatures: [
       { title: "1,750 Sq Ft", desc: "Spacious layout with open-concept design and high volume ceilings." },
@@ -94,7 +94,7 @@ export default function AdminNewBlogPage() {
       ...prev,
       title: val,
       slug,
-      seoTitle: `${val} | ModularCabins.com`,
+      seoTitle: `${val} | AffordableHomes.co`,
       imageAltText: val,
     }));
   };
@@ -183,7 +183,7 @@ export default function AdminNewBlogPage() {
         <button
           type="submit"
           disabled={isSaving}
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#1657b2] hover:bg-[#11448f] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
         >
           {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           <span>Publish Article</span>
@@ -192,7 +192,7 @@ export default function AdminNewBlogPage() {
 
       {error && (
         <div className="p-4 rounded-xl bg-red-50 text-red-900 border border-red-200 text-xs font-semibold flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 shrink-0 text-[#1e3a8a]" />
+          <AlertCircle className="w-4 h-4 shrink-0 text-[#1657b2]" />
           <span>{error}</span>
         </div>
       )}
@@ -203,7 +203,7 @@ export default function AdminNewBlogPage() {
           {/* 1. Core Article Details */}
           <div className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
             <h2 className="text-sm font-serif font-bold text-[#0f172a] border-b border-[#e2e8f0] pb-3 flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-[#1e3a8a]" />
+              <BookOpen className="w-4 h-4 text-[#1657b2]" />
               <span>Article Details &amp; Headline</span>
             </h2>
 
@@ -215,7 +215,7 @@ export default function AdminNewBlogPage() {
                 value={form.title}
                 onChange={(e) => handleTitleChange(e.target.value)}
                 placeholder="e.g. New Home: Amish-Built Modular Cabin Tour &amp; Specs"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
 
@@ -227,7 +227,7 @@ export default function AdminNewBlogPage() {
                 value={form.slug}
                 onChange={(e) => setForm({ ...form, slug: e.target.value })}
                 placeholder="new-home"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] font-mono text-[11px] text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] font-mono text-[11px] text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
 
@@ -238,14 +238,14 @@ export default function AdminNewBlogPage() {
                 value={form.excerpt}
                 onChange={(e) => setForm({ ...form, excerpt: e.target.value, metaDescription: e.target.value })}
                 placeholder="Brief headline subtitle or overview..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
           </div>
 
           {/* 2. Article Introduction (Screenshot Section) */}
           <div className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
-            <div className="border-l-4 border-[#60a5fa] pl-3 flex items-center justify-between">
+            <div className="border-l-4 border-[#f7c61f] pl-3 flex items-center justify-between">
               <div>
                 <h2 className="text-sm font-serif font-bold text-[#0f172a]">
                   Article &amp; Resource Introduction
@@ -254,7 +254,7 @@ export default function AdminNewBlogPage() {
                   Appears at the very top of the article body under the &ldquo;Introduction&rdquo; headline.
                 </p>
               </div>
-              <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-50 text-[#1e3a8a] border border-amber-200">
+              <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-50 text-[#1657b2] border border-amber-200">
                 Introduction
               </span>
             </div>
@@ -270,7 +270,7 @@ export default function AdminNewBlogPage() {
                 placeholder={`The New Home is one of the most popular designs for families, vacation rentals, and full-time living. With 3 Bed, 2 Bath, and a spacious loft, this 1,750 Sq Ft modular cabin offers the perfect combination of rustic elegance and modern functionality.
 
 Amish-built with high-quality materials and expert craftsmanship, the New Home delivers timeless design, energy efficiency, and a comfortable open-concept layout — all at an incredible starting price of only $265,000.`}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] leading-relaxed"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] leading-relaxed"
               />
               <p className="text-[11px] text-[#475569] mt-1">
                 Leave empty to automatically generate from model title, specs, and price.
@@ -281,7 +281,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
           {/* 3. Key Specs & Ribbon Bar Settings */}
           <div className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
             <h2 className="text-sm font-serif font-bold text-[#0f172a] border-b border-[#e2e8f0] pb-3 flex items-center gap-2">
-              <Sliders className="w-4 h-4 text-[#1e3a8a]" />
+              <Sliders className="w-4 h-4 text-[#1657b2]" />
               <span>Model Specs &amp; Ribbon Bar (Appears on Hero &amp; Sidebar)</span>
             </h2>
 
@@ -293,7 +293,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                   value={form.sqft}
                   onChange={(e) => setForm({ ...form, sqft: e.target.value })}
                   placeholder="e.g. 1,750 Sq Ft"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -304,7 +304,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                   value={form.bedrooms}
                   onChange={(e) => setForm({ ...form, bedrooms: e.target.value })}
                   placeholder="e.g. 3 Bed"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -315,7 +315,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                   value={form.bathrooms}
                   onChange={(e) => setForm({ ...form, bathrooms: e.target.value })}
                   placeholder="e.g. 2 Bath"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -326,7 +326,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                   value={form.stories}
                   onChange={(e) => setForm({ ...form, stories: e.target.value })}
                   placeholder="e.g. 1 Story"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -337,7 +337,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                   value={form.price}
                   onChange={(e) => setForm({ ...form, price: e.target.value })}
                   placeholder="e.g. $265,000"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-bold text-[#1e3a8a] focus:bg-white focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-bold text-[#1657b2] focus:bg-white focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -348,7 +348,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                   value={form.buildingStyle}
                   onChange={(e) => setForm({ ...form, buildingStyle: e.target.value })}
                   placeholder="e.g. Prefab Modular Home"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -359,7 +359,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                   value={form.buildType}
                   onChange={(e) => setForm({ ...form, buildType: e.target.value })}
                   placeholder="e.g. Modular / Prefab"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -370,7 +370,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                   value={form.qualityBadge}
                   onChange={(e) => setForm({ ...form, qualityBadge: e.target.value })}
                   placeholder="e.g. Amish-Built Quality"
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] focus:bg-white focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -380,7 +380,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                   id="hasLoft"
                   checked={Boolean(form.hasLoft)}
                   onChange={(e) => setForm({ ...form, hasLoft: e.target.checked })}
-                  className="w-4 h-4 text-[#60a5fa] rounded-md border-gray-300 focus:ring-[#60a5fa] cursor-pointer"
+                  className="w-4 h-4 text-[#f7c61f] rounded-md border-gray-300 focus:ring-[#f7c61f] cursor-pointer"
                 />
                 <label htmlFor="hasLoft" className="text-xs font-bold text-[#0f172a] cursor-pointer">
                   Loft Included in Model
@@ -392,7 +392,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
           {/* 3. Editorial Pull Quote Card */}
           <div className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
             <h2 className="text-sm font-serif font-bold text-[#0f172a] border-b border-[#e2e8f0] pb-3 flex items-center gap-2">
-              <Quote className="w-4 h-4 text-[#1e3a8a]" />
+              <Quote className="w-4 h-4 text-[#1657b2]" />
               <span>Editorial Highlight / Pull Quote</span>
             </h2>
 
@@ -403,7 +403,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 value={form.pullQuote}
                 onChange={(e) => setForm({ ...form, pullQuote: e.target.value })}
                 placeholder="e.g. A spacious, stylish, and affordable modular cabin — perfect for your forever home, vacation retreat, or rental property."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] italic focus:bg-white focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] italic focus:bg-white focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
 
@@ -413,8 +413,8 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 type="text"
                 value={form.pullQuoteAuthor}
                 onChange={(e) => setForm({ ...form, pullQuoteAuthor: e.target.value })}
-                placeholder="e.g. ModularCabins.com Architectural Review"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#60a5fa]"
+                placeholder="e.g. AffordableHomes.co Architectural Review"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
           </div>
@@ -428,7 +428,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
               <button
                 type="button"
                 onClick={handleAddFeature}
-                className="text-xs font-bold text-[#1e3a8a] hover:text-[#172554] flex items-center gap-1 cursor-pointer"
+                className="text-xs font-bold text-[#1657b2] hover:text-[#11448f] flex items-center gap-1 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Feature Card</span>
@@ -459,14 +459,14 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                     value={feat.title}
                     onChange={(e) => handleUpdateFeature(idx, "title", e.target.value)}
                     placeholder="Feature title (e.g. 1,750 Sq Ft)"
-                    className="w-full px-2.5 py-1.5 rounded-lg border border-[#d5d9e0] bg-white text-xs font-bold text-[#0f172a] focus:ring-2 focus:ring-[#60a5fa]"
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-[#d5d9e0] bg-white text-xs font-bold text-[#0f172a] focus:ring-2 focus:ring-[#f7c61f]"
                   />
                   <textarea
                     rows={2}
                     value={feat.desc}
                     onChange={(e) => handleUpdateFeature(idx, "desc", e.target.value)}
                     placeholder="Short description..."
-                    className="w-full px-2.5 py-1.5 rounded-lg border border-[#d5d9e0] bg-white text-[11px] text-[#4b5563] focus:ring-2 focus:ring-[#60a5fa]"
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-[#d5d9e0] bg-white text-[11px] text-[#4b5563] focus:ring-2 focus:ring-[#f7c61f]"
                   />
                 </div>
               ))}
@@ -484,7 +484,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
               value={form.content}
               onChange={(e) => setForm({ ...form, content: e.target.value })}
               placeholder="Write detailed paragraphs, model walkthroughs, room descriptions, bullet points..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] font-mono text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] font-mono text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
             />
             <p className="text-[11px] text-[#475569]">
               Tip: Standard paragraphs, HTML tags (&lt;p&gt;, &lt;h2&gt;, &lt;ul&gt;, &lt;li&gt;), and markdown are automatically formatted with responsive typography.
@@ -494,7 +494,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
           {/* 6. SEO Metadata */}
           <div className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
             <div className="flex items-center gap-2 text-sm font-serif font-bold text-[#0f172a] border-b border-[#e2e8f0] pb-3">
-              <Search className="w-4 h-4 text-[#1e3a8a]" />
+              <Search className="w-4 h-4 text-[#1657b2]" />
               <span>SEO &amp; Search Engine Optimization</span>
             </div>
 
@@ -509,7 +509,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 type="text"
                 value={form.seoTitle}
                 onChange={(e) => setForm({ ...form, seoTitle: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
 
@@ -524,7 +524,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 rows={2}
                 value={form.metaDescription}
                 onChange={(e) => setForm({ ...form, metaDescription: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
           </div>
@@ -542,7 +542,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
               <select
                 value={form.status}
                 onChange={(e) => setForm({ ...form, status: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] cursor-pointer"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] cursor-pointer"
               >
                 <option value="PUBLISHED">Published (Live on Site)</option>
                 <option value="DRAFT">Draft</option>
@@ -551,7 +551,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
 
             <div>
               <label className="block text-xs font-bold text-[#0f172a] mb-1.5 flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-[#1e3a8a]" />
+                <Calendar className="w-3.5 h-3.5 text-[#1657b2]" />
                 <span>Publication Date</span>
               </label>
               <input
@@ -559,7 +559,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 required
                 value={form.publishedAt}
                 onChange={(e) => setForm({ ...form, publishedAt: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] cursor-pointer"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] cursor-pointer"
               />
               <p className="text-[10px] text-[#475569] mt-1">
                 Sets the display date and chronological sorting on the live website.
@@ -571,7 +571,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
               <select
                 value={form.category}
                 onChange={(e) => setForm({ ...form, category: e.target.value, categories: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] cursor-pointer mb-2"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] cursor-pointer mb-2"
               >
                 {POPULAR_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -584,7 +584,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 value={form.categories}
                 onChange={(e) => setForm({ ...form, categories: e.target.value, category: e.target.value.split(",")[0]?.trim() || "Modular Cabins" })}
                 placeholder="Or custom category name..."
-                className="w-full px-3.5 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
 
@@ -594,7 +594,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 type="text"
                 value={form.author}
                 onChange={(e) => setForm({ ...form, author: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
 
@@ -605,7 +605,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 value={form.tags}
                 onChange={(e) => setForm({ ...form, tags: e.target.value })}
                 placeholder="Modular Cabins, Prefab, Price Guide"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
           </div>
@@ -613,7 +613,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
           {/* Media & Video */}
           <div className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-5">
             <h3 className="text-sm font-serif font-bold text-[#0f172a] border-b border-[#e2e8f0] pb-3 flex items-center gap-2">
-              <ImageIcon className="w-4 h-4 text-[#1e3a8a]" />
+              <ImageIcon className="w-4 h-4 text-[#1657b2]" />
               <span>Media &amp; Video Tour</span>
             </h3>
 
@@ -628,7 +628,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
 
             <div>
               <label className="block text-xs font-bold text-[#0f172a] mb-1.5 flex items-center gap-1.5">
-                <Video className="w-3.5 h-3.5 text-[#1e3a8a]" />
+                <Video className="w-3.5 h-3.5 text-[#1657b2]" />
                 <span>Embedded YouTube Video Tour URL</span>
               </label>
               <input
@@ -636,7 +636,7 @@ Amish-built with high-quality materials and expert craftsmanship, the New Home d
                 value={form.embeddedVideoUrl}
                 onChange={(e) => setForm({ ...form, embeddedVideoUrl: e.target.value })}
                 placeholder="https://youtube.com/watch?v=..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
           </div>

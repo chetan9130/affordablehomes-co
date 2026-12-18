@@ -24,7 +24,7 @@ export default function HomeTestimonialsSection({ initialReviews }: HomeTestimon
       <div className="wrap">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-4 mb-5 sm:mb-8">
           <div>
-            <h2 className="text-xl xs:text-2xl sm:text-4xl font-black tracking-[-1px] sm:tracking-[-1.3px] text-[#0f172a] m-0">
+            <h2 className="text-xl xs:text-2xl sm:text-4xl font-black tracking-[-1px] sm:tracking-[-1.3px] text-[#1657b2] m-0">
               What Our <em>Customers Say</em>
             </h2>
             <p className="text-xs sm:text-base text-[#475569] mt-1 sm:mt-1.5 mb-0">
@@ -33,7 +33,7 @@ export default function HomeTestimonialsSection({ initialReviews }: HomeTestimon
           </div>
           <Link
             href="/contact"
-            className="text-[#1e3a8a] hover:text-[#172554] font-extrabold text-xs sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto"
+            className="text-[#1657b2] hover:text-[#11448f] font-extrabold text-xs sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto"
           >
             Contact Our Team →
           </Link>
@@ -47,7 +47,7 @@ export default function HomeTestimonialsSection({ initialReviews }: HomeTestimon
               className="card p-4 sm:p-6 flex flex-col justify-between bg-white hover:-translate-y-1 transition-all"
             >
               <div>
-                <div className="text-[#60a5fa] text-xl font-bold tracking-wider mb-3">
+                <div className="text-[#f5b811] text-xl font-bold tracking-wider mb-3">
                   {rev.stars}
                 </div>
                 <p className="text-sm sm:text-base text-[#0f172a] font-medium leading-relaxed italic mb-4">

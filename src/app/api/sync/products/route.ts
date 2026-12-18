@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 /**
  * Centralized Multi-Store Product Synchronization Endpoint (Client Requirement #19)
  * Synchronizes product additions, modifications, and deletions between
- * ModularCabins.com, PrefabHome.com, and AmishBuiltCabins.com.
+ * AffordableHomes.co, PrefabHome.com, and AmishBuiltCabins.com.
  */
 export async function POST(request: NextRequest) {
   try {
@@ -54,7 +54,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({
           success: true,
           skipped: true,
-          message: "Product excluded for ModularCabins.com based on targetWebsites filter.",
+          message: "Product excluded for AffordableHomes.co based on targetWebsites filter.",
         });
       }
     }
@@ -126,8 +126,8 @@ export async function POST(request: NextRequest) {
       bathrooms: Number(product.bathrooms) || 0,
       stories: Number(product.stories) || 1,
       startingPrice: Number(product.startingPrice || product.price) || 0,
-      primaryImage: product.primaryImage || product.image || "/modularcabins-logo.png",
-      image: product.image || product.primaryImage || "/modularcabins-logo.png",
+      primaryImage: product.primaryImage || product.image || "/affordablehomes-logo.png",
+      image: product.image || product.primaryImage || "/affordablehomes-logo.png",
       gallery: Array.isArray(product.gallery) ? product.gallery : [],
       features: Array.isArray(product.features) ? product.features : [],
       specs: Array.isArray(product.specs) ? product.specs : [],
@@ -170,7 +170,7 @@ export async function POST(request: NextRequest) {
       handle: synchronizedRecord.handle,
       title: synchronizedRecord.title,
       timestamp: new Date().toISOString(),
-      synchronizedTo: ["ModularCabins.com"],
+      synchronizedTo: ["AffordableHomes.co"],
     });
   } catch (errorCause: unknown) {
       const error = normalizeError(errorCause);

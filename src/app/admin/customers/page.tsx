@@ -136,7 +136,7 @@ export default function AdminCustomersPage() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#60a5fa]">
+          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#f7c61f]">
             <Users className="w-4 h-4" />
             <span>Ecommerce CRM</span>
           </div>
@@ -154,7 +154,7 @@ export default function AdminCustomersPage() {
             download
             className="inline-flex items-center gap-1.5 bg-white hover:bg-gray-50 text-[#0f172a] border border-gray-300 font-bold text-xs px-4 py-2.5 rounded-xl shadow-xs transition-colors"
           >
-            <Download className="w-4 h-4 text-[#1e3a8a]" />
+            <Download className="w-4 h-4 text-[#1657b2]" />
             <span>Export CSV</span>
           </a>
           <button
@@ -180,7 +180,7 @@ export default function AdminCustomersPage() {
           </div>
           <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-xs space-y-1">
             <div className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">Paying Customers</div>
-            <div className="text-2xl font-black text-[#1e3a8a]">{metrics.purchasers}</div>
+            <div className="text-2xl font-black text-[#1657b2]">{metrics.purchasers}</div>
           </div>
           <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-xs space-y-1">
             <div className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">Active Status</div>
@@ -198,7 +198,7 @@ export default function AdminCustomersPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name, email, or phone..."
-            className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-2 text-xs text-[#0f172a] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#60a5fa]"
+            className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-2 text-xs text-[#0f172a] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#f7c61f]"
           />
         </form>
 
@@ -206,7 +206,7 @@ export default function AdminCustomersPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs text-[#0f172a] focus:outline-none focus:border-[#60a5fa]"
+            className="bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs text-[#0f172a] focus:outline-none focus:border-[#f7c61f]"
           >
             <option value="ALL">All Account Statuses</option>
             <option value="ACTIVE">Active Only</option>
@@ -216,7 +216,7 @@ export default function AdminCustomersPage() {
           <select
             value={verifiedFilter}
             onChange={(e) => setVerifiedFilter(e.target.value)}
-            className="bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs text-[#0f172a] focus:outline-none focus:border-[#60a5fa]"
+            className="bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs text-[#0f172a] focus:outline-none focus:border-[#f7c61f]"
           >
             <option value="ALL">All Verification States</option>
             <option value="VERIFIED">Verified Only</option>
@@ -228,7 +228,7 @@ export default function AdminCustomersPage() {
       {/* Customers Table */}
       {isLoading ? (
         <div className="py-20 flex flex-col items-center justify-center text-gray-500 space-y-2">
-          <Loader2 className="w-6 h-6 animate-spin text-[#60a5fa]" />
+          <Loader2 className="w-6 h-6 animate-spin text-[#f7c61f]" />
           <span className="text-xs font-mono font-bold">Loading Customers...</span>
         </div>
       ) : customers.length === 0 ? (
@@ -299,7 +299,7 @@ export default function AdminCustomersPage() {
                       <div className="font-bold text-[#0f172a]">
                         {c.orderCount || 0} {c.orderCount === 1 ? "order" : "orders"}
                       </div>
-                      <div className="text-[11px] font-black text-[#1e3a8a]">
+                      <div className="text-[11px] font-black text-[#1657b2]">
                         ${Number(c.ltv || 0).toLocaleString()} USD LTV
                       </div>
                     </td>
@@ -321,7 +321,7 @@ export default function AdminCustomersPage() {
                         )}
                         <Link
                           href={`/admin/customers/${c.id}`}
-                          className="inline-flex items-center gap-1 font-black text-xs text-[#1e3a8a] hover:text-[#172554] hover:underline"
+                          className="inline-flex items-center gap-1 font-black text-xs text-[#1657b2] hover:text-[#11448f] hover:underline"
                         >
                           <span>Manage</span>
                           <ArrowRight className="w-3.5 h-3.5" />

@@ -9,8 +9,8 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("shipping-delivery-policy");
-  const title = page?.seoTitle || "Shipping & Delivery Policy | ModularCabins.com";
-  const description = page?.metaDescription || "Review ModularCabins.com's Shipping & Delivery Policy detailing oversized transport, state DOT permits, escort requirements, and delivery day staging.";
+  const title = page?.seoTitle || "Shipping & Delivery Policy | AffordableHomes.co";
+  const description = page?.metaDescription || "Review AffordableHomes.co's Shipping & Delivery Policy detailing oversized transport, state DOT permits, escort requirements, and delivery day staging.";
   const canonical = getCanonicalUrl("/shipping-delivery-policy");
 
   return {
@@ -21,15 +21,15 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "ModularCabins.com",
-      images: [{ url: "/modularcabins-logo.png", alt: "Shipping & Delivery Policy" }],
+      siteName: "AffordableHomes.co",
+      images: [{ url: "/affordablehomes-logo.png", alt: "Shipping & Delivery Policy" }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/modularcabins-logo.png"],
+      images: ["/affordablehomes-logo.png"],
     },
   };
 }
@@ -50,22 +50,22 @@ export default async function ShippingDeliveryPolicyPage() {
         <div className="wrap py-3 text-xs text-[#475569] flex items-center gap-2">
           <Link href="/" className="hover:text-[#0f172a] transition-colors">Home</Link>
           <span>/</span>
-          <span className="text-[#1e3a8a] font-bold">Shipping & Delivery Policy</span>
+          <span className="text-[#1657b2] font-bold">Shipping & Delivery Policy</span>
         </div>
       </div>
 
       {/* Hero Header */}
       <section className="py-10 sm:py-14 bg-gradient-to-b from-[#f8f9fa] to-white border-b border-[#e2e8f0]">
         <div className="wrap max-w-4xl">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a] mb-3 bg-[#fef3c7] px-3 py-1 rounded-full">
-            <Truck className="w-3.5 h-3.5 text-[#1e3a8a]" />
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1657b2] mb-3 bg-[#fef3c7] px-3 py-1 rounded-full">
+            <Truck className="w-3.5 h-3.5 text-[#1657b2]" />
             <span>Transport Standards & Freight Terms</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-[-1.5px] text-[#0f172a]">
             Shipping & Delivery Policy
           </h1>
           <p className="mt-2 text-xs sm:text-sm text-[#475569]">
-            Last Updated: {lastUpdated} • ModularCabins.com
+            Last Updated: {lastUpdated} • AffordableHomes.co
           </p>
         </div>
       </section>
@@ -75,7 +75,7 @@ export default async function ShippingDeliveryPolicyPage() {
         <div className="wrap max-w-4xl space-y-8 text-xs sm:text-sm text-[#374151] leading-relaxed">
           <div className="p-4 sm:p-5 rounded-[14px] bg-[#f8f9fa] border border-[#e2e8f0]">
             <p className="font-medium text-[#0f172a]">
-              ModularCabins.com coordinates freight transport of modular residences and building kits across the continental United States. This policy outlines transport responsibilities, oversize DOT permits, site accessibility requirements, and delivery day staging protocols.
+              AffordableHomes.co coordinates freight transport of modular residences and building kits across the continental United States. This policy outlines transport responsibilities, oversize DOT permits, site accessibility requirements, and delivery day staging protocols.
             </p>
           </div>
 
@@ -134,8 +134,8 @@ export default async function ShippingDeliveryPolicyPage() {
               6. Freight Questions & Support
             </h2>
             <div className="p-4 bg-[#f8f9fa] rounded-[12px] border border-[#e2e8f0] space-y-1 text-xs">
-              <div className="font-bold text-[#0f172a]">ModularCabins.com Logistics Dispatch</div>
-              <div>Email: <a href="mailto:amishbuiltbuildings@gmail.com" className="text-[#1e3a8a]">amishbuiltbuildings@gmail.com</a></div>
+              <div className="font-bold text-[#0f172a]">AffordableHomes.co Logistics Dispatch</div>
+              <div>Email: <a href="mailto:amishbuiltbuildings@gmail.com" className="text-[#1657b2]">amishbuiltbuildings@gmail.com</a></div>
               <div>Direct Dispatch Hotline: +1 (812) 595-4033</div>
             </div>
           </div>

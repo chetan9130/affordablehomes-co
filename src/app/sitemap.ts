@@ -23,7 +23,7 @@ function parseValidDate(dateVal?: any): Date | undefined {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = PRODUCTION_CANONICAL_HOST || "https://modularcabins.com";
+  const baseUrl = PRODUCTION_CANONICAL_HOST || "https://affordablehomes.co";
 
   // 1. Static Core Landing Pages
   const staticRoutes: MetadataRoute.Sitemap = [

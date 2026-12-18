@@ -170,8 +170,8 @@ function VerifyEmailInner() {
       {/* Brand */}
       <Link href="/" className="inline-block hover:opacity-90 transition-opacity">
         <Image
-          src="/modularcabins-logo.png"
-          alt="ModularCabins.com"
+          src="/affordablehomes-logo.png"
+          alt="AffordableHomes.co"
           width={280}
           height={60}
           className="h-11 sm:h-12 w-auto mx-auto object-contain"
@@ -182,7 +182,7 @@ function VerifyEmailInner() {
       {/* STATE 1: Verifying in progress */}
       {status === "VERIFYING" && (
         <div className="py-8 space-y-4 animate-in fade-in">
-          <Loader2 className="w-12 h-12 animate-spin text-[#60a5fa] mx-auto" />
+          <Loader2 className="w-12 h-12 animate-spin text-[#f7c61f] mx-auto" />
           <h2 className="text-2xl font-black text-[#0f172a]">Verifying Your Email...</h2>
           <p className="text-xs sm:text-sm text-gray-500 max-w-xs mx-auto">
             Please wait while we confirm your security verification token.
@@ -206,7 +206,7 @@ function VerifyEmailInner() {
           </div>
           <Link
             href="/account?verified=true"
-            className="inline-flex items-center gap-2 bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-sm px-8 py-3.5 rounded-xl shadow-lg transition-all"
+            className="inline-flex items-center gap-2 bg-[#1657b2] hover:bg-[#11448f] text-white font-black text-sm px-8 py-3.5 rounded-xl shadow-lg transition-all"
           >
             <span>Enter Customer Portal</span>
             <ArrowRight className="w-4 h-4" />
@@ -218,7 +218,7 @@ function VerifyEmailInner() {
       {(status === "INITIAL" || status === "ERROR") && (
         <div className="space-y-6">
           {/* Header Icon */}
-          <div className="w-16 h-16 rounded-3xl bg-amber-50 border border-amber-200 text-[#1e3a8a] flex items-center justify-center mx-auto">
+          <div className="w-16 h-16 rounded-3xl bg-amber-50 border border-amber-200 text-[#1657b2] flex items-center justify-center mx-auto">
             <Mail className="w-8 h-8" />
           </div>
 
@@ -275,7 +275,7 @@ function VerifyEmailInner() {
               </p>
               <Link
                 href={devDirectUrl}
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-xs py-2.5 px-4 rounded-xl shadow-sm transition-all"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#1657b2] hover:bg-[#11448f] text-white font-black text-xs py-2.5 px-4 rounded-xl shadow-sm transition-all"
               >
                 <span>Verify Account Now (Local Dev)</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -298,7 +298,7 @@ function VerifyEmailInner() {
                 placeholder="Enter your registered email"
                 value={targetEmail}
                 onChange={(e) => setTargetEmail(e.target.value)}
-                className="w-full bg-white border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#60a5fa]"
+                className="w-full bg-white border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs text-[#0f172a] focus:outline-none focus:border-[#f7c61f]"
               />
             )}
 
@@ -310,7 +310,7 @@ function VerifyEmailInner() {
             >
               {isResending ? (
                 <>
-                  <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#60a5fa]" />
+                  <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#f7c61f]" />
                   <span>Sending fresh link...</span>
                 </>
               ) : cooldownSeconds > 0 ? (
@@ -320,7 +320,7 @@ function VerifyEmailInner() {
                 </>
               ) : (
                 <>
-                  <Send className="w-3.5 h-3.5 text-[#60a5fa]" />
+                  <Send className="w-3.5 h-3.5 text-[#f7c61f]" />
                   <span>Resend Verification Email</span>
                 </>
               )}
@@ -346,11 +346,11 @@ function VerifyEmailInner() {
                 value={manualToken}
                 onChange={(e) => setManualToken(e.target.value)}
                 placeholder="Paste token here..."
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-mono text-[#0f172a] focus:outline-none focus:border-[#60a5fa]"
+                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-xs font-mono text-[#0f172a] focus:outline-none focus:border-[#f7c61f]"
               />
               <button
                 type="submit"
-                className="w-full bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-xs py-2.5 rounded-xl transition-all cursor-pointer"
+                className="w-full bg-[#1657b2] hover:bg-[#11448f] text-white font-black text-xs py-2.5 rounded-xl transition-all cursor-pointer"
               >
                 Submit Token
               </button>
@@ -362,7 +362,7 @@ function VerifyEmailInner() {
             <Link href="/account/login" className="text-gray-500 hover:text-[#0f172a] font-medium">
               ← Back to Sign In
             </Link>
-            <Link href="/signup" className="text-[#1e3a8a] font-bold hover:underline">
+            <Link href="/signup" className="text-[#1657b2] font-bold hover:underline">
               Create another account →
             </Link>
           </div>
@@ -372,7 +372,7 @@ function VerifyEmailInner() {
       {/* Security Footer */}
       <div className="flex items-center justify-center gap-1.5 text-[11px] text-gray-400 text-center pt-2">
         <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-        <span>ModularCabins.com Identity Security Protocol</span>
+        <span>AffordableHomes.co Identity Security Protocol</span>
       </div>
     </div>
   );

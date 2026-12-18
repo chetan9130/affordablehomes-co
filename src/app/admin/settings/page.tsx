@@ -205,7 +205,7 @@ export default function AdminSettingsPage() {
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center py-28 text-[#475569] space-y-3">
-        <Loader2 className="w-8 h-8 animate-spin text-[#60a5fa]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#f7c61f]" />
         <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#0f172a]">
           Loading Global Configuration...
         </span>
@@ -218,7 +218,7 @@ export default function AdminSettingsPage() {
       {/* Top Sticky/Fixed Header Action Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e2e8f0] pb-5">
         <div>
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[#172554] text-[11px] font-black uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[#11448f] text-[11px] font-black uppercase tracking-wider mb-2">
             <Globe className="w-3.5 h-3.5" />
             <span>Site-Wide Global Settings</span>
           </div>
@@ -246,7 +246,7 @@ export default function AdminSettingsPage() {
             id="save-settings-btn"
             type="submit"
             disabled={isSaving}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#1657b2] hover:bg-[#11448f] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
           >
             {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             <span>{isSaving ? "Saving..." : "Save Settings"}</span>
@@ -283,7 +283,7 @@ export default function AdminSettingsPage() {
         {/* 1. Branding Section */}
         <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-5">
           <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#0f172a] border-b border-[#e2e8f0] pb-3 font-mono">
-            <Building className="w-4 h-4 text-[#1e3a8a]" />
+            <Building className="w-4 h-4 text-[#1657b2]" />
             <span>Company Branding</span>
           </div>
 
@@ -293,8 +293,8 @@ export default function AdminSettingsPage() {
               type="text"
               value={settings.companyName || ""}
               onChange={(e) => setSettings({ ...settings, companyName: e.target.value })}
-              placeholder="e.g. ModularCabins.com"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium"
+              placeholder="e.g. AffordableHomes.co"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] font-medium"
             />
           </div>
 
@@ -337,13 +337,13 @@ export default function AdminSettingsPage() {
                     const v = Math.min(96, Math.max(28, Number(e.target.value) || 56));
                     setSettings({ ...settings, logoSize: v });
                   }}
-                  className="w-16 px-2 py-1 text-right rounded-lg border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-bold text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-16 px-2 py-1 text-right rounded-lg border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-bold text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                 />
                 <span className="text-xs font-semibold text-[#475569]">px</span>
                 <button
                   type="button"
                   onClick={() => setSettings({ ...settings, logoSize: 80 })}
-                  className="text-[11px] font-bold text-[#1e3a8a] hover:underline cursor-pointer"
+                  className="text-[11px] font-bold text-[#1657b2] hover:underline cursor-pointer"
                 >
                   Reset
                 </button>
@@ -358,7 +358,7 @@ export default function AdminSettingsPage() {
               step={2}
               value={Number(settings.logoSize) || 80}
               onChange={(e) => setSettings({ ...settings, logoSize: Number(e.target.value) })}
-              className="w-full accent-[#60a5fa] cursor-pointer"
+              className="w-full accent-[#f7c61f] cursor-pointer"
             />
 
             <div className="flex flex-wrap items-center gap-2">
@@ -376,8 +376,8 @@ export default function AdminSettingsPage() {
                     onClick={() => setSettings({ ...settings, logoSize: preset.size })}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
                       active
-                        ? "bg-[#0f172a] text-[#60a5fa] border-[#0f172a]"
-                        : "bg-[#f8f9fa] text-[#4b5563] border-[#e2e8f0] hover:border-[#60a5fa]"
+                        ? "bg-[#0f172a] text-[#f7c61f] border-[#0f172a]"
+                        : "bg-[#f8f9fa] text-[#4b5563] border-[#e2e8f0] hover:border-[#f7c61f]"
                     }`}
                   >
                     {preset.label}
@@ -393,7 +393,7 @@ export default function AdminSettingsPage() {
               </span>
               <div className="bg-white rounded-lg border border-[#e2e8f0] px-4 py-3 flex items-center min-h-[76px] overflow-x-auto">
                 <img
-                  src={settings.logoUrl || "/modularcabins-logo.png"}
+                  src={settings.logoUrl || "/affordablehomes-logo.png"}
                   alt={settings.companyName || "Company Logo Preview"}
                   style={{ height: `${Number(settings.logoSize) || 80}px`, width: "auto" }}
                   className="object-contain transition-all duration-150"
@@ -406,7 +406,7 @@ export default function AdminSettingsPage() {
         {/* 2. Direct Contact Channels */}
         <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-5">
           <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#0f172a] border-b border-[#e2e8f0] pb-3 font-mono">
-            <Phone className="w-4 h-4 text-[#1e3a8a]" />
+            <Phone className="w-4 h-4 text-[#1657b2]" />
             <span>Direct Contact Information</span>
           </div>
 
@@ -417,7 +417,7 @@ export default function AdminSettingsPage() {
               value={settings.phone || ""}
               onChange={(e) => setSettings({ ...settings, phone: e.target.value })}
               placeholder="e.g. +1 (812) 595-4033"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] font-medium"
             />
             <p className="text-[11px] text-[#475569] mt-1">Displayed prominently in navbar header, footer, and quote pages.</p>
           </div>
@@ -429,7 +429,7 @@ export default function AdminSettingsPage() {
               value={settings.email || ""}
               onChange={(e) => setSettings({ ...settings, email: e.target.value })}
               placeholder="amishbuiltbuildings@gmail.com"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] font-medium"
             />
           </div>
 
@@ -440,7 +440,7 @@ export default function AdminSettingsPage() {
               value={settings.address || ""}
               onChange={(e) => setSettings({ ...settings, address: e.target.value })}
               placeholder="e.g. Factory Headquarters, IN & Nationwide Delivery"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] font-medium"
             />
           </div>
         </div>
@@ -449,7 +449,7 @@ export default function AdminSettingsPage() {
         <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-5">
           <div className="flex items-center justify-between border-b border-[#e2e8f0] pb-3">
             <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#0f172a] font-mono">
-              <Megaphone className="w-4 h-4 text-[#1e3a8a]" />
+              <Megaphone className="w-4 h-4 text-[#1657b2]" />
               <span>Announcement Top Bar</span>
             </div>
             <label className="flex items-center gap-2 text-xs font-bold text-[#0f172a] cursor-pointer">
@@ -457,7 +457,7 @@ export default function AdminSettingsPage() {
                 type="checkbox"
                 checked={!!settings.announcementEnabled}
                 onChange={(e) => setSettings({ ...settings, announcementEnabled: e.target.checked })}
-                className="w-4 h-4 text-[#1e3a8a] rounded-sm focus:ring-[#60a5fa]"
+                className="w-4 h-4 text-[#1657b2] rounded-sm focus:ring-[#f7c61f]"
               />
               <span>Banner Active</span>
             </label>
@@ -470,7 +470,7 @@ export default function AdminSettingsPage() {
               value={settings.announcementText || ""}
               onChange={(e) => setSettings({ ...settings, announcementText: e.target.value })}
               placeholder="Direct Factory Modular & Prefab Home Builder • 2026 Models Released"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] font-medium"
             />
           </div>
 
@@ -481,7 +481,7 @@ export default function AdminSettingsPage() {
               value={settings.announcementLink || ""}
               onChange={(e) => setSettings({ ...settings, announcementLink: e.target.value })}
               placeholder="/buildings"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] font-medium"
             />
           </div>
         </div>
@@ -489,7 +489,7 @@ export default function AdminSettingsPage() {
         {/* 4. Social Media Channels */}
         <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-5">
           <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#0f172a] border-b border-[#e2e8f0] pb-3 font-mono">
-            <LinkIcon className="w-4 h-4 text-[#1e3a8a]" />
+            <LinkIcon className="w-4 h-4 text-[#1657b2]" />
             <span>Social Media Channels</span>
           </div>
 
@@ -505,8 +505,8 @@ export default function AdminSettingsPage() {
                     socialLinks: { ...settings.socialLinks, facebook: e.target.value },
                   })
                 }
-                placeholder="https://facebook.com/modularcabins"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium"
+                placeholder="https://facebook.com/affordablehomes"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] font-medium"
               />
             </div>
 
@@ -521,8 +521,8 @@ export default function AdminSettingsPage() {
                     socialLinks: { ...settings.socialLinks, instagram: e.target.value },
                   })
                 }
-                placeholder="https://instagram.com/modularcabins"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium"
+                placeholder="https://instagram.com/affordablehomes"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] font-medium"
               />
             </div>
 
@@ -537,8 +537,8 @@ export default function AdminSettingsPage() {
                     socialLinks: { ...settings.socialLinks, youtube: e.target.value },
                   })
                 }
-                placeholder="https://youtube.com/@modularcabins"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium"
+                placeholder="https://youtube.com/@affordablehomes"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] font-medium"
               />
             </div>
 
@@ -553,8 +553,8 @@ export default function AdminSettingsPage() {
                     socialLinks: { ...settings.socialLinks, tiktok: e.target.value },
                   })
                 }
-                placeholder="https://tiktok.com/@modularcabins"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium"
+                placeholder="https://tiktok.com/@affordablehomes"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] font-medium"
               />
             </div>
 
@@ -570,7 +570,7 @@ export default function AdminSettingsPage() {
                   })
                 }
                 placeholder="https://x.com/modularcabins"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] font-medium"
               />
             </div>
 
@@ -586,7 +586,7 @@ export default function AdminSettingsPage() {
                   })
                 }
                 placeholder="https://linkedin.com/company/modularcabins"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] font-medium"
               />
             </div>
           </div>
@@ -595,7 +595,7 @@ export default function AdminSettingsPage() {
         {/* 5. Footer Narrative / Bio */}
         <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-5 lg:col-span-2">
           <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#0f172a] border-b border-[#e2e8f0] pb-3 font-mono">
-            <FileText className="w-4 h-4 text-[#1e3a8a]" />
+            <FileText className="w-4 h-4 text-[#1657b2]" />
             <span>Footer Brand Description</span>
           </div>
 
@@ -605,8 +605,8 @@ export default function AdminSettingsPage() {
               rows={3}
               value={settings.footerText || ""}
               onChange={(e) => setSettings({ ...settings, footerText: e.target.value })}
-              placeholder="ModularCabins.com leads the American prefabricated housing movement..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium leading-relaxed"
+              placeholder="AffordableHomes.co leads the American prefabricated housing movement..."
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] font-medium leading-relaxed"
             />
             <p className="text-[11px] text-[#475569] mt-1">Appears underneath the brand logo in the website footer.</p>
           </div>
@@ -626,7 +626,7 @@ export default function AdminSettingsPage() {
                 value={settings.ctaLabel || ""}
                 onChange={(e) => setSettings({ ...settings, ctaLabel: e.target.value })}
                 placeholder="Get Your Free Quote"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] font-medium"
               />
             </div>
 
@@ -637,7 +637,7 @@ export default function AdminSettingsPage() {
                 value={settings.ctaLink || ""}
                 onChange={(e) => setSettings({ ...settings, ctaLink: e.target.value })}
                 placeholder="/quote"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] font-medium"
               />
             </div>
           </div>
@@ -646,7 +646,7 @@ export default function AdminSettingsPage() {
         {/* 7. Default SEO Metadata */}
         <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-5 lg:col-span-2">
           <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#0f172a] border-b border-[#e2e8f0] pb-3 font-mono">
-            <Search className="w-4 h-4 text-[#1e3a8a]" />
+            <Search className="w-4 h-4 text-[#1657b2]" />
             <span>Default Global SEO Metadata</span>
           </div>
 
@@ -659,8 +659,8 @@ export default function AdminSettingsPage() {
                 type="text"
                 value={settings.defaultSeoTitle || ""}
                 onChange={(e) => setSettings({ ...settings, defaultSeoTitle: e.target.value })}
-                placeholder="ModularCabins.com | Modern Homes. A Smarter Way to Build."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium"
+                placeholder="AffordableHomes.co | Modern Homes. A Smarter Way to Build."
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] font-medium"
               />
             </div>
 
@@ -673,7 +673,7 @@ export default function AdminSettingsPage() {
                 value={settings.defaultMetaDescription || ""}
                 onChange={(e) => setSettings({ ...settings, defaultMetaDescription: e.target.value })}
                 placeholder="Explore modular homes, prefab homes, cabins, ADUs, barndominiums, floor plans and custom home options."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f] font-medium"
               />
             </div>
           </div>
@@ -683,7 +683,7 @@ export default function AdminSettingsPage() {
         <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-5 lg:col-span-2">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#e2e8f0] pb-4">
             <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#0f172a] font-mono">
-              <MailCheck className="w-4 h-4 text-[#1e3a8a]" />
+              <MailCheck className="w-4 h-4 text-[#1657b2]" />
               <span>Resend API Email Delivery & Diagnostics</span>
             </div>
             <div className="flex items-center gap-2">
@@ -707,7 +707,7 @@ export default function AdminSettingsPage() {
                 Active Sender Address
               </span>
               <span className="text-xs font-mono font-bold text-[#0f172a] break-all">
-                {emailInfo?.fromEmail || "ModularCabins.com <onboarding@resend.dev>"}
+                {emailInfo?.fromEmail || "AffordableHomes.co <onboarding@resend.dev>"}
               </span>
             </div>
 
@@ -738,7 +738,7 @@ export default function AdminSettingsPage() {
           <div className="pt-2">
             <div className="p-5 rounded-2xl bg-[#fafafa] border border-[#e2e8f0]">
               <div className="flex items-center gap-2 text-xs font-bold text-[#0f172a] mb-2 font-mono">
-                <Send className="w-3.5 h-3.5 text-[#1e3a8a]" />
+                <Send className="w-3.5 h-3.5 text-[#1657b2]" />
                 <span>Test Live Email Dispatch via Resend</span>
               </div>
               <p className="text-xs text-[#475569] mb-4">
@@ -751,7 +751,7 @@ export default function AdminSettingsPage() {
                   value={testEmailRecipient}
                   onChange={(e) => setTestEmailRecipient(e.target.value)}
                   placeholder="Enter recipient email (e.g. your email address)..."
-                  className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-white text-xs text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#60a5fa] font-medium"
+                  className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-white text-xs text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#f7c61f] font-medium"
                 />
                 <button
                   type="button"
@@ -761,12 +761,12 @@ export default function AdminSettingsPage() {
                 >
                   {isSendingTest ? (
                     <>
-                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#60a5fa]" />
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#f7c61f]" />
                       <span>Sending Test...</span>
                     </>
                   ) : (
                     <>
-                      <Send className="w-3.5 h-3.5 text-[#60a5fa]" />
+                      <Send className="w-3.5 h-3.5 text-[#f7c61f]" />
                       <span>Send Test Email</span>
                     </>
                   )}

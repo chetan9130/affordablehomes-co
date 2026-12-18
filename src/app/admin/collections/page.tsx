@@ -194,13 +194,13 @@ export default function AdminCollectionsPage() {
             }}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#d5d9e0] hover:bg-[#f8f9fa] text-[#0f172a] text-xs font-bold shadow-xs transition-all cursor-pointer"
           >
-            <FileSpreadsheet className="w-4 h-4 text-[#1e3a8a]" />
+            <FileSpreadsheet className="w-4 h-4 text-[#1657b2]" />
             <span>Import Matrixify CSV / Excel</span>
           </button>
 
           <button
             onClick={() => setCreateModalOpen(true)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1657b2] hover:bg-[#11448f] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>New Collection</span>
@@ -217,7 +217,7 @@ export default function AdminCollectionsPage() {
             placeholder="Search collections by title or handle..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2.5 bg-white border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] placeholder-[#475569] font-medium focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+            className="w-full pl-9 pr-4 py-2.5 bg-white border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] placeholder-[#475569] font-medium focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
           />
         </div>
         <button
@@ -232,7 +232,7 @@ export default function AdminCollectionsPage() {
       {/* Collections Grid */}
       {isLoading ? (
         <div className="py-24 text-center text-[#475569] text-xs flex flex-col items-center gap-2 font-medium">
-          <Loader2 className="w-6 h-6 animate-spin text-[#60a5fa]" />
+          <Loader2 className="w-6 h-6 animate-spin text-[#f7c61f]" />
           <span>Loading collections...</span>
         </div>
       ) : collections.length === 0 ? (
@@ -246,7 +246,7 @@ export default function AdminCollectionsPage() {
             return (
               <div
                 key={collId}
-                className="bg-white rounded-[20px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] overflow-hidden flex flex-col group hover:shadow-[0_18px_45px_rgba(16,24,40,0.08)] hover:border-[#60a5fa] transition-all duration-200"
+                className="bg-white rounded-[20px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] overflow-hidden flex flex-col group hover:shadow-[0_18px_45px_rgba(16,24,40,0.08)] hover:border-[#f7c61f] transition-all duration-200"
               >
                 {/* Image Banner */}
                 <div className="relative aspect-[16/10] w-full bg-[#f8f9fa] overflow-hidden">
@@ -294,7 +294,7 @@ export default function AdminCollectionsPage() {
                   <div className="pt-4 border-t border-[#e2e8f0] flex items-center justify-between">
                     <Link
                       href={`/admin/collections/${collId}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#172554] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#11448f] hover:underline"
                     >
                       <Edit2 className="w-3.5 h-3.5" />
                       <span>Edit & Assign Models</span>
@@ -302,7 +302,7 @@ export default function AdminCollectionsPage() {
 
                     <button
                       onClick={() => handleDelete(collId, coll.name || coll.title)}
-                      className="p-2 rounded-xl text-[#475569] hover:text-[#1e3a8a] hover:bg-red-50 transition-colors cursor-pointer"
+                      className="p-2 rounded-xl text-[#475569] hover:text-[#1657b2] hover:bg-red-50 transition-colors cursor-pointer"
                       title="Delete Collection"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -321,7 +321,7 @@ export default function AdminCollectionsPage() {
           <div className="bg-white rounded-[24px] max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-[#e2e8f0] animate-in zoom-in-95 space-y-6 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-[#e2e8f0] pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#172554] border border-amber-200 flex items-center justify-center font-bold">
+                <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#11448f] border border-amber-200 flex items-center justify-center font-bold">
                   <FileSpreadsheet className="w-5 h-5" />
                 </div>
                 <div>
@@ -352,7 +352,7 @@ export default function AdminCollectionsPage() {
             <div
               onClick={() => fileInputRef.current?.click()}
               className={`border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-colors ${
-                selectedFile ? "border-emerald-500 bg-emerald-50/30" : "border-[#d5d9e0] hover:border-[#60a5fa] bg-[#f8f9fa]"
+                selectedFile ? "border-emerald-500 bg-emerald-50/30" : "border-[#d5d9e0] hover:border-[#f7c61f] bg-[#f8f9fa]"
               }`}
             >
               <input
@@ -394,7 +394,7 @@ export default function AdminCollectionsPage() {
                   onChange={(e) => setIsDryRun(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-9 h-5 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#60a5fa]"></div>
+                <div className="w-9 h-5 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#f7c61f]"></div>
               </label>
             </div>
 
@@ -444,7 +444,7 @@ export default function AdminCollectionsPage() {
                       type="button"
                       disabled={isImporting}
                       onClick={() => handleImportSubmit(false)}
-                      className="w-full py-3 bg-[#1e3a8a] hover:bg-[#172554] text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3 bg-[#1657b2] hover:bg-[#11448f] text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       {isImporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
                       <span>Proceed to Live Supabase Import</span>
@@ -467,7 +467,7 @@ export default function AdminCollectionsPage() {
                 type="button"
                 onClick={() => handleImportSubmit()}
                 disabled={!selectedFile || isImporting}
-                className="px-5 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white font-bold disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-xs text-xs"
+                className="px-5 py-2.5 rounded-xl bg-[#1657b2] hover:bg-[#11448f] text-white font-bold disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-xs text-xs"
               >
                 {isImporting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>{isDryRun ? "Execute Dry Run" : "Execute Live Import"}</span>
@@ -513,7 +513,7 @@ export default function AdminCollectionsPage() {
                     setCreateForm({ ...createForm, name, slug });
                   }}
                   placeholder="e.g. Modern Minimalist Series"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -525,7 +525,7 @@ export default function AdminCollectionsPage() {
                   value={createForm.slug}
                   onChange={(e) => setCreateForm({ ...createForm, slug: e.target.value })}
                   placeholder="modern-minimalist"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] font-mono text-[11px] text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] font-mono text-[11px] text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -536,7 +536,7 @@ export default function AdminCollectionsPage() {
                   value={createForm.tagline}
                   onChange={(e) => setCreateForm({ ...createForm, tagline: e.target.value })}
                   placeholder="e.g. Clean architectural lines with panoramic glass walls."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -547,7 +547,7 @@ export default function AdminCollectionsPage() {
                   value={createForm.image}
                   onChange={(e) => setCreateForm({ ...createForm, image: e.target.value })}
                   placeholder="https://images.unsplash.com/..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -562,7 +562,7 @@ export default function AdminCollectionsPage() {
                 <button
                   type="submit"
                   disabled={isCreating}
-                  className="px-5 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white font-bold disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="px-5 py-2.5 rounded-xl bg-[#1657b2] hover:bg-[#11448f] text-white font-bold disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
                   {isCreating && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Create Collection</span>

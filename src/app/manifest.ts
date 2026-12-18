@@ -2,14 +2,14 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "ModularCabins.com",
-    short_name: "ModularCabins",
+    name: "AffordableHomes.co",
+    short_name: "AffordableHomes.co",
     description:
-      "Modern. Durable. Factory-Built. Browse turnkey modular cabins, timber cabins, A-frames, ADUs, and custom cabin kits delivered nationwide.",
+      "Affordable prefab, modular, and family homes delivered nationwide — quality, comfort, and value for every stage of life at AffordableHomes.co.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f8fafc",
-    theme_color: "#1e3a8a",
+    background_color: "#ffffff",
+    theme_color: "#1657b2",
     icons: [
       {
         src: "/icon-192.png",

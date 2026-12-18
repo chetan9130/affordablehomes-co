@@ -171,7 +171,7 @@ export default function AdminReviewsPage() {
 
         <button
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1657b2] hover:bg-[#11448f] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>New Testimonial</span>
@@ -181,7 +181,7 @@ export default function AdminReviewsPage() {
       {/* Reviews Grid */}
       {isLoading ? (
         <div className="py-24 text-center text-[#475569] text-xs flex flex-col items-center gap-2 font-medium">
-          <Loader2 className="w-8 h-8 animate-spin text-[#60a5fa]" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#f7c61f]" />
           <span>Loading testimonials...</span>
         </div>
       ) : reviews.length === 0 ? (
@@ -197,7 +197,7 @@ export default function AdminReviewsPage() {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1 text-[#60a5fa]">
+                  <div className="flex items-center gap-1 text-[#f7c61f]">
                     {Array.from({ length: rev.rating || 5 }).map((_, i) => (
                       <Star key={i} className="w-4 h-4 fill-current" />
                     ))}
@@ -222,7 +222,7 @@ export default function AdminReviewsPage() {
                 <div>
                   <h4 className="text-xs font-bold text-[#0f172a]">{rev.customer_name}</h4>
                   <p className="text-[11px] text-[#475569] flex items-center gap-1 mt-0.5">
-                    <MapPin className="w-3 h-3 text-[#1e3a8a]" />
+                    <MapPin className="w-3 h-3 text-[#1657b2]" />
                     <span>{rev.location || "USA"}</span>
                   </p>
                 </div>
@@ -230,13 +230,13 @@ export default function AdminReviewsPage() {
                 <div className="flex items-center gap-1.5">
                   <button
                     onClick={() => openEditModal(rev)}
-                    className="p-2 rounded-xl text-[#475569] hover:text-[#172554] hover:bg-amber-50 transition-colors"
+                    className="p-2 rounded-xl text-[#475569] hover:text-[#11448f] hover:bg-amber-50 transition-colors"
                   >
                     <Edit2 className="w-4 h-4" />
                   </button>
                   <button
                     onClick={() => handleDelete(rev.id, rev.customer_name)}
-                    className="p-2 rounded-xl text-[#475569] hover:text-[#1e3a8a] hover:bg-red-50 transition-colors"
+                    className="p-2 rounded-xl text-[#475569] hover:text-[#1657b2] hover:bg-red-50 transition-colors"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -275,7 +275,7 @@ export default function AdminReviewsPage() {
                     placeholder="e.g. David & Sarah Jenkins"
                     value={form.customerName}
                     onChange={(e) => setForm({ ...form, customerName: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#60a5fa] font-medium"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#f7c61f] font-medium"
                   />
                 </div>
                 <div>
@@ -287,7 +287,7 @@ export default function AdminReviewsPage() {
                     placeholder="e.g. Austin, Texas"
                     value={form.location}
                     onChange={(e) => setForm({ ...form, location: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#60a5fa] font-medium"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#f7c61f] font-medium"
                   />
                 </div>
               </div>
@@ -301,7 +301,7 @@ export default function AdminReviewsPage() {
                   placeholder="e.g. The Aspen Barndominium (2,400 SQ FT)"
                   value={form.projectTitle}
                   onChange={(e) => setForm({ ...form, projectTitle: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#60a5fa] font-medium"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#f7c61f] font-medium"
                 />
               </div>
 
@@ -315,7 +315,7 @@ export default function AdminReviewsPage() {
                       key={star}
                       type="button"
                       onClick={() => setForm({ ...form, rating: star })}
-                      className="p-1 text-[#60a5fa] hover:scale-110 transition-transform"
+                      className="p-1 text-[#f7c61f] hover:scale-110 transition-transform"
                     >
                       <Star
                         className={`w-6 h-6 ${
@@ -338,7 +338,7 @@ export default function AdminReviewsPage() {
                   placeholder="Write the customer's review feedback..."
                   value={form.reviewText}
                   onChange={(e) => setForm({ ...form, reviewText: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#60a5fa] font-medium resize-none"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#f7c61f] font-medium resize-none"
                 />
               </div>
 
@@ -350,7 +350,7 @@ export default function AdminReviewsPage() {
                   <select
                     value={form.status}
                     onChange={(e) => setForm({ ...form, status: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#60a5fa] font-bold"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#f7c61f] font-bold"
                   >
                     <option value="PUBLISHED">Published</option>
                     <option value="DRAFT">Draft</option>
@@ -364,7 +364,7 @@ export default function AdminReviewsPage() {
                     type="number"
                     value={form.displayOrder}
                     onChange={(e) => setForm({ ...form, displayOrder: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#60a5fa] font-medium"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#f7c61f] font-medium"
                   />
                 </div>
               </div>
@@ -380,7 +380,7 @@ export default function AdminReviewsPage() {
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-5 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-xl bg-[#1657b2] hover:bg-[#11448f] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center gap-2"
                 >
                   {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Save Review</span>

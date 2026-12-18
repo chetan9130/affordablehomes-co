@@ -24,24 +24,24 @@ export interface PublicGlobalSettings {
 }
 
 export const DEFAULT_SETTINGS: PublicGlobalSettings = {
-  companyName: "ModularCabins.com",
-  logoUrl: "/modularcabins-logo.png",
-  logoSize: 80,
-  faviconUrl: "/favicon.png?v=9",
+  companyName: "AffordableHomes.co",
+  logoUrl: "/affordablehomes-logo.png",
+  logoSize: 74,
+  faviconUrl: "/favicon.png?v=14",
   phone: "+1 (812) 595-4033",
   email: "amishbuiltbuildings@gmail.com",
   address: "Factory Headquarters, IN & Nationwide Delivery",
   businessHours: "Mon – Fri: 8:00 AM – 6:00 PM EST",
   socialLinks: {
-    facebook: "https://facebook.com/modularcabins",
-    instagram: "https://instagram.com/modularcabins",
-    youtube: "https://youtube.com/@modularcabins",
-    tiktok: "https://tiktok.com/@modularcabins",
+    facebook: "https://facebook.com/affordablehomes",
+    instagram: "https://instagram.com/affordablehomes",
+    youtube: "https://youtube.com/@affordablehomes",
+    tiktok: "https://tiktok.com/@affordablehomes",
     twitter: "",
     linkedin: "",
   },
   announcementEnabled: true,
-  announcementText: "Direct Factory Modular & Prefab Home Builder • 2026 Models Released",
+  announcementText: "Limited-Time Offer: Save up to $15,000 on Select Prefab & Modular Homes!",
   announcementLink: "/buildings",
   navLinks: [
     { label: "Modular Homes", href: "/modular-homes" },
@@ -55,7 +55,7 @@ export const DEFAULT_SETTINGS: PublicGlobalSettings = {
     { label: "A-Frames", href: "/a-frame-homes" },
     { label: "Commercial", href: "/commercial-modular-buildings" },
   ],
-  footerText: "ModularCabins.com leads the American prefabricated housing movement with precision-engineered modular residences, luxury barndominiums, and rapid-deployment cabin kits.",
+  footerText: "AffordableHomes.co leads the American prefabricated housing movement with precision-engineered modular residences, family homes, and rapid-deployment cabin kits.",
   footerLinks: [
     { label: "Modular Homes", href: "/modular-homes" },
     { label: "Cabins", href: "/cabins" },
@@ -65,9 +65,9 @@ export const DEFAULT_SETTINGS: PublicGlobalSettings = {
     { label: "Video Gallery", href: "/videos" },
     { label: "Quote Wizard", href: "/quote" },
   ],
-  defaultSeoTitle: "ModularCabins.com | Turnkey Modular Cabins, Timber Cabins, A-Frames & Cabin Kits",
-  defaultMetaDescription: "Browse turnkey modular cabins, timber cabins, A-frames, ADUs, and custom cabin kits delivered nationwide from ModularCabins.com.",
-  ctaLabel: "Get Your Free Quote",
+  defaultSeoTitle: "AffordableHomes.co | Find Your Dream Home at a Price You Can Afford",
+  defaultMetaDescription: "Affordable prefab, modular, and family homes across the country — quality, comfort, and value for every stage of life at AffordableHomes.co.",
+  ctaLabel: "Request Consultation",
   ctaLink: "/quote",
 };
 
@@ -204,13 +204,13 @@ export async function getPublicGlobalSettings(): Promise<PublicGlobalSettings> {
     const isLegacyLogo =
       legacyIdentity ||
       !merged.logoUrl ||
-      /affordablehomes-logo|tinyhomes-logo|newmodularlogo|affordable-houses-logo|^\/logo\.png$/i.test(merged.logoUrl);
+      /modularcabins-logo|tinyhomes-logo|newmodularlogo|affordable-houses-logo|^\/logo\.png$/i.test(merged.logoUrl);
     return {
       ...merged,
       companyName,
       logoSize: isLegacyLogo ? DEFAULT_SETTINGS.logoSize : merged.logoSize,
-      logoUrl: isLegacyLogo ? "/modularcabins-logo.png" : merged.logoUrl,
-      faviconUrl: legacyIdentity ? "/favicon.png?v=9" : merged.faviconUrl,
+      logoUrl: isLegacyLogo ? "/affordablehomes-logo.png" : merged.logoUrl,
+      faviconUrl: legacyIdentity ? "/favicon.png?v=11" : merged.faviconUrl,
       announcementText: brandCopy(merged.announcementText),
       defaultSeoTitle: legacyIdentity ? DEFAULT_SETTINGS.defaultSeoTitle : brandCopy(merged.defaultSeoTitle),
       defaultMetaDescription: legacyIdentity ? DEFAULT_SETTINGS.defaultMetaDescription : brandCopy(merged.defaultMetaDescription),

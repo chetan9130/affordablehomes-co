@@ -23,7 +23,7 @@ export default function CustomizeAndPlansSection() {
           <div className="card overflow-hidden grid grid-cols-1 sm:grid-cols-[0.9fr_1.1fr] bg-white">
             <div className="relative min-h-[190px] xs:min-h-[220px] sm:min-h-full w-full bg-gray-100">
               <Image
-                src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80"
+                src="/images/luxury-interior.webp"
                 alt="Modern Modular Home Interior"
                 fill
                 sizes="(max-width: 640px) 100vw, 30vw"
@@ -32,8 +32,8 @@ export default function CustomizeAndPlansSection() {
             </div>
             <div className="p-4 sm:p-7 flex flex-col justify-between">
               <div>
-                <h2 className="text-xl xs:text-2xl sm:text-3xl font-black tracking-[-1px] text-[#0f172a] mb-1.5 sm:mb-2 leading-tight">
-                  Customize Your Dream Home
+                <h2 className="text-xl xs:text-2xl sm:text-3xl font-black tracking-[-1px] text-[#1657b2] mb-1.5 sm:mb-2 leading-tight">
+                  Customize Your <span className="text-[#e5a400]">Dream Home</span>
                 </h2>
                 <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mb-3.5 sm:mb-4">
                   Choose your layout, finishes and features. Our team helps create a home that fits your lifestyle and budget.
@@ -70,8 +70,8 @@ export default function CustomizeAndPlansSection() {
           {/* Right: Floor Plans & House Plans */}
           <div className="flex flex-col justify-between mt-2 sm:mt-0">
             <div className="mb-3 sm:mb-5">
-              <h2 className="text-xl xs:text-2xl sm:text-3xl font-black tracking-[-1px] text-[#0f172a] m-0">
-                Floor Plans & House Plans
+              <h2 className="text-xl xs:text-2xl sm:text-3xl font-black tracking-[-1px] text-[#1657b2] m-0">
+                Floor Plans &amp; <span className="text-[#e5a400]">House Plans</span>
               </h2>
               <p className="text-xs sm:text-sm text-[#475569] mt-0.5 sm:mt-1 mb-0">
                 Explore our collection of home floor plans.

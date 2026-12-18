@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("models");
   if (page) {
-    const title = page.seoTitle || `${page.title} | ModularCabins.com`;
+    const title = page.seoTitle || `${page.title} | AffordableHomes.co`;
     const description = page.metaDescription || page.subtitle || "Browse our complete catalog of modular homes, prefabs, barndominiums, cabins, ADUs, and custom floor plans with transparent pricing.";
     return {
       title,
@@ -17,14 +17,14 @@ export async function generateMetadata(): Promise<Metadata> {
       openGraph: {
         title: page.ogTitle || title,
         description: page.ogDescription || description,
-        images: page.ogImage ? [{ url: page.ogImage }] : (page.featuredImage ? [{ url: page.featuredImage }] : [{ url: "/modularcabins-logo.png" }]),
+        images: page.ogImage ? [{ url: page.ogImage }] : (page.featuredImage ? [{ url: page.featuredImage }] : [{ url: "/affordablehomes-logo.png" }]),
       },
       alternates: { canonical: getCanonicalUrl(page.canonicalUrl || "/models") },
     };
   }
 
   return {
-    title: "Floor Plans & Home Catalog | ModularCabins.com",
+    title: "Floor Plans & Home Catalog | AffordableHomes.co",
     description: "Browse our complete catalog of modular homes, prefabs, barndominiums, cabins, ADUs, and custom floor plans with transparent pricing and customizable specs.",
     alternates: { canonical: getCanonicalUrl("/models") },
   };

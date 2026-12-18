@@ -70,7 +70,7 @@ export default function AdminNewProductPage() {
       ...form,
       name: val,
       slug,
-      seoTitle: `${val} | ModularCabins.com`,
+      seoTitle: `${val} | AffordableHomes.co`,
       metaDescription: `Explore ${val} factory-engineered home with modern architectural design.`,
       imageAltText: val,
     });
@@ -138,7 +138,7 @@ export default function AdminNewProductPage() {
         <button
           type="submit"
           disabled={isSaving}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1657b2] hover:bg-[#11448f] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 cursor-pointer"
         >
           {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           <span>Create Model</span>
@@ -147,7 +147,7 @@ export default function AdminNewProductPage() {
 
       {error && (
         <div className="p-4 rounded-xl bg-red-50 text-red-800 border border-red-200 text-xs font-semibold flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 shrink-0 text-[#1e3a8a]" />
+          <AlertCircle className="w-4 h-4 shrink-0 text-[#1657b2]" />
           <span>{error}</span>
         </div>
       )}
@@ -170,7 +170,7 @@ export default function AdminNewProductPage() {
                   value={form.name}
                   onChange={(e) => handleNameChange(e.target.value)}
                   placeholder="e.g. Apex 2400 Steel Villa"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -182,7 +182,7 @@ export default function AdminNewProductPage() {
                   value={form.slug}
                   onChange={(e) => setForm({ ...form, slug: e.target.value })}
                   placeholder="apex-2400"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs font-mono text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs font-mono text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
             </div>
@@ -193,7 +193,7 @@ export default function AdminNewProductPage() {
                 <select
                   value={form.category || "Modular Homes"}
                   onChange={(e) => setForm({ ...form, category: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                 >
                   <option value="Bomb Shelters">Bomb Shelters</option>
                   <option value="Modular Homes">Modular Homes</option>
@@ -217,7 +217,7 @@ export default function AdminNewProductPage() {
                   required
                   value={form.startingPrice}
                   onChange={(e) => setForm({ ...form, startingPrice: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-bold font-serif focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-bold font-serif focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -227,7 +227,7 @@ export default function AdminNewProductPage() {
                   type="number"
                   value={form.sqft}
                   onChange={(e) => setForm({ ...form, sqft: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
             </div>
@@ -239,7 +239,7 @@ export default function AdminNewProductPage() {
                 value={form.tagline}
                 onChange={(e) => setForm({ ...form, tagline: e.target.value })}
                 placeholder="e.g. Flagship 3-Bedroom Single Story Steel Residence"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
 
@@ -250,7 +250,7 @@ export default function AdminNewProductPage() {
                 value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
                 placeholder="Describe architectural features, engineering tolerances, layouts, and energy ratings..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
           </div>
@@ -268,7 +268,7 @@ export default function AdminNewProductPage() {
                   type="number"
                   value={form.bedrooms}
                   onChange={(e) => setForm({ ...form, bedrooms: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -278,7 +278,7 @@ export default function AdminNewProductPage() {
                   type="number"
                   value={form.bathrooms}
                   onChange={(e) => setForm({ ...form, bathrooms: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -288,7 +288,7 @@ export default function AdminNewProductPage() {
                   type="number"
                   value={form.stories}
                   onChange={(e) => setForm({ ...form, stories: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
             </div>
@@ -301,7 +301,7 @@ export default function AdminNewProductPage() {
                   value={form.dimensions}
                   onChange={(e) => setForm({ ...form, dimensions: e.target.value })}
                   placeholder="60' x 40'"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -311,7 +311,7 @@ export default function AdminNewProductPage() {
                   type="text"
                   value={form.frameType}
                   onChange={(e) => setForm({ ...form, frameType: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
             </div>
@@ -320,7 +320,7 @@ export default function AdminNewProductPage() {
           {/* SEO Metadata Box */}
           <div className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0f172a] border-b border-[#e2e8f0] pb-3">
-              <Search className="w-4 h-4 text-[#1e3a8a]" />
+              <Search className="w-4 h-4 text-[#1657b2]" />
               <span>Product SEO Metadata</span>
             </div>
 
@@ -335,7 +335,7 @@ export default function AdminNewProductPage() {
                 type="text"
                 value={form.seoTitle}
                 onChange={(e) => setForm({ ...form, seoTitle: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
 
@@ -350,7 +350,7 @@ export default function AdminNewProductPage() {
                 rows={2}
                 value={form.metaDescription}
                 onChange={(e) => setForm({ ...form, metaDescription: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
           </div>
@@ -361,7 +361,7 @@ export default function AdminNewProductPage() {
           {/* Media Links & Uploads */}
           <div className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-5">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0f172a] border-b border-[#e2e8f0] pb-3">
-              <ImageIcon className="w-4 h-4 text-[#1e3a8a]" />
+              <ImageIcon className="w-4 h-4 text-[#1657b2]" />
               <span>Media & Visual Assets</span>
             </div>
 
@@ -384,7 +384,7 @@ export default function AdminNewProductPage() {
 
             <div>
               <label className="block text-xs font-bold text-[#0f172a] mb-1.5 flex items-center gap-1.5">
-                <Video className="w-3.5 h-3.5 text-[#1e3a8a]" />
+                <Video className="w-3.5 h-3.5 text-[#1657b2]" />
                 <span>YouTube Walkthrough URL</span>
               </label>
               <input
@@ -392,7 +392,7 @@ export default function AdminNewProductPage() {
                 placeholder="https://www.youtube.com/watch?v=..."
                 value={form.videoUrl}
                 onChange={(e) => setForm({ ...form, videoUrl: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8fafc] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
               />
             </div>
           </div>
@@ -400,7 +400,7 @@ export default function AdminNewProductPage() {
           {/* Collection Assignments */}
           <div className="bg-white p-6 rounded-[18px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] space-y-4">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0f172a] border-b border-[#e2e8f0] pb-3">
-              <FolderOpen className="w-4 h-4 text-[#1e3a8a]" />
+              <FolderOpen className="w-4 h-4 text-[#1657b2]" />
               <span>Assign to Collections</span>
             </div>
 
@@ -416,7 +416,7 @@ export default function AdminNewProductPage() {
                       type="checkbox"
                       checked={form.collectionIds.includes(cId)}
                       onChange={() => handleCollectionToggle(cId)}
-                      className="w-4 h-4 text-[#1e3a8a] rounded-sm focus:ring-[#60a5fa]"
+                      className="w-4 h-4 text-[#1657b2] rounded-sm focus:ring-[#f7c61f]"
                     />
                     <span>{c.name}</span>
                   </label>
@@ -432,7 +432,7 @@ export default function AdminNewProductPage() {
                 type="checkbox"
                 checked={form.isPublished}
                 onChange={(e) => setForm({ ...form, isPublished: e.target.checked })}
-                className="w-4 h-4 text-[#1e3a8a] rounded-sm focus:ring-[#60a5fa]"
+                className="w-4 h-4 text-[#1657b2] rounded-sm focus:ring-[#f7c61f]"
               />
               <span>Published (Live in Model Catalog)</span>
             </label>
@@ -442,7 +442,7 @@ export default function AdminNewProductPage() {
                 type="checkbox"
                 checked={form.isFeatured}
                 onChange={(e) => setForm({ ...form, isFeatured: e.target.checked })}
-                className="w-4 h-4 text-[#1e3a8a] rounded-sm focus:ring-[#60a5fa]"
+                className="w-4 h-4 text-[#1657b2] rounded-sm focus:ring-[#f7c61f]"
               />
               <span>Featured on Homepage Showcase</span>
             </label>

@@ -30,7 +30,7 @@ export const US_STATES_LOCATIONS: Record<string, LocationInfo> = {
     snowLoad: "20 PSF Standard Ground Snow Load",
     deliveryTimeWeeks: "6–10 Weeks Direct Factory Delivery",
     permitAssistance: true,
-    intro: "ModularCabins.com delivers factory-precision steel-frame modular homes, barndominiums, and prefab cabins across Texas. Designed for extreme heat resistance and superior structural energy efficiency.",
+    intro: "AffordableHomes.co delivers factory-precision steel-frame modular homes, barndominiums, and prefab cabins across Texas. Designed for extreme heat resistance and superior structural energy efficiency.",
     localAdvantages: [
       "Engineered for Texas coastal and inland high-wind building codes",
       "Superior thermal insulation for low summer cooling bills",
@@ -66,7 +66,7 @@ export const US_STATES_LOCATIONS: Record<string, LocationInfo> = {
     snowLoad: "30 PSF Mountain Ground Snow Load",
     deliveryTimeWeeks: "6–8 Weeks Direct Factory Delivery",
     permitAssistance: true,
-    intro: "From Great Smoky Mountain vacation cabins to modern Nashville modular estates and barndominiums, ModularCabins.com builds turnkey homes for Tennessee property owners.",
+    intro: "From Great Smoky Mountain vacation cabins to modern Nashville modular estates and barndominiums, AffordableHomes.co builds turnkey homes for Tennessee property owners.",
     localAdvantages: [
       "Handcrafted cabin styling with commercial steel truss longevity",
       "Optimal thermal comfort across cold mountain winters and humid summers",
@@ -84,7 +84,7 @@ export const US_STATES_LOCATIONS: Record<string, LocationInfo> = {
     snowLoad: "35 PSF Mountain / Piedmont Rated",
     deliveryTimeWeeks: "7–10 Weeks Direct Factory Delivery",
     permitAssistance: true,
-    intro: "Whether you need a coastal modular residence in Wilmington or a scenic mountain modern home in Asheville, ModularCabins.com supplies precision-built modular homes throughout North Carolina.",
+    intro: "Whether you need a coastal modular residence in Wilmington or a scenic mountain modern home in Asheville, AffordableHomes.co supplies precision-built modular homes throughout North Carolina.",
     localAdvantages: [
       "IRC-compliant blueprints ready for local county inspection",
       "Resistant to coastal salt-spray and mountain moisture",

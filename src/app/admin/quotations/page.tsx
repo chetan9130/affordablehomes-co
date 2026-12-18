@@ -259,7 +259,7 @@ export default function AdminQuotationsPage() {
             disabled={isLoading || quotations.length === 0}
             className="px-4 py-2.5 bg-[#0f172a] hover:bg-black disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl text-xs font-bold transition-colors inline-flex items-center gap-2 cursor-pointer shadow-2xs"
           >
-            <Download className="w-3.5 h-3.5 text-[#60a5fa]" />
+            <Download className="w-3.5 h-3.5 text-[#f7c61f]" />
             <span>Export Excel</span>
           </button>
           <button
@@ -267,7 +267,7 @@ export default function AdminQuotationsPage() {
             onClick={fetchQuotations}
             className="px-4 py-2.5 bg-white hover:bg-[#f8f9fa] text-[#0f172a] border border-[#d5d9e0] rounded-xl text-xs font-bold transition-colors inline-flex items-center gap-2 cursor-pointer shadow-2xs"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? "animate-spin text-[#60a5fa]" : ""}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? "animate-spin text-[#f7c61f]" : ""}`} />
             <span>Refresh Quotes</span>
           </button>
         </div>
@@ -287,7 +287,7 @@ export default function AdminQuotationsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search customer, email, phone, model..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
           />
           <Search className="w-4 h-4 text-[#475569] absolute left-3.5 top-1/2 -translate-y-1/2" />
         </form>
@@ -313,7 +313,7 @@ export default function AdminQuotationsPage() {
       <div className="bg-white rounded-[20px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] overflow-hidden">
         {isLoading ? (
           <div className="py-20 text-center text-[#475569] text-xs flex flex-col items-center gap-2 font-medium">
-            <Loader2 className="w-6 h-6 animate-spin text-[#60a5fa]" />
+            <Loader2 className="w-6 h-6 animate-spin text-[#f7c61f]" />
             <span>Loading quote records...</span>
           </div>
         ) : quotations.length === 0 ? (
@@ -363,7 +363,7 @@ export default function AdminQuotationsPage() {
                         {customerEmail && (
                           <div className="text-[11px] text-[#475569] flex items-center gap-1.5 mt-0.5">
                             <Mail className="w-3 h-3 text-[#475569]" />
-                            <a href={`mailto:${customerEmail}`} className="hover:text-[#1e3a8a] hover:underline">
+                            <a href={`mailto:${customerEmail}`} className="hover:text-[#1657b2] hover:underline">
                               {customerEmail}
                             </a>
                           </div>
@@ -371,7 +371,7 @@ export default function AdminQuotationsPage() {
                         {customerPhone && (
                           <div className="text-[11px] text-[#475569] flex items-center gap-1.5 mt-0.5">
                             <Phone className="w-3 h-3 text-[#475569]" />
-                            <a href={`tel:${customerPhone}`} className="hover:text-[#1e3a8a] hover:underline">
+                            <a href={`tel:${customerPhone}`} className="hover:text-[#1657b2] hover:underline">
                               {customerPhone}
                             </a>
                           </div>
@@ -379,7 +379,7 @@ export default function AdminQuotationsPage() {
                       </td>
                       <td className="py-4 px-5">
                         <div className="font-bold text-[#0f172a] flex items-center gap-1.5 font-sans">
-                          <Home className="w-3.5 h-3.5 text-[#1e3a8a]" />
+                          <Home className="w-3.5 h-3.5 text-[#1657b2]" />
                           <span>{modelName}</span>
                         </div>
                         <div className="text-[11px] text-[#475569] font-mono mt-0.5">
@@ -394,14 +394,14 @@ export default function AdminQuotationsPage() {
                           </div>
                         )}
                       </td>
-                      <td className="py-4 px-4 font-bold text-sm text-[#172554] font-serif">
+                      <td className="py-4 px-4 font-bold text-sm text-[#11448f] font-serif">
                         {estimatedAmount ? `$${Number(estimatedAmount).toLocaleString()}` : "Pending Estimate"}
                       </td>
                       <td className="py-4 px-5">
                         <select
                           value={status}
                           onChange={(e) => handleStatusChange(qId, e.target.value)}
-                          className={`px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase border cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#60a5fa] ${
+                          className={`px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase border cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#f7c61f] ${
                             status === "PENDING"
                               ? "bg-amber-50 text-amber-800 border-amber-200"
                               : status === "ACCEPTED"
@@ -461,7 +461,7 @@ export default function AdminQuotationsPage() {
           <div className="bg-white rounded-[24px] border border-[#e2e8f0] shadow-2xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto space-y-6">
             <div className="flex items-start justify-between border-b border-[#e2e8f0] pb-4">
               <div>
-                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#1e3a8a] flex items-center gap-1.5">
+                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#1657b2] flex items-center gap-1.5">
                   <FileSpreadsheet className="w-4 h-4" />
                   <span>Quote Submission Audit & Pricing Studio</span>
                 </div>
@@ -490,7 +490,7 @@ export default function AdminQuotationsPage() {
                 <span className="text-[#475569] block font-mono text-[10px] uppercase">Email Address</span>
                 <a
                   href={`mailto:${selectedQuote.customer_email || selectedQuote.customerEmail}`}
-                  className="font-bold text-[#0f172a] hover:text-[#1e3a8a] hover:underline"
+                  className="font-bold text-[#0f172a] hover:text-[#1657b2] hover:underline"
                 >
                   {selectedQuote.customer_email || selectedQuote.customerEmail || "N/A"}
                 </a>
@@ -499,7 +499,7 @@ export default function AdminQuotationsPage() {
                 <span className="text-[#475569] block font-mono text-[10px] uppercase">Phone Number</span>
                 <a
                   href={`tel:${selectedQuote.customer_phone || selectedQuote.customerPhone}`}
-                  className="font-bold text-[#0f172a] hover:text-[#1e3a8a] hover:underline"
+                  className="font-bold text-[#0f172a] hover:text-[#1657b2] hover:underline"
                 >
                   {selectedQuote.customer_phone || selectedQuote.customerPhone || "N/A"}
                 </a>
@@ -540,7 +540,7 @@ export default function AdminQuotationsPage() {
             {/* Price Adjuster & CRM Parameters */}
             <div className="p-4 rounded-2xl border border-amber-200 bg-amber-50/40 space-y-4 text-xs">
               <h3 className="text-xs font-bold text-[#0f172a] uppercase tracking-wider font-mono flex items-center gap-1.5">
-                <DollarSign className="w-4 h-4 text-[#1e3a8a]" />
+                <DollarSign className="w-4 h-4 text-[#1657b2]" />
                 <span>Adjust Estimate & Set Sales Parameters</span>
               </h3>
 
@@ -554,7 +554,7 @@ export default function AdminQuotationsPage() {
                     value={editPrice}
                     onChange={(e) => setEditPrice(e.target.value)}
                     placeholder="e.g. 195000"
-                    className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white font-serif font-bold text-sm text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                    className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white font-serif font-bold text-sm text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                   />
                 </div>
                 <div>
@@ -566,7 +566,7 @@ export default function AdminQuotationsPage() {
                     value={assignee}
                     onChange={(e) => setAssignee(e.target.value)}
                     placeholder="e.g. Sarah J."
-                    className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white font-medium text-xs text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                    className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white font-medium text-xs text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                   />
                 </div>
                 <div>
@@ -577,7 +577,7 @@ export default function AdminQuotationsPage() {
                     type="date"
                     value={followUpDate}
                     onChange={(e) => setFollowUpDate(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white font-medium text-xs text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                    className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-white font-medium text-xs text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                   />
                 </div>
               </div>
@@ -586,7 +586,7 @@ export default function AdminQuotationsPage() {
             {/* Custom Notes & Interaction History */}
             <div className="space-y-3">
               <h3 className="text-xs font-bold text-[#0f172a] uppercase tracking-wider font-mono flex items-center gap-1.5">
-                <Layers className="w-3.5 h-3.5 text-[#1e3a8a]" />
+                <Layers className="w-3.5 h-3.5 text-[#1657b2]" />
                 <span>Customer Notes & Internal Adjustments</span>
               </h3>
 
@@ -618,7 +618,7 @@ export default function AdminQuotationsPage() {
                   value={newNote}
                   onChange={(e) => setNewNote(e.target.value)}
                   placeholder="Add estimate notes / custom lumber or freight calculation..."
-                  className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                  className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                 />
                 <button
                   onClick={handleSaveQuoteAudit}

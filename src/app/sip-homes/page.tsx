@@ -25,7 +25,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const TITLE = "SIP Homes & Panelized House Kits | Structural Insulated Panels | ModularCabins.com";
+const TITLE = "SIP Homes & Panelized House Kits | Structural Insulated Panels | AffordableHomes.co";
 const DESCRIPTION =
   "Explore energy-efficient SIP homes and panelized house kits. Engineered structural insulated panels deliver extreme thermal performance (R-24 to R-40) and fast on-site envelope assembly. Installation excluded.";
 const CANONICAL = getCanonicalUrl("/sip-homes");
@@ -43,10 +43,10 @@ export async function generateMetadata(): Promise<Metadata> {
     robots,
     alternates: { canonical: CANONICAL },
     openGraph: {
-      title: `${TITLE} | ModularCabins.com`,
+      title: `${TITLE} | AffordableHomes.co`,
       description: DESCRIPTION,
       url: CANONICAL,
-      siteName: "ModularCabins.com",
+      siteName: "AffordableHomes.co",
       images: [
         {
           url: HERO_IMAGE,
@@ -57,7 +57,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${TITLE} | ModularCabins.com`,
+      title: `${TITLE} | AffordableHomes.co`,
       description: DESCRIPTION,
       images: [HERO_IMAGE],
     },
@@ -203,7 +203,7 @@ export default async function SipHomesPage() {
               <span className="text-gray-300 hidden sm:inline">•</span>
               <Link
                 href="/steel-house-kits"
-                className="text-xs sm:text-sm font-bold text-[#1e3a8a] hover:text-[#172554] hover:underline"
+                className="text-xs sm:text-sm font-bold text-[#1657b2] hover:text-[#11448f] hover:underline"
               >
                 Switch to Steel House Kits (Installed) →
               </Link>

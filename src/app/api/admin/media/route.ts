@@ -10,11 +10,11 @@ const memoryMediaAssets: any[] = [
   {
     id: "med-1",
     filename: "modularcabins-logo.png",
-    file_path: "/modularcabins-logo.png",
-    public_url: "/modularcabins-logo.png",
+    file_path: "/affordablehomes-logo.png",
+    public_url: "/affordablehomes-logo.png",
     mime_type: "image/png",
     file_size: 17868,
-    alt_text: "ModularCabins.com Official Brand Logo",
+    alt_text: "AffordableHomes.co Official Brand Logo",
     created_at: new Date().toISOString(),
   },
   {

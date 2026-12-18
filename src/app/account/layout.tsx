@@ -35,27 +35,27 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
   useEffect(() => {
     if (typeof document === "undefined") return;
     if (pathname === "/account") {
-      document.title = "My Account Dashboard | ModularCabins.com";
+      document.title = "My Account Dashboard | AffordableHomes.co";
     } else if (pathname === "/account/orders") {
-      document.title = "My Orders & Receipts | ModularCabins.com";
+      document.title = "My Orders & Receipts | AffordableHomes.co";
     } else if (pathname.startsWith("/account/orders/")) {
-      document.title = "Order Details | ModularCabins.com";
+      document.title = "Order Details | AffordableHomes.co";
     } else if (pathname === "/account/downloads") {
-      document.title = "My Blueprint Downloads | ModularCabins.com";
+      document.title = "My Blueprint Downloads | AffordableHomes.co";
     } else if (pathname === "/account/profile") {
-      document.title = "Account Profile & Settings | ModularCabins.com";
+      document.title = "Account Profile & Settings | AffordableHomes.co";
     } else if (pathname === "/account/forgot-password") {
-      document.title = "Forgot Password | ModularCabins.com";
+      document.title = "Forgot Password | AffordableHomes.co";
     } else if (pathname === "/account/reset-password") {
-      document.title = "Reset Password | ModularCabins.com";
+      document.title = "Reset Password | AffordableHomes.co";
     } else if (pathname.startsWith("/account/invoices/")) {
-      document.title = "Order Invoice & Receipt | ModularCabins.com";
+      document.title = "Order Invoice & Receipt | AffordableHomes.co";
     } else if (pathname === "/account/verify") {
-      document.title = "Verify Customer Email | ModularCabins.com";
+      document.title = "Verify Customer Email | AffordableHomes.co";
     } else if (pathname === "/account/login") {
-      document.title = "Customer Sign In | ModularCabins.com";
+      document.title = "Customer Sign In | AffordableHomes.co";
     } else if (pathname === "/account/signup") {
-      document.title = "Create Customer Account | ModularCabins.com";
+      document.title = "Create Customer Account | AffordableHomes.co";
     }
   }, [pathname]);
 
@@ -116,12 +116,12 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {/* Left: Breadcrumbs & Client Portal Title */}
           <div className="flex items-center gap-2 text-xs font-medium text-[#475569]">
-            <Link href="/" className="hover:text-[#1e3a8a] transition-colors">
+            <Link href="/" className="hover:text-[#1657b2] transition-colors">
               Home
             </Link>
             <span className="text-gray-300">/</span>
             <span className="font-bold text-[#0f172a] flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#60a5fa] inline-block animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#f7c61f] inline-block animate-pulse" />
               Client Portal
             </span>
           </div>
@@ -130,7 +130,7 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
           {customer && (
             <div className="flex items-center gap-4 text-xs">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-full bg-[#60a5fa]/20 text-[#1e3a8a] font-black flex items-center justify-center text-xs">
+                <div className="w-7 h-7 rounded-full bg-[#f7c61f]/20 text-[#1657b2] font-black flex items-center justify-center text-xs">
                   {customer.name ? customer.name.charAt(0).toUpperCase() : "H"}
                 </div>
                 <div>

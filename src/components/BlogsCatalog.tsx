@@ -96,7 +96,7 @@ export default function BlogsCatalog({ initialArticles }: BlogsCatalogProps) {
                 setVisibleCount(24);
               }}
               placeholder="Search across all 189+ guides, pricing, floor plans, states..."
-              className="w-full pl-10 pr-10 py-2.5 bg-white border border-[#e2e8f0] rounded-xl text-xs sm:text-sm text-[#0f172a] placeholder-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-[#60a5fa] focus:border-transparent transition-all"
+              className="w-full pl-10 pr-10 py-2.5 bg-white border border-[#e2e8f0] rounded-xl text-xs sm:text-sm text-[#0f172a] placeholder-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-[#f7c61f] focus:border-transparent transition-all"
             />
             {searchQuery && (
               <button
@@ -119,7 +119,7 @@ export default function BlogsCatalog({ initialArticles }: BlogsCatalogProps) {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="py-2 px-3 bg-white border border-[#e2e8f0] rounded-xl text-xs font-bold text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#60a5fa] transition-all cursor-pointer"
+              className="py-2 px-3 bg-white border border-[#e2e8f0] rounded-xl text-xs font-bold text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#f7c61f] transition-all cursor-pointer"
             >
               <option value="newest">Featured &amp; Newest</option>
               <option value="title-asc">Title: A to Z</option>
@@ -131,7 +131,7 @@ export default function BlogsCatalog({ initialArticles }: BlogsCatalogProps) {
         {/* Quick In-Page Topic Filters */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-1 scrollbar-none">
           <span className="text-xs font-bold text-[#475569] shrink-0 mr-1 hidden sm:inline-flex items-center gap-1">
-            <Filter className="w-3 h-3 text-[#60a5fa]" /> Filter:
+            <Filter className="w-3 h-3 text-[#f7c61f]" /> Filter:
           </span>
           {topics.map((topic) => {
             const isSelected = selectedTopic === topic;
@@ -149,14 +149,14 @@ export default function BlogsCatalog({ initialArticles }: BlogsCatalogProps) {
                 }}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0 ${
                   isSelected
-                    ? "bg-[#0f172a] text-[#60a5fa] shadow-xs"
+                    ? "bg-[#0f172a] text-[#f7c61f] shadow-xs"
                     : "bg-white hover:bg-gray-100 text-[#4b5563] border border-[#e2e8f0]"
                 }`}
               >
                 <span>{topic}</span>
                 <span
                   className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                    isSelected ? "bg-white/20 text-[#60a5fa]" : "bg-gray-100 text-[#475569]"
+                    isSelected ? "bg-white/20 text-[#f7c61f]" : "bg-gray-100 text-[#475569]"
                   }`}
                 >
                   {count}
@@ -192,7 +192,7 @@ export default function BlogsCatalog({ initialArticles }: BlogsCatalogProps) {
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
                     />
-                    <div className="absolute top-3 left-3 bg-[#60a5fa] text-[#0f172a] text-[9.5px] font-black uppercase px-2.5 py-0.5 rounded-full shadow-xs tracking-wider">
+                    <div className="absolute top-3 left-3 bg-[#f7c61f] text-[#0f172a] text-[9.5px] font-black uppercase px-2.5 py-0.5 rounded-full shadow-xs tracking-wider">
                       {article.category || "Building Guide"}
                     </div>
                   </div>
@@ -201,7 +201,7 @@ export default function BlogsCatalog({ initialArticles }: BlogsCatalogProps) {
                   <div className="p-5 space-y-2.5">
                     <div className="flex items-center justify-between text-[11px] text-[#475569]">
                       <div className="flex items-center gap-1.5">
-                        <Clock className="w-3 h-3 text-[#1e3a8a]" />
+                        <Clock className="w-3 h-3 text-[#1657b2]" />
                         <span>{article.readTime || "5 min read"}</span>
                       </div>
                       {article.date && (
@@ -212,7 +212,7 @@ export default function BlogsCatalog({ initialArticles }: BlogsCatalogProps) {
                       )}
                     </div>
 
-                    <h2 className="text-base font-black text-[#0f172a] group-hover:text-[#1e3a8a] transition-colors leading-snug line-clamp-2 font-display">
+                    <h2 className="text-base font-black text-[#0f172a] group-hover:text-[#1657b2] transition-colors leading-snug line-clamp-2 font-display">
                       {formatEditorialTitle(article.title)}
                     </h2>
 
@@ -225,9 +225,9 @@ export default function BlogsCatalog({ initialArticles }: BlogsCatalogProps) {
                 {/* Card Footer */}
                 <div className="p-5 pt-0 flex items-center justify-between border-t border-gray-50 mt-2">
                   <span className="text-[11px] font-bold text-[#475569] truncate max-w-[150px]">
-                    By {article.author || "ModularCabins.com Team"}
+                    By {article.author || "AffordableHomes.co Team"}
                   </span>
-                  <span className="text-xs font-bold text-[#1e3a8a] inline-flex items-center gap-1 group-hover:underline">
+                  <span className="text-xs font-bold text-[#1657b2] inline-flex items-center gap-1 group-hover:underline">
                     <span>Read Article</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </span>
@@ -255,7 +255,7 @@ export default function BlogsCatalog({ initialArticles }: BlogsCatalogProps) {
               setSelectedTopic("All");
               setVisibleCount(24);
             }}
-            className="px-5 py-2 bg-[#0f172a] text-[#60a5fa] text-xs font-bold rounded-xl hover:bg-black transition-colors"
+            className="px-5 py-2 bg-[#0f172a] text-[#f7c61f] text-xs font-bold rounded-xl hover:bg-black transition-colors"
           >
             Reset All Filters
           </button>

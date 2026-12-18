@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 
-export const PRODUCTION_CANONICAL_HOST = "https://modularcabins.com";
+export const PRODUCTION_CANONICAL_HOST = "https://affordablehomes.co";
 
 /**
  * Safely serializes a JSON-LD object for embedding inside a <script type="application/ld+json">
@@ -17,7 +17,7 @@ export function safeJsonLd(data: unknown): string {
 
 /**
  * Normalizes any relative or absolute path into a production canonical URL.
- * Guarantees https://modularcabins.com origin without duplicate slashes.
+ * Guarantees https://affordablehomes.co origin without duplicate slashes.
  */
 export function getCanonicalUrl(path: string = "/"): string {
   if (!path || path === "/" || path === "") {
@@ -45,7 +45,7 @@ export function getCanonicalUrl(path: string = "/"): string {
  * - If DISALLOW_ROBOTS="true" is set, enforces noindex, nofollow.
  * - If host or environment is a preview/staging environment (e.g. *.vercel.app, staging.*, or non-production hostname other than localhost),
  *   automatically enforces noindex, nofollow to protect staging environments from indexing.
- * - On production (modularcabins.com), allows indexing: { index: true, follow: true }.
+ * - On production (affordablehomes.co), allows indexing: { index: true, follow: true }.
  */
 export function getRobotsMetadata(host?: string | null): Metadata["robots"] {
   const isExplicitlyDisallowed = process.env.DISALLOW_ROBOTS === "true";
@@ -55,8 +55,8 @@ export function getRobotsMetadata(host?: string | null): Metadata["robots"] {
   const hostWithoutPort = rawHost.split(":")[0];
 
   const isProductionHost =
-    hostWithoutPort === "modularcabins.com" ||
-    hostWithoutPort === "www.modularcabins.com";
+    hostWithoutPort === "affordablehomes.co" ||
+    hostWithoutPort === "www.affordablehomes.co";
 
   const isLocalDev =
     hostWithoutPort === "localhost" ||
@@ -126,7 +126,7 @@ export function getProductFaqs(model: {
     },
     {
       q: `Can the floor plan and interior layout of the ${modelName} be customized?`,
-      a: `Yes. All ModularCabins.com models can be customized. You can alter interior non-load-bearing partitions, adjust room dimensions, add covered porches, select kitchen cabinetry packages, upgrade fixtures, or add high-efficiency ductless mini-split heat pumps.`,
+      a: `Yes. All AffordableHomes.co models can be customized. You can alter interior non-load-bearing partitions, adjust room dimensions, add covered porches, select kitchen cabinetry packages, upgrade fixtures, or add high-efficiency ductless mini-split heat pumps.`,
     },
     {
       q: `How long is the delivery timeline and factory build process for the ${modelName}?`,

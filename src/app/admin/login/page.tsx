@@ -107,7 +107,7 @@ function LoginForm() {
       {/* Session Expired / Status Alerts */}
       {(reason === "session_expired" || reason === "expired" || reason === "timeout") && !error && (
         <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-2.5 text-amber-900 text-xs animate-in fade-in">
-          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#1e3a8a]" />
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#1657b2]" />
           <div>
             <span className="font-bold block text-amber-950">Session Expired</span>
             <span>Your 1-hour secure admin session expired. Please sign in again.</span>
@@ -145,12 +145,12 @@ function LoginForm() {
       {/* Main Authentication Card */}
       <div className="bg-white border border-gray-200 p-5 sm:p-7 rounded-[22px] shadow-[0_15px_40px_rgba(0,0,0,0.06)] relative overflow-hidden">
         {/* Top Gold Accent Stripe */}
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#60a5fa] via-[#1e40af] to-[#60a5fa]" />
+        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#f7c61f] via-[#1e40af] to-[#f7c61f]" />
 
         <div className="mb-4 space-y-1">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[#172554] text-[10px] font-extrabold uppercase tracking-widest">
-              <LockKeyhole className="w-3 h-3 text-[#1e3a8a]" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[#11448f] text-[10px] font-extrabold uppercase tracking-widest">
+              <LockKeyhole className="w-3 h-3 text-[#1657b2]" />
               <span>Admin Console</span>
             </span>
             <span className="text-[11px] text-gray-500 font-mono flex items-center gap-1.5">
@@ -175,7 +175,7 @@ function LoginForm() {
                   Administrator Email
                 </label>
                 <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400 group-focus-within:text-[#1e3a8a] transition-colors">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400 group-focus-within:text-[#1657b2] transition-colors">
                     <Mail className="h-4 w-4" />
                   </div>
                   <input
@@ -183,8 +183,8 @@ function LoginForm() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="admin@modularcabins.com"
-                    className="block w-full pl-10 pr-4 py-2.5 bg-[#f8f9fa] hover:bg-[#f1f3f6] focus:bg-white border border-gray-200 rounded-xl text-[#0f172a] text-xs sm:text-sm placeholder-gray-400 focus:outline-none focus:border-[#60a5fa] focus:ring-2 focus:ring-[#60a5fa]/20 transition-all font-medium"
+                    placeholder="admin@affordablehomes.co"
+                    className="block w-full pl-10 pr-4 py-2.5 bg-[#f8f9fa] hover:bg-[#f1f3f6] focus:bg-white border border-gray-200 rounded-xl text-[#0f172a] text-xs sm:text-sm placeholder-gray-400 focus:outline-none focus:border-[#f7c61f] focus:ring-2 focus:ring-[#f7c61f]/20 transition-all font-medium"
                   />
                 </div>
               </div>
@@ -198,7 +198,7 @@ function LoginForm() {
                   <span className="text-[10px] text-gray-400 font-mono">1-Hour Session</span>
                 </div>
                 <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400 group-focus-within:text-[#1e3a8a] transition-colors">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400 group-focus-within:text-[#1657b2] transition-colors">
                     <Lock className="h-4 w-4" />
                   </div>
                   <input
@@ -207,7 +207,7 @@ function LoginForm() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••••••"
-                    className="block w-full pl-10 pr-10 py-2.5 bg-[#f8f9fa] hover:bg-[#f1f3f6] focus:bg-white border border-gray-200 rounded-xl text-[#0f172a] text-xs sm:text-sm placeholder-gray-400 focus:outline-none focus:border-[#60a5fa] focus:ring-2 focus:ring-[#60a5fa]/20 transition-all font-medium"
+                    className="block w-full pl-10 pr-10 py-2.5 bg-[#f8f9fa] hover:bg-[#f1f3f6] focus:bg-white border border-gray-200 rounded-xl text-[#0f172a] text-xs sm:text-sm placeholder-gray-400 focus:outline-none focus:border-[#f7c61f] focus:ring-2 focus:ring-[#f7c61f]/20 transition-all font-medium"
                   />
                   <button
                     type="button"
@@ -227,7 +227,7 @@ function LoginForm() {
           ) : (
             <div className="space-y-3 animate-in fade-in">
               <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-amber-900 text-xs">
-                <span className="font-bold flex items-center gap-1.5 mb-1 text-[#172554]">
+                <span className="font-bold flex items-center gap-1.5 mb-1 text-[#11448f]">
                   <KeyRound className="w-4 h-4" />
                   <span>Two-Factor Authentication</span>
                 </span>
@@ -246,7 +246,7 @@ function LoginForm() {
                   value={totpCode}
                   onChange={(e) => setTotpCode(e.target.value)}
                   placeholder="e.g. 482910"
-                  className="block w-full px-4 py-2.5 bg-[#f8f9fa] border border-gray-200 rounded-xl text-[#0f172a] text-base font-mono font-black text-center tracking-[0.25em] focus:outline-none focus:border-[#60a5fa] focus:ring-2 focus:ring-[#60a5fa]/20 transition-all"
+                  className="block w-full px-4 py-2.5 bg-[#f8f9fa] border border-gray-200 rounded-xl text-[#0f172a] text-base font-mono font-black text-center tracking-[0.25em] focus:outline-none focus:border-[#f7c61f] focus:ring-2 focus:ring-[#f7c61f]/20 transition-all"
                 />
               </div>
             </div>
@@ -257,7 +257,7 @@ function LoginForm() {
             <button
               type="submit"
               disabled={isLoading || (require2FA && !totpCode)}
-              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl shadow-sm text-xs sm:text-sm font-black text-white bg-[#1e3a8a] hover:bg-[#172554] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#60a5fa] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-150 cursor-pointer group"
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl shadow-sm text-xs sm:text-sm font-black text-white bg-[#1657b2] hover:bg-[#11448f] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#f7c61f] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-150 cursor-pointer group"
             >
               {isLoading ? (
                 <>
@@ -303,10 +303,10 @@ function LoginForm() {
       <div className="text-center pt-0.5">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-[#1e3a8a] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-[#1657b2] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Return to ModularCabins.com</span>
+          <span>Return to AffordableHomes.co</span>
         </Link>
       </div>
     </div>
@@ -315,23 +315,23 @@ function LoginForm() {
 
 export default function AdminLoginPage() {
   return (
-    <div className="h-screen max-h-screen overflow-hidden bg-[#fafbfc] text-[#0f172a] flex flex-col justify-between relative selection:bg-[#60a5fa] selection:text-[#0f172a]">
+    <div className="h-screen max-h-screen overflow-hidden bg-[#fafbfc] text-[#0f172a] flex flex-col justify-between relative selection:bg-[#f7c61f] selection:text-[#0f172a]">
       {/* Background Architectural Blueprint Grid and Subtle Golden Glow */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] bg-[size:28px_28px] pointer-events-none" />
       
       {/* Soft Ambient Golden Radial Glows */}
-      <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#60a5fa]/10 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#f7c61f]/10 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-amber-400/10 rounded-full blur-[120px] pointer-events-none" />
 
       {/* Top Gold Accent Bar */}
-      <div className="h-1 w-full bg-gradient-to-r from-[#60a5fa] via-[#1e40af] to-[#60a5fa] relative z-20 shrink-0" />
+      <div className="h-1 w-full bg-gradient-to-r from-[#f7c61f] via-[#1e40af] to-[#f7c61f] relative z-20 shrink-0" />
 
       {/* Header Bar */}
       <header className="relative z-20 wrap py-3 sm:py-4 flex items-center justify-between shrink-0">
         <Link href="/" className="flex items-center gap-3 group">
           <Image
-            src="/modularcabins-logo.png"
-            alt="ModularCabins.com Logo"
+            src="/affordablehomes-logo.png"
+            alt="AffordableHomes.co Logo"
             width={200}
             height={45}
             className="h-7 sm:h-8 md:h-9 w-auto object-contain hover:opacity-90 transition-opacity"
@@ -355,8 +355,8 @@ export default function AdminLoginPage() {
           
           {/* Left Hero & System Overview (Desktop) */}
           <div className="lg:col-span-6 space-y-4 hidden lg:block pr-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-[#172554] text-xs font-bold font-mono">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#1e3a8a]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-[#11448f] text-xs font-bold font-mono">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#1657b2]" />
               <span>Modular Systems Executive Engine</span>
             </div>
 
@@ -371,16 +371,16 @@ export default function AdminLoginPage() {
             {/* Feature Highlights Grid */}
             <div className="grid grid-cols-2 gap-2.5 pt-1">
               <div className="p-3 rounded-xl bg-white border border-gray-200/90 shadow-2xs space-y-1">
-                <div className="flex items-center gap-1.5 text-[#172554] text-xs font-extrabold">
-                  <Building2 className="w-4 h-4 text-[#1e3a8a]" />
+                <div className="flex items-center gap-1.5 text-[#11448f] text-xs font-extrabold">
+                  <Building2 className="w-4 h-4 text-[#1657b2]" />
                   <span>756 Factory Models</span>
                 </div>
                 <p className="text-[11px] text-gray-500">Real-time catalog sync across 10 categories.</p>
               </div>
 
               <div className="p-3 rounded-xl bg-white border border-gray-200/90 shadow-2xs space-y-1">
-                <div className="flex items-center gap-1.5 text-[#172554] text-xs font-extrabold">
-                  <Cpu className="w-4 h-4 text-[#1e3a8a]" />
+                <div className="flex items-center gap-1.5 text-[#11448f] text-xs font-extrabold">
+                  <Cpu className="w-4 h-4 text-[#1657b2]" />
                   <span>Smart Pricing Matrix</span>
                 </div>
                 <p className="text-[11px] text-gray-500">Instant price calculator & automated quotes.</p>
@@ -399,7 +399,7 @@ export default function AdminLoginPage() {
             <Suspense
               fallback={
                 <div className="bg-white p-6 rounded-2xl text-[#0f172a] text-center font-medium border border-gray-200 shadow-sm">
-                  <Loader2 className="w-5 h-5 animate-spin mx-auto text-[#60a5fa] mb-2" />
+                  <Loader2 className="w-5 h-5 animate-spin mx-auto text-[#f7c61f] mb-2" />
                   <span className="text-xs">Loading security portal...</span>
                 </div>
               }
@@ -415,7 +415,7 @@ export default function AdminLoginPage() {
       <footer className="relative z-20 border-t border-gray-200/80 py-2.5 bg-white/90 backdrop-blur-xs shrink-0">
         <div className="wrap flex flex-col sm:flex-row items-center justify-between gap-1 text-[11px] text-gray-500">
           <div>
-            © {new Date().getFullYear()} ModularCabins.com Inc. All rights reserved. Executive Management System.
+            © {new Date().getFullYear()} AffordableHomes.co Inc. All rights reserved. Executive Management System.
           </div>
           <div className="flex items-center gap-3">
             <span className="hover:text-gray-700 transition-colors">SSL 256-Bit</span>

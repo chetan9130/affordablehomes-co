@@ -104,7 +104,7 @@ export async function POST(request: NextRequest) {
             handle: c.handle,
             title: c.title,
             description_html: c.description_html || null,
-            seo_title: c.seo_title || `${c.title} | ModularCabins.com`,
+            seo_title: c.seo_title || `${c.title} | AffordableHomes.co`,
             seo_description: c.seo_description || (c.description_html ? c.description_html.replace(/<[^>]*>?/gm, "").slice(0, 160) : null),
             source_id: c.source_id || null,
             published: c.published,

@@ -22,18 +22,19 @@ import { getPublicProducts, getPublicReviews, getPublicCollections, getHomeTypeC
 import { matchProductCategory } from "@/utils/categoryMatching";
 import { getPublicPageBySlug } from "@/lib/pageDataServer";
 import { getPublishedVideos, getTotalVideoCount, getHomepageVideos } from "@/lib/videoStore";
+import { triggerAutoSyncIfDue } from "@/lib/youtubeAutoSync";
 
 export const revalidate = 300;
 
-const DEFAULT_HOME_TITLE = "ModularCabins.com | Turnkey Modular Cabins, Timber Cabins, A-Frames & Cabin Kits";
+const DEFAULT_HOME_TITLE = "AffordableHomes.co | Find Your Dream Home at a Price You Can Afford";
 const DEFAULT_HOME_DESCRIPTION =
-  "Browse turnkey modular cabins, log & timber cabins, A-frames, ADUs, and custom cabin kits delivered nationwide. Factory-direct pricing and instant quotes at ModularCabins.com.";
+  "Affordable prefab, modular, and family homes across the country — quality, comfort, and value for every stage of life at AffordableHomes.co.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("home");
   const isLegacyHomeMeta =
     !!page &&
-    /modularhome|affordablehomes|modern modular homes & turnkey prefab/i.test(
+    /modularcabins|modularhome|tinyhomes|turnkey modular cabins|modern modular homes & turnkey prefab/i.test(
       `${page.seoTitle || ""} ${page.metaDescription || ""}`
     );
 
@@ -44,11 +45,11 @@ export async function generateMetadata(): Promise<Metadata> {
       : DEFAULT_HOME_DESCRIPTION;
   const ogTitle = !isLegacyHomeMeta && page?.ogTitle ? page.ogTitle : title;
   const ogDescription = !isLegacyHomeMeta && page?.ogDescription ? page.ogDescription : description;
-  const ogImages = page?.ogImage
+  const ogImages = !isLegacyHomeMeta && page?.ogImage
     ? [{ url: page.ogImage }]
-    : page?.featuredImage
+    : !isLegacyHomeMeta && page?.featuredImage
     ? [{ url: page.featuredImage }]
-    : [{ url: "/modularcabins-logo.png" }];
+    : [{ url: "/images/affordable-hero.webp", width: 1920, height: 1080, alt: "AffordableHomes.co — Affordable Prefab, Modular & Family Homes" }];
 
   return {
     title,
@@ -56,8 +57,9 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: ogTitle,
       description: ogDescription,
-      siteName: "ModularCabins.com",
+      siteName: "AffordableHomes.co",
       type: "website",
+      url: "https://affordablehomes.co",
       images: ogImages,
     },
     twitter: {
@@ -66,11 +68,12 @@ export async function generateMetadata(): Promise<Metadata> {
       description: ogDescription,
       images: ogImages.map((img) => img.url),
     },
-    alternates: page?.canonicalUrl ? { canonical: page.canonicalUrl } : undefined,
+    alternates: { canonical: (!isLegacyHomeMeta && page?.canonicalUrl) || "https://affordablehomes.co" },
   };
 }
 
 export default async function HomePage() {
+  triggerAutoSyncIfDue();
   const [products, reviews, collections, homeCategories, blogs, videos, totalVideosCount] = await Promise.all([
     getPublicProducts(),
     getPublicReviews(),
@@ -165,10 +168,10 @@ export default async function HomePage() {
       <section className="store-hero" aria-labelledby="store-hero-title">
         <div className="store-hero-inner">
           <p className="store-kicker">Modern. Durable. Factory-Built.</p>
-          <h1 id="store-hero-title">Find Your Perfect <span>Modular Cabin</span></h1>
-          <p className="store-intro">Browse turnkey modular cabins, timber cabins, A-frames, ADUs, and custom cabin kits delivered nationwide.</p>
+          <h1 id="store-hero-title">Find Your Dream Home <span>At A Price You Can Afford.</span></h1>
+          <p className="store-intro">Affordable prefab, modular, and family homes across the country — quality, comfort, and value for every stage of life.</p>
           <div className="store-actions">
-            <Link className="store-button" href="/modular-cabins">Browse Modular Cabins <ArrowRight size={18} /></Link>
+            <Link className="store-button" href="/buildings">Explore Homes <ArrowRight size={18} /></Link>
             <Link className="store-tour" href="/videos"><Play size={16} fill="currentColor" /> Watch Video Tours</Link>
           </div>
           <TrustBar />
@@ -200,12 +203,12 @@ export default async function HomePage() {
       <NearMeSection />
 
       {/* 8. TRENDING HOMES (5-Column Product Grid) */}
-      <section className="py-12 sm:py-16 bg-[#f8fafc]">
+      <section className="py-12 sm:py-16 bg-[#f4f7fb]">
         <div className="wrap">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
             <div>
-              <h2 className="text-2xl sm:text-4xl font-black tracking-[-1.3px] text-[#0f172a] m-0">
-                Trending Homes
+              <h2 className="text-2xl sm:text-4xl font-black tracking-[-1.3px] text-[#1657b2] m-0">
+                Trending <span className="text-[#e5a400]">Homes</span>
               </h2>
               <p className="text-sm sm:text-base text-[#475569] mt-1.5 mb-0">
                 Popular modular homes customers are exploring now.
@@ -213,7 +216,7 @@ export default async function HomePage() {
             </div>
             <Link
               href="/buildings"
-              className="text-[#1e3a8a] hover:text-[#172554] font-extrabold text-sm sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto"
+              className="text-[#1657b2] hover:text-[#11448f] font-extrabold text-sm sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto"
             >
               View Trending Homes →
             </Link>

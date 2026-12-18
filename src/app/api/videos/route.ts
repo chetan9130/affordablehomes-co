@@ -2,11 +2,13 @@
 import { normalizeError } from "@/lib/errors";
 import { NextRequest, NextResponse } from "next/server";
 import { getPublishedVideos, getPaginatedVideos } from "@/lib/videoStore";
+import { triggerAutoSyncIfDue } from "@/lib/youtubeAutoSync";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export async function GET(request: NextRequest) {
+  triggerAutoSyncIfDue();
   try {
     const { searchParams } = new URL(request.url);
     const category = searchParams.get("category") || undefined;

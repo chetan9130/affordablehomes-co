@@ -9,8 +9,8 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("refund-cancellation-policy");
-  const title = page?.seoTitle || "Refund & Cancellation Policy | ModularCabins.com";
-  const description = page?.metaDescription || "Review ModularCabins.com's Refund & Cancellation Policy regarding custom engineering deposits, manufacturing milestones, and order changes.";
+  const title = page?.seoTitle || "Refund & Cancellation Policy | AffordableHomes.co";
+  const description = page?.metaDescription || "Review AffordableHomes.co's Refund & Cancellation Policy regarding custom engineering deposits, manufacturing milestones, and order changes.";
   const canonical = getCanonicalUrl("/refund-cancellation-policy");
 
   return {
@@ -21,15 +21,15 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "ModularCabins.com",
-      images: [{ url: "/modularcabins-logo.png", alt: "Refund & Cancellation Policy" }],
+      siteName: "AffordableHomes.co",
+      images: [{ url: "/affordablehomes-logo.png", alt: "Refund & Cancellation Policy" }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/modularcabins-logo.png"],
+      images: ["/affordablehomes-logo.png"],
     },
   };
 }
@@ -50,22 +50,22 @@ export default async function RefundCancellationPolicyPage() {
         <div className="wrap py-3 text-xs text-[#475569] flex items-center gap-2">
           <Link href="/" className="hover:text-[#0f172a] transition-colors">Home</Link>
           <span>/</span>
-          <span className="text-[#1e3a8a] font-bold">Refund Policy</span>
+          <span className="text-[#1657b2] font-bold">Refund Policy</span>
         </div>
       </div>
 
       {/* Hero Header */}
       <section className="py-10 sm:py-14 bg-gradient-to-b from-[#f8f9fa] to-white border-b border-[#e2e8f0]">
         <div className="wrap max-w-4xl">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a] mb-3 bg-[#fef3c7] px-3 py-1 rounded-full">
-            <RotateCcw className="w-3.5 h-3.5 text-[#1e3a8a]" />
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1657b2] mb-3 bg-[#fef3c7] px-3 py-1 rounded-full">
+            <RotateCcw className="w-3.5 h-3.5 text-[#1657b2]" />
             <span>Buyer Assurance & Transparency</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-[-1.5px] text-[#0f172a]">
             Refund & Cancellation Policy
           </h1>
           <p className="mt-2 text-xs sm:text-sm text-[#475569]">
-            Last Updated: {lastUpdated} • ModularCabins.com
+            Last Updated: {lastUpdated} • AffordableHomes.co
           </p>
         </div>
       </section>
@@ -140,7 +140,7 @@ export default async function RefundCancellationPolicyPage() {
               How to Submit a Cancellation Request
             </h2>
             <p>
-              All cancellation requests must be submitted in writing via certified mail or by email to <a href="mailto:amishbuiltbuildings@gmail.com" className="text-[#1e3a8a] font-bold underline">amishbuiltbuildings@gmail.com</a>. Approved refunds are processed back to the original method of payment within 10 to 14 business days.
+              All cancellation requests must be submitted in writing via certified mail or by email to <a href="mailto:amishbuiltbuildings@gmail.com" className="text-[#1657b2] font-bold underline">amishbuiltbuildings@gmail.com</a>. Approved refunds are processed back to the original method of payment within 10 to 14 business days.
             </p>
           </div>
         </div>

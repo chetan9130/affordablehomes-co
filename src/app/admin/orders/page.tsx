@@ -204,7 +204,7 @@ export default function AdminOrdersPage() {
           onClick={fetchOrders}
           className="px-4 py-2.5 bg-white hover:bg-[#f8f9fa] text-[#0f172a] border border-[#d5d9e0] rounded-xl text-xs font-bold transition-colors inline-flex items-center gap-2 cursor-pointer shadow-2xs self-start sm:self-auto"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-[#60a5fa]" : ""}`} />
+          <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-[#f7c61f]" : ""}`} />
           <span>Refresh Orders</span>
         </button>
       </div>
@@ -218,7 +218,7 @@ export default function AdminOrdersPage() {
             placeholder="Search by order #, customer, email..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+            className="w-full pl-10 pr-4 py-2.5 bg-[#f8f9fa] border border-[#d5d9e0] rounded-xl text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
           />
         </div>
 
@@ -244,7 +244,7 @@ export default function AdminOrdersPage() {
       <div className="bg-white rounded-[20px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] overflow-hidden">
         {loading ? (
           <div className="py-20 text-center text-xs text-[#475569] flex flex-col items-center gap-2 font-medium">
-            <Loader2 className="w-6 h-6 animate-spin text-[#60a5fa]" />
+            <Loader2 className="w-6 h-6 animate-spin text-[#f7c61f]" />
             <span>Loading transactions...</span>
           </div>
         ) : filtered.length > 0 ? (
@@ -319,10 +319,10 @@ export default function AdminOrdersPage() {
                     <td className="px-5 py-4 text-right">
                       <button
                         onClick={() => fetchOrderDetail(ord.id)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#d5d9e0] bg-white text-[#0f172a] hover:bg-[#f8f9fa] hover:border-[#60a5fa] transition-all text-xs font-bold cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#d5d9e0] bg-white text-[#0f172a] hover:bg-[#f8f9fa] hover:border-[#f7c61f] transition-all text-xs font-bold cursor-pointer"
                         title="Inspect Order Details & License"
                       >
-                        <Eye className="w-3.5 h-3.5 text-[#1e3a8a]" />
+                        <Eye className="w-3.5 h-3.5 text-[#1657b2]" />
                         <span>Inspect</span>
                       </button>
                     </td>
@@ -345,7 +345,7 @@ export default function AdminOrdersPage() {
             {/* Modal Header */}
             <div className="flex items-start justify-between border-b border-[#e2e8f0] pb-4">
               <div>
-                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#1e3a8a] flex items-center gap-1.5">
+                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#1657b2] flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4" />
                   <span>Blueprint Order License Audit</span>
                 </div>
@@ -366,7 +366,7 @@ export default function AdminOrdersPage() {
 
             {loadingDetail ? (
               <div className="py-16 text-center text-xs text-[#475569] flex flex-col items-center gap-2">
-                <Loader2 className="w-6 h-6 animate-spin text-[#60a5fa]" />
+                <Loader2 className="w-6 h-6 animate-spin text-[#f7c61f]" />
                 <span>Loading order and digital license records...</span>
               </div>
             ) : orderDetail ? (
@@ -388,7 +388,7 @@ export default function AdminOrdersPage() {
                     <span className="text-[#475569] block font-mono text-[10px] uppercase">Email Address</span>
                     <a
                       href={`mailto:${orderDetail.customer_email}`}
-                      className="font-bold text-[#0f172a] hover:text-[#1e3a8a] hover:underline"
+                      className="font-bold text-[#0f172a] hover:text-[#1657b2] hover:underline"
                     >
                       {orderDetail.customer_email || "N/A"}
                     </a>
@@ -504,7 +504,7 @@ export default function AdminOrdersPage() {
                 <div className="p-4 rounded-2xl border border-amber-200 bg-amber-50/50 space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <KeyRound className="w-4 h-4 text-[#1e3a8a]" />
+                      <KeyRound className="w-4 h-4 text-[#1657b2]" />
                       <h3 className="font-bold font-mono uppercase text-[11px] text-[#0f172a]">
                         Digital Download Token & Access Link
                       </h3>
@@ -541,7 +541,7 @@ export default function AdminOrdersPage() {
                             setCopiedLink(true);
                             setTimeout(() => setCopiedLink(false), 2000);
                           }}
-                          className="px-2.5 py-1 bg-amber-100 hover:bg-amber-200 text-[#172554] rounded-lg font-bold text-[10px] cursor-pointer shrink-0 flex items-center gap-1"
+                          className="px-2.5 py-1 bg-amber-100 hover:bg-amber-200 text-[#11448f] rounded-lg font-bold text-[10px] cursor-pointer shrink-0 flex items-center gap-1"
                         >
                           {copiedLink ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                           <span>{copiedLink ? "Copied" : "Copy Link"}</span>

@@ -251,7 +251,7 @@ export default function AdminLeadsPage() {
             disabled={isLoading || leads.length === 0}
             className="px-4 py-2.5 bg-[#0f172a] hover:bg-black disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl text-xs font-bold transition-colors inline-flex items-center gap-2 cursor-pointer shadow-2xs"
           >
-            <Download className="w-3.5 h-3.5 text-[#60a5fa]" />
+            <Download className="w-3.5 h-3.5 text-[#f7c61f]" />
             <span>Export Excel</span>
           </button>
           <button
@@ -259,7 +259,7 @@ export default function AdminLeadsPage() {
             onClick={fetchLeads}
             className="px-4 py-2.5 bg-white hover:bg-[#f8f9fa] text-[#0f172a] border border-[#d5d9e0] rounded-xl text-xs font-bold transition-colors inline-flex items-center gap-2 cursor-pointer shadow-2xs"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? "animate-spin text-[#60a5fa]" : ""}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? "animate-spin text-[#f7c61f]" : ""}`} />
             <span>Refresh Leads</span>
           </button>
         </div>
@@ -279,7 +279,7 @@ export default function AdminLeadsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search leads by name, email, phone..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
           />
           <Search className="w-4 h-4 text-[#475569] absolute left-3.5 top-1/2 -translate-y-1/2" />
         </form>
@@ -341,7 +341,7 @@ export default function AdminLeadsPage() {
       <div className="bg-white rounded-[20px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] overflow-hidden">
         {isLoading ? (
           <div className="py-20 text-center text-[#475569] text-xs flex flex-col items-center gap-2 font-medium">
-            <Loader2 className="w-6 h-6 animate-spin text-[#60a5fa]" />
+            <Loader2 className="w-6 h-6 animate-spin text-[#f7c61f]" />
             <span>Loading leads...</span>
           </div>
         ) : leads.length === 0 ? (
@@ -375,7 +375,7 @@ export default function AdminLeadsPage() {
                         {lead.email && (
                           <div className="text-[11px] text-[#475569] flex items-center gap-1.5 mt-0.5">
                             <Mail className="w-3 h-3 text-[#475569]" />
-                            <a href={`mailto:${lead.email}`} className="hover:text-[#1e3a8a] hover:underline">
+                            <a href={`mailto:${lead.email}`} className="hover:text-[#1657b2] hover:underline">
                               {lead.email}
                             </a>
                           </div>
@@ -383,7 +383,7 @@ export default function AdminLeadsPage() {
                         {lead.phone && (
                           <div className="text-[11px] text-[#475569] flex items-center gap-1.5 mt-0.5">
                             <Phone className="w-3 h-3 text-[#475569]" />
-                            <a href={`tel:${lead.phone}`} className="hover:text-[#1e3a8a] hover:underline">
+                            <a href={`tel:${lead.phone}`} className="hover:text-[#1657b2] hover:underline">
                               {lead.phone}
                             </a>
                           </div>
@@ -411,7 +411,7 @@ export default function AdminLeadsPage() {
                         <select
                           value={lead.status || "NEW"}
                           onChange={(e) => handleStatusChange(leadId, e.target.value)}
-                          className={`px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase border cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#60a5fa] ${
+                          className={`px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase border cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#f7c61f] ${
                             lead.status === "NEW"
                               ? "bg-red-50 text-red-800 border-red-200"
                               : lead.status === "WON"
@@ -471,7 +471,7 @@ export default function AdminLeadsPage() {
           <div className="bg-white rounded-[24px] border border-[#e2e8f0] shadow-2xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto space-y-6">
             <div className="flex items-start justify-between border-b border-[#e2e8f0] pb-4">
               <div>
-                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#1e3a8a] flex items-center gap-1.5">
+                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#1657b2] flex items-center gap-1.5">
                   <UserCheck className="w-4 h-4" />
                   <span>Lead Profile & CRM Workspace</span>
                 </div>
@@ -500,7 +500,7 @@ export default function AdminLeadsPage() {
                 <span className="text-[#475569] block font-mono text-[10px] uppercase">Email Address</span>
                 <a
                   href={`mailto:${selectedLead.email}`}
-                  className="font-bold text-[#0f172a] hover:text-[#1e3a8a] hover:underline"
+                  className="font-bold text-[#0f172a] hover:text-[#1657b2] hover:underline"
                 >
                   {selectedLead.email || "Not Provided"}
                 </a>
@@ -509,7 +509,7 @@ export default function AdminLeadsPage() {
                 <span className="text-[#475569] block font-mono text-[10px] uppercase">Phone Number</span>
                 <a
                   href={`tel:${selectedLead.phone}`}
-                  className="font-bold text-[#0f172a] hover:text-[#1e3a8a] hover:underline"
+                  className="font-bold text-[#0f172a] hover:text-[#1657b2] hover:underline"
                 >
                   {selectedLead.phone || "Not Provided"}
                 </a>
@@ -577,7 +577,7 @@ export default function AdminLeadsPage() {
                     value={assignee}
                     onChange={(e) => setAssignee(e.target.value)}
                     placeholder="e.g. Sales Team / John Doe"
-                    className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                    className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                   />
                 </div>
                 <div>
@@ -588,7 +588,7 @@ export default function AdminLeadsPage() {
                     type="date"
                     value={followUpDate}
                     onChange={(e) => setFollowUpDate(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                    className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                   />
                 </div>
               </div>
@@ -597,7 +597,7 @@ export default function AdminLeadsPage() {
             {/* Activity / Notes History Thread */}
             <div className="space-y-3">
               <h3 className="text-xs font-bold text-[#0f172a] uppercase tracking-wider font-mono flex items-center gap-1.5">
-                <MessageSquare className="w-3.5 h-3.5 text-[#1e3a8a]" />
+                <MessageSquare className="w-3.5 h-3.5 text-[#1657b2]" />
                 <span>Internal Notes & Interaction History</span>
               </h3>
 
@@ -631,7 +631,7 @@ export default function AdminLeadsPage() {
                   value={newNote}
                   onChange={(e) => setNewNote(e.target.value)}
                   placeholder="Add interaction note (e.g. Called customer, requested CAD floor plan)..."
-                  className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                  className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#0f172a] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                 />
                 <button
                   onClick={handleSaveLeadDetails}

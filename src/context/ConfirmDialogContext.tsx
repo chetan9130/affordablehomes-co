@@ -112,13 +112,13 @@ export function ConfirmDialogProvider({ children }: { children: React.ReactNode 
     }
     if (type === "info" || options.icon === "help") {
       return (
-        <div className="w-10 h-10 rounded-2xl bg-amber-50 border border-amber-200/80 text-[#1e3a8a] flex items-center justify-center shrink-0 shadow-xs">
+        <div className="w-10 h-10 rounded-2xl bg-amber-50 border border-amber-200/80 text-[#1657b2] flex items-center justify-center shrink-0 shadow-xs">
           <HelpCircle className="w-5 h-5" />
         </div>
       );
     }
     return (
-      <div className="w-10 h-10 rounded-2xl bg-[#fef3c7] border border-[#fde68a] text-[#172554] flex items-center justify-center shrink-0 shadow-xs">
+      <div className="w-10 h-10 rounded-2xl bg-[#fef3c7] border border-[#fde68a] text-[#11448f] flex items-center justify-center shrink-0 shadow-xs">
         <AlertTriangle className="w-5 h-5" />
       </div>
     );
@@ -131,7 +131,7 @@ export function ConfirmDialogProvider({ children }: { children: React.ReactNode 
     if (type === "success") {
       return "bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white shadow-sm hover:shadow-md";
     }
-    return "bg-[#60a5fa] hover:bg-[#3b82f6] active:bg-[#1e3a8a] text-[#0f172a] shadow-sm hover:shadow-md";
+    return "bg-[#f7c61f] hover:bg-[#3b82f6] active:bg-[#1657b2] text-[#0f172a] shadow-sm hover:shadow-md";
   };
 
   return (
@@ -158,7 +158,7 @@ export function ConfirmDialogProvider({ children }: { children: React.ReactNode 
                   ? "bg-red-600"
                   : type === "success"
                   ? "bg-emerald-500"
-                  : "bg-[#60a5fa]"
+                  : "bg-[#f7c61f]"
               }`}
             />
 

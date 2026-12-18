@@ -12,7 +12,7 @@ export const stripe = new Stripe(stripeSecretKey, {
   apiVersion: "2025-02-24.acacia" as any,
   typescript: true,
   appInfo: {
-    name: "ModularCabins.com Architectural Blueprints",
+    name: "AffordableHomes.co Architectural Blueprints",
     version: "2.0.0",
   },
 });

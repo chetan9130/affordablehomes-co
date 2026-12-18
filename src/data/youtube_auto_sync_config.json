@@ -3,22 +3,46 @@
   "intervalMinutes": 60,
   "syncShorts": true,
   "syncScope": "latest",
-  "lastRunAt": "2026-10-16T12:56:44.193Z",
-  "nextRunAt": "2026-10-16T13:56:44.193Z",
+  "lastRunAt": "2026-12-18T06:28:35.972Z",
+  "nextRunAt": "2026-12-18T07:28:35.972Z",
   "lastRunStatus": "success",
   "lastRunMessage": "Successfully synchronized 100 videos from YouTube channel.",
   "history": [
     {
-      "executedAt": "2026-10-16T12:56:44.193Z",
+      "executedAt": "2026-12-18T06:28:35.972Z",
       "newVideos": 0,
       "updatedVideos": 100,
       "status": "success"
     },
     {
-      "executedAt": "2026-10-16T12:53:51.579Z",
+      "status": "success",
       "newVideos": 0,
-      "updatedVideos": 100,
-      "status": "success"
+      "executedAt": "2026-11-02T16:55:45.567Z",
+      "updatedVideos": 100
+    },
+    {
+      "status": "success",
+      "newVideos": 0,
+      "executedAt": "2026-11-02T16:55:41.159Z",
+      "updatedVideos": 100
+    },
+    {
+      "status": "success",
+      "newVideos": 100,
+      "executedAt": "2026-11-02T16:55:36.566Z",
+      "updatedVideos": 0
+    },
+    {
+      "status": "success",
+      "newVideos": 0,
+      "executedAt": "2026-10-16T12:56:44.193Z",
+      "updatedVideos": 100
+    },
+    {
+      "status": "success",
+      "newVideos": 0,
+      "executedAt": "2026-10-16T12:53:51.579Z",
+      "updatedVideos": 100
     }
   ]
 }

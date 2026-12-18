@@ -1,5 +1,5 @@
 /**
- * Text and HTML processing utilities for ModularCabins.com
+ * Text and HTML processing utilities for AffordableHomes.co
  */
 import sanitizeHtml from "sanitize-html";
 
@@ -185,11 +185,11 @@ export function cleanBlogHtml(html?: string | null, stripFirstIframe: boolean = 
   // 1. Repair fragmented links like <a ...>Modular</a><a ...>H</a><a ...>ome.com</a>
   cleaned = cleaned.replace(
     /<a[^>]*>Modular<\/a>\s*<a[^>]*>H<\/a>\s*<a[^>]*>ome\.com<\/a>/gi,
-    `<a href="/" class="text-[#1e3a8a] font-bold hover:underline">ModularCabins.com</a>`
+    `<a href="/" class="text-[#1657b2] font-bold hover:underline">AffordableHomes.co</a>`
   );
   cleaned = cleaned.replace(
     /<a[^>]*>Modular<\/a>\s*<a[^>]*>Home\.com<\/a>/gi,
-    `<a href="/" class="text-[#1e3a8a] font-bold hover:underline">ModularCabins.com</a>`
+    `<a href="/" class="text-[#1657b2] font-bold hover:underline">AffordableHomes.co</a>`
   );
 
   // 2. Strip trailing raw hashtag dumps (e.g. #modularhome #prefabhome ...)

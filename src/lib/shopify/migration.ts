@@ -78,7 +78,7 @@ export class ShopifyMigrator {
             banner_image: bannerImage,
             image: bannerImage,
             status: "PUBLISHED",
-            seo_title: `${col.title} | ModularCabins.com`,
+            seo_title: `${col.title} | AffordableHomes.co`,
             meta_description: `Explore the ${col.title} collection of steel-frame modular homes.`,
             updated_at: new Date().toISOString(),
           };
@@ -169,7 +169,7 @@ export class ShopifyMigrator {
             primary_image: primaryImage,
             gallery,
             is_published: prod.status === "active",
-            seo_title: `${prod.title} | ModularCabins.com`,
+            seo_title: `${prod.title} | AffordableHomes.co`,
             meta_description: cleanDesc.slice(0, 160) || `${prod.title} modular home package.`,
             image_alt_text: prod.title,
             updated_at: new Date().toISOString(),
@@ -192,7 +192,7 @@ export class ShopifyMigrator {
               this.log("SUCCESS", "PRODUCTS", `Imported new product: ${prod.title}`);
             }
 
-            // Create 301 redirect from Shopify standard URL to ModularCabins.com URL
+            // Create 301 redirect from Shopify standard URL to AffordableHomes.co URL
             const shopifyUrl = `/products/${prod.handle}`;
             const targetUrl = `/buildings/${slug}`;
             await supabaseAdmin.from("redirects").upsert(
@@ -236,7 +236,7 @@ export class ShopifyMigrator {
             slug,
             content: page.body_html || "",
             status: "PUBLISHED",
-            seo_title: `${page.title} | ModularCabins.com`,
+            seo_title: `${page.title} | AffordableHomes.co`,
             meta_description:
               page.body_html?.replace(/<[^>]*>?/gm, "").slice(0, 160) || page.title,
             updated_at: new Date().toISOString(),
@@ -307,11 +307,11 @@ export class ShopifyMigrator {
             excerpt: art.summary_html?.replace(/<[^>]*>?/gm, "") || art.title,
             content: art.body_html || "",
             featured_image: featuredImage,
-            author: art.author || "ModularCabins.com Editorial Team",
+            author: art.author || "AffordableHomes.co Editorial Team",
             tags,
             categories: ["Engineering", "Guides"],
             status: "PUBLISHED",
-            seo_title: `${art.title} | ModularCabins.com Blog`,
+            seo_title: `${art.title} | AffordableHomes.co Blog`,
             meta_description:
               art.summary_html?.replace(/<[^>]*>?/gm, "").slice(0, 160) || art.title,
             published_at: art.published_at || new Date().toISOString(),

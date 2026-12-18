@@ -97,8 +97,8 @@ function CustomerLoginForm() {
       <div className="text-center space-y-2">
         <Link href="/" className="inline-block hover:opacity-90 transition-opacity">
           <Image
-            src="/modularcabins-logo.png"
-            alt="ModularCabins.com"
+            src="/affordablehomes-logo.png"
+            alt="AffordableHomes.co"
             width={280}
             height={60}
             className="h-11 sm:h-12 w-auto mx-auto object-contain"
@@ -131,7 +131,7 @@ function CustomerLoginForm() {
           </p>
           <Link
             href={`/verify-email?email=${encodeURIComponent(unverifiedEmail)}`}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-xs transition-all shadow-xs"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1657b2] hover:bg-[#11448f] text-white font-black text-xs transition-all shadow-xs"
           >
             <span>Verify or Resend Email</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -175,7 +175,7 @@ function CustomerLoginForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@example.com"
-              className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-xs sm:text-sm text-[#0f172a] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#60a5fa] focus:ring-2 focus:ring-[#60a5fa]/20 transition-all"
+              className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-xs sm:text-sm text-[#0f172a] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#f7c61f] focus:ring-2 focus:ring-[#f7c61f]/20 transition-all"
             />
           </div>
         </div>
@@ -187,7 +187,7 @@ function CustomerLoginForm() {
             </label>
             <Link
               href="/account/forgot-password"
-              className="text-xs font-bold text-[#1e3a8a] hover:underline"
+              className="text-xs font-bold text-[#1657b2] hover:underline"
             >
               Forgot Password?
             </Link>
@@ -200,7 +200,7 @@ function CustomerLoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-10 py-3 text-xs sm:text-sm text-[#0f172a] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#60a5fa] focus:ring-2 focus:ring-[#60a5fa]/20 transition-all"
+              className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-10 py-3 text-xs sm:text-sm text-[#0f172a] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#f7c61f] focus:ring-2 focus:ring-[#f7c61f]/20 transition-all"
             />
             <button
               type="button"
@@ -215,7 +215,7 @@ function CustomerLoginForm() {
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-sm py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2"
+          className="w-full bg-[#1657b2] hover:bg-[#11448f] text-white font-black text-sm py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2"
         >
           {isLoading ? (
             <>
@@ -237,7 +237,7 @@ function CustomerLoginForm() {
           Don&apos;t have an account yet?{" "}
           <Link
             href={`/signup?redirect=${encodeURIComponent(redirectPath)}`}
-            className="text-[#1e3a8a] font-black hover:underline"
+            className="text-[#1657b2] font-black hover:underline"
           >
             Create Customer Account →
           </Link>

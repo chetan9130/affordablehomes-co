@@ -28,7 +28,7 @@ const ACCURATE_DELIVERY_HERO_IMAGE = "https://cdn.shopify.com/s/files/1/0897/295
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("delivery");
-  const title = page?.seoTitle || "Nationwide Delivery & Crane Installation | ModularCabins.com";
+  const title = page?.seoTitle || "Nationwide Delivery & Crane Installation | AffordableHomes.co";
   const description = page?.metaDescription || "Learn about our nationwide modular home delivery network, oversized transport logistics, site access requirements, and precision crane installation procedures.";
   const canonical = getCanonicalUrl("/delivery");
   const metaImage = page?.featuredImage || ACCURATE_DELIVERY_HERO_IMAGE;
@@ -41,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "ModularCabins.com",
+      siteName: "AffordableHomes.co",
       images: [{ url: metaImage, alt: "Modular Home Delivery & Crane Installation" }],
       type: "website",
     },
@@ -138,7 +138,7 @@ const SET_DAY_TIMELINE = [
 
 const DELIVERY_FAQS = [
   {
-    q: "How far nationwide does ModularCabins.com deliver?",
+    q: "How far nationwide does AffordableHomes.co deliver?",
     a: "We ship nationwide across all 48 contiguous United States. Modules are dispatched from regional climate-controlled manufacturing hubs to keep transit mileage and shipping costs as economical as possible.",
   },
   {
@@ -161,11 +161,11 @@ export default async function DeliveryPage() {
     "@type": "WebPage",
     name: "Modular Home Delivery & Crane Installation",
     description: "Nationwide freight logistics, crane placement, and site access requirements for modular homes.",
-    url: "https://modularcabins.com/delivery",
+    url: "https://affordablehomes.co/delivery",
     publisher: {
       "@type": "Organization",
-      name: "ModularCabins.com",
-      logo: "https://modularcabins.com/modularcabins-logo.png",
+      name: "AffordableHomes.co",
+      logo: "https://affordablehomes.co/affordablehomes-logo.png",
     },
   };
 
@@ -181,7 +181,7 @@ export default async function DeliveryPage() {
         <div className="wrap py-3 text-xs text-[#475569] flex items-center gap-2">
           <Link href="/" className="hover:text-[#0f172a] transition-colors">Home</Link>
           <span>/</span>
-          <span className="text-[#1e3a8a] font-bold">Delivery & Crane Installation</span>
+          <span className="text-[#1657b2] font-bold">Delivery & Crane Installation</span>
         </div>
       </div>
 
@@ -192,8 +192,8 @@ export default async function DeliveryPage() {
             
             {/* Left Column: Messaging */}
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1e3a8a] bg-[#fef3c7] px-3.5 py-1.5 rounded-full">
-                <Truck className="w-3.5 h-3.5 text-[#1e3a8a]" />
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1657b2] bg-[#fef3c7] px-3.5 py-1.5 rounded-full">
+                <Truck className="w-3.5 h-3.5 text-[#1657b2]" />
                 <span>Nationwide Freight & Crane Logistics</span>
               </div>
               <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-[-1.5px] text-[#0f172a] leading-[1.05]">
@@ -210,7 +210,7 @@ export default async function DeliveryPage() {
                   <span className="text-xs font-bold text-[#0f172a]">48 Contiguous States Transit</span>
                 </div>
                 <div className="flex items-center gap-2.5 bg-[#f8f9fa] p-3 rounded-xl border border-[#e2e8f0]">
-                  <Clock className="w-5 h-5 text-[#1e3a8a] shrink-0" />
+                  <Clock className="w-5 h-5 text-[#1657b2] shrink-0" />
                   <span className="text-xs font-bold text-[#0f172a]">24–48 Hour Complete Dry-In</span>
                 </div>
                 <div className="flex items-center gap-2.5 bg-[#f8f9fa] p-3 rounded-xl border border-[#e2e8f0]">
@@ -227,7 +227,7 @@ export default async function DeliveryPage() {
               <div className="pt-3 flex flex-wrap gap-3">
                 <Link
                   href="/quote"
-                  className="bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-xl transition-all shadow-md flex items-center gap-2"
+                  className="bg-[#1657b2] hover:bg-[#11448f] text-white font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-xl transition-all shadow-md flex items-center gap-2"
                 >
                   <span>Get Freight & Crane Quote</span>
                   <ArrowRight className="w-4 h-4" />
@@ -269,7 +269,7 @@ export default async function DeliveryPage() {
                   </div>
                   <div className="text-[11px] text-gray-600 mt-0.5 flex items-center justify-between">
                     <span>Delivered & Crane-Set on Crawlspace Foundation</span>
-                    <span className="font-bold text-[#1e3a8a]">Turnkey Dry-In</span>
+                    <span className="font-bold text-[#1657b2]">Turnkey Dry-In</span>
                   </div>
                 </div>
               </div>
@@ -283,7 +283,7 @@ export default async function DeliveryPage() {
       <section className="py-16 bg-white">
         <div className="wrap">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1e3a8a] mb-2">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1657b2] mb-2">
               <span>Step-by-Step Logistics</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-black text-[#0f172a] tracking-tight">
@@ -300,11 +300,11 @@ export default async function DeliveryPage() {
               return (
                 <div 
                   key={idx} 
-                  className="bg-[#f8f9fa] border border-[#e2e8f0] p-6 sm:p-8 rounded-[20px] hover:shadow-lg hover:border-[#60a5fa]/60 transition-all flex flex-col justify-between"
+                  className="bg-[#f8f9fa] border border-[#e2e8f0] p-6 sm:p-8 rounded-[20px] hover:shadow-lg hover:border-[#f7c61f]/60 transition-all flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 rounded-xl bg-[#60a5fa]/20 text-[#1e3a8a] flex items-center justify-center">
+                      <div className="w-12 h-12 rounded-xl bg-[#f7c61f]/20 text-[#1657b2] flex items-center justify-center">
                         <Icon className="w-6 h-6" />
                       </div>
                       <span className="text-xs font-black uppercase tracking-wider text-[#8c94a0] bg-white px-2.5 py-1 rounded-md border border-[#e2e8f0]">
@@ -325,7 +325,7 @@ export default async function DeliveryPage() {
       <section className="py-16 bg-[#0f172a] text-white">
         <div className="wrap max-w-5xl">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#60a5fa] mb-2">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#f7c61f] mb-2">
               <Clock className="w-3.5 h-3.5" />
               <span>The Big Day</span>
             </div>
@@ -341,9 +341,9 @@ export default async function DeliveryPage() {
             {SET_DAY_TIMELINE.map((item, idx) => (
               <div 
                 key={idx}
-                className="bg-white/5 border border-white/10 hover:border-[#60a5fa]/50 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6"
+                className="bg-white/5 border border-white/10 hover:border-[#f7c61f]/50 rounded-2xl p-5 sm:p-6 transition-colors flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6"
               >
-                <div className="px-3.5 py-1.5 rounded-lg bg-[#60a5fa] text-[#0f172a] text-xs font-black shrink-0 tracking-wider">
+                <div className="px-3.5 py-1.5 rounded-lg bg-[#f7c61f] text-[#0f172a] text-xs font-black shrink-0 tracking-wider">
                   {item.time}
                 </div>
                 <div className="flex-1">
@@ -360,7 +360,7 @@ export default async function DeliveryPage() {
       <section className="py-16 bg-[#f8f9fa] border-b border-[#e2e8f0]">
         <div className="wrap max-w-5xl">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1e3a8a] mb-2">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1657b2] mb-2">
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Property Readiness</span>
             </div>
@@ -376,7 +376,7 @@ export default async function DeliveryPage() {
             {SITE_CHECKLIST.map((item, idx) => (
               <div 
                 key={idx} 
-                className="bg-white p-6 rounded-2xl border border-[#e2e8f0] shadow-sm hover:border-[#60a5fa] transition-all flex flex-col justify-between"
+                className="bg-white p-6 rounded-2xl border border-[#e2e8f0] shadow-sm hover:border-[#f7c61f] transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center font-black text-xs mb-3">
@@ -454,7 +454,7 @@ export default async function DeliveryPage() {
       {/* Final High-Converting CTA Box */}
       <section className="py-14 bg-[#0f172a] text-white">
         <div className="wrap max-w-4xl text-center space-y-5">
-          <div className="w-12 h-12 rounded-full bg-[#60a5fa] text-[#0f172a] flex items-center justify-center mx-auto font-black shadow-md">
+          <div className="w-12 h-12 rounded-full bg-[#f7c61f] text-[#0f172a] flex items-center justify-center mx-auto font-black shadow-md">
             <Truck className="w-5 h-5" />
           </div>
           <h2 className="text-2xl sm:text-4xl font-black tracking-tight">
@@ -466,7 +466,7 @@ export default async function DeliveryPage() {
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link
               href="/quote"
-              className="bg-[#1e3a8a] hover:bg-[#172554] text-white font-black text-xs uppercase tracking-wider py-3.5 px-7 rounded-xl transition-all shadow-md flex items-center gap-2"
+              className="bg-[#1657b2] hover:bg-[#11448f] text-white font-black text-xs uppercase tracking-wider py-3.5 px-7 rounded-xl transition-all shadow-md flex items-center gap-2"
             >
               <span>Get Delivery & Model Estimate</span>
               <ArrowRight className="w-4 h-4" />

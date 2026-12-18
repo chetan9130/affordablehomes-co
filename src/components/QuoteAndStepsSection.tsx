@@ -60,13 +60,13 @@ export default function QuoteAndStepsSection() {
   ];
 
   return (
-    <section className="py-8 sm:py-14 bg-[#f8fafc]" id="quote">
+    <section className="py-8 sm:py-14 bg-[#f4f7fb]" id="quote">
       <div className="wrap">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 items-stretch">
           {/* Left Card: Custom Quote Form */}
           <div className="card p-4 sm:p-7 bg-white">
-            <h2 className="text-xl xs:text-2xl sm:text-3xl font-black tracking-[-1px] text-[#0f172a] mb-1">
-              Get Your Custom Quote
+            <h2 className="text-xl xs:text-2xl sm:text-3xl font-black tracking-[-1px] text-[#1657b2] mb-1">
+              Get Your <span className="text-[#e5a400]">Custom Quote</span>
             </h2>
             <p className="text-xs sm:text-sm text-[#475569] mb-4 sm:mb-5">
               Tell us about your project and we&apos;ll get back to you with custom pricing.
@@ -97,7 +97,7 @@ export default function QuoteAndStepsSection() {
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full p-3 sm:p-3.5 border border-[#d8dce3] rounded-[9px] bg-white text-[#0f172a] focus:outline-none focus:border-[#60a5fa] focus:ring-1 focus:ring-[#60a5fa] transition-all"
+                  className="w-full p-3 sm:p-3.5 border border-[#d8dce3] rounded-[9px] bg-white text-[#0f172a] focus:outline-none focus:border-[#1657b2] focus:ring-1 focus:ring-[#1657b2] transition-all"
                 />
 
                 <input
@@ -106,7 +106,7 @@ export default function QuoteAndStepsSection() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full p-3 sm:p-3.5 border border-[#d8dce3] rounded-[9px] bg-white text-[#0f172a] focus:outline-none focus:border-[#60a5fa] focus:ring-1 focus:ring-[#60a5fa] transition-all"
+                  className="w-full p-3 sm:p-3.5 border border-[#d8dce3] rounded-[9px] bg-white text-[#0f172a] focus:outline-none focus:border-[#1657b2] focus:ring-1 focus:ring-[#1657b2] transition-all"
                 />
 
                 <input
@@ -115,13 +115,13 @@ export default function QuoteAndStepsSection() {
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full p-3 sm:p-3.5 border border-[#d8dce3] rounded-[9px] bg-white text-[#0f172a] focus:outline-none focus:border-[#60a5fa] focus:ring-1 focus:ring-[#60a5fa] transition-all"
+                  className="w-full p-3 sm:p-3.5 border border-[#d8dce3] rounded-[9px] bg-white text-[#0f172a] focus:outline-none focus:border-[#1657b2] focus:ring-1 focus:ring-[#1657b2] transition-all"
                 />
 
                 <select
                   value={state}
                   onChange={(e) => setState(e.target.value)}
-                  className="w-full p-3 sm:p-3.5 border border-[#d8dce3] rounded-[9px] bg-white text-[#0f172a] focus:outline-none focus:border-[#60a5fa] focus:ring-1 focus:ring-[#60a5fa] transition-all cursor-pointer"
+                  className="w-full p-3 sm:p-3.5 border border-[#d8dce3] rounded-[9px] bg-white text-[#0f172a] focus:outline-none focus:border-[#1657b2] focus:ring-1 focus:ring-[#1657b2] transition-all cursor-pointer"
                 >
                   <option value="Select State">Select State</option>
                   <option value="Texas">Texas</option>
@@ -138,7 +138,7 @@ export default function QuoteAndStepsSection() {
                 <select
                   value={homeType}
                   onChange={(e) => setHomeType(e.target.value)}
-                  className="w-full p-3 sm:p-3.5 border border-[#d8dce3] rounded-[9px] bg-white text-[#0f172a] focus:outline-none focus:border-[#60a5fa] focus:ring-1 focus:ring-[#60a5fa] transition-all cursor-pointer"
+                  className="w-full p-3 sm:p-3.5 border border-[#d8dce3] rounded-[9px] bg-white text-[#0f172a] focus:outline-none focus:border-[#1657b2] focus:ring-1 focus:ring-[#1657b2] transition-all cursor-pointer"
                 >
                   <option value="Select Home Type">Select Home Type</option>
                   <option value="Modular Home">Modular Home</option>
@@ -153,7 +153,7 @@ export default function QuoteAndStepsSection() {
                 <select
                   value={budget}
                   onChange={(e) => setBudget(e.target.value)}
-                  className="w-full p-3 sm:p-3.5 border border-[#d8dce3] rounded-[9px] bg-white text-[#0f172a] focus:outline-none focus:border-[#60a5fa] focus:ring-1 focus:ring-[#60a5fa] transition-all cursor-pointer"
+                  className="w-full p-3 sm:p-3.5 border border-[#d8dce3] rounded-[9px] bg-white text-[#0f172a] focus:outline-none focus:border-[#1657b2] focus:ring-1 focus:ring-[#1657b2] transition-all cursor-pointer"
                 >
                   <option value="Select Budget">Select Budget</option>
                   <option value="Under $75K">Under $75K</option>
@@ -166,12 +166,12 @@ export default function QuoteAndStepsSection() {
                   placeholder="Project details, preferred size, timeline, etc."
                   value={details}
                   onChange={(e) => setDetails(e.target.value)}
-                  className="sm:col-span-2 w-full p-3 sm:p-3.5 border border-[#d8dce3] rounded-[9px] bg-white text-[#0f172a] min-h-[90px] focus:outline-none focus:border-[#60a5fa] focus:ring-1 focus:ring-[#60a5fa] transition-all resize-y"
+                  className="sm:col-span-2 w-full p-3 sm:p-3.5 border border-[#d8dce3] rounded-[9px] bg-white text-[#0f172a] min-h-[90px] focus:outline-none focus:border-[#1657b2] focus:ring-1 focus:ring-[#1657b2] transition-all resize-y"
                 />
 
                 <div className="sm:col-span-2">
-                  <label className="flex items-center gap-2 w-full p-2.5 sm:p-3 border border-dashed border-[#d8dce3] hover:border-[#60a5fa] rounded-[9px] cursor-pointer text-xs text-[#475569] transition-colors bg-[#f8f9fa]">
-                    <UploadCloud className="w-4 h-4 text-[#1e3a8a] shrink-0" />
+                  <label className="flex items-center gap-2 w-full p-2.5 sm:p-3 border border-dashed border-[#cbd5e1] hover:border-[#1657b2] rounded-[9px] cursor-pointer text-xs text-[#475569] transition-colors bg-[#f4f7fb]">
+                    <UploadCloud className="w-4 h-4 text-[#1657b2] shrink-0" />
                     <span className="truncate">
                       {fileName ? `Attached: ${fileName}` : "Attach Blueprint or Sketches (PDF, JPG, PNG)"}
                     </span>
@@ -187,7 +187,7 @@ export default function QuoteAndStepsSection() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="sm:col-span-2 bg-[#1e3a8a] hover:bg-[#172554] text-white w-full py-3 sm:py-3.5 text-sm font-black rounded-[11px] shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  className="sm:col-span-2 bg-[#f7c61f] hover:bg-[#e5b308] text-[#0f172a] w-full py-3 sm:py-3.5 text-sm font-black rounded-[11px] shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>
@@ -205,8 +205,8 @@ export default function QuoteAndStepsSection() {
           {/* Right Card: How It Works */}
           <div className="card p-4 sm:p-7 bg-white flex flex-col justify-between mt-2 sm:mt-0">
             <div>
-              <h2 className="text-xl xs:text-2xl sm:text-3xl font-black tracking-[-1px] text-[#0f172a] mb-1">
-                A Simple Path to <em className="text-[#1e3a8a]">Tiny Living</em>
+              <h2 className="text-xl xs:text-2xl sm:text-3xl font-black tracking-[-1px] text-[#1657b2] mb-1">
+                A Simple Path to <em className="text-[#e5a400] not-italic">Your New Home</em>
               </h2>
               <p className="text-xs sm:text-sm text-[#475569] mb-4 sm:mb-6">
                 A simple, transparent process from start to finish.
@@ -215,8 +215,8 @@ export default function QuoteAndStepsSection() {
               {/* 5 Steps Numbered Process Grid */}
               <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-2 mt-2 sm:mt-4">
                 {steps.map((st) => (
-                  <div key={st.num} className="text-center p-2.5 sm:p-2 bg-[#f8f9fa] rounded-xl border border-[#e2e8f0] hover:border-[#60a5fa]/50 transition-colors">
-                    <div className="w-[34px] sm:w-[38px] h-[34px] sm:h-[38px] rounded-full bg-[#60a5fa] text-[#0f172a] flex items-center justify-center font-black text-xs sm:text-sm mx-auto mb-1.5 sm:mb-2 shadow-xs">
+                  <div key={st.num} className="text-center p-2.5 sm:p-2 bg-[#f4f7fb] rounded-xl border border-[#e2e8f0] hover:border-[#f7c61f] transition-colors">
+                    <div className="w-[34px] sm:w-[38px] h-[34px] sm:h-[38px] rounded-full bg-[#f7c61f] text-[#0f172a] flex items-center justify-center font-black text-xs sm:text-sm mx-auto mb-1.5 sm:mb-2 shadow-xs">
                       {st.num}
                     </div>
                     <h3 className="block text-xs sm:text-sm font-black text-[#0f172a] m-0">

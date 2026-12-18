@@ -91,7 +91,7 @@ export default function FloorPlanDetailClient({
               setSelectedImage(mapped.previewImage);
             }
             if (typeof document !== "undefined" && mapped.title) {
-              document.title = `${mapped.title} - Architectural Floor Plan & Blueprints | ModularCabins.com`;
+              document.title = `${mapped.title} - Architectural Floor Plan & Blueprints | AffordableHomes.co`;
             }
             return;
           }
@@ -107,7 +107,7 @@ export default function FloorPlanDetailClient({
           setSelectedImage(fallback.previewImage);
         }
         if (typeof document !== "undefined" && fallback.title) {
-          document.title = `${fallback.title} - Architectural Floor Plan & Blueprints | ModularCabins.com`;
+          document.title = `${fallback.title} - Architectural Floor Plan & Blueprints | AffordableHomes.co`;
         }
       }
     }

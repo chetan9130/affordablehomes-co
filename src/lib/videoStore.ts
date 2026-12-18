@@ -1255,11 +1255,17 @@ export async function batchUpsertVideos(
     try {
       for (let i = 0; i < toUpsertDb.length; i += 50) {
         const chunk = toUpsertDb.slice(i, i + 50);
-        await supabaseAdmin.from("videos").upsert(chunk, { onConflict: "youtube_video_id" });
+        const { error: upsertErr } = await supabaseAdmin.from("videos").upsert(chunk, { onConflict: "youtube_video_id" });
+        if (upsertErr) {
+          console.error("Batch upsert videos Supabase error:", upsertErr.message);
+        }
       }
       for (let i = 0; i < redirectsToUpsert.length; i += 50) {
         const chunk = redirectsToUpsert.slice(i, i + 50);
-        await supabaseAdmin.from("redirects").upsert(chunk, { onConflict: "from_path" });
+        const { error: redirErr } = await supabaseAdmin.from("redirects").upsert(chunk, { onConflict: "from_path" });
+        if (redirErr) {
+          console.error("Batch upsert redirects Supabase error:", redirErr.message);
+        }
       }
     } catch (e) {
       console.error("Batch upsert Supabase error:", e);

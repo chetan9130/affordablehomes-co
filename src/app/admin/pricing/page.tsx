@@ -191,7 +191,7 @@ export default function AdminPricingPage() {
       {/* Header Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e2e8f0] pb-5">
         <div>
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[#172554] text-[11px] font-black uppercase tracking-wider mb-2 font-mono">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[#11448f] text-[11px] font-black uppercase tracking-wider mb-2 font-mono">
             <Calculator className="w-3.5 h-3.5" />
             <span>Deterministic Pricing Engine (Rule Version v2026.1)</span>
           </div>
@@ -215,7 +215,7 @@ export default function AdminPricingPage() {
           <button
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1657b2] hover:bg-[#11448f] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Add Pricing Rule</span>
@@ -246,7 +246,7 @@ export default function AdminPricingPage() {
         <div className="xl:col-span-2 space-y-6">
           {isLoading ? (
             <div className="py-20 text-center text-gray-500 text-xs flex flex-col items-center gap-2">
-              <Loader2 className="w-6 h-6 animate-spin text-[#60a5fa]" />
+              <Loader2 className="w-6 h-6 animate-spin text-[#f7c61f]" />
               <span>Loading Pricing Rule Matrix...</span>
             </div>
           ) : (
@@ -258,7 +258,7 @@ export default function AdminPricingPage() {
                 <div key={cat} className="bg-white rounded-[20px] border border-[#e2e8f0] shadow-[0_12px_35px_rgba(16,24,40,0.04)] overflow-hidden">
                   <div className="p-4 bg-[#f8f9fa] border-b border-[#e2e8f0] flex items-center justify-between">
                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0f172a] font-mono">
-                      <Sliders className="w-3.5 h-3.5 text-[#1e3a8a]" />
+                      <Sliders className="w-3.5 h-3.5 text-[#1657b2]" />
                       <span>{cat.replace("_", " ")} RULES</span>
                       <span className="px-2 py-0.5 rounded-full bg-gray-200 text-[#0f172a] text-[10px]">
                         {catRules.length}
@@ -323,10 +323,10 @@ export default function AdminPricingPage() {
         {/* Right 1 Col: Live Deterministic Calculation Test Bench */}
         <div className="bg-[#0f1218] text-white p-6 sm:p-7 rounded-[22px] shadow-2xl border border-[#1e2430] space-y-5 sticky top-24">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#60a5fa] uppercase tracking-wider font-mono">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#f7c61f] uppercase tracking-wider font-mono">
               <span>Live Quote Simulator</span>
             </div>
-            {isSimulating && <Loader2 className="w-4 h-4 animate-spin text-[#60a5fa]" />}
+            {isSimulating && <Loader2 className="w-4 h-4 animate-spin text-[#f7c61f]" />}
           </div>
 
           <div className="space-y-4 text-xs">
@@ -335,7 +335,7 @@ export default function AdminPricingPage() {
               <select
                 value={simModel}
                 onChange={(e) => setSimModel(e.target.value)}
-                className="w-full bg-[#181d27] border border-white/15 rounded-xl px-3 py-2 text-white font-medium focus:outline-none focus:border-[#60a5fa]"
+                className="w-full bg-[#181d27] border border-white/15 rounded-xl px-3 py-2 text-white font-medium focus:outline-none focus:border-[#f7c61f]"
               >
                 <option value="Modular Homes">Modular Homes</option>
                 <option value="Barndominiums">Barndominiums</option>
@@ -355,7 +355,7 @@ export default function AdminPricingPage() {
                 step="50"
                 value={simSqft}
                 onChange={(e) => setSimSqft(Number(e.target.value))}
-                className="w-full accent-[#60a5fa] cursor-pointer"
+                className="w-full accent-[#f7c61f] cursor-pointer"
               />
             </div>
 
@@ -364,7 +364,7 @@ export default function AdminPricingPage() {
               <select
                 value={simFinish}
                 onChange={(e) => setSimFinish(e.target.value)}
-                className="w-full bg-[#181d27] border border-white/15 rounded-xl px-3 py-2 text-white font-medium focus:outline-none focus:border-[#60a5fa]"
+                className="w-full bg-[#181d27] border border-white/15 rounded-xl px-3 py-2 text-white font-medium focus:outline-none focus:border-[#f7c61f]"
               >
                 <option value="KIT_SHELL">Structural Framing Kit Only</option>
                 <option value="STANDARD">Standard Drywall & Insulation</option>
@@ -392,10 +392,10 @@ export default function AdminPricingPage() {
                               setSimUpgrades(simUpgrades.filter((c) => c !== up.code));
                             }
                           }}
-                          className="rounded text-[#60a5fa] focus:ring-0"
+                          className="rounded text-[#f7c61f] focus:ring-0"
                         />
                         <span className="text-[11px] text-gray-200 truncate flex-1">{up.label}</span>
-                        <span className="text-[10px] font-mono text-[#60a5fa]">+${up.base_rate.toLocaleString()}</span>
+                        <span className="text-[10px] font-mono text-[#f7c61f]">+${up.base_rate.toLocaleString()}</span>
                       </label>
                     );
                   })}
@@ -431,7 +431,7 @@ export default function AdminPricingPage() {
               <div className="pt-3 border-t border-white/15 flex items-center justify-between">
                 <div>
                   <div className="text-[10px] text-gray-400 uppercase font-mono font-bold">Estimated Total</div>
-                  <div className="text-2xl font-serif font-bold text-[#60a5fa]">
+                  <div className="text-2xl font-serif font-bold text-[#f7c61f]">
                     ${simResult.estimatedTotal.toLocaleString()}
                   </div>
                 </div>
@@ -459,7 +459,7 @@ export default function AdminPricingPage() {
                     onChange={(e) => setNewRule({ ...newRule, code: e.target.value })}
                     placeholder="e.g. BALCONY_DECK"
                     required
-                    className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] text-xs font-mono font-bold uppercase focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                    className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] text-xs font-mono font-bold uppercase focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                   />
                 </div>
                 <div>
@@ -467,7 +467,7 @@ export default function AdminPricingPage() {
                   <select
                     value={newRule.category}
                     onChange={(e) => setNewRule({ ...newRule, category: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                    className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                   >
                     <option value="MODEL_RATE">MODEL_RATE</option>
                     <option value="BASE_MODEL">BASE_MODEL</option>
@@ -488,7 +488,7 @@ export default function AdminPricingPage() {
                   onChange={(e) => setNewRule({ ...newRule, label: e.target.value })}
                   placeholder="e.g. Cantilevered Steel Balcony & Glass Railing Kit"
                   required
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -499,7 +499,7 @@ export default function AdminPricingPage() {
                     type="number"
                     value={newRule.base_rate}
                     onChange={(e) => setNewRule({ ...newRule, base_rate: Number(e.target.value) })}
-                    className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                    className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                   />
                 </div>
                 <div>
@@ -508,7 +508,7 @@ export default function AdminPricingPage() {
                     type="number"
                     value={newRule.multiplier}
                     onChange={(e) => setNewRule({ ...newRule, multiplier: Number(e.target.value) })}
-                    className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                    className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                   />
                 </div>
               </div>
@@ -520,7 +520,7 @@ export default function AdminPricingPage() {
                   value={newRule.description}
                   onChange={(e) => setNewRule({ ...newRule, description: e.target.value })}
                   placeholder="Details regarding engineering specs or package inclusions..."
-                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] text-xs focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
+                  className="w-full px-3 py-2 rounded-xl border border-[#d5d9e0] text-xs focus:outline-none focus:ring-2 focus:ring-[#f7c61f]"
                 />
               </div>
 
@@ -534,7 +534,7 @@ export default function AdminPricingPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-black uppercase tracking-wider cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-[#1657b2] hover:bg-[#11448f] text-white text-xs font-black uppercase tracking-wider cursor-pointer"
                 >
                   Create Rule
                 </button>

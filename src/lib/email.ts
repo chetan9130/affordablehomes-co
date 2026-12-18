@@ -28,7 +28,7 @@ export function getAppBaseUrl(): string {
   const url =
     process.env.NEXT_PUBLIC_APP_URL?.trim() ||
     process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-    (process.env.NODE_ENV === "production" ? "https://modularcabins.com" : "http://localhost:3000");
+    (process.env.NODE_ENV === "production" ? "https://affordablehomes.co" : "http://localhost:3000");
   return url.replace(/\/$/, "");
 }
 
@@ -46,7 +46,7 @@ export function wrapNotificationHtml(options: {
   actionText?: string;
 }): string {
   const baseUrl = getAppBaseUrl();
-  const badgeColor = options.badgeColor || "#60a5fa";
+  const badgeColor = options.badgeColor || "#f7c61f";
   const badgeTextColor = "#0f172a";
   const actionUrl = options.actionUrl || `${baseUrl}/admin`;
   const actionText = options.actionText || "Open Admin Portal →";
@@ -73,12 +73,12 @@ export function wrapNotificationHtml(options: {
           
           <!-- Header -->
           <tr>
-            <td style="background-color: #0f172a; padding: 24px 28px; text-align: left; border-bottom: 3px solid #60a5fa;">
+            <td style="background-color: #0f172a; padding: 24px 28px; text-align: left; border-bottom: 3px solid #f7c61f;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 <tr>
                   <td>
                     <h1 style="color: #ffffff; margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -0.5px;">
-                      Modular<span style="color: #60a5fa;">Home</span>
+                      Modular<span style="color: #f7c61f;">Home</span>
                     </h1>
                     <p style="color: #9ca3af; margin: 4px 0 0 0; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;">
                       Website Lead Notification
@@ -125,7 +125,7 @@ export function wrapNotificationHtml(options: {
               <!-- Footer -->
               <div style="color: #9ca3af; font-size: 11px; margin-top: 28px; border-top: 1px solid #e5e7eb; padding-top: 16px; text-align: center;">
                 <p style="margin: 0;">
-                  ModularCabins.com Automated Admin Alert System • Sent at ${new Date().toUTCString()}
+                  AffordableHomes.co Automated Admin Alert System • Sent at ${new Date().toUTCString()}
                 </p>
               </div>
             </td>
@@ -157,7 +157,7 @@ function formatInfoTable(rows: Array<{ label: string; value: string | number | n
       </td>
       <td style="padding: 9px 12px; border-bottom: 1px solid #f0f2f5; font-size: 13px; ${
         r.isHighlight
-          ? "color: #172554; font-weight: 800; font-size: 14px;"
+          ? "color: #11448f; font-weight: 800; font-size: 14px;"
           : r.isMono
           ? "font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #111827; font-weight: 600;"
           : "color: #111827;"
@@ -178,7 +178,7 @@ function formatInfoTable(rows: Array<{ label: string; value: string | number | n
   `;
 }
 
-function formatTextBox(title: string, text: string | null | undefined, borderColor = "#60a5fa"): string {
+function formatTextBox(title: string, text: string | null | undefined, borderColor = "#f7c61f"): string {
   if (!text || !text.trim()) return "";
   return `
     <div style="background: #ffffff; border-left: 4px solid ${borderColor}; border-top: 1px solid #e5e7eb; border-right: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; border-radius: 8px; padding: 14px 18px; margin: 16px 0;">
@@ -280,7 +280,7 @@ export async function sendLeadNotification(params: ContactLeadNotificationParams
 
   const html = wrapNotificationHtml({
     badge: "Contact Lead",
-    badgeColor: "#60a5fa",
+    badgeColor: "#f7c61f",
     title: `New Project Inquiry from ${params.name}`,
     subtitle: `A new customer consultation request has been submitted through the website.`,
     contentHtml,
@@ -407,7 +407,7 @@ export async function sendQuoteNotification(params: QuoteWizardNotificationParam
 
   const html = wrapNotificationHtml({
     badge: "Quote Request",
-    badgeColor: "#60a5fa",
+    badgeColor: "#f7c61f",
     title: `New Architectural Estimate for ${params.customerName}`,
     subtitle: `A new modular home estimate has been generated via the Interactive Quote Wizard.`,
     contentHtml,
@@ -513,7 +513,7 @@ export async function sendEstimateNotification(params: QuickEstimateNotification
 
   const html = wrapNotificationHtml({
     badge: "Quick Estimate",
-    badgeColor: "#60a5fa",
+    badgeColor: "#f7c61f",
     title: `New Quick Estimate Request from ${params.name}`,
     subtitle: `A quick project quote form has been submitted on the homepage.`,
     contentHtml,
@@ -632,7 +632,7 @@ export async function sendFloorPlanNotification(params: FloorPlanUploadNotificat
 
   const html = wrapNotificationHtml({
     badge: "Custom Blueprint",
-    badgeColor: "#60a5fa",
+    badgeColor: "#f7c61f",
     title: `Custom Floor Plan Blueprint from ${params.customerName}`,
     subtitle: `A customer has uploaded an architectural CAD/PDF plan for factory structural review and cost estimating.`,
     contentHtml,
@@ -762,7 +762,7 @@ export async function sendCheckoutNotification(params: CheckoutNotificationParam
         ${itemsRowsHtml}
         <tr>
           <td colspan="2" style="padding: 12px; text-align: right; font-weight: 800; color: #0f172a; font-size: 14px;">Total Order Value:</td>
-          <td style="padding: 12px; text-align: right; font-weight: 900; color: #1e3a8a; font-size: 16px;">$${params.totalAmount.toLocaleString()} USD</td>
+          <td style="padding: 12px; text-align: right; font-weight: 900; color: #1657b2; font-size: 16px;">$${params.totalAmount.toLocaleString()} USD</td>
         </tr>
       </tbody>
     </table>

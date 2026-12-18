@@ -218,8 +218,8 @@ export default function HomeModelsShowcase({
                 onClick={() => setActiveTabId(tab.id)}
                 className={`whitespace-nowrap px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer shrink-0 flex items-center gap-2 border ${
                   isActive
-                    ? "bg-[#ffc377] text-[#0f172a] border-[#ffc377] shadow-md -translate-y-0.5"
-                    : "bg-[#f8f9fa] text-[#4b5563] border-[#e2e8f0] hover:bg-gray-100 hover:text-[#0f172a]"
+                    ? "bg-[#f7c61f] text-[#0f172a] border-[#eab308] shadow-sm -translate-y-0.5"
+                    : "bg-white text-[#475569] border-[#cbd5e1] hover:bg-[#eff6ff] hover:text-[#1657b2] hover:border-[#93c5fd]"
                 }`}
               >
                 <span>{tab.label}</span>
@@ -230,24 +230,24 @@ export default function HomeModelsShowcase({
 
         {/* Bottom Quick-Action Bar */}
         <div className="pt-2 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-xs sm:text-sm text-[#dddacf]">
-            Showing <strong className="text-white">{displayHomes.length}</strong> of{" "}
-            <strong className="text-white">{categoryProducts.length}</strong> {activeConfig.label} models engineered for rapid delivery.
+          <div className="text-xs sm:text-sm text-[#475569]">
+            Showing <strong className="text-[#0f172a]">{displayHomes.length}</strong> of{" "}
+            <strong className="text-[#0f172a]">{categoryProducts.length}</strong> {activeConfig.label} models engineered for rapid delivery.
           </div>
 
           <div className="flex items-center gap-3">
             <Link
               href={activeConfig.viewAllHref}
-              className="px-5 py-2.5 bg-[#0f172a] hover:bg-[#202530] text-[#60a5fa] font-black text-xs rounded-xl transition-all shadow-xs flex items-center gap-1.5"
+              className="px-5 py-2.5 bg-[#1657b2] hover:bg-[#11448f] text-white font-black text-xs rounded-xl transition-all shadow-xs flex items-center gap-1.5"
             >
               <span>Explore All {activeConfig.label}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
             <Link
               href="/quote"
-              className="px-4 py-2.5 bg-white hover:bg-gray-50 border border-[#e2e8f0] text-[#0f172a] font-bold text-xs rounded-xl transition-colors flex items-center gap-1.5"
+              className="px-4 py-2.5 bg-[#f7c61f] hover:bg-[#e5b308] text-[#0f172a] font-black text-xs rounded-xl transition-colors flex items-center gap-1.5"
             >
-              <Layers className="w-3.5 h-3.5 text-[#1e3a8a]" />
+              <Layers className="w-3.5 h-3.5 text-[#0f172a]" />
               <span>Request Quote</span>
             </Link>
           </div>
@@ -268,7 +268,7 @@ export default function HomeModelsShowcase({
             <div className="mt-4 flex justify-center gap-3">
               <Link
                 href="/buildings"
-                className="px-5 py-2.5 bg-[#60a5fa] hover:bg-[#e0a406] text-[#0f172a] font-bold text-xs rounded-xl transition-all shadow-xs"
+                className="px-5 py-2.5 bg-[#f7c61f] hover:bg-[#e5b308] text-[#0f172a] font-bold text-xs rounded-xl transition-all shadow-xs"
               >
                 Browse All Models
               </Link>

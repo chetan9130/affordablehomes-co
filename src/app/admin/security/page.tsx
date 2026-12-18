@@ -175,7 +175,7 @@ export default function AdminSecurityPage() {
       {/* Header */}
       <div className="border-b border-[#e2e8f0] pb-5">
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0f172a] font-serif flex items-center gap-2.5">
-          <KeyRound className="w-7 h-7 text-[#60a5fa]" />
+          <KeyRound className="w-7 h-7 text-[#f7c61f]" />
           <span>Security & Two-Factor Authentication</span>
         </h1>
         <p className="text-xs sm:text-sm text-[#475569] mt-1 font-medium">
@@ -241,7 +241,7 @@ export default function AdminSecurityPage() {
                 <button
                   onClick={handleStart2FASetup}
                   disabled={isProcessing}
-                  className="px-6 py-3 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="px-6 py-3 rounded-xl bg-[#1657b2] hover:bg-[#11448f] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {isProcessing ? <Loader2 className="w-4 h-4 animate-spin" /> : <KeyRound className="w-4 h-4" />}
                   <span>Set Up Two-Factor Authentication</span>
@@ -267,7 +267,7 @@ export default function AdminSecurityPage() {
                         setCopiedSecret(true);
                         setTimeout(() => setCopiedSecret(false), 2500);
                       }}
-                      className="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-[#60a5fa] hover:text-[#0f172a] text-xs font-bold flex items-center gap-1 transition-colors"
+                      className="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-[#f7c61f] hover:text-[#0f172a] text-xs font-bold flex items-center gap-1 transition-colors"
                     >
                       {copiedSecret ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                       <span>{copiedSecret ? "Copied" : "Copy Secret"}</span>
@@ -287,7 +287,7 @@ export default function AdminSecurityPage() {
                         setCopiedCodes(true);
                         setTimeout(() => setCopiedCodes(false), 2500);
                       }}
-                      className="text-xs font-bold text-[#172554] hover:underline flex items-center gap-1"
+                      className="text-xs font-bold text-[#11448f] hover:underline flex items-center gap-1"
                     >
                       {copiedCodes ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                       <span>{copiedCodes ? "Codes Copied" : "Copy All Codes"}</span>
@@ -318,7 +318,7 @@ export default function AdminSecurityPage() {
                       placeholder="e.g. 482910"
                       value={verifyCode}
                       onChange={(e) => setVerifyCode(e.target.value.replace(/\D/g, ""))}
-                      className="w-full sm:w-64 px-4 py-3 text-lg font-mono font-black text-center tracking-[0.3em] rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#60a5fa]"
+                      className="w-full sm:w-64 px-4 py-3 text-lg font-mono font-black text-center tracking-[0.3em] rounded-xl border border-[#e2e8f0] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#f7c61f]"
                     />
                   </div>
 
@@ -333,7 +333,7 @@ export default function AdminSecurityPage() {
                     <button
                       type="submit"
                       disabled={isProcessing || verifyCode.length !== 6}
-                      className="px-6 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center gap-2 cursor-pointer"
+                      className="px-6 py-2.5 rounded-xl bg-[#1657b2] hover:bg-[#11448f] text-white text-xs font-black uppercase tracking-wider shadow-sm transition-all disabled:opacity-50 flex items-center gap-2 cursor-pointer"
                     >
                       {isProcessing && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                       <span>Verify & Activate 2FA</span>
@@ -377,7 +377,7 @@ export default function AdminSecurityPage() {
       {/* Session Security Card */}
       <div className="bg-white rounded-[22px] border border-[#e2e8f0] p-6 sm:p-8 shadow-xs space-y-4">
         <h2 className="text-base sm:text-lg font-bold text-[#0f172a] flex items-center gap-2">
-          <Lock className="w-5 h-5 text-[#1e3a8a]" />
+          <Lock className="w-5 h-5 text-[#1657b2]" />
           <span>Active Sessions & Device Management</span>
         </h2>
         <p className="text-xs text-[#475569] leading-relaxed">

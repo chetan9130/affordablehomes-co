@@ -392,7 +392,7 @@ export default function CategoryFilteredCatalog({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={isShelter ? "Search bunker plans by name, sqft, or type..." : "Search floor plans by name, style, or type..."}
-              className="w-full bg-white border border-gray-200 pl-10 pr-8 py-2.5 text-xs sm:text-[13px] text-[#0f172a] placeholder-gray-400 focus:outline-none focus:border-[#60a5fa] focus:ring-2 focus:ring-[#60a5fa]/20 rounded-xl transition-all shadow-2xs"
+              className="w-full bg-white border border-gray-200 pl-10 pr-8 py-2.5 text-xs sm:text-[13px] text-[#0f172a] placeholder-gray-400 focus:outline-none focus:border-[#f7c61f] focus:ring-2 focus:ring-[#f7c61f]/20 rounded-xl transition-all shadow-2xs"
             />
             {searchQuery && (
               <button
@@ -409,9 +409,9 @@ export default function CategoryFilteredCatalog({
           <button
             type="button"
             onClick={handleResetFilters}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-[#0f172a] hover:text-[#172554] hover:border-amber-300 transition-all cursor-pointer shadow-2xs self-start sm:self-auto shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-[#0f172a] hover:text-[#11448f] hover:border-amber-300 transition-all cursor-pointer shadow-2xs self-start sm:self-auto shrink-0"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-[#60a5fa]" />
+            <RotateCcw className="w-3.5 h-3.5 text-[#f7c61f]" />
             <span>Reset All Filters</span>
           </button>
         </div>
@@ -567,7 +567,7 @@ export default function CategoryFilteredCatalog({
           </span>{" "}
           of <span className="text-[#0f172a] font-extrabold">{filteredProducts.length}</span> models
           {selectedCategory !== "All" && (
-            <span className="ml-1 text-[#1e3a8a] font-bold">
+            <span className="ml-1 text-[#1657b2] font-bold">
               in {selectedCategory}
             </span>
           )}
@@ -579,7 +579,7 @@ export default function CategoryFilteredCatalog({
             </span>
           )}
           {isFiltered && (
-            <span className="text-[#1e3a8a] font-bold text-[11px] sm:text-xs">
+            <span className="text-[#1657b2] font-bold text-[11px] sm:text-xs">
               Filtered results active
             </span>
           )}
@@ -641,7 +641,7 @@ export default function CategoryFilteredCatalog({
                     aria-current={isActive ? "page" : undefined}
                     className={`min-w-9 h-9 px-3 text-xs font-black rounded-xl transition-all ${
                       isActive
-                        ? "bg-[#0f172a] text-[#60a5fa] shadow-sm"
+                        ? "bg-[#0f172a] text-[#f7c61f] shadow-sm"
                         : "bg-white border border-gray-200 text-[#0f172a] hover:bg-gray-50 hover:border-gray-300 shadow-2xs"
                     }`}
                   >
@@ -676,7 +676,7 @@ export default function CategoryFilteredCatalog({
             <button
               type="button"
               onClick={handleResetFilters}
-              className="bg-[#1e3a8a] hover:bg-[#172554] text-white py-2.5 px-6 text-xs font-extrabold rounded-xl inline-flex items-center gap-2 cursor-pointer shadow-xs transition-all"
+              className="bg-[#1657b2] hover:bg-[#11448f] text-white py-2.5 px-6 text-xs font-extrabold rounded-xl inline-flex items-center gap-2 cursor-pointer shadow-xs transition-all"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Reset All Filters</span>

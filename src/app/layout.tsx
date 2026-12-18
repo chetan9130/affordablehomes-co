@@ -32,15 +32,15 @@ const manrope = localFont({
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getPublicGlobalSettings();
-  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.NEXT_PUBLIC_SITE_URL || "modularcabins.com";
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.NEXT_PUBLIC_SITE_URL || "affordablehomes.co";
   const robots = getRobotsMetadata(host);
 
-  const companyName = settings.companyName || "ModularCabins.com";
-  const title = settings.defaultSeoTitle || `${companyName} | Turnkey Modular Cabins, Timber Cabins, A-Frames & Cabin Kits`;
-  const description = settings.defaultMetaDescription || "Browse turnkey modular cabins, timber cabins, A-frames, ADUs, and custom cabin kits delivered nationwide from ModularCabins.com.";
+  const companyName = settings.companyName || "AffordableHomes.co";
+  const title = settings.defaultSeoTitle || `${companyName} | Find Your Dream Home at a Price You Can Afford`;
+  const description = settings.defaultMetaDescription || "Affordable prefab, modular, and family homes across the country — quality, comfort, and value for every stage of life at AffordableHomes.co.";
   const siteUrl = PRODUCTION_CANONICAL_HOST;
-  const logoUrl = settings.logoUrl || "/modularcabins-logo.png";
-  const faviconUrl = settings.faviconUrl || "/favicon.png?v=9";
+  const logoUrl = settings.logoUrl || "/affordablehomes-logo.png";
+  const faviconUrl = settings.faviconUrl || "/favicon.png?v=14";
 
   return {
     metadataBase: new URL(siteUrl),
@@ -53,34 +53,43 @@ export async function generateMetadata(): Promise<Metadata> {
     applicationName: companyName,
     keywords: [
       companyName,
-      "Tiny Homes",
-      "Park Models",
-      "ADUs",
-      "Compact Cabins",
-      "DIY House Kits",
+      "Affordable Homes",
       "Modular Homes",
       "Prefab Homes",
+      "Family Homes",
+      "Tiny Homes",
+      "Cabins & Cottages",
+      "Duplex Homes",
+      "ADUs",
       "Barndominiums",
       "Floor Plans",
+      "DIY House Kits",
     ],
     icons: {
       icon: [
         { url: faviconUrl, type: "image/png" },
-        { url: "/favicon-32x32.png?v=9", sizes: "32x32", type: "image/png" },
-        { url: "/favicon-16x16.png?v=9", sizes: "16x16", type: "image/png" },
-        { url: "/favicon.ico?v=9" },
+        { url: "/favicon-32x32.png?v=14", sizes: "32x32", type: "image/png" },
+        { url: "/favicon-16x16.png?v=14", sizes: "16x16", type: "image/png" },
+        { url: "/favicon.ico?v=14" },
       ],
       shortcut: faviconUrl,
       apple: [
-        { url: "/apple-touch-icon.png?v=9", sizes: "180x180", type: "image/png" },
+        { url: "/apple-touch-icon.png?v=14", sizes: "180x180", type: "image/png" },
       ],
     },
     openGraph: {
       title,
       description,
       type: "website",
+      url: siteUrl,
       siteName: companyName,
       images: [
+        {
+          url: "/images/affordable-hero.webp",
+          width: 1920,
+          height: 1080,
+          alt: `${companyName} — Affordable Prefab, Modular & Family Homes`,
+        },
         {
           url: logoUrl,
           width: 1200,
@@ -93,7 +102,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title,
       description,
-      images: [logoUrl],
+      images: ["/images/affordable-hero.webp"],
     },
   };
 }
@@ -118,7 +127,7 @@ export default async function RootLayout({
         <link rel="preconnect" href="https://code.tidio.co" />
         <link rel="dns-prefetch" href="https://code.tidio.co" />
       </head>
-      <body className={`min-h-screen flex flex-col bg-white text-[#0f172a] antialiased selection:bg-[#60a5fa] selection:text-[#0f172a] ${manrope.className}`}>
+      <body className={`min-h-screen flex flex-col bg-white text-[#0f172a] antialiased selection:bg-[#f7c61f] selection:text-[#0f172a] ${manrope.className}`}>
         <CustomerAuthProvider>
           <CartProvider>
             <ConfirmDialogProvider>
