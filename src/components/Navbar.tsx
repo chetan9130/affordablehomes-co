@@ -244,7 +244,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
   const rawLogoUrl = initialSettings?.logoUrl || "/affordablehomes-logo.png";
   const isLocalBrandLogo = /^\/(?:affordablehomes-logo|modularcabins-logo|tinyhomes-logo|newmodularlogo|logo)\.png/i.test(rawLogoUrl);
   const logoUrl = isLocalBrandLogo ? "/affordablehomes-logo.png?v=15" : rawLogoUrl;
-  const logoSize = Math.min(96, Math.max(48, Number(initialSettings?.logoSize) || 74));
+  const logoSize = Math.min(96, Math.max(56, Number(initialSettings?.logoSize) || 88));
   const announcementText = initialSettings?.announcementText || "Limited-Time Offer: Save up to $15,000 on Select Prefab & Modular Homes!";
   const announcementLink = initialSettings?.announcementLink || "/buildings";
   const announcementEnabled = initialSettings?.announcementEnabled !== false;
@@ -592,7 +592,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
       >
         {/* --- ROW 1: BRAND LOGO + GLOBAL SEARCH + CTAs --- */}
         <div className="border-b border-[#f0f2f5] w-full bg-white">
-          <div className="wrap h-[64px] sm:h-[82px] md:h-[92px] flex items-center justify-between gap-2 sm:gap-4 md:gap-6">
+          <div className="wrap h-[70px] sm:h-[92px] md:h-[104px] flex items-center justify-between gap-2 sm:gap-4 md:gap-6">
             
             {/* Left: Mobile Hamburger Toggle + Logo */}
             <div className="flex items-center gap-1.5 sm:gap-3 min-w-0 flex-1 md:flex-initial">
@@ -613,11 +613,11 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                 <Image
                   src={logoUrl}
                   alt={initialSettings?.companyName || "AffordableHomes.co"}
-                  width={440}
-                  height={100}
+                  width={520}
+                  height={96}
                   priority
                   unoptimized
-                  className="h-[36px] min-[380px]:h-[42px] sm:h-[64px] md:h-[74px] w-auto max-w-[158px] min-[380px]:max-w-[190px] sm:max-w-[340px] md:max-w-[420px] object-contain object-left hover:opacity-95 transition-opacity"
+                  className="h-[42px] min-[380px]:h-[48px] sm:h-[74px] md:h-[86px] lg:h-[92px] w-auto max-w-[185px] min-[380px]:max-w-[220px] sm:max-w-[400px] md:max-w-[460px] lg:max-w-[500px] object-contain object-left hover:opacity-95 transition-opacity"
                 />
               </Link>
             </div>
