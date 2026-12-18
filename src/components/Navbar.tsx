@@ -608,16 +608,16 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                 href="/"
                 prefetch={true}
                 onMouseEnter={() => router.prefetch("/")}
-                className="flex items-center group select-none min-w-0 py-0.5 overflow-hidden"
+                className="flex items-center group select-none min-w-0 flex-1 sm:flex-initial py-1"
               >
                 <Image
                   src={logoUrl}
                   alt={initialSettings?.companyName || "AffordableHomes.co"}
-                  width={520}
-                  height={96}
+                  width={1220}
+                  height={200}
                   priority
                   unoptimized
-                  className="h-[42px] min-[380px]:h-[48px] sm:h-[74px] md:h-[86px] lg:h-[92px] w-auto max-w-[185px] min-[380px]:max-w-[220px] sm:max-w-[400px] md:max-w-[460px] lg:max-w-[500px] object-contain object-left hover:opacity-95 transition-opacity"
+                  className="block w-full max-w-[195px] min-[390px]:max-w-[220px] h-auto max-h-[44px] sm:w-auto sm:max-w-[360px] sm:h-[60px] sm:max-h-none md:max-w-[430px] md:h-[70px] lg:max-w-[480px] lg:h-[76px] object-contain object-left hover:opacity-95 transition-opacity"
                 />
               </Link>
             </div>
@@ -774,10 +774,10 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
 
               <Link
                 href={ctaLink}
-                className="inline-flex items-center gap-1 sm:gap-1.5 bg-[#f7c61f] hover:bg-[#e5b308] text-[#0f172a] font-black py-1.5 sm:py-2.5 px-2.5 xs:px-3.5 sm:px-4 text-[11px] xs:text-xs md:text-[13px] tracking-tight rounded-lg sm:rounded-xl border border-[#eab308] shadow-xs hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-150 whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 sm:gap-1.5 bg-[#f7c61f] hover:bg-[#e5b308] text-[#0f172a] font-black py-1.5 sm:py-2.5 px-2.5 sm:px-4 text-[11px] sm:text-xs md:text-[13px] tracking-tight rounded-lg sm:rounded-xl border border-[#eab308] shadow-xs hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-150 whitespace-nowrap shrink-0"
               >
-                <span className="hidden xs:inline">{ctaLabel}</span>
-                <span className="xs:hidden">Get Quote</span>
+                <span className="hidden sm:inline">{ctaLabel}</span>
+                <span className="sm:hidden">Quote</span>
                 <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[2.5]" />
               </Link>
             </div>
