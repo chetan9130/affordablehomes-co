@@ -27,7 +27,7 @@ export const DEFAULT_SETTINGS: PublicGlobalSettings = {
   companyName: "AffordableHomes.co",
   logoUrl: "/affordablehomes-logo.png",
   logoSize: 88,
-  faviconUrl: "/favicon.png?v=15",
+  faviconUrl: "/favicon.png?v=16",
   phone: "+1 (812) 595-4033",
   email: "amishbuiltbuildings@gmail.com",
   address: "Factory Headquarters, IN & Nationwide Delivery",

@@ -40,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = settings.defaultMetaDescription || "Affordable prefab, modular, and family homes across the country — quality, comfort, and value for every stage of life at AffordableHomes.co.";
   const siteUrl = PRODUCTION_CANONICAL_HOST;
   const logoUrl = settings.logoUrl || "/affordablehomes-logo.png";
-  const faviconUrl = settings.faviconUrl || "/favicon.png?v=15";
+  const faviconUrl = settings.faviconUrl || "/favicon.png?v=16";
 
   return {
     metadataBase: new URL(siteUrl),
@@ -68,13 +68,13 @@ export async function generateMetadata(): Promise<Metadata> {
     icons: {
       icon: [
         { url: faviconUrl, type: "image/png" },
-        { url: "/favicon-32x32.png?v=15", sizes: "32x32", type: "image/png" },
-        { url: "/favicon-16x16.png?v=15", sizes: "16x16", type: "image/png" },
-        { url: "/favicon.ico?v=15" },
+        { url: "/favicon-32x32.png?v=16", sizes: "32x32", type: "image/png" },
+        { url: "/favicon-16x16.png?v=16", sizes: "16x16", type: "image/png" },
+        { url: "/favicon.ico?v=16" },
       ],
       shortcut: faviconUrl,
       apple: [
-        { url: "/apple-touch-icon.png?v=15", sizes: "180x180", type: "image/png" },
+        { url: "/apple-touch-icon.png?v=16", sizes: "180x180", type: "image/png" },
       ],
     },
     openGraph: {
