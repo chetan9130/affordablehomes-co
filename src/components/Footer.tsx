@@ -308,7 +308,7 @@ export default function Footer({ initialSettings, customPages = [] }: FooterProp
                   <Image
                     src={
                       /^\/(?:affordablehomes-logo|modularcabins-logo|tinyhomes-logo|newmodularlogo|logo)\.png/i.test(logoUrl)
-                        ? "/affordablehomes-logo-light.png?v=13"
+                        ? "/affordablehomes-logo-light.png?v=15"
                         : logoUrl
                     }
                     alt={companyName}

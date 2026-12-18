@@ -243,7 +243,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
   const email = initialSettings?.email || "amishbuiltbuildings@gmail.com";
   const rawLogoUrl = initialSettings?.logoUrl || "/affordablehomes-logo.png";
   const isLocalBrandLogo = /^\/(?:affordablehomes-logo|modularcabins-logo|tinyhomes-logo|newmodularlogo|logo)\.png/i.test(rawLogoUrl);
-  const logoUrl = isLocalBrandLogo ? "/affordablehomes-logo.png?v=13" : rawLogoUrl;
+  const logoUrl = isLocalBrandLogo ? "/affordablehomes-logo.png?v=15" : rawLogoUrl;
   const logoSize = Math.min(96, Math.max(48, Number(initialSettings?.logoSize) || 74));
   const announcementText = initialSettings?.announcementText || "Limited-Time Offer: Save up to $15,000 on Select Prefab & Modular Homes!";
   const announcementLink = initialSettings?.announcementLink || "/buildings";
