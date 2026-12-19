@@ -488,7 +488,7 @@ export default function AdminLayout({
   const isExpiringSoon = secondsRemaining <= 120 && secondsRemaining > 0;
 
   return (
-    <div className="fixed inset-0 w-screen h-screen bg-[#f8f9fa] flex flex-col text-[#0f172a] font-sans selection:bg-[#f7c61f] selection:text-[#0f172a] overflow-hidden z-10">
+    <div className="fixed inset-0 w-screen h-screen bg-[#f4f7fb] flex flex-col text-[#0f172a] font-sans selection:bg-[#f7c61f] selection:text-[#0f172a] overflow-hidden z-10">
       {/* Imminent Expiration Warning Banner */}
       {isExpiringSoon && (
         <div className="bg-amber-500 text-[#0f172a] px-4 py-2 text-xs font-black flex items-center justify-between shadow-md shrink-0 z-50 animate-pulse">
@@ -519,37 +519,36 @@ export default function AdminLayout({
 
         {/* Sidebar Navigation */}
         <aside
-          className={`fixed inset-y-0 left-0 z-50 w-72 bg-[#0b0d11] text-white flex flex-col transition-transform duration-300 ease-in-out border-r border-white/10 lg:static lg:h-full lg:shrink-0 ${
+          className={`fixed inset-y-0 left-0 z-50 w-72 bg-[#132238] text-white flex flex-col transition-transform duration-300 ease-in-out border-r border-[#1e3454] lg:static lg:h-full lg:shrink-0 ${
             sidebarOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full lg:translate-x-0"
           }`}
         >
           {/* Brand Header */}
-          <div className="h-20 flex items-center justify-between px-6 border-b border-white/10 bg-[#08090d] shrink-0">
-            <Link href="/admin" className="flex items-center gap-3 group">
-              <div className="bg-white/95 px-3 py-2 rounded-xl border border-white/20 shadow-xs group-hover:scale-102 transition-transform">
-                <Image
-                  src="/affordablehomes-logo.png"
-                  alt="AffordableHomes.co Logo"
-                  width={170}
-                  height={40}
-                  className="h-7 sm:h-8 w-auto object-contain"
-                  priority
-                />
-              </div>
+          <div className="h-20 flex items-center justify-between px-5 border-b border-[#1e3454] bg-[#0e1a2b] shrink-0">
+            <Link href="/admin" className="flex items-center gap-3 group min-w-0">
+              <Image
+                src="/affordablehomes-logo-light.png?v=16"
+                alt="AffordableHomes.co Logo"
+                width={210}
+                height={38}
+                unoptimized
+                className="h-8 sm:h-9 w-auto max-w-[205px] object-contain object-left group-hover:opacity-95 transition-opacity"
+                priority
+              />
             </Link>
             <button
               onClick={() => setSidebarOpen(false)}
-              className="lg:hidden p-2 rounded-xl text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
+              className="lg:hidden p-2 rounded-xl text-[#94a3b8] hover:text-white hover:bg-white/10 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
           {/* Navigation Sections */}
-          <div className="flex-1 overflow-y-auto py-6 px-4 space-y-7 scrollbar-thin scrollbar-thumb-white/10">
+          <div className="flex-1 overflow-y-auto py-6 px-4 space-y-7 scrollbar-thin scrollbar-thumb-white/15">
             {navSections.map((group) => (
               <div key={group.group} className="space-y-1.5">
-                <div className="px-3 text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#f7c61f]/70">
+                <div className="px-3 text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#f7c61f]">
                   {group.group}
                 </div>
                 <div className="space-y-1">
@@ -567,13 +566,13 @@ export default function AdminLayout({
                         onClick={() => setSidebarOpen(false)}
                         className={`group flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 ${
                           isActive
-                            ? "bg-[#f7c61f] text-[#0f172a] shadow-lg shadow-[#f7c61f]/20 font-extrabold"
-                            : "text-gray-300 hover:text-white hover:bg-white/6"
+                            ? "bg-[#f7c61f] text-[#0f172a] shadow-lg shadow-[#f7c61f]/25 font-extrabold"
+                            : "text-[#cbd5e1] hover:text-white hover:bg-white/10"
                         }`}
                       >
                         <Icon
                           className={`w-4 h-4 transition-transform group-hover:scale-110 ${
-                            isActive ? "text-[#0f172a]" : "text-gray-400 group-hover:text-[#f7c61f]"
+                            isActive ? "text-[#0f172a]" : "text-[#93c5fd] group-hover:text-[#f7c61f]"
                           }`}
                         />
                         <span className="flex-1 truncate">{item.label}</span>
@@ -589,8 +588,8 @@ export default function AdminLayout({
           </div>
 
           {/* Footer Admin User Card */}
-          <div className="p-4 border-t border-white/10 bg-[#08090d] shrink-0">
-            <div className="flex items-center justify-between p-3 rounded-2xl bg-white/5 border border-white/10">
+          <div className="p-4 border-t border-[#1e3454] bg-[#0e1a2b] shrink-0">
+            <div className="flex items-center justify-between p-3 rounded-2xl bg-[#132238] border border-[#1e3454]">
               <div className="flex items-center gap-3 min-w-0 pr-2">
                 <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#f7c61f] to-[#1657b2] text-[#0f172a] flex items-center justify-center font-black text-xs shrink-0 shadow-xs">
                   {user?.name ? user.name.charAt(0).toUpperCase() : "A"}
@@ -640,7 +639,7 @@ export default function AdminLayout({
                     <div key={crumb.href} className="flex items-center gap-1.5 truncate">
                       {idx > 0 && <span className="text-gray-300">/</span>}
                       {isLast ? (
-                        <span className="font-bold text-[#0f172a] truncate font-sans">
+                        <span className="font-extrabold text-[#1657b2] truncate font-sans text-sm">
                           {crumb.label}
                         </span>
                       ) : (
@@ -666,7 +665,7 @@ export default function AdminLayout({
                 className={`hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-[11px] font-mono font-bold transition-all cursor-pointer ${
                   secondsRemaining < 300
                     ? "bg-red-50 text-red-700 border-red-200 animate-pulse"
-                    : "bg-amber-50/80 hover:bg-amber-100 text-[#11448f] border-amber-200/80"
+                    : "bg-[#eff6ff] hover:bg-[#dbeafe] text-[#1657b2] border-[#bfdbfe]"
                 }`}
               >
                 <Clock
@@ -684,7 +683,7 @@ export default function AdminLayout({
               <Link
                 href="/"
                 target="_blank"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0f172a] hover:bg-black text-white text-xs font-bold transition-all shadow-sm hover:shadow-md"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1657b2] hover:bg-[#11448f] text-white text-xs font-extrabold transition-all shadow-sm hover:shadow-md"
               >
                 <span>View Live Website</span>
                 <ExternalLink className="w-3.5 h-3.5 text-[#f7c61f]" />

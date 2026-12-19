@@ -95,8 +95,8 @@ export default function AdminDashboardClient() {
         : "Live published catalog models",
       href: "/admin/products",
       icon: Home,
-      accentBorder: "hover:border-[#f7c61f]",
-      iconBg: "bg-amber-50 text-[#11448f] border-amber-200",
+      accentBorder: "hover:border-[#1657b2]",
+      iconBg: "bg-[#eff6ff] text-[#1657b2] border-[#bfdbfe]",
     },
     {
       label: "Collections & Series",
@@ -104,8 +104,8 @@ export default function AdminDashboardClient() {
       subtext: "Architectural design groupings",
       href: "/admin/collections",
       icon: FolderOpen,
-      accentBorder: "hover:border-[#0f172a]",
-      iconBg: "bg-slate-100 text-[#0f172a] border-slate-200",
+      accentBorder: "hover:border-[#1657b2]",
+      iconBg: "bg-[#fef9c3] text-[#0f172a] border-[#fde047]",
     },
     {
       label: "Floor Plan Kits",
@@ -113,8 +113,8 @@ export default function AdminDashboardClient() {
       subtext: "Downloadable architectural sets",
       href: "/admin/floor-plans",
       icon: Download,
-      accentBorder: "hover:border-[#f7c61f]",
-      iconBg: "bg-amber-50 text-[#11448f] border-amber-200",
+      accentBorder: "hover:border-[#1657b2]",
+      iconBg: "bg-[#eff6ff] text-[#1657b2] border-[#bfdbfe]",
     },
     {
       label: "Inbound Leads",
@@ -193,20 +193,20 @@ export default function AdminDashboardClient() {
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* 1. Hero Command Banner */}
-      <div className="bg-[#0b0d11] rounded-[22px] p-6 sm:p-8 lg:p-10 text-white shadow-[0_20px_45px_rgba(11,13,17,0.15)] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-white/10 relative overflow-hidden">
+      <div className="bg-gradient-to-r from-[#132238] via-[#153c78] to-[#1657b2] rounded-[20px] p-6 sm:p-8 lg:p-10 text-white shadow-[0_18px_42px_rgba(19,34,56,0.22)] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-[#1e3a6d] relative overflow-hidden">
         {/* Subtle radial golden glow */}
-        <div className="absolute right-0 top-0 w-96 h-96 bg-[#f7c61f]/10 rounded-full blur-[110px] pointer-events-none" />
-        <div className="absolute left-1/3 bottom-0 w-64 h-64 bg-[#1657b2]/10 rounded-full blur-[90px] pointer-events-none" />
+        <div className="absolute right-0 top-0 w-96 h-96 bg-[#f7c61f]/15 rounded-full blur-[110px] pointer-events-none" />
+        <div className="absolute left-1/3 bottom-0 w-64 h-64 bg-[#3b82f6]/20 rounded-full blur-[90px] pointer-events-none" />
 
         <div className="space-y-2.5 relative z-10 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#f7c61f] text-[11px] font-mono font-bold uppercase tracking-widest backdrop-blur-xs">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f7c61f]/15 border border-[#f7c61f]/35 text-[#f7c61f] text-[11px] font-mono font-bold uppercase tracking-widest backdrop-blur-xs">
             <span>AffordableHomes.co CMS • Online & Connected</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white font-serif">
-            Executive Control Center
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white font-serif">
+            Executive <span className="text-[#f7c61f]">Control Center</span>
           </h1>
-          <p className="text-xs sm:text-sm text-gray-300 font-medium leading-relaxed">
-            Manage your catalogue of precision steel modular homes, digital architectural blueprints, customer quotation calculations, and live content syndication.
+          <p className="text-xs sm:text-sm text-[#e2e8f0] font-medium leading-relaxed">
+            Manage your catalogue of affordable prefab &amp; modular homes, digital architectural blueprints, customer quotation calculations, and live content syndication.
           </p>
         </div>
 
@@ -214,7 +214,7 @@ export default function AdminDashboardClient() {
           <button
             onClick={() => fetchStats(true)}
             disabled={isRefreshing}
-            className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider border border-white/15 transition-all cursor-pointer backdrop-blur-xs disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider border border-white/20 transition-all cursor-pointer backdrop-blur-xs disabled:opacity-50"
             title="Refresh dashboard stats now"
           >
             <RefreshCw className={`w-4 h-4 text-[#f7c61f] ${isRefreshing ? "animate-spin" : ""}`} />
@@ -222,14 +222,14 @@ export default function AdminDashboardClient() {
           </button>
           <Link
             href="/admin/products/new"
-            className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#1657b2] hover:bg-[#11448f] text-white text-xs font-black uppercase tracking-wider shadow-md hover:shadow-lg transition-all"
+            className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#f7c61f] hover:bg-[#e5b308] text-[#0f172a] text-xs font-black uppercase tracking-wider shadow-md hover:shadow-lg transition-all"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 stroke-[2.5]" />
             <span>Add New Model</span>
           </Link>
           <Link
             href="/admin/settings"
-            className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold uppercase tracking-wider border border-white/15 transition-all backdrop-blur-xs"
+            className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider border border-white/20 transition-all backdrop-blur-xs"
           >
             <Globe className="w-4 h-4 text-[#f7c61f]" />
             <span>Site Settings</span>
