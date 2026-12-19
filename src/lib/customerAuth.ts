@@ -15,7 +15,7 @@ const COOKIE_NAME = "customer_session";
 const SESSION_EXPIRY_DAYS = 30; // Customer session lasts 30 days
 
 function getCustomerJwtSecret(): Uint8Array {
-  const secret = process.env.CUSTOMER_SESSION_SECRET?.trim();
+  const secret = (process.env.CUSTOMER_SESSION_SECRET || process.env.BOMBSHELTER_CUSTOMER_SESSION_SECRET)?.trim();
   if (!secret) {
     throw new Error(
       "CRITICAL SECURITY: CUSTOMER_SESSION_SECRET environment variable must be configured."

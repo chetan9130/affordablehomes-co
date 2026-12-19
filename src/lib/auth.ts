@@ -12,7 +12,7 @@ export const SESSION_EXPIRY_HOURS = 1; // Admin session strictly expires after 1
 export const SESSION_EXPIRY_MS = SESSION_EXPIRY_HOURS * 60 * 60 * 1000;
 
 export function getAdminJwtSecret(): Uint8Array {
-  const secret = process.env.ADMIN_SESSION_SECRET?.trim();
+  const secret = (process.env.ADMIN_SESSION_SECRET || process.env.BOMBSHELTER_ADMIN_SESSION_SECRET)?.trim();
   if (!secret) {
     throw new Error(
       "CRITICAL SECURITY: ADMIN_SESSION_SECRET environment variable must be configured."
